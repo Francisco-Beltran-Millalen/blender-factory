@@ -1,0 +1,14 @@
+# Mortal de costado en carrera.
+nombre = "flip-side"
+eje = "lado"
+duracion = 1.6333
+avance = 0.65
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, ladea = 360 }
+pie = [{ lado = "Left", desde = 0.2667, hasta = 0.4333, adelanta = -0.12 }]
+cadera = [{ en = 0.4333, lugar = [0, -2.2, 0.68] }]
+pose = [
+    { en = 0.4333, inclina = 10, ladea = 25, "cadera flexion Right" = 80, "rodilla Right" = 90, "cadera flexion Left" = 0, "rodilla Left" = 10, "tobillo Left" = -40, rumbo = 40, elevacion = 130, codo = 40 },
+    { en = 0.75, como = "agrupado", inclina = 10, ladea = 190 },
+    { en = 1.0667, como = "recibe", ladea = 345 },
+]

@@ -1,0 +1,3 @@
+# Pedido de prueba: un tajo a las piernas y otro a la cabeza.
+nombre = "nuevo-alturas"
+golpes = [{ tipo = "derecha", alto = 0.45 }, { tipo = "izquierda", alto = 1.15 }]

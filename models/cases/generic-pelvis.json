@@ -1,0 +1,13 @@
+{
+  "name": "generic-pelvis",
+  "part": "pelvis",
+  "object": "Pelvis",
+  "body": "generic-body",
+  "requires": ["generic-leg"],
+  "sides": 10,
+  "rings": ["waist", "hip", "leg_loop"],
+  "position_tolerance_m": 0.001,
+  "dimension_tolerance": 0.05,
+  "leg_hole_tolerance_m": 0.001,
+  "triangle_budget": [20, 60]
+}

@@ -1,0 +1,7 @@
+# Alcanzar algo alto con la izquierda, sin mover los pies de su lugar.
+nombre = "alcanzar"
+empieza = "idle-loop"
+duracion = 2.4
+reposo = { hasta = 0.1, vuelve = 2.3 }
+apoyo = [{ pie = "Left" }, { pie = "Right" }]
+mano = [{ lado = "Left", lugar = [0.12, -0.30, 1.35], en = 1.0, hasta = 1.3 }]

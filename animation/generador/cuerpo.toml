@@ -1,0 +1,290 @@
+# EL CUERPO: qué manda a qué, cuánto da cada articulación y en qué orden se arma una pose.
+#
+# Cómo leerlo:
+#   padre   quién la lleva: si el padre se mueve, ella va detrás
+#   tipo    bisagra = sólo dobla;  bola = apunta y además rota;  giro = sólo rota
+#   [min, max] en grados. Cero es estar de pie, con los brazos colgando y los bíceps y pulgares al frente.
+#           El primer nombre es el lado negativo y el segundo el positivo. "libre" = ese lado no se revisa.
+#   fuente  de dónde sale el número (ver [fuentes], al final)
+#
+# Lo comprueba:  python3 generador/revisar_cuerpo.py personajes/goblin/export/goblin.glb
+
+
+# ───────────── EL ORDEN: cada paso se decide con los anteriores ya puestos ─────────────
+
+[orden]
+pasos = [
+    "1. Pies y peso: qué pie carga",
+    "2. Cadera: altura, giro e inclinación",
+    "3. Columna y pecho",
+    "4. Clavícula y hombro: primero hacia dónde apunta el brazo, después su rotación",
+    "5. Codo: cuánto se dobla",
+    "6. Antebrazo y muñeca: orientan la mano o el arma",
+    "7. Cabeza: mira al objetivo",
+    "8. Revisar los límites. Lo que falla se corrige en el PADRE, no en el hijo",
+    "9. Tiempo",
+]
+
+
+# ───────────── TRONCO ─────────────
+#   pelvis ─ columna ─ cuello
+
+[columna]
+padre = "pelvis"
+tipo  = "bola"
+flexion = { rango = [-25, 90], lados = ["hacia atrás", "hacia adelante"], fuente = "animador" }
+lado    = { rango = [-25, 25], lados = ["a la derecha", "a la izquierda"], fuente = "WikEM" }
+giro    = { rango = [-66, 66], lados = ["a la derecha", "a la izquierda"], fuente = "golf" }
+reglas = [
+    "Si el pecho pide más giro, gira la cadera o se da un paso.",
+]
+
+[cuello]
+padre = "columna"
+tipo  = "bola"
+flexion = { rango = [-75, 60], lados = ["hacia atrás", "hacia adelante"], fuente = "WikEM" }
+lado    = { rango = [-45, 45], lados = ["a la derecha", "a la izquierda"], fuente = "WikEM" }
+giro    = { rango = [-80, 80], lados = ["a la derecha", "a la izquierda"], fuente = "WikEM" }
+
+
+# ───────────── BRAZO ─────────────
+#   columna ─ clavícula ─ hombro ─ codo ─ antebrazo ─ muñeca
+
+[clavicula]
+padre = "columna"
+tipo  = "bola"
+reglas = [
+    "Pasados 30° de elevación del brazo, pone cerca de un tercio. (Todavía no se revisa.)",
+]
+
+[hombro]
+padre = "clavicula"
+tipo  = "bola"
+rotacion = { rango = [-90, 90], lados = ["interna", "externa"], fuente = "WikEM" }
+reglas = [
+    "Rotado hacia adentro, el bíceps mira al cuerpo; hacia afuera, se aleja de él.",
+    "Rotado hacia adentro y con el brazo colgando, doblar el codo lleva la mano al vientre.",
+    "Rotado hacia adentro y con el brazo en cruz, doblar el codo baja la mano.",
+]
+
+# Hacia dónde puede apuntar el brazo. Con el brazo bajo o alto vale cualquier rumbo; en el medio, va de `atras` a
+# `cruzado` (0 = de costado, 90 = al frente, más de 90 = cruza el cuerpo).
+[hombro.direccion]
+bajo    = 50
+alto    = 140
+atras   = -45
+cruzado = 135
+
+[codo]
+padre = "hombro"
+tipo  = "bisagra"
+flexion = { rango = ["libre", 147], lados = ["", "flexión"], fuente = "CDC" }
+reglas = [
+    "Se dobla hacia donde apunta el bíceps.",
+    "Para llevar la mano a otro lado se rota el hombro; el codo nunca va de costado.",
+]
+
+[antebrazo]
+padre = "codo"
+tipo  = "giro"
+giro  = { rango = [-80, 88], lados = ["pronación", "supinación"], fuente = "CDC" }
+reglas = [
+    "La palma la gira el antebrazo, no la muñeca.",
+    "Si no alcanza, rota el hombro y el codo se abre o se cierra.",
+]
+
+[muneca]
+padre = "antebrazo"
+tipo  = "bola"
+doblez = { rango = ["libre", 80], lados = ["", "doblada"], fuente = "animador" }
+reglas = [
+    "Dobla poco: el arma sigue al antebrazo.",
+    "Para apuntar el arma a otro lado se mueve el codo y, si no alcanza, el hombro.",
+]
+
+
+# ───────────── PIERNA ─────────────
+#   pelvis ─ cadera ─ rodilla ─ tobillo
+
+[cadera]
+padre = "pelvis"
+tipo  = "bola"
+flexion  = { rango = [-35, 132], lados = ["extensión", "flexión"], fuente = "animador" }
+apertura = { rango = ["libre", 55], lados = ["", "hacia afuera"], fuente = "animador" }
+rotacion = { rango = [-40, 60], lados = ["interna", "externa"], fuente = "animador" }
+
+[rodilla]
+padre = "cadera"
+tipo  = "bisagra"
+flexion = { rango = ["libre", 140], lados = ["", "flexión"], fuente = "CDC" }
+reglas = [
+    "Apunta hacia donde apunta el pie. (Todavía no se revisa.)",
+    "Para abrirla se rota el muslo desde la cadera.",
+]
+
+[tobillo]
+padre = "rodilla"
+tipo  = "bola"
+flexion = { rango = [-58, 52], lados = ["punta abajo", "punta arriba"], fuente = "carga" }
+
+
+# ───────────── EL GOLPE ─────────────
+
+[golpe]
+clips     = ["*-swing-*", "*-thrust*", "heroic-*", "longsword-slash*", "longsword-rise*", "longsword-thrust*", "longsword-counter*"]
+eslabones = ["Hips", "Chest", "{lado}UpperArm", "{lado}LowerArm", "{lado}Hand"]
+cadera_minima = 200   # grados por segundo; los animadores usan de 275 a 1070
+cadera_tarde  = 3     # cuadros que puede llegar después que la mano
+reglas = [
+    "Nace en la cadera: con la cadera quieta es un golpe sólo de brazos.",
+    "El pecho gira más rápido que la cadera, y el brazo más rápido que el pecho.",
+    "Todos llegan a su máximo casi juntos: no hay que retrasar cada parte varios cuadros.",
+]
+
+
+# ───────────── QUÉ TAN RÁPIDO ─────────────
+#   [grados por segundo, miles de grados por segundo al cuadrado] de cada hueso visto desde su tronco (pecho o pelvis).
+#   Se mide hacia dónde apunta el hueso, no sus ángulos: con el brazo colgando un ángulo puede saltar sin que nada se mueva.
+
+[velocidad]
+brazo     = [2000, 125]
+antebrazo = [2250, 125]
+muslo     = [2260, 155]
+pierna    = [1950, 145]
+fuente    = "rapidez"
+reglas = [
+    "Un empalme entre dos clips cumple el mismo tope: si no alcanza el tiempo, se alarga.",
+]
+
+[velocidad.golpe]     # los clips de [golpe]
+brazo     = [2800, 222]
+antebrazo = [2700, 222]
+
+
+# ───────────── CUÁNTA FUERZA ─────────────
+#   Lo que aguanta cada articulación, en partes de (peso del cuerpo x altura). Una persona entrenada: tobillo 0,24,
+#   rodilla 0,26, cadera 0,30. El goblin corre a 6 m/s con 1,38 m de alto y su propia carrera ya pide el triple.
+
+[fuerza]
+tobillo = 0.50
+rodilla = 0.90
+cadera  = 0.95
+hombro  = 0.25
+codo    = 0.20
+suelo   = 6.5     # veces el peso que empuja un apoyo; la carrera llega a 5,8
+fuente  = "carrera"
+reglas = [
+    "Un pie nunca tira de lo que pisa: sólo empuja, y lo que resbala lo sostiene el roce.",
+    "Una rodilla muy doblada o casi recta puede menos: a 60° da todo, y recta o a 130° el 60 %.",
+]
+
+
+# ───────────── LA INTENCIÓN ─────────────
+#   Lo de arriba (rangos, velocidad, fuerza) vale siempre. Lo de aquí depende de PARA QUÉ se mueve esa pierna: abrirla de
+#   costado está mal al saltar y bien al trepar. La intención es de una fase, no de una animación entera, y ninguna puede
+#   saltarse lo que vale siempre.
+#
+#   `impulsar`, `recibir` y `volar` se deducen de los apoyos. Las otras las dice la ficha:
+#       fase = [{ intencion = "trepar", lado = "Left", desde = 1.1, hasta = 1.75 }]
+#   Todo en grados, metros y segundos.
+
+[intencion.volar]            # la pierna que no hace nada especial: va cerca de lo que pide la pose
+libre_abre    = 15           # lo que se abre de más hacia el costado
+libre_gira    = 20           # lo que rota de más
+libre_rodilla = 15           # lo mínimo que se dobla
+reglas = [
+    "La pierna libre pasa recogida y nunca se traba recta.",
+    "El brazo libre equilibra a la pierna contraria. Si no tiene nada que hacer, cuelga y sigue al tronco con retraso.",
+]
+
+[intencion.impulsar]         # rodilla: para empujar hay que estirarse. Una pierna recta sostiene, pero no impulsa
+pared_toca     = [45, 95]    # al tocar la pared viene doblada
+pared_cede     = [45, 100]   # a mitad del apoyo sigue doblada, y desde ahí se estira
+pared_suelta   = [5, 35]
+despega_cede   = [35, 120]   # lo mismo en el último paso antes de un salto
+despega_suelta = [0, 45]
+parado_cede    = [60, 130]   # desde quieto se baja más: 0,2 s antes de despegar
+tobillo        = 42          # punta arriba, al apoyarse en una pared
+
+[intencion.recibir]          # rodilla
+recibe_toca    = [10, 60]
+recibe_cede    = 45          # lo que se dobla al caer, y lo que suma cada metro de caída, hasta `recibe_tope`
+recibe_metro   = 40
+recibe_tope    = 105
+
+[intencion.colgar]
+quieto = 0.06                # metros que la cadera se puede apartar de donde cuelga
+
+[intencion.trepar]           # subir por una pared con una pierna
+apoyo    = "canto"           # el borde interno del pie, de la base del dedo gordo al arco; no la planta
+apertura = [28, 50]          # la rodilla va al costado, no al frente
+rotacion = [-10, 32]         # con el muslo en alto, abrirlo ya gasta la rotación: juntos no pasan de 48
+costado  = 40                # hacia dónde apunta la rodilla vista desde arriba: 0 es de frente al muro, 90 a lo largo
+abre_en  = 0.4               # parte de la fase en que ya está abierta: primero se abre, después empuja
+cerca    = 0.30              # del centro de la pelvis al muro mientras empuja, en promedio; colgado está a 0.45
+manos    = 6                 # cuántas veces más caro es cargar con las manos que con los pies: los pies levantan, las manos ayudan
+sube     = 0.15              # lo que tiene que subir la cadera mientras el pie empuja
+fuente   = "trepar"
+reglas = [
+    "El abductor y los rotadores externos suben la pierna y la mantienen abierta; el glúteo y el cuádriceps levantan el cuerpo.",
+]
+
+[intencion.pasar]            # pasar un borde: la pierna sube por el costado, apoya el canto arriba y recibe el peso
+apoyo    = "canto"
+apertura = [10, 55]
+rotacion = [-22, 32]
+abre_en  = 0.3
+manos    = 6
+carga    = 0.5               # parte del peso que ya lleva este pie cuando el otro suelta la pared
+fuente   = "trepar"
+
+[intencion.conjurar]         # un hechizo no pesa ni choca: lo que hay que cuidar es que se lea sin efectos
+recorre  = 0.45              # metros que la mano se aleja de donde va a soltar: cargar es ir hacia el otro lado
+pico     = 0.30              # la mano va más rápido en los últimos segundos antes de soltar
+sostiene = 0.12              # segundos que se queda donde soltó, para que el ojo lo alcance a ver
+quieta   = 0.12              # metros que se puede mover en ese rato
+mirada   = 12                # grados que la cara se aparta del blanco (`mira`) al soltar: el cuello deshace lo que gira el tronco
+fuente   = "propia"
+reglas = [
+    "El cuerpo empieza y la mano termina: pies, cadera, pecho, codo, mano.",
+    "La mano que no suelta también actúa: apunta, equilibra o protege.",
+]
+
+[porte.firme]                # base ancha, rodillas hacia afuera y muñeca firme
+pies            = 0.30       # metros entre los pies al soltar: más que los hombros (0,28)
+muneca_flexion  = [-32, 12]  # la mano sigue al antebrazo; hacia la palma casi no cede, que es lo que se ve caído
+muneca_menique  = [-10, 15]
+cadera_rotacion = [-10, 40]  # el muslo no gira hacia adentro: la rodilla va sobre el pie
+codo            = 35         # el brazo que suelta llega estirado
+fuente          = "propia"
+reglas = [
+    "Las puntas de los pies miran afuera, más la de atrás (12° y 25°).",
+    "El golpe sale del hombro y la cadera, bajos y hacia adelante; la mano es el final, no el gesto.",
+]
+
+# Lo que da la cadera en cada dirección, en las mismas partes que [fuerza]. Se mira en las fases que nombra la ficha.
+[cadera_por_direccion]
+extender = 0.95
+abrir    = 0.60
+rotar    = 0.35
+
+
+# ───────────── CÓMO SE REVISA ─────────────
+
+[revision]
+tolerancia = 5        # grados que se perdonan
+salto      = 40       # nada rota sobre su largo más que esto en un cuadro (60 fps)
+doblada    = 25       # con el codo o la rodilla más rectos que esto no se ve hacia dónde doblan
+rotacion_hasta = 100  # con el brazo más alto que esto, la rotación del hombro no tiene un cero claro
+
+
+[fuentes]
+CDC      = "Rangos medidos en adultos de 20 a 44 años: https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+WikEM    = "Tabla médica: https://wikem.org/wiki/Joint_ROM_(Table)"
+carga    = "Tobillo con el peso encima, hasta 52° en la población: https://pubmed.ncbi.nlm.nih.gov/30321953/"
+golf     = "Pecho contra cadera en golfistas, 66 a 70° (Okuda; Burden 1998, citados en revisiones)"
+rapidez  = "Lo más rápido de 86 clips de la Universal Animation Library y del salto propio, sin contar golpes"
+carrera  = "Medido en `run-loop`: 0,46 el tobillo, 0,85 la rodilla, 0,90 la cadera"
+propia   = "Estimación nuestra, sin medir"
+trepar   = "Descripción propia; sin clip de animador. `ClimbUp_1m` sube un muro a la cintura, con la planta y de frente"
+animador = "Lo más que usan 84 clips de la Universal Animation Library, cerca del percentil 99"

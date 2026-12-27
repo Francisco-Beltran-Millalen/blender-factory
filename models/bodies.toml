@@ -1,0 +1,75 @@
+# The models that can be dressed. An accessory never mentions a model, a model never mentions an accessory's shape.
+# A new model needs: the file, which part of it is which limb, and seven joints of the left side (+X, facing -Y).
+#   limbs   attribute = a face attribute with part names; groups = vertex groups (the rig's weights); nearest = nothing marked, the closest bone decides
+#   joints  positions in metres, or the names of bones whose head is the joint; thumb = the middle of the thumb, held things point that way
+#   wear    outfit of each shape (see accessories.toml)
+
+[races]
+file   = "base/body.blend"
+object = "human"
+shapes = ["human", "dwarf", "elf", "orc", "goblin"]
+limbs  = "attribute"
+mouth  = [-0.155, 1.517, 0.027]      # y, z, half width
+wear   = { human = "traveller", dwarf = "smith", elf = "ranger", orc = "warrior", goblin = "rogue" }
+[races.map]
+skip  = ["eyeball*", "head lid", "head ear", "head lips", "head nostril"]
+head  = ["head *"]
+torso = ["pelvis", "abdomen", "ribcage", "girdle"]
+neck  = ["neck"]
+arm   = ["arm"]
+hand  = ["hand *"]
+leg   = ["leg"]
+foot  = ["foot"]
+[races.joints]
+hip      = [0.105, 0.001, 0.892]
+knee     = [0.147, -0.032, 0.490]
+ankle    = [0.189, -0.019, 0.090]
+shoulder = [0.178, -0.019, 1.349]
+elbow    = [0.342, -0.018, 1.164]
+wrist    = [0.460, -0.180, 1.047]
+neck     = [0.0, 0.010, 1.400]
+head     = [0.0, -0.036, 1.500]
+thumb    = [0.447, -0.283, 1.011]
+
+[goblin-v14]      # the animated goblin: another mesh, another pose, its own rig. Only read, never written
+file   = "../animation/personajes/goblin/goblin_v14.blend"
+object = "Goblin"
+limbs  = "groups"
+mouth  = [-0.150, 1.250, 0.030]
+wear   = { goblin-v14 = "rogue" }
+[goblin-v14.map]
+skip  = ["*Ear*"]
+head  = ["Head"]
+neck  = ["Neck"]
+hand  = ["*Hand"]
+foot  = ["*Foot", "*Toes"]
+arm   = ["*UpperArm", "*LowerArm", "*ShoulderHalf"]
+leg   = ["*UpperLeg", "*LowerLeg", "*HipFixThigh*"]
+torso = ["*"]
+[goblin-v14.joints]
+hip      = "LeftUpperLeg"
+knee     = "LeftLowerLeg"
+ankle    = "LeftFoot"
+shoulder = "LeftUpperArm"
+elbow    = "LeftLowerArm"
+wrist    = "LeftHand"
+neck     = "Neck"
+head     = "Head"
+thumb    = [0.240, -0.080, 0.580]
+
+[goblin-v14-bare]      # the same mesh as if nobody had marked it: proves the poorest case
+file   = "../animation/personajes/goblin/goblin_v14.blend"
+object = "Goblin"
+limbs  = "nearest"
+mouth  = [-0.150, 1.250, 0.030]
+wear   = { goblin-v14-bare = "smith" }
+[goblin-v14-bare.joints]
+hip      = [0.080, 0.030, 0.660]
+knee     = [0.098, 0.022, 0.400]
+ankle    = [0.106, 0.060, 0.075]
+shoulder = [0.140, 0.065, 1.035]
+elbow    = [0.200, 0.078, 0.830]
+wrist    = [0.255, 0.040, 0.665]
+neck     = [0.0, 0.035, 1.090]
+head     = [0.0, 0.030, 1.180]
+thumb    = [0.240, -0.080, 0.580]

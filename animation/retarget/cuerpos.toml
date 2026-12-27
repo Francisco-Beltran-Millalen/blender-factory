@@ -1,0 +1,36 @@
+# Los cuerpos que pueden usar la biblioteca. Uno nuevo necesita: el archivo, su esqueleto con los nombres de Godot (`Hips`,
+# `LeftUpperLeg`...), y tres medidas que los huesos no dicen: dónde está el pulgar y hasta dónde llega la suela.
+#   pulgar   un punto del pulgar izquierdo, en reposo y en metros: dice hacia dónde mira la palma
+#   mano     largo de la mano, de la muñeca a la punta de los dedos
+#   suela    [y del talón, y de la punta, z] del pie izquierdo; el frente es -Y
+#   piel     la malla que tiene las manos; sin ella no hay dedos ni agarres, y no puede llevar armas
+#   ayudas   el esqueleto trae huesos de ayuda con sus reglas, y hay que conservarlas
+#   piezas   las mallas que se muestran; sin lista, todas. `corta` quita las caras de una pieza por debajo de una altura
+
+[goblin]     # de donde salen los clips: sólo las medidas
+muneca = [0.255, 0.040, 0.665]
+palma  = [0.275, 0.012, 0.575]     # la punta del hueso de la mano
+pulgar = [0.240, -0.080, 0.580]
+mano   = 0.147
+brazo  = 0.3921
+suela  = [0.126, -0.137, 0.0]
+
+[humano]
+archivo   = "../models/work/rigged/human/human_game.blend"     # sólo se lee
+esqueleto = "HumanRig"
+piezas    = ["Skin", "trousers", "boots", "belt", "tunic", "short_hair", "beard"]
+piel      = "Skin"               # la malla que tiene las manos
+corta     = { tunic = 1.02 }       # la falda lleva resortes en el juego; sin ella se ven las piernas
+pulgar    = [0.447, -0.283, 1.011]
+mano      = 0.206
+suela     = [0.040, -0.221, -0.006]
+
+[orca]       # la arma `rig/montar_raza.py` sobre el esqueleto del goblin; una mano es un solo hueso
+archivo   = "personajes/orca/orca_cuerpo.blend"
+esqueleto = "OrcRig"
+ayudas    = true
+muneca    = [0.353, -0.018, 1.005]
+palma     = [0.372, -0.064, 0.880]
+pulgar    = [0.280, -0.155, 0.830]
+mano      = 0.26
+suela     = [0.151, -0.246, 0.0]

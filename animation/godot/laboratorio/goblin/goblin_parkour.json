@@ -1,0 +1,1951 @@
+{
+ "fps": 60,
+ "clips": {
+  "back-handspring": {
+   "seconds": 2.4,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.0018,
+    0.0,
+    -1.55
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 45,
+    "land": 84,
+    "hands": 58,
+    "hands_off": 70,
+    "exit": 138
+   },
+   "obstacles": []
+  },
+  "back-handspring-r": {
+   "seconds": 2.4,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.0018,
+    0.0,
+    -1.55
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 45,
+    "land": 84,
+    "hands": 58,
+    "hands_off": 70,
+    "exit": 138
+   },
+   "obstacles": []
+  },
+  "cartwheel": {
+   "seconds": 1.7667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.079
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.072
+   },
+   "travel_m": [
+    0.0006,
+    0.0,
+    7.749
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 57,
+    "land": 82,
+    "hands": 32,
+    "hands_off": 56,
+    "exit": 83
+   },
+   "obstacles": []
+  },
+  "cartwheel-r": {
+   "seconds": 1.7667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.079
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.072
+   },
+   "travel_m": [
+    -0.0006,
+    0.0,
+    7.749
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 57,
+    "land": 82,
+    "hands": 32,
+    "hands_off": 56,
+    "exit": 83
+   },
+   "obstacles": []
+  },
+  "dive-roll": {
+   "seconds": 1.8667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.094
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    0.0001,
+    0.0,
+    10.0597
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 32,
+    "ground": 33,
+    "ground_off": 66,
+    "exit": 86
+   },
+   "obstacles": []
+  },
+  "dive-roll-r": {
+   "seconds": 1.8667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.094
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    -0.0001,
+    0.0,
+    10.0597
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 32,
+    "ground": 33,
+    "ground_off": 66,
+    "exit": 86
+   },
+   "obstacles": []
+  },
+  "drop-land": {
+   "seconds": 2.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.077
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.001,
+    -1.4,
+    4.6276
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 56,
+    "hands": 76,
+    "hands_off": 88,
+    "exit": 150
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2008,
+      0.0,
+      2.4276
+     ],
+     "to": [
+      1.1992,
+      1.4,
+      -1.4724
+     ]
+    }
+   ]
+  },
+  "drop-land-r": {
+   "seconds": 2.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.077
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.001,
+    -1.4,
+    4.6276
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 56,
+    "hands": 76,
+    "hands_off": 88,
+    "exit": 150
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1992,
+      0.0,
+      2.4276
+     ],
+     "to": [
+      1.2008,
+      1.4,
+      -1.4724
+     ]
+    }
+   ]
+  },
+  "drop-roll": {
+   "seconds": 2.5333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.088
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    -0.0003,
+    -1.4,
+    12.6595
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 58,
+    "ground": 74,
+    "ground_off": 106,
+    "exit": 126
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.201,
+      0.0,
+      2.428
+     ],
+     "to": [
+      1.199,
+      1.4,
+      -1.472
+     ]
+    }
+   ]
+  },
+  "drop-roll-r": {
+   "seconds": 2.5333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.088
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    0.0003,
+    -1.4,
+    12.6595
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 58,
+    "ground": 74,
+    "ground_off": 106,
+    "exit": 126
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.199,
+      0.0,
+      2.428
+     ],
+     "to": [
+      1.201,
+      1.4,
+      -1.472
+     ]
+    }
+   ]
+  },
+  "drop-run": {
+   "seconds": 1.5667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.099
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.083
+   },
+   "travel_m": [
+    0.0001,
+    -0.8,
+    9.2022
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 70,
+    "exit": 71
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2009,
+      0.0,
+      2.4284
+     ],
+     "to": [
+      1.1991,
+      0.8,
+      -1.4716
+     ]
+    }
+   ]
+  },
+  "drop-run-r": {
+   "seconds": 1.5667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.099
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.083
+   },
+   "travel_m": [
+    -0.0001,
+    -0.8,
+    9.2022
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 70,
+    "exit": 71
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1991,
+      0.0,
+      2.4284
+     ],
+     "to": [
+      1.2009,
+      0.8,
+      -1.4716
+     ]
+    }
+   ]
+  },
+  "flip-back": {
+   "seconds": 2.3,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.0018,
+    0.0,
+    -0.35
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 49,
+    "land": 86,
+    "exit": 132
+   },
+   "obstacles": []
+  },
+  "flip-back-r": {
+   "seconds": 2.3,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.0018,
+    0.0,
+    -0.35
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 49,
+    "land": 86,
+    "exit": 132
+   },
+   "obstacles": []
+  },
+  "flip-front": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.044
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.079
+   },
+   "travel_m": [
+    -0.0002,
+    0.0,
+    8.2144
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 31,
+    "land": 78,
+    "exit": 79
+   },
+   "obstacles": []
+  },
+  "flip-front-r": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.044
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.079
+   },
+   "travel_m": [
+    0.0002,
+    0.0,
+    8.2144
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 31,
+    "land": 78,
+    "exit": 79
+   },
+   "obstacles": []
+  },
+  "flip-side": {
+   "seconds": 1.6333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.077
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.082
+   },
+   "travel_m": [
+    0.0007,
+    0.0,
+    7.9401
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 74,
+    "exit": 75
+   },
+   "obstacles": []
+  },
+  "flip-side-r": {
+   "seconds": 1.6333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.077
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.082
+   },
+   "travel_m": [
+    -0.0007,
+    0.0,
+    7.9401
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 74,
+    "exit": 75
+   },
+   "obstacles": []
+  },
+  "flip-webster": {
+   "seconds": 1.6333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.087
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.078
+   },
+   "travel_m": [
+    0.0004,
+    0.0,
+    7.9403
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 29,
+    "land": 74,
+    "exit": 75
+   },
+   "obstacles": []
+  },
+  "flip-webster-r": {
+   "seconds": 1.6333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.087
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.078
+   },
+   "travel_m": [
+    -0.0004,
+    0.0,
+    7.9403
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 29,
+    "land": 74,
+    "exit": 75
+   },
+   "obstacles": []
+  },
+  "handspring": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.089
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.073
+   },
+   "travel_m": [
+    0.0,
+    0.0,
+    7.8661
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 45,
+    "land": 78,
+    "hands": 32,
+    "hands_off": 44,
+    "exit": 79
+   },
+   "obstacles": []
+  },
+  "handspring-r": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.089
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.073
+   },
+   "travel_m": [
+    -0.0,
+    0.0,
+    7.8661
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 45,
+    "land": 78,
+    "hands": 32,
+    "hands_off": 44,
+    "exit": 79
+   },
+   "obstacles": []
+  },
+  "hurdle": {
+   "seconds": 1.2,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.101
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.084
+   },
+   "travel_m": [
+    0.0005,
+    0.0,
+    7.4926
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 22,
+    "land": 48,
+    "exit": 49
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2005,
+      0.0,
+      3.3785
+     ],
+     "to": [
+      1.1995,
+      0.45,
+      3.2285
+     ]
+    }
+   ]
+  },
+  "hurdle-r": {
+   "seconds": 1.2,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.101
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.084
+   },
+   "travel_m": [
+    -0.0005,
+    0.0,
+    7.4926
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 22,
+    "land": 48,
+    "exit": 49
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1995,
+      0.0,
+      3.3785
+     ],
+     "to": [
+      1.2005,
+      0.45,
+      3.2285
+     ]
+    }
+   ]
+  },
+  "ledge-climb": {
+   "seconds": 3.7667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.07
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.001,
+    1.75,
+    3.3773
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "hands": 46,
+    "hands_off": 158,
+    "wall": 32,
+    "wall_off": 150,
+    "exit": 220
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2007,
+      0.0,
+      9.4273
+     ],
+     "to": [
+      1.1993,
+      1.75,
+      2.9773
+     ]
+    }
+   ]
+  },
+  "ledge-climb-r": {
+   "seconds": 3.7667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.07
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.001,
+    1.75,
+    3.3773
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "hands": 46,
+    "hands_off": 158,
+    "wall": 32,
+    "wall_off": 150,
+    "exit": 220
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1993,
+      0.0,
+      9.4273
+     ],
+     "to": [
+      1.2007,
+      1.75,
+      2.9773
+     ]
+    }
+   ]
+  },
+  "mantle": {
+   "seconds": 2.1,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.055
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.032
+   },
+   "travel_m": [
+    -0.0001,
+    1.1,
+    5.6063
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 87,
+    "land": 102,
+    "hands": 34,
+    "hands_off": 70,
+    "wall": 32,
+    "wall_off": 48,
+    "exit": 103
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2011,
+      0.0,
+      9.0268
+     ],
+     "to": [
+      1.1989,
+      1.1,
+      2.4768
+     ]
+    }
+   ]
+  },
+  "mantle-r": {
+   "seconds": 2.1,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.055
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.032
+   },
+   "travel_m": [
+    0.0001,
+    1.1,
+    5.6063
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 87,
+    "land": 102,
+    "hands": 34,
+    "hands_off": 70,
+    "wall": 32,
+    "wall_off": 48,
+    "exit": 103
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1989,
+      0.0,
+      9.0268
+     ],
+     "to": [
+      1.2011,
+      1.1,
+      2.4768
+     ]
+    }
+   ]
+  },
+  "run-leap": {
+   "seconds": 1.4333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.102
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.095
+   },
+   "travel_m": [
+    0.0009,
+    0.0,
+    8.9786
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 62,
+    "exit": 63
+   },
+   "obstacles": []
+  },
+  "run-leap-r": {
+   "seconds": 1.4333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.102
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.095
+   },
+   "travel_m": [
+    -0.0009,
+    0.0,
+    8.9786
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 62,
+    "exit": 63
+   },
+   "obstacles": []
+  },
+  "run-precision": {
+   "seconds": 2.3333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.086
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.001,
+    0.5,
+    4.078
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 48,
+    "exit": 134
+   },
+   "obstacles": [
+    {
+     "from": [
+      -0.6008,
+      0.0,
+      4.4779
+     ],
+     "to": [
+      0.5992,
+      0.5,
+      3.9779
+     ]
+    }
+   ]
+  },
+  "run-precision-r": {
+   "seconds": 2.3333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.086
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.001,
+    0.5,
+    4.078
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 48,
+    "exit": 134
+   },
+   "obstacles": [
+    {
+     "from": [
+      -0.5992,
+      0.0,
+      4.4779
+     ],
+     "to": [
+      0.6008,
+      0.5,
+      3.9779
+     ]
+    }
+   ]
+  },
+  "slide": {
+   "seconds": 2.2667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.073
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.084
+   },
+   "travel_m": [
+    0.0004,
+    0.0,
+    8.9187
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 97,
+    "land": 112,
+    "ground": 22,
+    "ground_off": 96,
+    "exit": 113
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2008,
+      0.68,
+      3.8778
+     ],
+     "to": [
+      1.1992,
+      0.8,
+      3.6278
+     ]
+    }
+   ]
+  },
+  "slide-r": {
+   "seconds": 2.2667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.073
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.084
+   },
+   "travel_m": [
+    -0.0004,
+    0.0,
+    8.9187
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 97,
+    "land": 112,
+    "ground": 22,
+    "ground_off": 96,
+    "exit": 113
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1992,
+      0.68,
+      3.8778
+     ],
+     "to": [
+      1.2008,
+      0.8,
+      3.6278
+     ]
+    }
+   ]
+  },
+  "spin-leap": {
+   "seconds": 1.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.091
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.088
+   },
+   "travel_m": [
+    0.0006,
+    0.0,
+    8.439
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 72,
+    "exit": 73
+   },
+   "obstacles": []
+  },
+  "spin-leap-r": {
+   "seconds": 1.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.091
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.088
+   },
+   "travel_m": [
+    -0.0006,
+    0.0,
+    8.439
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 72,
+    "exit": 73
+   },
+   "obstacles": []
+  },
+  "stand-jump": {
+   "seconds": 2.0,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.006
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.001
+   },
+   "travel_m": [
+    0.0018,
+    0.0,
+    0.0003
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 39,
+    "land": 70,
+    "exit": 114
+   },
+   "obstacles": []
+  },
+  "stand-jump-r": {
+   "seconds": 2.0,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.006
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.001
+   },
+   "travel_m": [
+    -0.0018,
+    0.0,
+    0.0003
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 39,
+    "land": 70,
+    "exit": 114
+   },
+   "obstacles": []
+  },
+  "stand-leap": {
+   "seconds": 2.5,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.007
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.001
+   },
+   "travel_m": [
+    0.0018,
+    0.4,
+    1.7003
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 47,
+    "land": 76,
+    "exit": 144
+   },
+   "obstacles": [
+    {
+     "from": [
+      -0.6,
+      0.0,
+      2.0503
+     ],
+     "to": [
+      0.6,
+      0.4,
+      1.6003
+     ]
+    }
+   ]
+  },
+  "stand-leap-r": {
+   "seconds": 2.5,
+   "enter": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.007
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.001
+   },
+   "travel_m": [
+    -0.0018,
+    0.4,
+    1.7003
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 47,
+    "land": 76,
+    "exit": 144
+   },
+   "obstacles": [
+    {
+     "from": [
+      -0.6,
+      0.0,
+      2.0503
+     ],
+     "to": [
+      0.6,
+      0.4,
+      1.6003
+     ]
+    }
+   ]
+  },
+  "step-up": {
+   "seconds": 1.2667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.081
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    -0.0001,
+    0.6,
+    7.1102
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 36,
+    "exit": 50
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2007,
+      0.0,
+      9.0278
+     ],
+     "to": [
+      1.1993,
+      0.6,
+      2.6778
+     ]
+    }
+   ]
+  },
+  "step-up-r": {
+   "seconds": 1.2667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.081
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.091
+   },
+   "travel_m": [
+    0.0001,
+    0.6,
+    7.1102
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 36,
+    "exit": 50
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1993,
+      0.0,
+      9.0278
+     ],
+     "to": [
+      1.2007,
+      0.6,
+      2.6778
+     ]
+    }
+   ]
+  },
+  "vault-kong": {
+   "seconds": 1.5333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.088
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.093
+   },
+   "travel_m": [
+    0.0002,
+    0.0,
+    8.0104
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 68,
+    "hands": 36,
+    "hands_off": 46,
+    "exit": 69
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2008,
+      0.0,
+      3.5281
+     ],
+     "to": [
+      1.1992,
+      0.6,
+      3.0281
+     ]
+    }
+   ]
+  },
+  "vault-kong-r": {
+   "seconds": 1.5333,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.088
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.093
+   },
+   "travel_m": [
+    -0.0002,
+    0.0,
+    8.0104
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 68,
+    "hands": 36,
+    "hands_off": 46,
+    "exit": 69
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1992,
+      0.0,
+      3.5281
+     ],
+     "to": [
+      1.2008,
+      0.6,
+      3.0281
+     ]
+    }
+   ]
+  },
+  "vault-safety": {
+   "seconds": 1.6,
+   "enter": {
+    "clip": "jog",
+    "phase": 0.5,
+    "speed_m_s": 3.709
+   },
+   "exit": {
+    "clip": "jog",
+    "phase": 0.95,
+    "speed_m_s": 3.747
+   },
+   "travel_m": [
+    -0.0095,
+    0.0,
+    5.5211
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 68,
+    "hands": 36,
+    "hands_off": 50,
+    "exit": 69
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1998,
+      0.0,
+      2.2279
+     ],
+     "to": [
+      1.2002,
+      0.6,
+      1.8779
+     ]
+    }
+   ]
+  },
+  "vault-safety-r": {
+   "seconds": 1.6,
+   "enter": {
+    "clip": "jog",
+    "phase": 0.0,
+    "speed_m_s": 3.709
+   },
+   "exit": {
+    "clip": "jog",
+    "phase": 0.45,
+    "speed_m_s": 3.747
+   },
+   "travel_m": [
+    0.0095,
+    0.0,
+    5.5211
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 68,
+    "hands": 36,
+    "hands_off": 50,
+    "exit": 69
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2002,
+      0.0,
+      2.2279
+     ],
+     "to": [
+      1.1998,
+      0.6,
+      1.8779
+     ]
+    }
+   ]
+  },
+  "vault-speed": {
+   "seconds": 1.4,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.083
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.104
+   },
+   "travel_m": [
+    0.0001,
+    0.0,
+    8.0339
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 60,
+    "hands": 32,
+    "hands_off": 42,
+    "exit": 61
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2012,
+      0.0,
+      3.3779
+     ],
+     "to": [
+      1.1988,
+      0.62,
+      2.9779
+     ]
+    }
+   ]
+  },
+  "vault-speed-r": {
+   "seconds": 1.4,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.083
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.104
+   },
+   "travel_m": [
+    -0.0001,
+    0.0,
+    8.0339
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 60,
+    "hands": 32,
+    "hands_off": 42,
+    "exit": 61
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1988,
+      0.0,
+      3.3779
+     ],
+     "to": [
+      1.2012,
+      0.62,
+      2.9779
+     ]
+    }
+   ]
+  },
+  "vault-spin": {
+   "seconds": 1.8,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.049
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.088
+   },
+   "travel_m": [
+    -0.0001,
+    0.0,
+    8.6283
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 84,
+    "hands": 36,
+    "hands_off": 56,
+    "exit": 85
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2011,
+      0.0,
+      3.0767
+     ],
+     "to": [
+      1.1989,
+      0.6,
+      2.7267
+     ]
+    }
+   ]
+  },
+  "vault-spin-r": {
+   "seconds": 1.8,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.049
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.088
+   },
+   "travel_m": [
+    0.0001,
+    0.0,
+    8.6283
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 27,
+    "land": 84,
+    "hands": 36,
+    "hands_off": 56,
+    "exit": 85
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1989,
+      0.0,
+      3.0767
+     ],
+     "to": [
+      1.2011,
+      0.6,
+      2.7267
+     ]
+    }
+   ]
+  },
+  "wall-flip": {
+   "seconds": 2.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.055
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    0.0003,
+    0.0,
+    1.5768
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 55,
+    "land": 94,
+    "wall": 32,
+    "wall_off": 54,
+    "exit": 150
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.2015,
+      0.0,
+      4.0268
+     ],
+     "to": [
+      1.1985,
+      2.4,
+      2.6268
+     ]
+    }
+   ]
+  },
+  "wall-flip-r": {
+   "seconds": 2.6,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.055
+   },
+   "exit": {
+    "clip": "idle",
+    "phase": 0.0,
+    "speed_m_s": 0.0
+   },
+   "travel_m": [
+    -0.0003,
+    0.0,
+    1.5768
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 55,
+    "land": 94,
+    "wall": 32,
+    "wall_off": 54,
+    "exit": 150
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.1985,
+      0.0,
+      4.0268
+     ],
+     "to": [
+      1.2015,
+      2.4,
+      2.6268
+     ]
+    }
+   ]
+  },
+  "wall-kick": {
+   "seconds": 1.6667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.08
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.1
+   },
+   "travel_m": [
+    -2.4266,
+    0.0,
+    8.3757
+   ],
+   "turn_degrees": -35.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 76,
+    "wall": 32,
+    "wall_off": 42,
+    "exit": 77
+   },
+   "obstacles": [
+    {
+     "from": [
+      0.3611,
+      0.0,
+      4.2289
+     ],
+     "to": [
+      1.6011,
+      2.0,
+      2.0289
+     ]
+    }
+   ]
+  },
+  "wall-kick-r": {
+   "seconds": 1.6667,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.08
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.1
+   },
+   "travel_m": [
+    2.4266,
+    0.0,
+    8.3757
+   ],
+   "turn_degrees": 35.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 76,
+    "wall": 32,
+    "wall_off": 42,
+    "exit": 77
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.6011,
+      0.0,
+      4.2289
+     ],
+     "to": [
+      -0.3611,
+      2.0,
+      2.0289
+     ]
+    }
+   ]
+  },
+  "wall-run": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.0,
+    "speed_m_s": 6.083
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.45,
+    "speed_m_s": 6.098
+   },
+   "travel_m": [
+    -0.5987,
+    0.0,
+    8.9784
+   ],
+   "turn_degrees": 0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 78,
+    "wall": 32,
+    "wall_off": 56,
+    "exit": 79
+   },
+   "obstacles": [
+    {
+     "from": [
+      0.5013,
+      0.0,
+      9.029
+     ],
+     "to": [
+      1.7013,
+      2.4,
+      1.929
+     ]
+    }
+   ]
+  },
+  "wall-run-r": {
+   "seconds": 1.7,
+   "enter": {
+    "clip": "run",
+    "phase": 0.5,
+    "speed_m_s": 6.083
+   },
+   "exit": {
+    "clip": "run",
+    "phase": 0.95,
+    "speed_m_s": 6.098
+   },
+   "travel_m": [
+    0.5987,
+    0.0,
+    8.9784
+   ],
+   "turn_degrees": -0.0,
+   "markers": {
+    "takeoff": 23,
+    "land": 78,
+    "wall": 32,
+    "wall_off": 56,
+    "exit": 79
+   },
+   "obstacles": [
+    {
+     "from": [
+      -1.7013,
+      0.0,
+      9.029
+     ],
+     "to": [
+      -0.5013,
+      2.4,
+      1.929
+     ]
+    }
+   ]
+  },
+  "fall": {
+   "seconds": 0.8,
+   "from": "drop-roll",
+   "from_frame": 46,
+   "markers": {}
+  },
+  "fall-r": {
+   "seconds": 0.8,
+   "from": "drop-roll-r",
+   "from_frame": 46,
+   "markers": {}
+  },
+  "slide-hold": {
+   "seconds": 0.6667,
+   "from": "slide",
+   "from_frame": 52,
+   "markers": {}
+  },
+  "slide-hold-r": {
+   "seconds": 0.6667,
+   "from": "slide-r",
+   "from_frame": 52,
+   "markers": {}
+  },
+  "hang": {
+   "seconds": 2.6667,
+   "from": "ledge-climb",
+   "from_frame": 56,
+   "markers": {}
+  },
+  "hang-r": {
+   "seconds": 2.6667,
+   "from": "ledge-climb-r",
+   "from_frame": 56,
+   "markers": {}
+  }
+ }
+}

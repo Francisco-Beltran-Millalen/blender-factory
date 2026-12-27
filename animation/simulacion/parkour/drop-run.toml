@@ -1,0 +1,9 @@
+# Caer de un techo bajo y seguir corriendo.
+nombre = "drop-run"
+duracion = 1.5667
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667, z = 0.8 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+avance = 0.9
+caja = [{ de = [-1.2, -2.4, 0.0], a = [1.2, 1.5, 0.8] }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.02, z = 0.8 }, { lado = "Right", desde = 0.8, hasta = 0.9667 }]
+pose = [{ en = 0.5667, como = "zancada derecha", inclina = 5 }, { en = 0.8, como = "recibe" }]

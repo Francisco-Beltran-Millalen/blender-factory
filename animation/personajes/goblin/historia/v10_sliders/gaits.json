@@ -1,0 +1,35 @@
+{
+  "walk": {
+    "frames": 34, "stride": 1.16, "duty": 0.58, "flight": false,
+    "bounce": 0.018, "front": 0.45, "foot_x": 0.102, "toe_in": 7.0,
+    "lift": 0.035, "lift_skew": 1.0, "carry": 0.0, "overshoot": 0.0,
+    "swing_ease": 0.45, "strike_up": 14.0, "off_down": 32.0, "off_start": 0.78,
+    "back_reach": 0.992, "lean": 8.0, "crouch": 0.0, "hips_fwd": 0.02,
+    "chest_yaw": 4.0, "yaw": 0.0, "roll": 1.5, "sway": 0.008,
+    "torso_bob": 1.5, "arm": 17.0, "arm_bias": 3.0, "arm_in": 3.0,
+    "arm_cross": 0.0, "elbow": 18.0, "elbow_swing": 7.0, "elbow_lag": 0.1,
+    "shoulder_yaw": 4.0, "hand_lag": 7.0
+  },
+  "jog": {
+    "frames": 19, "stride": 1.5968, "duty": 0.3402, "flight": true,
+    "bounce": 0.028, "front": 0.4532, "foot_x": 0.0677, "toe_in": 7.0,
+    "lift": 0.1623, "lift_skew": 0.8263, "carry": 0.1118, "overshoot": 0.1184,
+    "swing_ease": 0.465, "strike_up": 8.0595, "off_down": 28.341, "off_start": 0.8,
+    "back_reach": 0.9913, "lean": 13.7117, "crouch": 0.0236, "hips_fwd": 0.0191,
+    "chest_yaw": 3.508, "yaw": 3.9359, "roll": 0.9153, "sway": 0.0154,
+    "torso_bob": 1.1796, "arm": 20.4806, "arm_bias": 21.7803, "arm_in": -5.7163,
+    "arm_cross": 33.0435, "elbow": 66.5561, "elbow_swing": 31.5057, "elbow_lag": 0.1,
+    "shoulder_yaw": 8.3867, "hand_lag": 13.3296
+  },
+  "run": {
+    "frames": 21, "stride": 2.9165, "duty": 0.2805, "flight": true,
+    "bounce": 0.0442, "front": 0.3, "foot_x": 0.0878, "toe_in": 7.0,
+    "lift": 0.1967, "lift_skew": 0.8142, "carry": 0.1308, "overshoot": 0.08,
+    "swing_ease": 0.6, "strike_up": 8.6499, "off_down": 50.0, "off_start": 0.78,
+    "back_reach": 0.992, "lean": 33.9497, "crouch": 0.0, "hips_fwd": -0.014,
+    "chest_yaw": 26.357, "yaw": 4.9428, "roll": 3.2162, "sway": 0.0112,
+    "torso_bob": 2.3661, "arm": 46.9565, "arm_bias": 25.0664, "arm_in": -3.8078,
+    "arm_cross": 21.4645, "elbow": 67.746, "elbow_swing": 21.0023, "elbow_lag": 0.113,
+    "shoulder_yaw": 11.0206, "hand_lag": 8.3021
+  }
+}

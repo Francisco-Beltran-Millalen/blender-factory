@@ -1,0 +1,16 @@
+# Saltar en carrera y clavar los dos pies en un muro, frenando ahí mismo.
+nombre = "run-precision"
+duracion = 2.3333
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = -4.05, z = 0.5 }
+caja = [{ de = [-0.6, -4.45, 0.0], a = [0.6, -3.95, 0.5] }]
+pie = [
+    { lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.12 },
+    { lado = "Left", desde = 0.8, hasta = 2.2, en = [0.09, -4.18, 0.5], talon = [0.8667, 3.0] }, { lado = "Right", desde = 0.8, hasta = 2.2, en = [-0.09, -4.18, 0.5], talon = [0.8667, 3.0] },
+]
+cadera = [{ en = 0.8, lugar = [0, -3.7, 1.0] }, { en = 1.0333, lugar = [0, -4.0, 0.86] }]
+pose = [
+    { en = 0.5667, como = "abierto", inclina = 0, "cadera flexion Right" = 85, "cadera flexion Left" = 30, elevacion = 95 },
+    { en = 0.8, como = "recibe", inclina = -15, cadera_flexion = 75, rodilla = 45, rumbo = 70, elevacion = 90 },
+    { en = 1.0333, como = "hondo", inclina = 25, elevacion = 70, rumbo = 20 },
+]

@@ -1,0 +1,19 @@
+# Pasar un muro con las dos manos y las piernas recogidas entre los brazos.
+nombre = "vault-kong"
+duracion = 1.5333
+avance = 0.72
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+caja = [{ de = [-1.2, -3.5, 0.0], a = [1.2, -3.0, 0.6] }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.1 }]
+mano = [
+    { lado = "Right", desde = 0.6, hasta = 0.7667, en = [-0.17, -3.3, 0.6], dedos = [0, -1, 0] },
+    { lado = "Left", desde = 0.6, hasta = 0.7667, en = [0.17, -3.3, 0.6], dedos = [0, -1, 0] },
+]
+cadera = [{ en = 0.6, lugar = [0.0, -2.95, 1.0], peso = 10 }, { en = 0.7, lugar = [0.0, -3.25, 1.06], peso = 20 }, { en = 0.8, lugar = [0.0, -3.6, 1.04], peso = 10 }]
+pose = [
+    { en = 0.4667, inclina = 40, "cadera flexion Left" = 0, "cadera flexion Right" = 45, "rodilla Left" = 30, "rodilla Right" = 80, "columna flexion" = 15, "cuello flexion" = -40, rumbo = 80, elevacion = 100, codo = 20 },
+    { en = 0.6333, inclina = 48, cadera_flexion = 85, rodilla = 115, "columna flexion" = 12, "cuello flexion" = -45, codo = 15, peso = 2 },
+    { en = 0.7333, inclina = 12, cadera_flexion = 118, cadera_apertura = 3, rodilla = 125, "columna flexion" = 20, "cuello flexion" = -20, codo = 12, peso = 3 },
+    { en = 0.8667, inclina = 0, cadera_flexion = 95, rodilla = 70, "columna flexion" = 30, "cuello flexion" = -10, rumbo = 0, elevacion = 40, codo = 30 },
+]

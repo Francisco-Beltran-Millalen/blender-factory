@@ -1,0 +1,3 @@
+# Tres golpes seguidos. Todo lo que no está escrito aquí sale de `pedir.py` y `mover.py`.
+nombre = "combo"
+golpes = ["derecha", "izquierda", "arriba"]

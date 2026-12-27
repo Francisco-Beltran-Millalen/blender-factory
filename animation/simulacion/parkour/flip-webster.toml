@@ -1,0 +1,14 @@
+# Mortal adelante con una sola pierna: la derecha patea hacia atrás y arriba, y el cuerpo la sigue.
+nombre = "flip-webster"
+duracion = 1.6333
+avance = 0.65
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, inclina = 360 }
+pie = [{ lado = "Left", desde = 0.2667, hasta = 0.4667, adelanta = -0.14 }]
+cadera = [{ en = 0.3333, lugar = [0, -1.75, 0.55] }, { en = 0.5, lugar = [0, -2.35, 0.66] }]
+pose = [
+    { en = 0.3, "cadera flexion Right" = 60, "rodilla Right" = 60, inclina = 5, rumbo = 80, elevacion = 110, codo = 20 },
+    { en = 0.4667, inclina = 60, "cadera flexion Right" = -25, "rodilla Right" = 15, "cadera flexion Left" = 40, "rodilla Left" = 15, "columna flexion" = 15, rumbo = 20, elevacion = 60, codo = 30 },
+    { en = 0.7, inclina = 175, "cadera flexion Right" = 20, "rodilla Right" = 50, "cadera flexion Left" = 90, "rodilla Left" = 100, "columna flexion" = 35, "cuello flexion" = 10, rumbo = 40, elevacion = 50, codo = 50, peso = 2 },
+    { en = 1.0667, como = "recibe", inclina = 348 },
+]

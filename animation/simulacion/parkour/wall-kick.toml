@@ -1,0 +1,16 @@
+# Tic-tac: un paso en una pared de costado para cambiar de rumbo y saltar más lejos.
+nombre = "wall-kick"
+duracion = 1.6667
+avance = 0.75
+entra = { clip = "run-loop", fase = 0.0, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.95, dura = 0.4333, gira = -35, x = -0.9 }
+caja = [{ de = [0.36, -4.2, 0.0], a = [1.6, -2.0, 2.0], oculta = true }]
+pie = [
+    { lado = "Right", desde = 0.2333, hasta = 0.3667, adelanta = -0.05 },
+    { lado = "Left", desde = 0.5333, hasta = 0.7, en = [0.36, -3.0, 0.5], normal = [-1, 0, 0], punta = [0, -1, 1.0] },
+]
+cadera = [{ en = 0.6, lugar = [-0.06, -2.9, 0.98] }]
+pose = [
+    { en = 0.6, inclina = 10, giro = 15, ladea = -25, "cadera flexion Left" = 75, "rodilla Left" = 80, "cadera flexion Right" = 0, "rodilla Right" = 60, rumbo = 40, elevacion = 70, codo = 50 },
+    { en = 0.9333, como = "abierto", inclina = 5, giro = -20, ladea = 0 },
+]

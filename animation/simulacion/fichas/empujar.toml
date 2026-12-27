@@ -1,0 +1,15 @@
+# Empujar algo pesado. La fuerza va en pesos del cuerpo y es la que recibe el cuerpo: por eso va hacia atrás (+Y).
+nombre = "empujar"
+empieza = "idle-loop"
+duracion = 3.0
+reposo = { hasta = 0.1, vuelve = 2.95 }
+apoyo = [
+    { pie = "Left", hasta = 0.35 }, { pie = "Left", desde = 0.65, hasta = 2.35, mueve = [0.0, -0.16] }, { pie = "Left", desde = 2.65 },
+    { pie = "Right" },
+]
+mano = [
+    { lado = "Right", lugar = [-0.13, -0.50, 0.88], palma = [0, -1, 0], en = 0.8, hasta = 2.2, mira = false },
+    { lado = "Left", lugar = [0.13, -0.50, 0.88], palma = [0, -1, 0], en = 0.8, hasta = 2.2, mira = false },
+]
+empuje = [{ desde = 0.9, hasta = 2.1, fuerza = [0.0, 0.25], alto = 0.88 }]
+mira = [{ desde = 0.2, lugar = [0.0, -2.0, 0.9] }]

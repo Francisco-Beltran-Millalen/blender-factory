@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://laboratorio/clip_viewer.tscn" id="1_base"]
+[ext_resource type="Script" path="res://laboratorio/barbarian_viewer.gd" id="2_viewer"]
+
+[node name="BarbarianViewer" instance=ExtResource("1_base")]
+script = ExtResource("2_viewer")
+
+[node name="OrbitCamera" parent="." index="4"]
+distance = 4.0
+look_height = 0.9

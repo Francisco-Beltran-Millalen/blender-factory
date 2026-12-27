@@ -1,0 +1,25 @@
+# Barrido: el brazo se carga cruzado y bajo, y barre el frente estirado, llevado por la espalda, hasta quedar abierto al costado.
+nombre = "magic-sweep"
+quieto = true
+porte = "firme"
+duracion = 2.0
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = 0.0 }
+marca = { cast = 0.1333, release = 0.9667 }
+fase = [{ intencion = "conjurar", lado = "Right", desde = 0.2, hasta = 1.4, suelta = 0.9667 }]
+pie = [
+    { lado = "Right", desde = 0.1333, hasta = 0.15, en = [-0.09, -0.13, 0] },
+    { lado = "Right", desde = 0.3333, hasta = 1.5334, en = [-0.19, -0.1, 0], punta = [-0.423, -0.906, 0], talon = [0.3666, 1.4667] },
+    { lado = "Right", desde = 1.7334, hasta = 1.8667, en = [-0.09, -0.13, 0], talon = [1.7667, 9.0] },
+    { lado = "Left", desde = 0.1333, hasta = 0.3667, en = [0.09, -0.13, 0] },
+    { lado = "Left", desde = 0.5667, hasta = 1.2667, en = [0.19, -0.1, 0], punta = [0.423, -0.906, 0], talon = [0.6, 1.2] },
+    { lado = "Left", desde = 1.5, hasta = 1.8667, en = [0.09, -0.13, 0], talon = [1.5333, 9.0] },
+]
+cadera = [{ en = 0.6333, lugar = [0.04, 0.03, 0.54], peso = 3 }, { en = 0.9667, lugar = [-0.04, 0, 0.545], peso = 3 }, { en = 1.1667, lugar = [-0.04, 0, 0.545], peso = 3 }, { en = 1.8, lugar = [0, 0.02, 0.65], peso = 3 }]
+mira = [{ desde = 0.2, hasta = 1.8, lugar = [0, -4.0, 1.0], peso = 1.5 }]
+pose = [
+    { en = 0.6333, giro = 18, inclina = 10, ladea = 0, "columna giro" = 26, "columna flexion" = 14, "columna lado" = 0, "cuello flexion" = 0, "cuello giro" = -44, "cadera flexion Left" = 50, "cadera flexion Right" = 42, "rodilla Left" = 58, "rodilla Right" = 58, "cadera apertura Left" = 18, "cadera apertura Right" = 18, "cadera rotacion Left" = 18, "cadera rotacion Right" = 18, peso = 3, mano_Right = { en = [0.22, -0.2, -0.28], palma = [0.3, 0.3, -1], dedos = [1, -0.5, -0.2] }, mano_Left = { en = [0.189, 0.322, -0.33], palma = [-0.719, -0.695, 0], dedos = [0.36, 0.347, -1] } },
+    { en = 0.8, giro = 0, inclina = 12, ladea = 0, "columna giro" = 2, "columna flexion" = 10, "columna lado" = 0, "cuello flexion" = 0, "cuello giro" = -2, "cadera flexion Left" = 50, "cadera flexion Right" = 46, "rodilla Left" = 56, "rodilla Right" = 56, "cadera apertura Left" = 18, "cadera apertura Right" = 18, "cadera rotacion Left" = 18, "cadera rotacion Right" = 18, peso = 3, mano_Right = { en = [-0.04, -0.6, -0.05], palma = [0, 0, -1], dedos = [0, -1, 0] }, mano_Left = { en = [0.356, 0.113, -0.33], palma = [-0.999, -0.035, 0], dedos = [0.5, 0.017, -1] } },
+    { en = 0.9667, sigue = true, giro = -16, inclina = 6, ladea = 0, "columna giro" = -24, "columna flexion" = 2, "columna lado" = 0, "cuello flexion" = 0, "cuello giro" = 40, "cadera flexion Left" = 44, "cadera flexion Right" = 48, "rodilla Left" = 54, "rodilla Right" = 58, "cadera apertura Left" = 18, "cadera apertura Right" = 18, "cadera rotacion Left" = 18, "cadera rotacion Right" = 18, peso = 3, mano_Right = { en = [-0.66, -0.22, 0.02], palma = [0, -0.2, -1], dedos = [-1, -0.4, 0.1] }, mano_Left = { en = [0.34, -0.155, -0.33], palma = [-0.766, 0.643, 0], dedos = [0.383, -0.321, -1] } },
+    { en = 1.1667, giro = -16, inclina = 6, ladea = 0, "columna giro" = -24, "columna flexion" = 2, "columna lado" = 0, "cuello flexion" = 0, "cuello giro" = 40, "cadera flexion Left" = 44, "cadera flexion Right" = 48, "rodilla Left" = 54, "rodilla Right" = 58, "cadera apertura Left" = 18, "cadera apertura Right" = 18, "cadera rotacion Left" = 18, "cadera rotacion Right" = 18, peso = 3, mano_Right = { en = [-0.66, -0.2, 0.01], palma = [0, -0.2, -1], dedos = [-1, -0.35, 0.1] }, mano_Left = { en = [0.34, -0.155, -0.33], palma = [-0.766, 0.643, 0], dedos = [0.383, -0.321, -1] } },
+]

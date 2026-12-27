@@ -1,0 +1,42 @@
+{
+ "animation_speed": 1.0,
+ "measured_by": "tests/movement_lab/blend_table_writer.gd",
+ "points": [
+  {
+   "position": 0.0,
+   "speed_m_s": 1.185
+  },
+  {
+   "position": 0.25,
+   "speed_m_s": 1.608
+  },
+  {
+   "position": 0.5,
+   "speed_m_s": 2.14
+  },
+  {
+   "position": 0.75,
+   "speed_m_s": 2.827
+  },
+  {
+   "position": 1.0,
+   "speed_m_s": 3.75
+  },
+  {
+   "position": 1.25,
+   "speed_m_s": 4.259
+  },
+  {
+   "position": 1.5,
+   "speed_m_s": 4.821
+  },
+  {
+   "position": 1.75,
+   "speed_m_s": 5.444
+  },
+  {
+   "position": 2.0,
+   "speed_m_s": 6.139
+  }
+ ]
+}

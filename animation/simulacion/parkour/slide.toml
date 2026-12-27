@@ -1,0 +1,18 @@
+# Tirarse al suelo, pasar por debajo de una barra y levantarse corriendo.
+nombre = "slide"
+duracion = 2.2667
+fino = false
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+tramo = [
+    { clip = "UAL2:Slide_Start", desde = 0.3, hasta = 0.6333, de = 0.15, ritmo = 1.15, peso = 2.0 },
+    { clip = "UAL2:Slide_Exit", desde = 1.0667, hasta = 1.6333, de = 0.03, ritmo = 0.75, peso = 2.0 },
+]
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.4, adelanta = -0.1 }]
+cuerpo = [{ desde = 0.3667, hasta = 1.6 }]
+caja = [{ de = [-1.2, -3.85, 0.68], a = [1.2, -3.6, 0.8] }]
+pose = [
+    { en = 0.7667, inclina = -72, "cadera flexion Left" = 15, "cadera flexion Right" = 55, "rodilla Left" = 10, "rodilla Right" = 95, "columna flexion" = 10, "cuello flexion" = 45, rumbo = -40, elevacion = 40, codo = 60, peso = 2.5 },
+    { en = 0.8667, inclina = -74, "cadera flexion Left" = 15, "cadera flexion Right" = 55, "rodilla Left" = 10, "rodilla Right" = 95, "columna flexion" = 8, "cuello flexion" = 45, rumbo = -40, elevacion = 40, codo = 60, peso = 2.5 },
+    { en = 0.9667, inclina = -70, "cadera flexion Left" = 20, "cadera flexion Right" = 60, "rodilla Left" = 12, "rodilla Right" = 100, "columna flexion" = 15, "cuello flexion" = 45, rumbo = -40, elevacion = 40, codo = 60, peso = 2.5 },
+]

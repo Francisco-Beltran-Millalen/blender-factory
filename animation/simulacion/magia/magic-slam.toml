@@ -1,0 +1,32 @@
+# Golpe de área: base ancha, los dos brazos suben por encima de la cabeza y caen al suelo con todo el peso, las rodillas hacia
+# afuera. Las palmas tocan el piso: ahí nace la onda.
+nombre = "magic-slam"
+quieto = true
+porte = "firme"
+apoya_manos = true
+duracion = 2.5333
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = 0.0 }
+marca = { cast = 0.1333, release = 1.2333 }
+fase = [{ intencion = "conjurar", desde = 0.2, hasta = 1.8, suelta = 1.2333 }]
+pie = [
+    { lado = "Right", desde = 0.1333, hasta = 0.15, en = [-0.09, -0.13, 0] },
+    { lado = "Right", desde = 0.3333, hasta = 2.0667, en = [-0.2, -0.1, 0], punta = [-0.423, -0.906, 0], talon = [0.3666, 2.0] },
+    { lado = "Right", desde = 2.2667, hasta = 2.4, en = [-0.09, -0.13, 0], talon = [2.3, 9.0] },
+    { lado = "Left", desde = 0.1333, hasta = 0.3667, en = [0.09, -0.13, 0] },
+    { lado = "Left", desde = 0.5667, hasta = 1.8, en = [0.2, -0.1, 0], punta = [0.423, -0.906, 0], talon = [0.6, 1.7333] },
+    { lado = "Left", desde = 2.0333, hasta = 2.4, en = [0.09, -0.13, 0], talon = [2.0666, 9.0] },
+]
+mano = [
+    { lado = "Right", desde = 1.2333, hasta = 1.5667, en = [-0.13, -0.44, 0.02], dedos = [0.2, -1, 0] },
+    { lado = "Left", desde = 1.2333, hasta = 1.5667, en = [0.13, -0.44, 0.02], dedos = [-0.2, -1, 0] },
+]
+cadera = [{ en = 0.5667, lugar = [0, 0.04, 0.52], peso = 3 }, { en = 0.8667, lugar = [0, 0, 0.635], peso = 3 }, { en = 1.2333, lugar = [0, 0.1, 0.35], peso = 3 }, { en = 1.4667, lugar = [0, 0.1, 0.35], peso = 3 }, { en = 2.3333, lugar = [0, 0.02, 0.65], peso = 3 }]
+mira = [{ desde = 0.2, hasta = 2.3333, lugar = [0, -4.0, 0.4], peso = 1.5 }]
+pose = [
+    { en = 0.5667, giro = 0, inclina = 12, ladea = 0, "columna giro" = 0, "columna flexion" = 16, "columna lado" = 0, "cuello flexion" = 0, "cuello giro" = 0, "cadera flexion Left" = 52, "cadera flexion Right" = 52, "rodilla Left" = 66, "rodilla Right" = 66, "cadera apertura Left" = 20, "cadera apertura Right" = 20, "cadera rotacion Left" = 20, "cadera rotacion Right" = 20, peso = 3, mano_Right = { en = [-0.26, -0.14, -0.34], palma = [1, 0, 0], dedos = [0, -0.6, -1] }, mano_Left = { en = [0.26, -0.14, -0.34], palma = [-1, 0, 0], dedos = [0, -0.6, -1] } },
+    { en = 0.7, giro = 0, inclina = 4, ladea = 0, "columna giro" = 0, "columna flexion" = 2, "columna lado" = 0, "cuello flexion" = -4, "cuello giro" = 0, "cadera flexion Left" = 28, "cadera flexion Right" = 28, "rodilla Left" = 40, "rodilla Right" = 40, "cadera apertura Left" = 18, "cadera apertura Right" = 18, "cadera rotacion Left" = 18, "cadera rotacion Right" = 18, peso = 3, mano_Right = { en = [-0.13, -0.55, -0.02], palma = [1, 0, 0], dedos = [0, -1, 0] }, mano_Left = { en = [0.13, -0.55, -0.02], palma = [-1, 0, 0], dedos = [0, -1, 0] } },
+    { en = 0.8667, giro = 0, inclina = -4, ladea = 0, "columna giro" = 0, "columna flexion" = -10, "columna lado" = 0, "cuello flexion" = -12, "cuello giro" = 0, "cadera flexion Left" = 8, "cadera flexion Right" = 8, "rodilla Left" = 16, "rodilla Right" = 16, "cadera apertura Left" = 16, "cadera apertura Right" = 16, "cadera rotacion Left" = 15, "cadera rotacion Right" = 15, peso = 3, mano_Right = { en = [-0.15, -0.06, 0.5], palma = [0.8, -0.6, 0], dedos = [0, 0, 1] }, mano_Left = { en = [0.15, -0.06, 0.5], palma = [-0.8, -0.6, 0], dedos = [0, 0, 1] } },
+    { en = 1.2333, giro = 0, inclina = 46, ladea = 0, "columna giro" = 0, "columna flexion" = 36, "columna lado" = 0, "cuello flexion" = -30, "cuello giro" = 0, "cadera flexion Left" = 105, "cadera flexion Right" = 105, "rodilla Left" = 112, "rodilla Right" = 112, "cadera apertura Left" = 30, "cadera apertura Right" = 30, "cadera rotacion Left" = 28, "cadera rotacion Right" = 28, peso = 3 },
+    { en = 1.4667, giro = 0, inclina = 44, ladea = 0, "columna giro" = 0, "columna flexion" = 36, "columna lado" = 0, "cuello flexion" = -35, "cuello giro" = 0, "cadera flexion Left" = 105, "cadera flexion Right" = 105, "rodilla Left" = 112, "rodilla Right" = 112, "cadera apertura Left" = 30, "cadera apertura Right" = 30, "cadera rotacion Left" = 28, "cadera rotacion Right" = 28, peso = 3 },
+]

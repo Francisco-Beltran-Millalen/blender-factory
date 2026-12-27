@@ -1,0 +1,22 @@
+# Flic-flac: caer hacia atrás, las dos manos al suelo y otra vez de pie.
+nombre = "back-handspring"
+duracion = 2.4
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, inclina = -360, y = 1.55 }
+pie = [
+    { lado = "Left", desde = 0.1333, hasta = 0.7333, en = [0.09, -0.13, 0], talon = [0.0, 0.6333] }, { lado = "Right", desde = 0.1333, hasta = 0.7333, en = [-0.09, -0.13, 0], talon = [0.0, 0.6333] },
+    { lado = "Left", desde = 1.4, hasta = 2.2667, en = [0.09, 1.42, 0], talon = [1.4667, 3.0] }, { lado = "Right", desde = 1.4, hasta = 2.2667, en = [-0.09, 1.42, 0], talon = [1.4667, 3.0] },
+]
+mano = [
+    { lado = "Left", desde = 0.9667, hasta = 1.1667, en = [0.15, 1.03, 0], dedos = [0, -1, 0] },
+    { lado = "Right", desde = 0.9667, hasta = 1.1667, en = [-0.15, 1.03, 0], dedos = [0, -1, 0] },
+]
+cadera = [{ en = 0.5, lugar = [0, 0.15, 0.42] }, { en = 0.7333, lugar = [0, 0.4, 0.62] }, { en = 1.0667, lugar = [0, 1.0, 0.95], peso = 12 }, { en = 1.4, lugar = [0, 1.45, 0.6] }, { en = 1.5333, lugar = [0, 1.5, 0.5] }]
+pose = [
+    { en = 0.5, como = "carga", inclina = 5, "columna flexion" = 20 },
+    { en = 0.7333, como = "arqueado", inclina = -45, "cuello flexion" = -40, elevacion = 160 },
+    { en = 1.0667, como = "arqueado", inclina = -180, "cadera flexion Left" = -10, "cadera flexion Right" = -10, codo = 4, elevacion = 172, peso = 2.5 },
+    { en = 0.9667, como = "arqueado", inclina = -140, codo = 6, elevacion = 170, "cuello flexion" = -50, peso = 2.5 },
+    { en = 1.4, como = "recibe", inclina = -330 },
+    { en = 1.5667, como = "hondo", inclina = -345, cadera_flexion = 75, rodilla = 80 },
+]

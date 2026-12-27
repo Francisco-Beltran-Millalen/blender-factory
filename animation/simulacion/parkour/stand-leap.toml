@@ -1,0 +1,18 @@
+# Salto de precisión: desde quieto, con los dos pies, a caer justo en un muro.
+nombre = "stand-leap"
+duracion = 2.5
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = -1.7, z = 0.4 }
+caja = [{ de = [-0.6, -2.05, 0.0], a = [0.6, -1.6, 0.4] }]
+pie = [
+    { lado = "Left", desde = 0.1333, hasta = 0.7667, en = [0.09, -0.13, 0], talon = [0.0, 0.6] }, { lado = "Right", desde = 0.1333, hasta = 0.7667, en = [-0.09, -0.13, 0], talon = [0.0, 0.6] },
+    { lado = "Left", desde = 1.2667, hasta = 2.3667, en = [0.09, -1.83, 0.4], talon = [1.35, 3.0] }, { lado = "Right", desde = 1.2667, hasta = 2.3667, en = [-0.09, -1.83, 0.4], talon = [1.35, 3.0] },
+]
+cadera = [{ en = 0.5333, lugar = [0, 0.0, 0.42] }, { en = 0.7667, lugar = [0, -0.35, 0.65] }, { en = 1.2667, lugar = [0, -1.55, 0.95] }, { en = 1.4667, lugar = [0, -1.68, 0.82] }]
+pose = [
+    { en = 0.5333, como = "carga" },
+    { en = 0.7667, como = "estirado", inclina = 35, elevacion = 110 },
+    { en = 1.0, como = "agrupado", cadera_flexion = 95, rodilla = 100, elevacion = 80, codo = 30, "columna flexion" = 30, "cuello flexion" = -10, inclina = 10 },
+    { en = 1.2667, como = "recibe", cadera_flexion = 75, rodilla = 60, inclina = 5 },
+    { en = 1.4667, como = "hondo" },
+]

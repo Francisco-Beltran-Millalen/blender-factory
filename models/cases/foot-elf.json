@@ -1,0 +1,27 @@
+{
+  "name": "foot-elf",
+  "part": "foot",
+  "object": "Foot.L",
+  "body": "generic-body",
+  "race": "elf",
+  "requires": [
+    "generic-leg"
+  ],
+  "sides": 8,
+  "rings": [
+    "ankle",
+    "heel",
+    "midfoot",
+    "ball",
+    "toes",
+    "toe_tip"
+  ],
+  "joint": "ball",
+  "position_tolerance_m": 0.001,
+  "dimension_tolerance": 0.05,
+  "junction_tolerance_m": 0.001,
+  "triangle_budget": [
+    50,
+    90
+  ]
+}

@@ -1,0 +1,66 @@
+# RACES: only numbers. A race never changes topology, landmarks or ports (those live in ontology.toml).
+#
+# Every value multiplies the human baseline (ANSUR II, normal BMI), so 1.0 = human.
+# Exception: toe_out_deg is degrees.
+# The human row is the baseline. The foot rows are approved.
+# The shoulder rows of the non-human races are [proposal].
+
+[human.foot]
+length      = 1.0
+breadth     = 1.0
+height      = 1.0   # thickness of the forefoot
+toe_breadth = 1.0   # below 1 = pointed, above 1 = square
+toe_out_deg = 7.0   # [proposal] direction of the foot, outwards
+
+[dwarf.foot]
+length      = 0.92
+breadth     = 1.22
+height      = 1.35
+toe_breadth = 1.10
+toe_out_deg = 12.0
+
+[elf.foot]
+length      = 1.08
+breadth     = 0.80
+height      = 0.90
+toe_breadth = 0.75
+toe_out_deg = 4.0
+
+[orc.foot]
+length      = 1.18
+breadth     = 1.25
+height      = 1.30
+toe_breadth = 1.05
+toe_out_deg = 14.0
+
+[goblin.foot]
+length      = 1.30
+breadth     = 1.10
+height      = 1.00
+toe_breadth = 1.15
+toe_out_deg = 9.0
+
+[human.shoulder]
+breadth       = 1.00
+chest         = 1.00
+arm_thickness = 1.00
+
+[dwarf.shoulder]
+breadth       = 1.12
+chest         = 1.15
+arm_thickness = 1.30
+
+[elf.shoulder]
+breadth       = 0.94
+chest         = 0.92
+arm_thickness = 0.85
+
+[orc.shoulder]
+breadth       = 1.28
+chest         = 1.22
+arm_thickness = 1.40
+
+[goblin.shoulder]
+breadth       = 0.92
+chest         = 0.90
+arm_thickness = 0.85

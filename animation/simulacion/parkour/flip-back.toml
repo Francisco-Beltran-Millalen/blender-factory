@@ -1,0 +1,17 @@
+# Mortal atrás desde quieto.
+nombre = "flip-back"
+duracion = 2.3
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, inclina = -360, y = 0.35 }
+pie = [
+    { lado = "Left", desde = 0.1333, hasta = 0.8, en = [0.09, -0.13, 0], talon = [0.0, 0.7] }, { lado = "Right", desde = 0.1333, hasta = 0.8, en = [-0.09, -0.13, 0], talon = [0.0, 0.7] },
+    { lado = "Left", desde = 1.4333, hasta = 2.1667, en = [0.09, 0.22, 0], talon = [1.5, 3.0] }, { lado = "Right", desde = 1.4333, hasta = 2.1667, en = [-0.09, 0.22, 0], talon = [1.5, 3.0] },
+]
+cadera = [{ en = 0.5667, lugar = [0, 0.05, 0.45] }, { en = 0.8, lugar = [0, 0.05, 0.70] }, { en = 1.4333, lugar = [0, 0.35, 0.58] }, { en = 1.6, lugar = [0, 0.35, 0.46] }]
+pose = [
+    { en = 0.5667, como = "carga" },
+    { en = 0.8, como = "estirado", inclina = -15 },
+    { en = 1.1, como = "agrupado", inclina = -185 },
+    { en = 1.4333, como = "recibe", inclina = -335 },
+    { en = 1.6333, como = "hondo", inclina = -330 },
+]

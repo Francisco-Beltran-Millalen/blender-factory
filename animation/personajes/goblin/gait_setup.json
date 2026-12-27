@@ -1,0 +1,18 @@
+{
+  "speeds": {
+    "walk": 1.0,
+    "jog": 2.5,
+    "run": 4.2
+  },
+  "style": {
+    "stride": 1.25,
+    "walk_stride": 1.0,
+    "reach": 1.15,
+    "bounce": 1.265,
+    "lean": 1.4156,
+    "arms": 1.3387,
+    "twist": 1.1442,
+    "width": 1.0563,
+    "crouch": 0.0492
+  }
+}

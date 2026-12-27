@@ -1,0 +1,38 @@
+# THE HUMANOID: what no race may break, and how far each proportion may go.
+# Checked by research/prototypes/humanoid_rules.py on every race. Draft, not approved.
+#
+# [inviolable]  break one and it is no longer a humanoid (or no longer a sound mesh). No race may change them.
+# [proportion]  human   = 1st to 99th percentile of 6,068 adults (ANSUR II), or a drawing canon where noted
+#               allowed = our own limit for a fantasy race. A PROPOSAL: a race near the edge is a caricature.
+# H = stature. "head" = chin to crown.
+
+[inviolable]
+symmetry          = "Left and right are one half mirrored. The seam lies on x = 0."
+order_of_the_body = "Top to bottom: crown, chin, shoulder, crotch, knee, ankle, sole."
+order_of_the_face = "Top to bottom: crown, forehead, brow, eye, nose tip, nose base, mouth, chin."
+eye_in_the_middle = "The eye line is near the middle of the head, never in the upper third."
+ear_and_face      = "The ear starts between brow and eye or above, ends near the nose base, and sits behind the middle of the head's depth."
+eye_spacing       = "Between the two eyes there is room for about one eye."
+neck_is_a_neck    = "The neck is narrower than the head and enters it from behind and below: the chin is in front of it."
+stands_up         = "Crown and hips are above the feet, between heel and toe."
+arm_reaches       = "Shoulder to wrist, hanging, ends between the crotch and the middle of the thigh."
+elbow_at_waist    = "The elbow, hanging, is above the crotch and below the armpit."
+two_equal_halves  = "The knee is near the middle of the leg."
+hinge_three_rings = "A hinge (knee, elbow) has three rings or more close together."
+ball_more_rings   = "A ball (shoulder, hip) has more rings than a hinge: it is the shape and the pivot, and it bends most."
+quads             = "Only quads; one triangle per half at the nape, which the mirror turns into one quad."
+one_shell         = "One closed skin. The only opening is the eye socket, with the ball behind it."
+five_digits       = "One thumb beside the wrist and four fingers from the knuckle row."
+
+[proportion]
+heads_tall            = { human = [7.0, 8.3],     allowed = [4.0, 9.0],     source = "drawing canon, 7.5 to 8" }
+crotch_to_H           = { human = [0.449, 0.517], allowed = [0.32, 0.56],   source = "ANSUR II" }
+knee_to_H             = { human = [0.257, 0.300], allowed = [0.17, 0.33],   source = "ANSUR II" }
+foot_to_H             = { human = [0.140, 0.166], allowed = [0.13, 0.24],   source = "ANSUR II" }
+hand_to_H             = { human = [0.101, 0.122], allowed = [0.095, 0.17],  source = "ANSUR II" }
+face_to_H             = { human = [0.061, 0.079], allowed = [0.055, 0.13],  source = "ANSUR II, chin to nose root" }
+hand_to_face          = { human = [1.374, 1.843], allowed = [1.0, 2.1],     source = "ANSUR II" }
+ear_to_face           = { human = [0.432, 0.628], allowed = [0.40, 1.40],   source = "ANSUR II" }
+eyes_to_head_width    = { human = [0.364, 0.476], allowed = [0.34, 0.52],   source = "ANSUR II, between pupils" }
+head_width_to_depth   = { human = [0.700, 0.881], allowed = [0.65, 1.00],   source = "ANSUR II" }
+foot_to_forearm       = { human = [0.916, 1.129], allowed = [0.85, 1.60],   source = "ANSUR II" }

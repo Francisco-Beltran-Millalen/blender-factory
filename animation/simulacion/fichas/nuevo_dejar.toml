@@ -1,0 +1,7 @@
+# Pedido de prueba: dejar algo en el suelo con la izquierda, a un lado.
+nombre = "nuevo-dejar"
+empieza = "idle-loop"
+duracion = 2.8
+reposo = { hasta = 0.1, vuelve = 2.7 }
+apoyo = [{ pie = "Left" }, { pie = "Right" }]
+mano = [{ lado = "Left", lugar = [0.30, -0.22, 0.12], en = 1.1, hasta = 1.3 }]

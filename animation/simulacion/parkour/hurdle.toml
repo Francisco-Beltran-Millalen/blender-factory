@@ -1,0 +1,8 @@
+# Pasar una valla en carrera, sin manos.
+nombre = "hurdle"
+duracion = 1.2
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+caja = [{ de = [-1.2, -3.35, 0.0], a = [1.2, -3.2, 0.45] }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.35, adelanta = -0.02 }]
+pose = [{ en = 0.5333, inclina = 14, "cadera flexion Right" = 105, "rodilla Right" = 25, "tobillo Right" = 10, "cadera flexion Left" = 30, "cadera apertura Left" = 50, "rodilla Left" = 110, "columna flexion" = 24, "cuello flexion" = -25, "rumbo Left" = 85, "elevacion Left" = 75, "codo Left" = 25, "rumbo Right" = -40, "elevacion Right" = 45, "codo Right" = 60 }]

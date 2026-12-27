@@ -1,0 +1,28 @@
+# Tres golpes seguidos desde una guardia abierta: de derecha a izquierda, de izquierda a derecha y desde arriba. En cada
+# uno el pie de atrás pasa adelante y el que queda atrás pivotea sobre los dedos. Los pasos y los blancos están escritos;
+# la carga, el peso, el giro del cuerpo y el final salen de `mover.py`.
+nombre = "combo"
+empieza = "2h-guard-loop"
+postura = { Left = [0.14, -0.22, 8], Right = [-0.14, 0.22, 30], gira = -28, descansa = 5.0 }
+duracion = 5.06
+reposo = { hasta = 0.11, vuelve = 4.94 }
+vuelve_a = [0.0, -0.72]
+arma = [{ desde = 0.00 }]
+apoyo = [
+    { pie = "Left", hasta = 1.00 },
+    { pie = "Left", desde = 1.12, hasta = 1.53, gira = 22, con = ["bola a", "bola b", "punta"] },
+    { pie = "Left", desde = 1.92, hasta = 3.05, mueve = [0.0, -0.72] },
+    { pie = "Left", desde = 3.19, hasta = 4.14, mueve = [0.0, -0.72], gira = 22, con = ["bola a", "bola b", "punta"] },
+    { pie = "Left", desde = 4.29, mueve = [0.0, -0.72] },
+    { pie = "Right", hasta = 0.54 },
+    { pie = "Right", desde = 0.92, hasta = 1.92, mueve = [0.0, -0.80], gira = -22 },
+    { pie = "Right", desde = 2.07, hasta = 2.56, mueve = [0.0, -0.80], con = ["bola a", "bola b", "punta"] },
+    { pie = "Right", desde = 2.96, hasta = 3.65, mueve = [0.0, -1.52], gira = -22 },
+    { pie = "Right", desde = 4.06, mueve = [0.0, -0.72] },
+]
+golpe = [
+    { en = 1.00, blanco = [0.0, -1.17, 0.88], corte = [0.93, 0.0, -0.35], velocidad = 15.0 },
+    { en = 1.99, blanco = [0.0, -1.53, 0.88], corte = [-0.95, 0.0, -0.30], velocidad = 15.0 },
+    { en = 3.02, blanco = [0.0, -1.89, 0.92], corte = [0.10, -0.35, -0.93], velocidad = 16.0, carga = 0.33, espera = 0.17 },
+]
+mira = [{ desde = 0.00, lugar = [0.0, -3.6, 0.90] }]

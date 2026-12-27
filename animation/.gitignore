@@ -1,0 +1,24 @@
+# copias de respaldo que Blender escribe al guardar
+*.blend1
+*.blend2
+
+# caché de importación de Godot (se rehace sola al abrir el proyecto)
+godot/.godot/
+
+# referencias de terceros: pesan; su origen y licencia están en referencias/README.md
+referencias/*
+!referencias/README.md
+
+# muestras para mirar: las rehacen `ocho_direcciones.py -- muestra` y `rig/muestra_raza.py`
+personajes/orca/orca.blend
+personajes/orca/orca_muestra.blend
+personajes/orca/orca_parkour.blend
+personajes/orca/orca_marcha_muestra.blend
+
+# bibliotecas que se rehacen con `generador/biblioteca.sh goblin|humano`: 206 MB
+personajes/goblin/biblioteca/
+personajes/humano/biblioteca/
+
+# videos y registros que se rehacen
+espada/**/*.mp4
+MUJOCO_LOG.TXT

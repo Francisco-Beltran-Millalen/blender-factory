@@ -1,0 +1,13 @@
+# Lo que pesa cada arma en manos de una persona. `mover.py` la lleva al tamaño del goblin (`ESCALA_KILOS`, `ESCALA_LARGO`).
+# Una ficha la pide con `con = "espada-2h"`; sin eso, el arma pesa lo de siempre (`PESO_ARMA`).
+#   kilos    peso entero
+#   centro   metros del puño de adelante al centro de masa, hacia la punta
+#   giro     radio de giro, en metros: cuánto cuesta girarla. Una vara pareja de 1,4 m tiene 0,40
+#   par      N·m que las dos manos pueden hacer sobre el mango para girarla
+# Los kilos salen de mandobles conservados (2 a 4 kg). `centro`, `giro` y `par` son estimaciones, no medidas.
+
+[espada-2h]
+kilos = 3.0
+centro = 0.20
+giro = 0.36
+par = 110.0

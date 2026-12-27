@@ -1,0 +1,257 @@
+# Cómo se ordena la biblioteca (`biblioteca.py`, `catalogo.py`). Cada clip cae en la primera categoría cuyo patrón calza, y uno
+# que no calza en ninguna detiene la biblioteca: un clip nuevo se clasifica aquí. Los textos van en inglés, como la biblioteca.
+# `cuerpos`: en qué bibliotecas está (sin nada, sólo la del goblin). `grupos`: patrón = [grupo, descripción]; vale el primero que calza. `-r` es el espejo y hereda del original.
+
+[[categoria]]
+nombre = "sword-heroic"
+cuerpos = ["goblin", "humano"]
+texto = "Exaggerated one-handed sword, for a stylised hack and slash: deep crouches, wide stances, 2 to 4 frame cuts. `swing2`, `swing3`... mark each new hit."
+patrones = ["heroic-*"]
+grupos = [
+    ["heroic-guard", "guard", "Wide, low guard with a curved back."],
+    ["heroic-block-hold", "defense", "Sustained block."],
+    ["heroic-block-hit", "defense", "The block takes a hit."],
+    ["heroic-block", "defense", "Raises the block."],
+    ["heroic-parry", "defense", "Knocks the attack away."],
+    ["heroic-bounce", "defense", "The blade is stopped and bounces back."],
+    ["heroic-counter", "attack-counter", "Answers a parry with a reverse spin."],
+    ["heroic-slash-down", "attack-light", "Combo opener: from tiptoes down to a crouch."],
+    ["heroic-slash-across", "attack-light", "Wide side cut in a lunge."],
+    ["heroic-rise-across", "attack-light", "The side cut, chained from heroic-rise."],
+    ["heroic-spin-finisher", "attack-finisher", "Two turns on one foot; two hits."],
+    ["heroic-rise", "attack-heavy", "Upward cut from a crouch."],
+    ["heroic-leap-slam", "attack-heavy", "Jumps and splits the ground."],
+    ["heroic-gravity-break", "attack-heavy", "Drops the whole weight on the blade."],
+    ["heroic-ragnarok", "attack-finisher", "Rising strikes and a final blast; several hits."],
+    ["heroic-ars-arcanum", "attack-finisher", "Seven cuts in a row, one leg after the other."],
+    ["heroic-vortex", "attack-area", "Spins low along the ground; several hits."],
+    ["heroic-slam-vortex", "attack-area", "heroic-vortex, chained from heroic-leap-slam."],
+    ["heroic-aerial-sweep", "attack-area", "Rising sweep to the side."],
+    ["heroic-stun-impact", "attack-area", "Strikes the ground; hits all around."],
+    ["heroic-ripple-drive", "attack-area", "Gathers and releases a wave all around."],
+    ["heroic-flash-cut", "attack-dash", "One cut that passes the enemy, held pose at the end."],
+    ["heroic-dash-thrust", "attack-dash", "Long thrust in a deep lunge."],
+    ["heroic-slapshot", "attack-dash", "Quick cut out of a run."],
+    ["heroic-sliding-dash", "attack-dash", "Plants the sword and swings around it."],
+    ["heroic-sonic-blade", "attack-dash", "Three thrusts, back and forth."],
+    ["heroic-strike-raid", "attack-ranged", "Throws the sword, which returns to the hand."],
+    ["heroic-air-slash-down", "attack-air", "First hit of the air combo."],
+    ["heroic-air-rise", "attack-air", "Second hit of the air combo, upward."],
+    ["heroic-air-spin", "attack-air", "Third hit of the air combo, a full turn."],
+    ["heroic-hurricane-blast", "attack-air", "Air finisher; several hits."],
+    ["heroic-air-slam", "attack-air", "Falls on the ground with the sword."],
+]
+
+[[categoria]]
+nombre = "longsword"
+cuerpos = ["humano"]
+texto = "Two-handed longsword after historical fencing: strikes, footwork, defence and stances. `-lead-right` starts with the right foot in front."
+patrones = ["longsword-*"]
+grupos = [
+    ["longsword-guard-step-*", "footwork-guard", "Step in guard, same foot in front."],
+    ["longsword-guard-pass-*", "footwork-guard", "Passing step in guard: changes the front foot and the sword side."],
+    ["longsword-guard-switch*", "footwork-guard", "Changes guard in place."],
+    ["longsword-guard-shift*", "footwork-guard", "Resettles the feet in guard."],
+    ["longsword-guard-turn-*", "footwork-guard", "Turns in place."],
+    ["longsword-guard*", "guard", "Guard."],
+    ["longsword-step-forward*", "evade", "Quick evasive step."],
+    ["longsword-step-back*", "evade", "Quick evasive step."],
+    ["longsword-step-left*", "evade", "Quick evasive step."],
+    ["longsword-step-right*", "evade", "Quick evasive step."],
+    ["longsword-step-*", "footwork", "Fencing step."],
+    ["longsword-stance-*-hold", "stance", "Historical stance, sustained."],
+    ["longsword-stance-*", "stance", "Enters a historical stance."],
+    ["longsword-carry*", "carry", "Sword carried at rest."],
+    ["longsword-block-*-hold", "defense", "Sustained block."],
+    ["longsword-block-*-hit", "defense", "The block takes a hit."],
+    ["longsword-block-*", "defense", "Raises the block."],
+    ["longsword-parry", "defense", "Knocks the attack away."],
+    ["longsword-bounce", "defense", "The blade is stopped and bounces back."],
+    ["longsword-counter-*", "attack-counter", "Answers a parry."],
+    ["longsword-*-to-*", "attack-chain", "From the end of one strike into the next."],
+    ["longsword-*-pass", "attack-entry", "Strike with one more step, to reach from outside."],
+    ["longsword-rise-*-back*", "attack-turn", "Upward cut that turns to an enemy behind."],
+    ["longsword-slash-*", "attack-light", "Downward or side cut."],
+    ["longsword-thrust-*", "attack-thrust", "Thrust."],
+    ["longsword-rise-*", "attack-heavy", "Upward cut."],
+]
+
+[[categoria]]
+nombre = "combat-extra"
+cuerpos = ["goblin", "humano"]
+texto = "What a fight needs around the strikes: evasive steps, hit reactions and getting up, plus loose two-handed strikes."
+patrones = ["step-forward", "step-back", "step-left", "step-right", "hit-*", "stagger-*", "getup-*", "2h-air-*", "2h-parry", "2h-block-hit", "2h-heavy-*",
+            "2h-cut-*", "2h-lunge*"]
+grupos = [
+    ["step-*", "evade", "Quick evasive step."],
+    ["hit-*", "reaction", "Takes a hit from that side."],
+    ["stagger-*", "reaction", "Loses balance."],
+    ["getup-*", "recovery", "Gets up from the ground."],
+    ["2h-air-*", "attack-air", "Strike in the air."],
+    ["2h-parry", "defense", "Knocks the attack away."],
+    ["2h-block-hit", "defense", "The block takes a hit."],
+    ["2h-*-hold", "attack-hold", "Sustained windup."],
+    ["2h-heavy-*", "attack-heavy", "Overhead strike."],
+    ["2h-lunge", "attack-heavy", "Lunging thrust."],
+    ["2h-cut-*", "attack-light", "Side cut."],
+]
+
+[[categoria]]
+nombre = "magic"
+texto = "Spell casting. `release` marks the frame to spawn the effect."
+patrones = ["magic-*"]
+grupos = [
+    ["magic-bolt", "projectile", "One-hand palm thrust from a forward step."],
+    ["magic-fireball", "projectile", "Overhand throw from behind the head."],
+    ["magic-blast", "projectile", "Two-hand push gathered at the hip."],
+    ["magic-slam", "area", "Both hands rise overhead and hit the ground."],
+    ["magic-sweep", "area", "One hand sweeps the front from side to side."],
+    ["magic-channel-hold*", "channel", "Sustained part of magic-channel; repeat while casting."],
+    ["magic-channel", "channel", "One arm pushes something that resists, braced by the other hand. Switch to the hold loop between `hold` and `hold_off`."],
+    ["magic-ward-hold*", "defense", "Sustained part of magic-ward; repeat while blocking."],
+    ["magic-ward", "defense", "Arms open low and slam into crossed forearms. Switch to the hold loop between `hold` and `hold_off`."],
+    ["magic-heal", "support", "One hand on the heart, then chest and arms open firmly."],
+    ["magic-summon", "support", "Lifts something heavy from the ground to above the head."],
+]
+
+[[categoria]]
+nombre = "parkour"
+texto = "Obstacles and acrobatics. Travel is in `Root`; `obstacles` in the manifest gives the walls each clip was solved for."
+patrones = ["vault-*", "hurdle", "mantle", "ledge-climb", "step-up", "hang", "wall-*", "slide*", "dive-roll", "drop-*", "fall", "flip-*",
+            "back-handspring", "handspring", "cartwheel", "run-leap", "run-precision", "spin-leap", "stand-*"]
+grupos = [
+    ["vault-kong", "vault", "Both hands on the wall, legs tucked between the arms."],
+    ["vault-safety", "vault", "From a jog, one hand and the opposite foot on top."],
+    ["vault-speed", "vault", "One hand on a low wall, legs to the side, no slowdown."],
+    ["vault-spin", "vault", "A full turn over the hands."],
+    ["hurdle", "vault", "Clears a fence while running, no hands."],
+    ["mantle", "climb", "Climbs a chest-high wall and runs out."],
+    ["ledge-climb", "climb", "Runs to a high wall, hangs, opens a leg and climbs up."],
+    ["step-up", "climb", "Steps onto a low wall while running."],
+    ["hang", "climb", "Hanging from a ledge."],
+    ["wall-run", "wall", "Two steps along a side wall."],
+    ["wall-kick", "wall", "One step on a side wall to change direction."],
+    ["wall-flip", "wall", "Two steps up a wall and a backflip."],
+    ["slide-hold*", "ground", "Sustained part of slide."],
+    ["slide", "ground", "Slides under a bar and gets up running."],
+    ["dive-roll", "ground", "Dives, rolls and keeps running."],
+    ["drop-land", "drop", "Falls from a roof and stops low, one hand down."],
+    ["drop-roll", "drop", "Falls from a roof, rolls and keeps running."],
+    ["drop-run", "drop", "Falls from a low roof and keeps running."],
+    ["fall", "drop", "In the air, for falls of any length."],
+    ["flip-back", "acrobatics", "Standing backflip."],
+    ["flip-front", "acrobatics", "Running front flip."],
+    ["flip-side", "acrobatics", "Running side flip."],
+    ["flip-webster", "acrobatics", "Front flip from one leg."],
+    ["back-handspring", "acrobatics", "Back handspring."],
+    ["handspring", "acrobatics", "Running front handspring."],
+    ["cartwheel", "acrobatics", "Running cartwheel."],
+    ["spin-leap", "leap", "Leap with a full turn, keeps running."],
+    ["run-leap", "leap", "Running leap, lands on the other foot."],
+    ["run-precision", "leap", "Running jump that stops on top of a wall."],
+    ["stand-leap", "leap", "Standing jump onto a wall."],
+    ["stand-jump", "leap", "Jump in place."],
+]
+
+[[categoria]]
+nombre = "sword-2h"
+texto = "Two-handed sword. `windup`, `release` and `recover` mark the phases."
+patrones = ["2h-*"]
+grupos = [
+    ["2h-swing-*-chain-*", "attack-chain", "From the end of one attack into the next."],
+    ["2h-thrust-chain-*", "attack-chain", "From the end of one attack into the next."],
+    ["2h-*-bounce", "attack-bounce", "The blade is stopped and bounces back."],
+    ["2h-block-*-hold", "block", "Sustained block."],
+    ["2h-block-*", "block", "Raises the block."],
+    ["2h-*-hold", "attack-hold", "Sustained windup."],
+    ["2h-swing-*", "attack", "Swing."],
+    ["2h-thrust", "attack", "Thrust."],
+    ["2h-stance-*", "stance", "Aim pose, for blending."],
+    ["2h-feet-*", "footwork", "Foot placement under the guard."],
+    ["2h-guard", "guard", "Guard."],
+]
+
+[[categoria]]
+nombre = "sword-shield"
+texto = "One-handed sword with a shield."
+patrones = ["1h-*"]
+grupos = [
+    ["1h-block-shield-hold", "block", "Sustained shield block."],
+    ["1h-block-shield", "block", "Raises the shield."],
+    ["1h-guard", "guard", "Guard."],
+    ["1h-*", "attack", "Attack."],
+]
+
+[[categoria]]
+nombre = "bow"
+texto = "Bow."
+patrones = ["bow-*"]
+grupos = [
+    ["bow-guard", "guard", "Bow lowered."],
+    ["bow-shoot-hold", "attack-hold", "Bow drawn, sustained."],
+    ["bow-shoot", "attack", "Draws, shoots and recovers."],
+]
+
+[[categoria]]
+nombre = "upper-body"
+texto = "Arms and torso only, to layer over locomotion."
+patrones = ["guard", "shield"]
+grupos = [["guard", "guard", "Fists up."], ["shield", "guard", "Left arm across the chest, as if holding a shield."]]
+
+[[categoria]]
+nombre = "climb"
+texto = "Climbing a wall in four directions."
+patrones = ["climb-*"]
+grupos = [["climb-idle", "idle", "Holding on."], ["climb-top", "exit", "Over the top."], ["climb-*", "move", "Climbing."]]
+
+[[categoria]]
+nombre = "jump"
+texto = "Jumps and the roll."
+patrones = ["jump-*", "jog-jump", "run-jump", "roll"]
+grupos = [
+    ["roll", "roll", "Forward roll."],
+    ["jump-start-ual", "phases", "Take-off."],
+    ["jump-air-ual", "phases", "In the air."],
+    ["jump-land-ual", "phases", "Landing."],
+    ["*-jump", "moving", "Jump that keeps the pace."],
+]
+
+[[categoria]]
+nombre = "locomotion"
+texto = "Idle, walk, jog and run, with starts, stops, turns and side steps."
+patrones = ["idle", "walk*", "jog*", "run*", "strafe-*"]
+grupos = [
+    ["idle", "idle", "Standing, breathing."],
+    ["*-start", "start", "From idle into the cycle."],
+    ["*-stop", "stop", "From the cycle to idle."],
+    ["*-turn", "turn", "Turns around and goes back the other way."],
+    ["*-pivot", "turn", "Brakes, turns around and speeds up again."],
+    ["strafe-*", "strafe", "Side step at jog pace."],
+    ["jog-*", "cycle", "Jog in another direction, facing forward."],
+    ["walk", "cycle", "Walk cycle."],
+    ["jog", "cycle", "Jog cycle."],
+    ["run", "cycle", "Run cycle."],
+]
+
+[[categoria]]
+nombre = "jump"
+cuerpos = ["orca"]
+texto = "Jumps in eight directions, standing, jogging and running. The height is not in the bones: see `jump_height_m`."
+patrones = ["jump-*", "*-jump"]
+grupos = [
+    ["jump-*", "standing", "Jump from standing: crouches, jumps and lands standing."],
+    ["jog-*", "jog", "Jump out of a jog that lands back in the cycle."],
+    ["run-*", "run", "Jump out of a run that lands back in the cycle."],
+]
+
+[[categoria]]
+nombre = "locomotion"
+cuerpos = ["orca"]
+texto = "Idle, and walk, jog and run in eight directions, always facing forward. Feminine bearing: the hips lead."
+patrones = ["idle", "walk-*", "jog-*", "run-*"]
+grupos = [
+    ["idle", "idle", "Standing, breathing."],
+    ["walk-*", "walk", "Walk cycle."],
+    ["jog-*", "jog", "Jog cycle."],
+    ["run-*", "run", "Run cycle."],
+]

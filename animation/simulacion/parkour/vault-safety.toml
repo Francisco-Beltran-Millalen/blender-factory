@@ -1,0 +1,18 @@
+# Pasar un muro al trote apoyando una mano y el pie contrario arriba.
+nombre = "vault-safety"
+duracion = 1.6
+avance = 0.85
+entra = { clip = "jog-loop", fase = 0.5, dura = 0.2333 }
+sale = { clip = "jog-loop", fase = 0.95, dura = 0.4667 }
+caja = [{ de = [-1.2, -2.200, 0.0], a = [1.2, -1.850, 0.6] }]
+pie = [
+    { lado = "Left", desde = 0.2667, hasta = 0.4333, adelanta = -0.05 },
+    { lado = "Right", desde = 0.6667, hasta = 0.9, en = [-0.06, -2.020, 0.6], punta = [0, -1, 0] },
+]
+mano = [{ lado = "Left", desde = 0.6, hasta = 0.8333, en = [0.26, -1.980, 0.6], dedos = [0.6, -1, 0] }]
+cadera = [{ en = 0.6667, lugar = [0.05, -1.850, 1.05], peso = 8 }, { en = 0.9, lugar = [0.02, -2.480, 1.12], peso = 8 }]
+pose = [{ en = 0.8667, "cadera rotacion Left" = 10, peso = 1.5 }, 
+    { en = 0.7, "columna giro" = -20, inclina = 8, ladea = 10, "cadera flexion Right" = 100, "rodilla Right" = 95, "cadera flexion Left" = 30, "rodilla Left" = 60, "columna flexion" = 15, "cuello flexion" = -20, "rumbo Right" = 20, "elevacion Right" = 70, "codo Right" = 50 },
+    { en = 0.8, inclina = 8, "cadera flexion Right" = 40, "rodilla Right" = 45, "cadera flexion Left" = 55, "rodilla Left" = 90, "columna flexion" = 12, "cuello flexion" = -15, peso = 2 },
+    { en = 0.9, inclina = 5, ladea = 5, "cadera flexion Left" = 80, "rodilla Left" = 60, "cadera flexion Right" = 0, "rodilla Right" = 30, "columna flexion" = 20, "cuello flexion" = -15 },
+]

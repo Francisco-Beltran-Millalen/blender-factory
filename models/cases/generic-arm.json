@@ -1,0 +1,14 @@
+{
+  "name": "generic-arm",
+  "part": "arm",
+  "object": "Arm.L",
+  "body": "generic-body",
+  "requires": ["generic-leg", "generic-pelvis", "generic-torso"],
+  "sides": 6,
+  "rings": ["armpit", "biceps", "above_elbow", "elbow", "below_elbow", "forearm", "wrist"],
+  "joint": "elbow",
+  "position_tolerance_m": 0.001,
+  "dimension_tolerance": 0.05,
+  "junction_tolerance_m": 0.001,
+  "triangle_budget": [60, 120]
+}

@@ -1,0 +1,216 @@
+# Cómo se mueve la orca. Lo lee `generador/ocho_direcciones.py`; lo que no está acá lo deduce `gait_model.py` de la velocidad.
+# De dónde sale lo femenino: las mismas marchas del mismo animador en versión F y M (`generador/medir_femenina.py`). Lo que cambia es
+# el ladeo de la pelvis (6° contra 2° caminando, 10° contra 2° corriendo), los pies a la mitad de la distancia y el pecho que gira el
+# doble al revés que la cadera (13° contra 6°). El giro de la pelvis es casi igual, y corriendo hasta es menor.
+# De dónde sale lo firme: poca mano colgando (`hand_lag`), codo a tiempo (`elbow_lag`), dedos cerrados y un ladeo que se detiene en cada
+# lado (`roll_hold`) en vez de mecerse.
+
+[velocidad]        # metros por segundo; la de caminar equivale a 1,26 del goblin, que tiene la cadera a 0,66 m
+walk = 1.5
+jog  = 3.0
+run  = 5.2
+
+[estilo]           # ver CONTROLS en gait_model.py
+stride = 1.0
+walk_stride = 1.1
+reach = 1.0
+bounce = 1.15
+lean = 0.8
+arms = 1.25
+twist = 1.0
+width = 0.75
+crouch = 0.02
+
+[pies]
+afuera = 7.0       # grados que mira cada punta hacia afuera (en la malla, 21)
+rodilla = 4.0      # y cada rodilla (en la malla, 15)
+
+[despeje]          # la mano se abre lo justo para no entrar en estas piezas (* es L o R)
+cuerpo = ["OrcF_Hips", "OrcF_UpperLeg_*"]
+mano = "OrcF_Hand_*"
+
+[marcha.walk]
+roll = 6.0
+roll_hold = 0.35
+roll_early = 0.05
+yaw = 5.0
+sway = 0.020
+chest_yaw = 7.0
+arch = 4.0
+swing_out = 0.035
+head_sway = 0.0
+arm = 17.0
+arm_bias = 13.0
+arm_in = 5.0
+elbow = 24.0
+elbow_lag = 0.05
+hand_lag = 2.0
+torso_bob = 0.8
+dedos = "soft"
+
+[marcha.jog]       # los pies y la cadera, del trote del goblin (`GAIT_TWEAKS`)
+shank_follow = 1.0
+strike_up = 12.0
+strike_in = 0.35
+surge = 1.2
+roll = 6.5
+roll_hold = 0.3
+yaw = 9.0
+sway = 0.014
+chest_yaw = 8.0
+arch = 3.0
+swing_out = 0.025
+arm = 30.0
+arm_bias = 16.0
+arm_in = 6.0
+arm_cross = 22.0
+elbow = 72.0
+elbow_swing = 12.0
+elbow_lag = 0.05
+hand_lag = 2.0
+torso_bob = 1.0
+dedos = "loose_fist"
+
+[marcha.run]
+shank_follow = 1.0
+surge = 1.2
+lift = 0.18
+duty = 0.28
+front = 0.32
+off_start = 0.3
+off_down = 66.0
+back_reach = 0.985
+ankle_gain = 1.3
+roll = 8.0
+roll_hold = 0.25
+yaw = 12.0
+sway = 0.012
+chest_yaw = 10.0
+arch = 2.0
+swing_out = 0.02
+arm = 46.0
+arm_in = 6.0
+arm_cross = 24.0
+elbow = 84.0
+elbow_swing = 16.0
+elbow_lag = 0.05
+hand_lag = 2.0
+torso_bob = 1.2
+dedos = "loose_fist"
+
+# hacia atrás: el mismo ciclo al revés, con el peso detrás de los pies y pasos más cortos en el mismo tiempo
+[atras.walk]
+zancada = 0.75
+lean = -5.0
+cadera = -0.045
+[atras.jog]
+zancada = 0.75
+lean = -9.0
+cadera = -0.06
+[atras.run]
+zancada = 0.70
+lean = -11.0
+cadera = -0.07
+
+# de costado, caminando y trotando: paso lateral con el cuerpo al frente (claves de STRAFE en locomotion.py, en metros de la orca)
+[costado.walk]
+stride_share = 0.45
+duty = 0.62
+lead_duty = 0.62
+trail_duty = 0.62
+lead_centre = 0.13
+trail_centre = -0.12
+lead_fwd = 0.13
+trail_fwd = -0.13
+lead_swing_fwd = 0.06
+trail_swing_back = 0.06
+lift = 0.05
+ball = 4.0
+reach = 0.99
+heel_up = 30.0
+heel_from = 0.6
+hip_yaw = -14.0
+hip_yaw_swing = 4.0
+hips_sway = 0.02
+torso_sway = 1.0
+roll_swing = -5.0
+lean_navel = 1.0
+arm_swing = 9.0
+arm_out = 3.0
+rebote = -0.6
+dedos = "soft"
+[costado.jog]
+stride_share = 0.52
+lead_duty = 0.30
+trail_duty = 0.22
+reach = 0.985
+lead_centre = 0.17
+trail_centre = -0.13
+lead_fwd = 0.16
+trail_fwd = -0.16
+lead_swing_fwd = 0.10
+trail_swing_back = 0.10
+lift = 0.08
+hip_yaw = -14.0
+hips_sway = 0.03
+torso_sway = 2.0
+roll_swing = -5.0
+arm_swing = 16.0
+arm_out = 4.0
+rebote = 0.55
+dedos = "loose_fist"
+
+# corriendo no hay paso lateral que alcance esa velocidad: corre girada hacia donde va y el torso vuelve al frente
+[giro]
+Hips = 1.0
+Spine = 0.73
+Chest = 0.46
+Neck = 0.23
+Head = 0.0
+[giro_costado]     # a 90° el torso acompaña más, para no estrujar la cintura
+Hips = 0.86
+Spine = 0.70
+Chest = 0.52
+Neck = 0.27
+Head = 0.05
+
+# salto en marcha: `alto` es lo que sube el cuerpo entero, que lo pone el juego; `punta`, los grados del talón al despegar
+[salto.jog]
+alto = 0.38
+carga = 0.08
+punta = 62.0
+delante_f = 0.08
+delante_z = 0.26
+detras_f = -0.06
+detras_z = 0.18
+brazo = 16.0
+inclina = 4.0
+[salto.jog_costado]
+alto = 0.32
+carga = 0.05
+punta = 55.0
+inclina = 3.0
+[salto.run]
+alto = 0.42
+carga = 0.08
+punta = 64.0
+delante_f = 0.20
+delante_z = 0.28
+detras_f = -0.18
+detras_z = 0.16
+brazo = 22.0
+inclina = 5.0
+# salto desde quieta. Los cuadros del empuje, el vuelo y la caída salen de la altura; acá sólo lo que tarda en agacharse y en pararse
+[salto.quieta]
+alto = 0.42
+baja = 17
+sube = 28
+carga = 0.19       # cuánto se agacha, y cuánto se dobla al recibir
+recibe = 0.21
+sale = 0.27        # el cuerpo va así de adelante de los pies al despegar, y así de atrás al caer
+llega = 0.17
+punta = 58.0
+recoge = 0.20
+avance = 1.5
+atras = 1.0
+costado = 1.15

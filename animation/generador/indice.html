@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goblin animation library</title>
+<style>
+:root{color-scheme:dark;--bg:#16181c;--card:#1f2228;--line:#333842;--ink:#e8eaee;--dim:#a2a9b5;--on:#a9cf83;--warn:#e2b35c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px}
+h1{font-size:18px;margin:0 0 10px}
+h2{font-size:17px;margin:26px 0 2px}
+main{padding:0 20px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input[type=search]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#16181c}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+label{color:var(--dim)}
+.note{color:var(--dim);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+article img{display:block;width:100%;aspect-ratio:1;background:#1a1c21}
+article.mirror img{transform:scaleX(-1)}
+.text{padding:8px 10px 10px}
+.name{font:600 13px/1.3 ui-monospace,monospace;overflow-wrap:anywhere}
+.text p{margin:4px 0;font-size:13px;color:var(--dim)}
+.warn{color:var(--warn)}
+a{color:var(--on)}
+</style>
+</head>
+<body>
+<header>
+<h1>Goblin animation library</h1>
+<div class="row" id="cats"></div>
+<div class="row" style="margin-top:8px">
+<input type="search" id="q" placeholder="Search name, group or text" aria-label="Search">
+<label><input type="checkbox" id="mirrors"> mirrored copies</label>
+<label><input type="checkbox" id="clean"> only without issues</label>
+<span class="note" id="count" style="margin:0"></span>
+</div>
+</header>
+<main id="main"></main>
+<script>
+const M = /*MANIFEST*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text.replaceAll("`", ""); if (cls) e.className = cls; return e; };
+let current = decodeURIComponent(location.hash.slice(1));
+if (!M.categories.some(c => c.name === current)) current = "";
+function link(text, href) { const a = el("a", text); a.href = href; return a; }
+function card(c) {
+  const a = el("article", "", c.mirror_of ? "mirror" : ""), t = el("div", "", "text"), img = el("img");
+  img.src = c.preview; img.loading = "lazy"; img.alt = c.description;
+  t.append(el("div", c.name, "name"), el("p", c.description));
+  const facts = [c.group, c.seconds.toFixed(2) + " s"];
+  if (c.loop) facts.push("loop");
+  if (c.speed_m_s) facts.push(c.speed_m_s.toFixed(1) + " m/s"); else if (c.root_motion) facts.push("root motion");
+  t.append(el("p", facts.join(" · ")));
+  const marks = Object.entries(c.markers).map(([k, v]) => k + " " + v);
+  if (marks.length) t.append(el("p", "markers: " + marks.join(", ")));
+  const bad = Object.entries(c.issues).map(([k, v]) => k.replace("_", " ") + " " + v);
+  if (bad.length) t.append(el("p", "to tune: " + bad.join(", "), "warn"));
+  const files = el("p");
+  for (const [k, v] of Object.entries(c.files)) files.append(link(k, v), " ");
+  t.append(files); a.append(img, t);
+  return a;
+}
+function draw() {
+  const q = $("q").value.trim().toLowerCase(), main = $("main");
+  let n = 0;
+  main.replaceChildren();
+  for (const k of M.categories) {
+    if (current && k.name !== current) continue;
+    const shown = M.clips.filter(c => c.category === k.name && ($("mirrors").checked || !c.mirror_of)
+      && (!$("clean").checked || !Object.keys(c.issues).length)
+      && (!q || (c.name + " " + c.group + " " + c.description).toLowerCase().includes(q)));
+    if (!shown.length) continue;
+    n += shown.length;
+    const note = el("p", k.description + " ", "note"), grid = el("div", "", "grid");
+    note.append(link("All in one file (glb)", k.pack));
+    shown.sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
+    grid.append(...shown.map(card));
+    main.append(el("h2", k.name), note, grid);
+  }
+  if (!n) main.append(el("p", "No clip matches these filters.", "note"));
+  $("count").textContent = n + " of " + M.clips.length + " clips";
+  for (const b of $("cats").children) b.setAttribute("aria-pressed", b.dataset.name === current);
+}
+for (const name of ["", ...M.categories.map(c => c.name)]) {
+  const b = el("button", name || "all"); b.dataset.name = name;
+  b.onclick = () => { current = name; history.replaceState(null, "", "#" + name); draw(); scrollTo(0, 0); };
+  $("cats").append(b);
+}
+for (const id of ["q", "mirrors", "clean"]) $(id).oninput = draw;
+draw();
+</script>
+</body>
+</html>

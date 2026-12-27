@@ -1,0 +1,3 @@
+# Pedido de prueba: cuatro golpes en un orden que no se usó para ajustar ninguna regla.
+nombre = "nuevo-cuatro"
+golpes = ["izquierda", "diagonal derecha", "arriba", "derecha"]

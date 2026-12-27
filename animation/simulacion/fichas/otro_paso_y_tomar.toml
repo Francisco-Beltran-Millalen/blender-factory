@@ -1,0 +1,10 @@
+# Pedido de prueba: dar un paso al frente y tomar algo a media altura con la derecha.
+nombre = "otro-paso-y-tomar"
+empieza = "idle-loop"
+duracion = 2.6
+reposo = { hasta = 0.1, vuelve = 2.5 }
+apoyo = [
+    { pie = "Left", hasta = 0.35 }, { pie = "Left", desde = 0.75, hasta = 1.65, mueve = [0.0, -0.35] }, { pie = "Left", desde = 2.05 },
+    { pie = "Right" },
+]
+mano = [{ lado = "Right", lugar = [-0.10, -0.62, 0.70], en = 1.05, hasta = 1.25 }]

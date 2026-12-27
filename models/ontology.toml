@@ -1,0 +1,69 @@
+# ONTOLOGY OF THE BODY MESH: what every race shares.
+#
+# Three layers, never mixed:
+#   1. ontology.toml  what a part IS: operation, landmarks, joints, ports. Same for all races.
+#   2. ANSUR II       how big it is in the human baseline.
+#   3. races.toml     how a race departs from the baseline. Numbers only.
+# If a race needs a change here, it is not a race of this body plan (four fingers, hooves, a tail).
+#
+# operation: what the part does to the tube. It decides the method.
+#   tube    rings along one axis
+#   turn    one ring is split in two and one half advances in a new direction
+#   join    a tube grows from the side of another
+#   branch  one ring is shared out among several tubes
+#   pierce  a closed surface with openings; every feature is a set of concentric loops
+# ports: neighbour = vertices shared with it (half a ring for the mirrored parts, seam included).
+# state: built | method_missing
+
+[leg]
+operation = "tube"
+state     = "built"
+case      = "generic-leg"
+landmarks = ["ankle", "lower_shin", "calf_peak", "below_knee", "knee", "above_knee", "mid_thigh", "groin_crease"]
+hinges    = ["knee"]
+ports     = { pelvis = 8, foot = 8 }
+
+[pelvis]
+operation = "join"
+state     = "built"
+case      = "generic-pelvis"
+landmarks = ["waist", "hip", "leg_loop"]
+hinges    = []
+ports     = { leg = 8, torso = 6 }
+
+[torso]
+operation = "tube"
+state     = "built"
+case      = "generic-torso"
+landmarks = ["waist", "rib", "chest", "axilla", "shoulder", "neck_base", "neck_top"]
+hinges    = []
+ports     = { pelvis = 6, arm = 6 }
+
+[arm]
+operation = "tube"
+state     = "built"
+case      = "generic-arm"
+landmarks = ["armpit", "biceps", "above_elbow", "elbow", "below_elbow", "forearm", "wrist"]
+hinges    = ["elbow"]
+ports     = { torso = 6 }
+
+[foot]
+operation = "turn"
+state     = "built"
+case      = "generic-foot"
+landmarks = ["ankle", "heel", "midfoot", "ball", "toes", "toe_tip"]
+hinges    = ["ball"]
+ports     = { leg = 8 }
+
+[shoulder]
+operation = "join"
+state     = "built_in_torso"   # the torso's steps S09-S11
+landmarks = ["opening", "deltoid_cap", "deltoid", "armpit"]
+
+[hand]
+operation = "branch"
+state     = "method_missing"
+
+[head]
+operation = "pierce"
+state     = "method_missing"

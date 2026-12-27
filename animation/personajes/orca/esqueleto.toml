@@ -1,0 +1,57 @@
+# Dónde va cada articulación de la orca, en metros, lado izquierdo (+X). El derecho es su espejo. El frente es -Y.
+# Salen de la malla: rodilla y codo están entre los puntos donde se juntan sus tres filas; los demás, en el medio de su sección.
+modelo = "models/races/orc_female_modular.blend"
+colecciones = ["OrcF_Body", "OrcF_Features", "OrcF_Gear"]
+cuerpo = "OrcF_Body"          # las piezas de piel: juntas forman una malla cerrada, y de ella salen todos los pesos
+rig = "OrcRig"
+
+[articulaciones]
+Hips     = [0.0, 0.010, 0.935]
+Spine    = [0.0, 0.010, 1.030]
+Chest    = [0.0, 0.000, 1.210]
+Neck     = [0.0, 0.030, 1.580]
+Head     = [0.0, 0.000, 1.700]
+HeadEnd  = [0.0, 0.000, 1.927]
+Shoulder = [0.035, 0.020, 1.545]
+UpperArm = [0.205, 0.038, 1.500]
+LowerArm = [0.284, 0.030, 1.235]
+Hand     = [0.353, -0.018, 1.005]
+Palma    = [0.372, -0.064, 0.880]
+UpperLeg = [0.115, 0.000, 0.935]
+LowerLeg = [0.166, -0.030, 0.620]
+Foot     = [0.214, 0.045, 0.110]
+Toes     = [0.280, -0.125, 0.030]
+ToesEnd  = [0.310, -0.215, 0.020]
+Ear1     = [0.075, 0.010, 1.795]
+Ear2     = [0.128, 0.030, 1.840]
+EarEnd   = [0.182, 0.068, 1.887]
+Pulgar   = [0.280, -0.155, 0.830]
+
+# la pieza de cada mano: de ahí salen los huesos de los dedos
+[manos]
+Left  = "OrcF_Hand_L"
+Right = "OrcF_Hand_R"
+
+# su pulgar es más largo que el del goblin: con los ángulos de `manos.POSES` cruzaba toda la mano y asomaba del otro lado
+[pulgar]
+loose_fist = [38, -14, 14, 30]
+fist       = [46, -14, 26, 46]
+
+# piezas que no siguen a la piel más cercana
+[rigidas]
+OrcF_Eyes = "Head"
+OrcF_Brows = "Head"
+OrcF_Tusks = "Head"
+OrcF_Gear_Earrings = "Ear1"
+OrcF_Ears = "Ear1"
+
+# el paño que cuelga del cinturón: dónde empieza cada mitad (y, z) y hasta dónde baja. `curva` y `empuja` salen de probar combinaciones
+# en 57 cuadros de seis clips: con éstas el muslo tapa el 1,6 % de los puntos del paño, y sin empuje y colgando más abajo, el 10,6 %
+[faldon]
+piezas = ["OrcF_Gear_Tabard"]
+cuelga = ["OrcF_Gear_Waist"]
+Front  = [-0.155, 1.000, 0.560]
+Back   = [0.150, 0.980, 0.560]
+curva  = 0.15
+empuja = { Front = 0.05, Back = 0.0 }
+minimo = -0.10

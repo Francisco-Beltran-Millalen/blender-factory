@@ -1,0 +1,20 @@
+# Dos pasos por una pared a la izquierda y salto para volver al suelo.
+# Sin imán: el roce sólo sostiene lo que la pared empuja, y la pared empuja lo que el cuerpo trae hacia ella y se lleva al salir.
+# Por eso son dos pasos y no tres, se entra yéndose hacia la pared y se sale despedido hacia el otro lado.
+nombre = "wall-run"
+duracion = 1.7
+avance = 0.75
+entra = { clip = "run-loop", fase = 0.0, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, x = -0.6 }
+caja = [{ de = [0.5, -9.0, 0.0], a = [1.7, -1.9, 2.4], oculta = true }]
+pie = [
+    { lado = "Right", desde = 0.2333, hasta = 0.3667, adelanta = -0.05 },
+    { lado = "Left", desde = 0.5333, hasta = 0.7, en = [0.5, -3.05, 0.6], normal = [-1, 0, 0], punta = [0, -1, 1.0] },
+    { lado = "Right", desde = 0.8, hasta = 0.9333, en = [0.5, -4.05, 0.7], normal = [-1, 0, 0], punta = [0, -1, 0.7] },
+]
+cadera = [{ en = 0.6, lugar = [0.12, -2.95, 0.98] }, { en = 0.8667, lugar = [0.12, -3.95, 1.12] }]
+pose = [
+    { en = 0.6, inclina = 12, ladea = -25, giro = 20, "cadera flexion Left" = 75, "rodilla Left" = 75, "cadera flexion Right" = -10, "rodilla Right" = 60, "columna flexion" = 15, "cuello flexion" = -15, "rumbo Right" = 10, "elevacion Right" = 65, "codo Right" = 45, "rumbo Left" = 65, "elevacion Left" = 50, "codo Left" = 95 },
+    { en = 0.8667, inclina = 12, ladea = -30, giro = 15, "cadera flexion Right" = 75, "rodilla Right" = 75, "cadera flexion Left" = -10, "rodilla Left" = 60, "columna flexion" = 15, "cuello flexion" = -15, "rumbo Right" = 50, "elevacion Right" = 60, "codo Right" = 60, "rumbo Left" = 20, "elevacion Left" = 45, "codo Left" = 95 },
+    { en = 1.1, como = "abierto", inclina = 8, giro = 0, ladea = 0, peso = 0.5 },
+]

@@ -1,0 +1,2077 @@
+{
+ "fps": 60,
+ "license": "CC0-1.0",
+ "bones": [
+  "Chest",
+  "Head",
+  "Hips",
+  "LeftFoot",
+  "LeftHand",
+  "LeftIndexDistal",
+  "LeftIndexIntermediate",
+  "LeftIndexProximal",
+  "LeftLittleDistal",
+  "LeftLittleIntermediate",
+  "LeftLittleProximal",
+  "LeftLowerArm",
+  "LeftLowerLeg",
+  "LeftMiddleDistal",
+  "LeftMiddleIntermediate",
+  "LeftMiddleProximal",
+  "LeftRingDistal",
+  "LeftRingIntermediate",
+  "LeftRingProximal",
+  "LeftShoulder",
+  "LeftThumbDistal",
+  "LeftThumbMetacarpal",
+  "LeftThumbProximal",
+  "LeftToes",
+  "LeftUpperArm",
+  "LeftUpperLeg",
+  "Neck",
+  "RightFoot",
+  "RightHand",
+  "RightIndexDistal",
+  "RightIndexIntermediate",
+  "RightIndexProximal",
+  "RightLittleDistal",
+  "RightLittleIntermediate",
+  "RightLittleProximal",
+  "RightLowerArm",
+  "RightLowerLeg",
+  "RightMiddleDistal",
+  "RightMiddleIntermediate",
+  "RightMiddleProximal",
+  "RightRingDistal",
+  "RightRingIntermediate",
+  "RightRingProximal",
+  "RightShoulder",
+  "RightThumbDistal",
+  "RightThumbMetacarpal",
+  "RightThumbProximal",
+  "RightToes",
+  "RightUpperArm",
+  "RightUpperLeg",
+  "Root",
+  "Spine"
+ ],
+ "origins": {
+  "workshop": "Generated or keyed in this workshop. CC0 1.0.",
+  "ual": "Retargeted from Quaternius' Universal Animation Library (1 and 2), CC0 1.0.",
+  "workshop+ual": "Generated in this workshop around a section taken from the Universal Animation Library, CC0 1.0."
+ },
+ "categories": [
+  {
+   "name": "jump",
+   "description": "Jumps in eight directions, standing, jogging and running. The height is not in the bones: see `jump_height_m`.",
+   "clips": 39,
+   "weapon_bone": false,
+   "pack": "jump/jump.glb"
+  },
+  {
+   "name": "locomotion",
+   "description": "Idle, and walk, jog and run in eight directions, always facing forward. Feminine bearing: the hips lead.",
+   "clips": 25,
+   "weapon_bone": false,
+   "pack": "locomotion/locomotion.glb"
+  }
+ ],
+ "clips": [
+  {
+   "name": "jog-back-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -1.8
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-jump.glb",
+    "fbx": "jump/fbx/jog-back-jump.fbx",
+    "bvh": "jump/bvh/jog-back-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-back-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-back-jump",
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -1.8
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-jump-r.glb",
+    "fbx": "jump/fbx/jog-back-jump-r.fbx",
+    "bvh": "jump/bvh/jog-back-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-back-left-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.2728,
+    -0.0,
+    -1.2728
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-left-jump.glb",
+    "fbx": "jump/fbx/jog-back-left-jump.fbx",
+    "bvh": "jump/bvh/jog-back-left-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-back-left-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-back-right-jump",
+   "root_motion": true,
+   "travel_m": [
+    1.2728,
+    -0.0,
+    -1.2728
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-left-jump-r.glb",
+    "fbx": "jump/fbx/jog-back-left-jump-r.fbx",
+    "bvh": "jump/bvh/jog-back-left-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-back-right-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.2728,
+    0.0,
+    -1.2728
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-right-jump.glb",
+    "fbx": "jump/fbx/jog-back-right-jump.fbx",
+    "bvh": "jump/bvh/jog-back-right-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-back-right-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-back-left-jump",
+   "root_motion": true,
+   "travel_m": [
+    -1.2728,
+    0.0,
+    -1.2728
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-back-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-back-right-jump-r.glb",
+    "fbx": "jump/fbx/jog-back-right-jump-r.fbx",
+    "bvh": "jump/bvh/jog-back-right-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    2.4
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/jog-forward-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-jump.glb",
+    "fbx": "jump/fbx/jog-forward-jump.fbx",
+    "bvh": "jump/bvh/jog-forward-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-forward-jump",
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    2.4
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/jog-forward-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-jump-r.glb",
+    "fbx": "jump/fbx/jog-forward-jump-r.fbx",
+    "bvh": "jump/bvh/jog-forward-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-left-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.6971,
+    -0.0,
+    1.6971
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/jog-forward-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-left-jump.glb",
+    "fbx": "jump/fbx/jog-forward-left-jump.fbx",
+    "bvh": "jump/bvh/jog-forward-left-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-left-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-forward-right-jump",
+   "root_motion": true,
+   "travel_m": [
+    1.6971,
+    -0.0,
+    1.6971
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-forward-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-left-jump-r.glb",
+    "fbx": "jump/fbx/jog-forward-left-jump-r.fbx",
+    "bvh": "jump/bvh/jog-forward-left-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-right-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.6971,
+    0.0,
+    1.6971
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-forward-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-right-jump.glb",
+    "fbx": "jump/fbx/jog-forward-right-jump.fbx",
+    "bvh": "jump/bvh/jog-forward-right-jump.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-forward-right-jump-r",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 49,
+   "seconds": 0.8,
+   "loop": false,
+   "mirror_of": "jog-forward-left-jump",
+   "root_motion": true,
+   "travel_m": [
+    -1.6971,
+    0.0,
+    1.6971
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 48
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/jog-forward-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-forward-right-jump-r.glb",
+    "fbx": "jump/fbx/jog-forward-right-jump-r.fbx",
+    "bvh": "jump/bvh/jog-forward-right-jump-r.bvh"
+   },
+   "jump_height_m": 0.38
+  },
+  {
+   "name": "jog-left-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 47,
+   "seconds": 0.7667,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.196,
+    -0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 46
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-left-jump.glb",
+    "fbx": "jump/fbx/jog-left-jump.fbx",
+    "bvh": "jump/bvh/jog-left-jump.bvh"
+   },
+   "jump_height_m": 0.32
+  },
+  {
+   "name": "jog-right-jump",
+   "category": "jump",
+   "group": "jog",
+   "description": "Jump out of a jog that lands back in the cycle.",
+   "frames": 47,
+   "seconds": 0.7667,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.196,
+    0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 15,
+    "land": 46
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jog-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/jog-right-jump.glb",
+    "fbx": "jump/fbx/jog-right-jump.fbx",
+    "bvh": "jump/bvh/jog-right-jump.bvh"
+   },
+   "jump_height_m": 0.32
+  },
+  {
+   "name": "jump-back",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 100,
+   "seconds": 1.65,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 27,
+    "land": 62
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/jump-back.webp",
+   "files": {
+    "glb": "jump/glb/jump-back.glb",
+    "fbx": "jump/fbx/jump-back.fbx",
+    "bvh": "jump/bvh/jump-back.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-back-left",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 100,
+   "seconds": 1.65,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.762,
+    -0.0,
+    -0.762
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 27,
+    "land": 62
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-back-left.webp",
+   "files": {
+    "glb": "jump/glb/jump-back-left.glb",
+    "fbx": "jump/fbx/jump-back-left.fbx",
+    "bvh": "jump/bvh/jump-back-left.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-back-right",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 100,
+   "seconds": 1.65,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.762,
+    0.0,
+    -0.762
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 27,
+    "land": 62
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-back-right.webp",
+   "files": {
+    "glb": "jump/glb/jump-back-right.glb",
+    "fbx": "jump/fbx/jump-back-right.fbx",
+    "bvh": "jump/bvh/jump-back-right.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-forward",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 101,
+   "seconds": 1.6667,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 28,
+    "land": 63
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-forward.webp",
+   "files": {
+    "glb": "jump/glb/jump-forward.glb",
+    "fbx": "jump/fbx/jump-forward.fbx",
+    "bvh": "jump/bvh/jump-forward.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-forward-left",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 101,
+   "seconds": 1.6667,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.9451,
+    -0.0,
+    0.9451
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 28,
+    "land": 63
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-forward-left.webp",
+   "files": {
+    "glb": "jump/glb/jump-forward-left.glb",
+    "fbx": "jump/fbx/jump-forward-left.fbx",
+    "bvh": "jump/bvh/jump-forward-left.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-forward-right",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 101,
+   "seconds": 1.6667,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.9451,
+    0.0,
+    0.9451
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 28,
+    "land": 63
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-forward-right.webp",
+   "files": {
+    "glb": "jump/glb/jump-forward-right.glb",
+    "fbx": "jump/fbx/jump-forward-right.fbx",
+    "bvh": "jump/bvh/jump-forward-right.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-left",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 100,
+   "seconds": 1.65,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.15,
+    -0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 27,
+    "land": 62
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-left.webp",
+   "files": {
+    "glb": "jump/glb/jump-left.glb",
+    "fbx": "jump/fbx/jump-left.fbx",
+    "bvh": "jump/bvh/jump-left.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-right",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 100,
+   "seconds": 1.65,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.15,
+    0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 27,
+    "land": 62
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-right.webp",
+   "files": {
+    "glb": "jump/glb/jump-right.glb",
+    "fbx": "jump/fbx/jump-right.fbx",
+    "bvh": "jump/bvh/jump-right.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "jump-up",
+   "category": "jump",
+   "group": "standing",
+   "description": "Jump from standing: crouches, jumps and lands standing.",
+   "frames": 102,
+   "seconds": 1.6833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": false,
+   "travel_m": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 29,
+    "land": 64
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "jump/preview/jump-up.webp",
+   "files": {
+    "glb": "jump/glb/jump-up.glb",
+    "fbx": "jump/fbx/jump-up.fbx",
+    "bvh": "jump/bvh/jump-up.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -2.8513
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-jump.glb",
+    "fbx": "jump/fbx/run-back-jump.fbx",
+    "bvh": "jump/bvh/run-back-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-back-jump",
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -2.8513
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-jump-r.glb",
+    "fbx": "jump/fbx/run-back-jump-r.fbx",
+    "bvh": "jump/bvh/run-back-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-left-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    2.0162,
+    -0.0,
+    -2.0162
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-left-jump.glb",
+    "fbx": "jump/fbx/run-back-left-jump.fbx",
+    "bvh": "jump/bvh/run-back-left-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-left-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-back-right-jump",
+   "root_motion": true,
+   "travel_m": [
+    2.0162,
+    -0.0,
+    -2.0162
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-left-jump-r.glb",
+    "fbx": "jump/fbx/run-back-left-jump-r.fbx",
+    "bvh": "jump/bvh/run-back-left-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-right-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -2.0162,
+    0.0,
+    -2.0162
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-right-jump.glb",
+    "fbx": "jump/fbx/run-back-right-jump.fbx",
+    "bvh": "jump/bvh/run-back-right-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-back-right-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-back-left-jump",
+   "root_motion": true,
+   "travel_m": [
+    -2.0162,
+    0.0,
+    -2.0162
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "jump/preview/run-back-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-back-right-jump-r.glb",
+    "fbx": "jump/fbx/run-back-right-jump-r.fbx",
+    "bvh": "jump/bvh/run-back-right-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    4.0733
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-jump.glb",
+    "fbx": "jump/fbx/run-forward-jump.fbx",
+    "bvh": "jump/bvh/run-forward-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-forward-jump",
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    4.0733
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-jump-r.glb",
+    "fbx": "jump/fbx/run-forward-jump-r.fbx",
+    "bvh": "jump/bvh/run-forward-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-left-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    2.8803,
+    -0.0,
+    2.8803
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-left-jump.glb",
+    "fbx": "jump/fbx/run-forward-left-jump.fbx",
+    "bvh": "jump/bvh/run-forward-left-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-left-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-forward-right-jump",
+   "root_motion": true,
+   "travel_m": [
+    2.8803,
+    -0.0,
+    2.8803
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-left-jump-r.glb",
+    "fbx": "jump/fbx/run-forward-left-jump-r.fbx",
+    "bvh": "jump/bvh/run-forward-left-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-right-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -2.8803,
+    0.0,
+    2.8803
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-right-jump.glb",
+    "fbx": "jump/fbx/run-forward-right-jump.fbx",
+    "bvh": "jump/bvh/run-forward-right-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-forward-right-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-forward-left-jump",
+   "root_motion": true,
+   "travel_m": [
+    -2.8803,
+    0.0,
+    2.8803
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-forward-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-forward-right-jump-r.glb",
+    "fbx": "jump/fbx/run-forward-right-jump-r.fbx",
+    "bvh": "jump/bvh/run-forward-right-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-left-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    4.0733,
+    -0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-left-jump.glb",
+    "fbx": "jump/fbx/run-left-jump.fbx",
+    "bvh": "jump/bvh/run-left-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-left-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-right-jump",
+   "root_motion": true,
+   "travel_m": [
+    4.0733,
+    -0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-left-jump-r.glb",
+    "fbx": "jump/fbx/run-left-jump-r.fbx",
+    "bvh": "jump/bvh/run-left-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-right-jump",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -4.0733,
+    0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-right-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-right-jump.glb",
+    "fbx": "jump/fbx/run-right-jump.fbx",
+    "bvh": "jump/bvh/run-right-jump.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "run-right-jump-r",
+   "category": "jump",
+   "group": "run",
+   "description": "Jump out of a run that lands back in the cycle.",
+   "frames": 48,
+   "seconds": 0.7833,
+   "loop": false,
+   "mirror_of": "run-left-jump",
+   "root_motion": true,
+   "travel_m": [
+    -4.0733,
+    0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {
+    "takeoff": 12,
+    "land": 47
+   },
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 1
+   },
+   "preview": "jump/preview/run-left-jump.webp",
+   "files": {
+    "glb": "jump/glb/run-right-jump-r.glb",
+    "fbx": "jump/fbx/run-right-jump-r.fbx",
+    "bvh": "jump/bvh/run-right-jump-r.bvh"
+   },
+   "jump_height_m": 0.42
+  },
+  {
+   "name": "idle-loop",
+   "category": "locomotion",
+   "group": "idle",
+   "description": "Standing, breathing.",
+   "frames": 301,
+   "seconds": 5.0,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": false,
+   "travel_m": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": null,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/idle-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/idle-loop.glb",
+    "fbx": "locomotion/fbx/idle-loop.fbx",
+    "bvh": "locomotion/bvh/idle-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-back-left-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.1667,
+    -0.0,
+    -1.1667
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 2.25,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-back-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-back-left-loop.glb",
+    "fbx": "locomotion/fbx/jog-back-left-loop.fbx",
+    "bvh": "locomotion/bvh/jog-back-left-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-back-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -1.65
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 2.25,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-back-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-back-loop.glb",
+    "fbx": "locomotion/fbx/jog-back-loop.fbx",
+    "bvh": "locomotion/bvh/jog-back-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-back-right-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.1667,
+    0.0,
+    -1.1667
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 2.25,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-back-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-back-right-loop.glb",
+    "fbx": "locomotion/fbx/jog-back-right-loop.fbx",
+    "bvh": "locomotion/bvh/jog-back-right-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-forward-left-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.5556,
+    -0.0,
+    1.5556
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.0,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-forward-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-forward-left-loop.glb",
+    "fbx": "locomotion/fbx/jog-forward-left-loop.fbx",
+    "bvh": "locomotion/bvh/jog-forward-left-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-forward-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    2.2
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.0,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-forward-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-forward-loop.glb",
+    "fbx": "locomotion/fbx/jog-forward-loop.fbx",
+    "bvh": "locomotion/bvh/jog-forward-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-forward-right-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.5556,
+    0.0,
+    1.5556
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.0,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-forward-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-forward-right-loop.glb",
+    "fbx": "locomotion/fbx/jog-forward-right-loop.fbx",
+    "bvh": "locomotion/bvh/jog-forward-right-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-left-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.144,
+    -0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.56,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-left-loop.glb",
+    "fbx": "locomotion/fbx/jog-left-loop.fbx",
+    "bvh": "locomotion/bvh/jog-left-loop.bvh"
+   }
+  },
+  {
+   "name": "jog-right-loop",
+   "category": "locomotion",
+   "group": "jog",
+   "description": "Jog cycle.",
+   "frames": 45,
+   "seconds": 0.7333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.144,
+    0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.56,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/jog-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/jog-right-loop.glb",
+    "fbx": "locomotion/fbx/jog-right-loop.fbx",
+    "bvh": "locomotion/bvh/jog-right-loop.bvh"
+   }
+  },
+  {
+   "name": "run-back-left-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.5443,
+    -0.0,
+    -1.5443
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.64,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "locomotion/preview/run-back-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-back-left-loop.glb",
+    "fbx": "locomotion/fbx/run-back-left-loop.fbx",
+    "bvh": "locomotion/bvh/run-back-left-loop.bvh"
+   }
+  },
+  {
+   "name": "run-back-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -2.184
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.64,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "locomotion/preview/run-back-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-back-loop.glb",
+    "fbx": "locomotion/fbx/run-back-loop.fbx",
+    "bvh": "locomotion/bvh/run-back-loop.bvh"
+   }
+  },
+  {
+   "name": "run-back-right-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.5443,
+    0.0,
+    -1.5443
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 3.64,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {
+    "joint_range": 2
+   },
+   "preview": "locomotion/preview/run-back-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-back-right-loop.glb",
+    "fbx": "locomotion/fbx/run-back-right-loop.fbx",
+    "bvh": "locomotion/bvh/run-back-right-loop.bvh"
+   }
+  },
+  {
+   "name": "run-forward-left-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    2.2062,
+    -0.0,
+    2.2062
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 5.2,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/run-forward-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-forward-left-loop.glb",
+    "fbx": "locomotion/fbx/run-forward-left-loop.fbx",
+    "bvh": "locomotion/bvh/run-forward-left-loop.bvh"
+   }
+  },
+  {
+   "name": "run-forward-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    3.12
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 5.2,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/run-forward-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-forward-loop.glb",
+    "fbx": "locomotion/fbx/run-forward-loop.fbx",
+    "bvh": "locomotion/bvh/run-forward-loop.bvh"
+   }
+  },
+  {
+   "name": "run-forward-right-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -2.2062,
+    0.0,
+    2.2062
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 5.2,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/run-forward-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-forward-right-loop.glb",
+    "fbx": "locomotion/fbx/run-forward-right-loop.fbx",
+    "bvh": "locomotion/bvh/run-forward-right-loop.bvh"
+   }
+  },
+  {
+   "name": "run-left-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    3.12,
+    -0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 5.2,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/run-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-left-loop.glb",
+    "fbx": "locomotion/fbx/run-left-loop.fbx",
+    "bvh": "locomotion/bvh/run-left-loop.bvh"
+   }
+  },
+  {
+   "name": "run-right-loop",
+   "category": "locomotion",
+   "group": "run",
+   "description": "Run cycle.",
+   "frames": 37,
+   "seconds": 0.6,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -3.12,
+    0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 5.2,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/run-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/run-right-loop.glb",
+    "fbx": "locomotion/fbx/run-right-loop.fbx",
+    "bvh": "locomotion/bvh/run-right-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-back-left-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.822,
+    -0.0,
+    -0.822
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.125,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-back-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-back-left-loop.glb",
+    "fbx": "locomotion/fbx/walk-back-left-loop.fbx",
+    "bvh": "locomotion/bvh/walk-back-left-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-back-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.0,
+    0.0,
+    -1.1625
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.125,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-back-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-back-loop.glb",
+    "fbx": "locomotion/fbx/walk-back-loop.fbx",
+    "bvh": "locomotion/bvh/walk-back-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-back-right-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.822,
+    0.0,
+    -0.822
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.125,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-back-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-back-right-loop.glb",
+    "fbx": "locomotion/fbx/walk-back-right-loop.fbx",
+    "bvh": "locomotion/bvh/walk-back-right-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-forward-left-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    1.096,
+    -0.0,
+    1.096
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.5,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-forward-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-forward-left-loop.glb",
+    "fbx": "locomotion/fbx/walk-forward-left-loop.fbx",
+    "bvh": "locomotion/bvh/walk-forward-left-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-forward-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.0,
+    0.0,
+    1.55
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.5,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-forward-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-forward-loop.glb",
+    "fbx": "locomotion/fbx/walk-forward-loop.fbx",
+    "bvh": "locomotion/bvh/walk-forward-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-forward-right-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -1.096,
+    0.0,
+    1.096
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 1.5,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-forward-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-forward-right-loop.glb",
+    "fbx": "locomotion/fbx/walk-forward-right-loop.fbx",
+    "bvh": "locomotion/bvh/walk-forward-right-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-left-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    0.6975,
+    -0.0,
+    -0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 0.675,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-left-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-left-loop.glb",
+    "fbx": "locomotion/fbx/walk-left-loop.fbx",
+    "bvh": "locomotion/bvh/walk-left-loop.bvh"
+   }
+  },
+  {
+   "name": "walk-right-loop",
+   "category": "locomotion",
+   "group": "walk",
+   "description": "Walk cycle.",
+   "frames": 63,
+   "seconds": 1.0333,
+   "loop": true,
+   "mirror_of": null,
+   "root_motion": true,
+   "travel_m": [
+    -0.6975,
+    0.0,
+    0.0
+   ],
+   "turn_degrees": 0.0,
+   "speed_m_s": 0.675,
+   "markers": {},
+   "obstacles": [],
+   "origin": "workshop",
+   "issues": {},
+   "preview": "locomotion/preview/walk-right-loop.webp",
+   "files": {
+    "glb": "locomotion/glb/walk-right-loop.glb",
+    "fbx": "locomotion/fbx/walk-right-loop.fbx",
+    "bvh": "locomotion/bvh/walk-right-loop.bvh"
+   }
+  }
+ ]
+}

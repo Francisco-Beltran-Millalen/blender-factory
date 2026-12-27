@@ -1,0 +1,20 @@
+# Correr hacia una pared, dos pasos por ella y mortal atrás, cayendo de pie.
+nombre = "wall-flip"
+duracion = 2.6
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, inclina = -360, y = -1.550 }
+caja = [{ de = [-1.2, -4.000, 0.0], a = [1.2, -2.600, 2.4] }]
+pie = [
+    { lado = "Left", desde = 0.2333, hasta = 0.4, en = [0.05, -1.800, 0] },
+    { lado = "Right", desde = 0.5333, hasta = 0.7, en = [-0.06, -2.600, 0.6], normal = [0, 1, 0], punta = [0, 0, 1] },
+    { lado = "Left", desde = 0.7667, hasta = 0.9, en = [0.06, -2.600, 0.95], normal = [0, 1, 0], punta = [0, 0, 1] },
+    { lado = "Left", desde = 1.5667, hasta = 2.4667, en = [0.09, -1.680, 0], talon = [1.65, 3.0] }, { lado = "Right", desde = 1.5667, hasta = 2.4667, en = [-0.09, -1.680, 0], talon = [1.65, 3.0] },
+]
+cadera = [{ en = 0.4, lugar = [0, -1.850, 0.66] }, { en = 0.6, lugar = [0, -2.150, 0.95] }, { en = 0.8667, lugar = [0, -2.150, 1.3] }, { en = 1.5667, lugar = [0, -1.550, 0.58] }, { en = 1.7333, lugar = [0, -1.550, 0.46] }]
+pose = [
+    { en = 0.6, inclina = -10, "cadera flexion Right" = 90, "rodilla Right" = 70, "cadera flexion Left" = 10, "rodilla Left" = 50, rumbo = 70, elevacion = 70, codo = 50 },
+    { en = 0.8667, inclina = -50, "cadera flexion Left" = 85, "rodilla Left" = 60, "cadera flexion Right" = 70, "rodilla Right" = 90, rumbo = 75, elevacion = 140, codo = 20, "cuello flexion" = -20 },
+    { en = 1.1667, como = "agrupado", inclina = -190, "columna giro" = 0, "columna lado" = 0, peso = 2 },
+    { en = 1.5333, como = "recibe", inclina = -335, "columna giro" = 0, "columna lado" = 0, peso = 2 },
+    { en = 1.7667, como = "hondo", inclina = -330 },
+]

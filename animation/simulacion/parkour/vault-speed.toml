@@ -1,0 +1,11 @@
+# Pasar un muro bajo con una mano, las piernas por el costado, sin frenar.
+nombre = "vault-speed"
+duracion = 1.4
+avance = 0.85
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+caja = [{ de = [-1.2, -3.35, 0.0], a = [1.2, -2.95, 0.62] }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.05 }]
+mano = [{ lado = "Right", desde = 0.5333, hasta = 0.7, en = [-0.24, -3.1, 0.62], dedos = [-0.2, -1, 0] }]
+cadera = [{ en = 0.6333, lugar = [0.12, -3.15, 0.95] }]
+pose = [{ en = 0.2333, "rotacion Right" = -50 }, { en = 0.6333, inclina = 20, ladea = -35, cadera_flexion = 95, "rodilla Left" = 35, "rodilla Right" = 80, "columna flexion" = 35, "cuello flexion" = -25, "rumbo Left" = 40, "elevacion Left" = 85, "codo Left" = 35, "codo Right" = 10 }]

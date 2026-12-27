@@ -1,0 +1,22 @@
+# Poses que el juego sostiene el tiempo que haga falta. Cada una sale de un cuadro de un movimiento ya resuelto, así que
+# se entra y se sale de ella sin salto, y se mueve apenas: { articulación = [grados, vueltas por ciclo, fase de 0 a 1] }.
+[[ciclo]]
+nombre = "fall-loop"
+de = "drop-roll"
+segundo = 0.7667
+duracion = 0.8
+mueve = { "elevacion Left" = [14, 1, 0.0], "elevacion Right" = [14, 1, 0.5], "rumbo Left" = [5, 1, 0.25], "rumbo Right" = [5, 1, 0.75], "cadera flexion Left" = [7, 1, 0.5], "cadera flexion Right" = [7, 1, 0.0], "rodilla Left" = [9, 1, 0.65], "rodilla Right" = [9, 1, 0.15], "columna giro" = [4, 1, 0.1], "cuello flexion" = [2, 1, 0.3] }
+
+[[ciclo]]
+nombre = "slide-hold-loop"
+de = "slide"
+segundo = 0.8667
+duracion = 0.6667
+mueve = { "elevacion Left" = [5, 1, 0.0], "rodilla Right" = [4, 1, 0.4], "columna lado" = [2, 1, 0.2], "cuello lado" = [3, 1, 0.6], "tobillo Left" = [4, 2, 0.0] }
+
+[[ciclo]]
+nombre = "hang-loop"
+de = "ledge-climb"
+segundo = 0.9333
+duracion = 2.6667
+mueve = { "cadera flexion Left" = [5, 1, 0.0], "cadera flexion Right" = [5, 1, 0.12], "rodilla Left" = [6, 1, 0.2], "rodilla Right" = [6, 1, 0.35], "cuello giro" = [10, 1, 0.5], "cuello flexion" = [4, 2, 0.1], "tobillo Left" = [5, 1, 0.3], "tobillo Right" = [5, 1, 0.45] }

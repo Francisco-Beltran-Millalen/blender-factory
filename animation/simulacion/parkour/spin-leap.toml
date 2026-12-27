@@ -1,0 +1,12 @@
+# Salto con pirueta: una vuelta entera sobre sí mismo en el aire, sin perder la carrera.
+nombre = "spin-leap"
+duracion = 1.6
+avance = 0.75
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, giro = 360 }
+pie = [{ lado = "Left", desde = 0.2667, hasta = 0.4333, adelanta = -0.1 }]
+pose = [
+    { en = 0.4, inclina = 5, giro = 40, "cadera flexion Right" = 80, "rodilla Right" = 90, "cadera flexion Left" = -5, "rodilla Left" = 10, "tobillo Left" = -40, "columna giro" = 20, "columna flexion" = 10, rumbo = 40, elevacion = 90, codo = 60 },
+    { en = 0.7333, inclina = 0, giro = 200, ladea = 0, cadera_flexion = 45, rodilla = 80, "columna flexion" = 10, "cuello flexion" = 0, rumbo = 60, elevacion = 45, codo = 115 },
+    { en = 1.0333, como = "recibe", giro = 345 },
+]

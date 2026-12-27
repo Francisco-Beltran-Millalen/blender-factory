@@ -1,0 +1,18 @@
+{
+  "about": "Shape of the human foot where ANSUR has no measure. Slots run medial, front-medial, front, front-lateral, lateral.",
+  "proposals": {
+    "across": [0.0, 0.2, 0.42, 0.75, 1.0],
+    "height": [0.6, 0.95, 1.0, 0.8, 0.5],
+    "sole_inset": 0.04,
+    "sole_mid": 0.45,
+    "medial_share": 0.47,
+    "length_port_share": 0.5,
+    "heel_overhang": 0.05,
+    "ball_tilt_deg": 10.0,
+    "midfoot_fraction": 0.5,
+    "midfoot_breadth": 0.84,
+    "toe_breadth": 0.9,
+    "toe_peak": 0.72,
+    "toe_arc": [0.72, 1.0, 0.95, 0.68, 0.3, 0.26, 0.55, 0.68]
+  }
+}

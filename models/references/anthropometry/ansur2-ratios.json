@@ -1,0 +1,453 @@
+{
+ "source": "ANSUR II public data (Gordon et al., 2014), U.S. Army anthropometric survey 2010-2012",
+ "urls": {
+  "male": "https://tools.openlab.psu.edu/publicData/ANSUR_II_MALE_Public.csv",
+  "female": "https://tools.openlab.psu.edu/publicData/ANSUR_II_FEMALE_Public.csv"
+ },
+ "subjects": {
+  "male": 4082,
+  "female": 1986
+ },
+ "subjects_normal_bmi": {
+  "male": 1061,
+  "female": 936
+ },
+ "normal_bmi_range": {
+  "range": [
+   18.5,
+   25.0
+  ],
+  "source": "WHO adult BMI classification, normal weight 18.5-24.9 kg/m2; weightkg in ANSUR II is in tenths of kg"
+ },
+ "method": "per subject measure/stature, mean per sex; androgynous = mean of the male and female means; *_normal_bmi uses only subjects in the normal BMI range",
+ "stature_mm": {
+  "male": 1756.2,
+  "female": 1628.5
+ },
+ "ratios": {
+  "acromialheight": {
+   "male": 0.82026,
+   "female": 0.81975,
+   "androgynous": 0.82,
+   "male_normal_bmi": 0.81675,
+   "female_normal_bmi": 0.8183,
+   "androgynous_normal_bmi": 0.81753
+  },
+  "acromionradialelength": {
+   "male": 0.19087,
+   "female": 0.19107,
+   "androgynous": 0.19097,
+   "male_normal_bmi": 0.1902,
+   "female_normal_bmi": 0.19007,
+   "androgynous_normal_bmi": 0.19013
+  },
+  "axillaheight": {
+   "male": 0.75666,
+   "female": 0.76073,
+   "androgynous": 0.75869,
+   "male_normal_bmi": 0.75758,
+   "female_normal_bmi": 0.76126,
+   "androgynous_normal_bmi": 0.75942
+  },
+  "biacromialbreadth": {
+   "male": 0.23682,
+   "female": 0.22445,
+   "androgynous": 0.23064,
+   "male_normal_bmi": 0.23222,
+   "female_normal_bmi": 0.22261,
+   "androgynous_normal_bmi": 0.22741
+  },
+  "bicepscircumferenceflexed": {
+   "male": 0.20409,
+   "female": 0.18775,
+   "androgynous": 0.19592,
+   "male_normal_bmi": 0.18378,
+   "female_normal_bmi": 0.1751,
+   "androgynous_normal_bmi": 0.17944
+  },
+  "bicristalbreadth": {
+   "male": 0.15687,
+   "female": 0.16788,
+   "androgynous": 0.16238,
+   "male_normal_bmi": 0.15137,
+   "female_normal_bmi": 0.1618,
+   "androgynous_normal_bmi": 0.15658
+  },
+  "bideltoidbreadth": {
+   "male": 0.29085,
+   "female": 0.27671,
+   "androgynous": 0.28378,
+   "male_normal_bmi": 0.27232,
+   "female_normal_bmi": 0.26532,
+   "androgynous_normal_bmi": 0.26882
+  },
+  "buttockdepth": {
+   "male": 0.14007,
+   "female": 0.14311,
+   "androgynous": 0.14159,
+   "male_normal_bmi": 0.12368,
+   "female_normal_bmi": 0.13282,
+   "androgynous_normal_bmi": 0.12825
+  },
+  "buttockheight": {
+   "male": 0.50541,
+   "female": 0.51184,
+   "androgynous": 0.50863,
+   "male_normal_bmi": 0.50752,
+   "female_normal_bmi": 0.51029,
+   "androgynous_normal_bmi": 0.50891
+  },
+  "cervicaleheight": {
+   "male": 0.86389,
+   "female": 0.85695,
+   "androgynous": 0.86042,
+   "male_normal_bmi": 0.86149,
+   "female_normal_bmi": 0.8567,
+   "androgynous_normal_bmi": 0.8591
+  },
+  "chestbreadth": {
+   "male": 0.16492,
+   "female": 0.16549,
+   "androgynous": 0.16521,
+   "male_normal_bmi": 0.15693,
+   "female_normal_bmi": 0.1596,
+   "androgynous_normal_bmi": 0.15827
+  },
+  "chestcircumference": {
+   "male": 0.60327,
+   "female": 0.58182,
+   "androgynous": 0.59255,
+   "male_normal_bmi": 0.54794,
+   "female_normal_bmi": 0.54802,
+   "androgynous_normal_bmi": 0.54798
+  },
+  "waistcircumference": {
+   "male": 0.53587,
+   "female": 0.52893,
+   "androgynous": 0.5324,
+   "male_normal_bmi": 0.46666,
+   "female_normal_bmi": 0.48641,
+   "androgynous_normal_bmi": 0.47653
+  },
+  "chestdepth": {
+   "male": 0.14463,
+   "female": 0.15201,
+   "androgynous": 0.14832,
+   "male_normal_bmi": 0.12848,
+   "female_normal_bmi": 0.14111,
+   "androgynous_normal_bmi": 0.1348
+  },
+  "chestheight": {
+   "male": 0.73509,
+   "female": 0.71936,
+   "androgynous": 0.72722,
+   "male_normal_bmi": 0.73557,
+   "female_normal_bmi": 0.72137,
+   "androgynous_normal_bmi": 0.72847
+  },
+  "crotchheight": {
+   "male": 0.48153,
+   "female": 0.48023,
+   "androgynous": 0.48088,
+   "male_normal_bmi": 0.48516,
+   "female_normal_bmi": 0.48146,
+   "androgynous_normal_bmi": 0.48331
+  },
+  "forearmcircumferenceflexed": {
+   "male": 0.17667,
+   "female": 0.16226,
+   "androgynous": 0.16946,
+   "male_normal_bmi": 0.16483,
+   "female_normal_bmi": 0.1557,
+   "androgynous_normal_bmi": 0.16027
+  },
+  "hipbreadth": {
+   "male": 0.19696,
+   "female": 0.21737,
+   "androgynous": 0.20716,
+   "male_normal_bmi": 0.18444,
+   "female_normal_bmi": 0.20755,
+   "androgynous_normal_bmi": 0.196
+  },
+  "iliocristaleheight": {
+   "male": 0.60437,
+   "female": 0.6113,
+   "androgynous": 0.60783,
+   "male_normal_bmi": 0.60575,
+   "female_normal_bmi": 0.61059,
+   "androgynous_normal_bmi": 0.60817
+  },
+  "kneeheightmidpatella": {
+   "male": 0.27799,
+   "female": 0.27565,
+   "androgynous": 0.27682,
+   "male_normal_bmi": 0.27814,
+   "female_normal_bmi": 0.27515,
+   "androgynous_normal_bmi": 0.27664
+  },
+  "lateralmalleolusheight": {
+   "male": 0.04152,
+   "female": 0.03854,
+   "androgynous": 0.04003,
+   "male_normal_bmi": 0.04079,
+   "female_normal_bmi": 0.03849,
+   "androgynous_normal_bmi": 0.03964
+  },
+  "neckcircumference": {
+   "male": 0.22666,
+   "female": 0.2027,
+   "androgynous": 0.21468,
+   "male_normal_bmi": 0.21261,
+   "female_normal_bmi": 0.19618,
+   "androgynous_normal_bmi": 0.20439
+  },
+  "neckcircumferencebase": {
+   "male": 0.24768,
+   "female": 0.22808,
+   "androgynous": 0.23788,
+   "male_normal_bmi": 0.23492,
+   "female_normal_bmi": 0.22254,
+   "androgynous_normal_bmi": 0.22873
+  },
+  "radialestylionlength": {
+   "male": 0.15252,
+   "female": 0.14817,
+   "androgynous": 0.15035,
+   "male_normal_bmi": 0.15243,
+   "female_normal_bmi": 0.14741,
+   "androgynous_normal_bmi": 0.14992
+  },
+  "suprasternaleheight": {
+   "male": 0.81906,
+   "female": 0.81644,
+   "androgynous": 0.81775,
+   "male_normal_bmi": 0.81592,
+   "female_normal_bmi": 0.81453,
+   "androgynous_normal_bmi": 0.81522
+  },
+  "tenthribheight": {
+   "male": 0.63799,
+   "female": 0.64849,
+   "androgynous": 0.64324,
+   "male_normal_bmi": 0.63674,
+   "female_normal_bmi": 0.64767,
+   "androgynous_normal_bmi": 0.64221
+  },
+  "trochanterionheight": {
+   "male": 0.51285,
+   "female": 0.51898,
+   "androgynous": 0.51592,
+   "male_normal_bmi": 0.51535,
+   "female_normal_bmi": 0.51851,
+   "androgynous_normal_bmi": 0.51693
+  },
+  "interscyei": {
+   "male": 0.24556,
+   "female": 0.22945,
+   "androgynous": 0.2375,
+   "male_normal_bmi": 0.23036,
+   "female_normal_bmi": 0.22106,
+   "androgynous_normal_bmi": 0.22571
+  },
+  "interscyeii": {
+   "male": 0.25652,
+   "female": 0.24314,
+   "androgynous": 0.24983,
+   "male_normal_bmi": 0.24522,
+   "female_normal_bmi": 0.23763,
+   "androgynous_normal_bmi": 0.24142
+  },
+  "waistbreadth": {
+   "male": 0.18597,
+   "female": 0.18422,
+   "androgynous": 0.18509,
+   "male_normal_bmi": 0.16527,
+   "female_normal_bmi": 0.17122,
+   "androgynous_normal_bmi": 0.16825
+  },
+  "waistdepth": {
+   "male": 0.13547,
+   "female": 0.1309,
+   "androgynous": 0.13319,
+   "male_normal_bmi": 0.11536,
+   "female_normal_bmi": 0.11781,
+   "androgynous_normal_bmi": 0.11658
+  },
+  "waistheightomphalion": {
+   "male": 0.60143,
+   "female": 0.60172,
+   "androgynous": 0.60158,
+   "male_normal_bmi": 0.60566,
+   "female_normal_bmi": 0.60446,
+   "androgynous_normal_bmi": 0.60506
+  },
+  "wristcircumference": {
+   "male": 0.10022,
+   "female": 0.0951,
+   "androgynous": 0.09766,
+   "male_normal_bmi": 0.09695,
+   "female_normal_bmi": 0.09339,
+   "androgynous_normal_bmi": 0.09517
+  },
+  "wristheight": {
+   "male": 0.48252,
+   "female": 0.48766,
+   "androgynous": 0.48509,
+   "male_normal_bmi": 0.47783,
+   "female_normal_bmi": 0.48654,
+   "androgynous_normal_bmi": 0.48218
+  },
+  "balloffootcircumference": {
+   "male": 0.14358,
+   "female": 0.14015,
+   "androgynous": 0.14187,
+   "male_normal_bmi": 0.1396,
+   "female_normal_bmi": 0.13818,
+   "androgynous_normal_bmi": 0.13889
+  },
+  "balloffootlength": {
+   "male": 0.11443,
+   "female": 0.11181,
+   "androgynous": 0.11312,
+   "male_normal_bmi": 0.1133,
+   "female_normal_bmi": 0.11095,
+   "androgynous_normal_bmi": 0.11212
+  },
+  "bimalleolarbreadth": {
+   "male": 0.0426,
+   "female": 0.04119,
+   "androgynous": 0.0419,
+   "male_normal_bmi": 0.0418,
+   "female_normal_bmi": 0.04083,
+   "androgynous_normal_bmi": 0.04132
+  },
+  "bizygomaticbreadth": {
+   "male": 0.08131,
+   "female": 0.08224,
+   "androgynous": 0.08178,
+   "male_normal_bmi": 0.07894,
+   "female_normal_bmi": 0.08131,
+   "androgynous_normal_bmi": 0.08012
+  },
+  "earlength": {
+   "male": 0.0366,
+   "female": 0.03649,
+   "androgynous": 0.03654,
+   "male_normal_bmi": 0.03556,
+   "female_normal_bmi": 0.03621,
+   "androgynous_normal_bmi": 0.03589
+  },
+  "footbreadthhorizontal": {
+   "male": 0.05804,
+   "female": 0.05697,
+   "androgynous": 0.0575,
+   "male_normal_bmi": 0.05661,
+   "female_normal_bmi": 0.05622,
+   "androgynous_normal_bmi": 0.05641
+  },
+  "footlength": {
+   "male": 0.15444,
+   "female": 0.15126,
+   "androgynous": 0.15285,
+   "male_normal_bmi": 0.15306,
+   "female_normal_bmi": 0.15016,
+   "androgynous_normal_bmi": 0.15161
+  },
+  "handbreadth": {
+   "male": 0.05029,
+   "female": 0.04802,
+   "androgynous": 0.04916,
+   "male_normal_bmi": 0.04913,
+   "female_normal_bmi": 0.04755,
+   "androgynous_normal_bmi": 0.04834
+  },
+  "handcircumference": {
+   "male": 0.12095,
+   "female": 0.11463,
+   "androgynous": 0.11779,
+   "male_normal_bmi": 0.11777,
+   "female_normal_bmi": 0.11331,
+   "androgynous_normal_bmi": 0.11554
+  },
+  "handlength": {
+   "male": 0.11007,
+   "female": 0.11121,
+   "androgynous": 0.11064,
+   "male_normal_bmi": 0.10935,
+   "female_normal_bmi": 0.11047,
+   "androgynous_normal_bmi": 0.10991
+  },
+  "headbreadth": {
+   "male": 0.088,
+   "female": 0.09086,
+   "androgynous": 0.08943,
+   "male_normal_bmi": 0.08658,
+   "female_normal_bmi": 0.09045,
+   "androgynous_normal_bmi": 0.08852
+  },
+  "headcircumference": {
+   "male": 0.32743,
+   "female": 0.34496,
+   "androgynous": 0.33619,
+   "male_normal_bmi": 0.32273,
+   "female_normal_bmi": 0.34306,
+   "androgynous_normal_bmi": 0.3329
+  },
+  "headlength": {
+   "male": 0.11371,
+   "female": 0.11668,
+   "androgynous": 0.1152,
+   "male_normal_bmi": 0.11241,
+   "female_normal_bmi": 0.11615,
+   "androgynous_normal_bmi": 0.11428
+  },
+  "heelbreadth": {
+   "male": 0.04132,
+   "female": 0.04127,
+   "androgynous": 0.0413,
+   "male_normal_bmi": 0.03961,
+   "female_normal_bmi": 0.04024,
+   "androgynous_normal_bmi": 0.03992
+  },
+  "anklecircumference": {
+   "male": 0.13067,
+   "female": 0.13255,
+   "androgynous": 0.13161,
+   "male_normal_bmi": 0.12448,
+   "female_normal_bmi": 0.12925,
+   "androgynous_normal_bmi": 0.12686
+  },
+  "interpupillarybreadth": {
+   "male": 0.03649,
+   "female": 0.03793,
+   "androgynous": 0.03721,
+   "male_normal_bmi": 0.03592,
+   "female_normal_bmi": 0.03765,
+   "androgynous_normal_bmi": 0.03678
+  },
+  "mentonsellionlength": {
+   "male": 0.0699,
+   "female": 0.06951,
+   "androgynous": 0.0697,
+   "male_normal_bmi": 0.06908,
+   "female_normal_bmi": 0.06897,
+   "androgynous_normal_bmi": 0.06903
+  },
+  "palmlength": {
+   "male": 0.06633,
+   "female": 0.06677,
+   "androgynous": 0.06655,
+   "male_normal_bmi": 0.06568,
+   "female_normal_bmi": 0.06637,
+   "androgynous_normal_bmi": 0.06603
+  },
+  "tragiontopofhead": {
+   "male": 0.07476,
+   "female": 0.07775,
+   "androgynous": 0.07626,
+   "male_normal_bmi": 0.07423,
+   "female_normal_bmi": 0.07741,
+   "androgynous_normal_bmi": 0.07582
+  }
+ }
+}

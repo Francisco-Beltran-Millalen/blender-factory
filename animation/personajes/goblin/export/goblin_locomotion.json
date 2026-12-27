@@ -1,0 +1,127 @@
+{
+  "fps": 60,
+  "gaits": {
+    "walk": {
+      "loop": "walk",
+      "start": "walk-start",
+      "stop": "walk-stop",
+      "stop_mirrored": "walk-stop-r",
+      "cycle_seconds": 0.9,
+      "stride_m": 1.0667,
+      "speed_m_s": 1.185,
+      "plant_seconds": 0.05,
+      "stop_brake_seconds": 0.5167,
+      "turn": {
+        "clip": "walk-turn",
+        "clip_mirrored": "walk-turn-r",
+        "turn_sign": -1.0,
+        "exit_phase": 0.5,
+        "seconds": 0.4833,
+        "turn_end_seconds": 0.3
+      }
+    },
+    "jog": {
+      "loop": "jog",
+      "start": "jog-start",
+      "stop": "jog-stop",
+      "stop_mirrored": "jog-stop-r",
+      "cycle_seconds": 0.5333,
+      "stride_m": 2.0,
+      "speed_m_s": 3.75,
+      "plant_seconds": 0.05,
+      "stop_brake_seconds": 0.2667,
+      "turn": {
+        "clip": "jog-turn",
+        "clip_mirrored": "jog-turn-r",
+        "turn_sign": -1.0,
+        "exit_phase": 0.5,
+        "seconds": 0.4833,
+        "turn_end_seconds": 0.3
+      },
+      "pivot": {
+        "clip": "jog-pivot",
+        "clip_mirrored": "jog-pivot-r",
+        "turn_sign": -1.0,
+        "brake_seconds": 0.2333,
+        "brake_distance_m": 0.4375,
+        "skid_m": 0.3216,
+        "exit_phase": 0.5,
+        "turn_start_seconds": 0.0333,
+        "turn_end_seconds": 0.3,
+        "side_shift_m": 0.116,
+        "seconds": 0.5333,
+        "exit_speed_m_s": 3.75
+      },
+      "jump": {
+        "clip": "jog-jump",
+        "clip_mirrored": "jog-jump-r",
+        "exit_phase": 0.5,
+        "takeoff_seconds": 0.15,
+        "takeoff_phase": 0.3599,
+        "air_seconds": 0.5333
+      }
+    },
+    "run": {
+      "loop": "run",
+      "start": "run-start",
+      "stop": "run-stop",
+      "stop_mirrored": "run-stop-r",
+      "cycle_seconds": 0.4333,
+      "stride_m": 2.66,
+      "speed_m_s": 6.138,
+      "plant_seconds": 0.0,
+      "stop_brake_seconds": 0.3667,
+      "turn": {
+        "clip": "run-turn",
+        "clip_mirrored": "run-turn-r",
+        "turn_sign": -1.0,
+        "exit_phase": 0.5,
+        "seconds": 0.4833,
+        "turn_end_seconds": 0.3
+      },
+      "pivot": {
+        "clip": "run-pivot",
+        "clip_mirrored": "run-pivot-r",
+        "turn_sign": -1.0,
+        "brake_seconds": 0.3833,
+        "brake_distance_m": 1.1765,
+        "skid_m": 1.0382,
+        "exit_phase": 0.5,
+        "turn_start_seconds": 0.0333,
+        "turn_end_seconds": 0.45,
+        "side_shift_m": 0.0972,
+        "seconds": 0.6,
+        "exit_speed_m_s": 6.1385
+      },
+      "jump": {
+        "clip": "run-jump",
+        "clip_mirrored": "run-jump-r",
+        "exit_phase": 0.5,
+        "takeoff_seconds": 0.1167,
+        "takeoff_phase": 0.28,
+        "air_seconds": 0.5333
+      }
+    }
+  },
+  "directions": {
+    "back": {
+      "loop": "jog-back",
+      "stride_m": 2.0,
+      "speed_m_s": 3.75
+    },
+    "left": {
+      "loop": "strafe-left",
+      "stride_m": 1.0,
+      "speed_m_s": 1.875
+    },
+    "right": {
+      "loop": "strafe-right",
+      "stride_m": 1.0,
+      "speed_m_s": 1.875
+    },
+    "centre": {
+      "loop": "strafe-center",
+      "speed_m_s": 0.0
+    }
+  }
+}

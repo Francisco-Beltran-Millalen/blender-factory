@@ -1,0 +1,14 @@
+# Hechizos que se sostienen mientras el jugador quiera. Sólo se mueve de la cintura para arriba: los pies no resbalan.
+[[ciclo]]
+nombre = "magic-channel-hold-loop"
+de = "magic-channel"
+segundo = 1.5
+duracion = 1.3333
+mueve = { "columna flexion" = [2, 1, 0.0], "codo Left" = [4, 2, 0.0], "codo Right" = [4, 2, 0.3], "elevacion Left" = [2, 2, 0.1], "elevacion Right" = [2, 2, 0.4], "muneca flexion Left" = [4, 3, 0.0], "muneca flexion Right" = [4, 3, 0.4], "cuello flexion" = [2, 1, 0.5] }
+
+[[ciclo]]
+nombre = "magic-ward-hold-loop"
+de = "magic-ward"
+segundo = 1.3667
+duracion = 2.0
+mueve = { "columna flexion" = [2, 1, 0.0], "elevacion Left" = [3, 1, 0.1], "elevacion Right" = [3, 1, 0.3], "codo Left" = [3, 1, 0.2], "codo Right" = [3, 1, 0.45], "cuello giro" = [5, 1, 0.5] }

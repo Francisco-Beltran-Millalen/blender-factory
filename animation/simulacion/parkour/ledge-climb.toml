@@ -1,0 +1,51 @@
+# Correr a un muro alto, un paso por la pared, colgar, abrir la pierna izquierda al costado y subir con el canto interno del
+# pie: primero contra la pared y después encima del borde. La derecha no suelta la pared hasta que la izquierda carga.
+nombre = "ledge-climb"
+duracion = 3.7667
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = -3.350, z = 1.75 }
+caja = [{ de = [-1.2, -9.400, 0.0], a = [1.2, -2.950, 1.75] }]
+fase = [
+    { intencion = "colgar", desde = 0.9, hasta = 1.1 },
+    { intencion = "trepar", lado = "Left", desde = 1.1, hasta = 1.8 },
+    { intencion = "pasar", lado = "Left", desde = 1.8667, hasta = 2.6667 },
+]
+pie = [
+    { lado = "Left", desde = 0.2333, hasta = 0.4, en = [0.05, -2.050, 0] },
+    { lado = "Right", desde = 0.5333, hasta = 0.7, en = [-0.06, -2.950, 0.6], normal = [0, 1, 0], punta = [0, 0, 1] },
+    { lado = "Right", desde = 1.0667, hasta = 1.5, en = [-0.07, -2.950, 0.85], normal = [0, 1, 0], punta = [0, 0, 1] },
+    { lado = "Left", desde = 1.3667, hasta = 1.8, en = [0.33, -2.950, 1.0], normal = [0, 1, 0], punta = [0.8, -0.6, 0.1], apoyo = "canto" },
+    { lado = "Right", desde = 1.7, hasta = 2.5, en = [0, -2.950, 1.24], normal = [0, 1, 0], punta = [0, 0, 1] },
+    { lado = "Left", desde = 2.2333, hasta = 2.9667, en = [0.28, -3.080, 1.75], punta = [0.7, -0.7, 0], apoyo = "canto", plana = 0.3 },
+    { lado = "Right", desde = 2.8, hasta = 3.6333, en = [-0.09, -3.480, 1.75], talon = [2.8667, 4.5] },
+    { lado = "Left", desde = 3.2, hasta = 3.6333, en = [0.09, -3.480, 1.75], talon = [3.2334, 4.5] },
+]
+mano = [
+    { lado = "Right", desde = 0.7667, hasta = 1.8667, en = [-0.17, -2.970, 1.75], palma = [0, -0.7, -0.7], agarra = true },
+    { lado = "Left", desde = 0.7667, hasta = 1.7, en = [0.15, -2.970, 1.75], palma = [0, -0.7, -0.7], agarra = true },
+    { lado = "Left", desde = 1.8667, hasta = 2.5333, en = [0.1, -3.080, 1.75], dedos = [0, -1, 0] },
+    { lado = "Right", desde = 2.0667, hasta = 2.6333, en = [-0.13, -3.080, 1.75], dedos = [0, -1, 0] },
+]
+cadera = [{ en = 0.4, lugar = [0, -2.150, 0.66] }, { en = 0.6333, lugar = [-0.05, -2.500, 0.95] }, { en = 0.9, lugar = [-0.08, -2.450, 1.21] }, { en = 1.1, lugar = [-0.06, -2.480, 1.16], peso = 12 }, { en = 1.4, lugar = [-0.02, -2.700, 1.24], peso = 12 }, { en = 1.8, lugar = [0.03, -2.720, 1.55], peso = 12 }, { en = 2.2333, lugar = [0.12, -2.800, 1.86], peso = 16 }, { en = 2.4, lugar = [0.18, -2.900, 1.95], peso = 24 }, { en = 2.5667, lugar = [0.18, -3.000, 2.05], peso = 12 }, { en = 2.9, lugar = [0.1, -3.200, 2.15] }, { en = 3.2, lugar = [0, -3.350, 2.25] }]
+pose = [
+    { en = 0.6333, inclina = 0, "cadera flexion Right" = 80, "rodilla Right" = 60, "cadera flexion Left" = 0, "rodilla Left" = 40, rumbo = 80, elevacion = 150, codo = 20, "columna flexion" = 5, "cuello flexion" = -30 },
+    { en = 0.8, "cadera flexion Left" = 5, "cadera apertura Left" = 5, peso = 3 },
+    { en = 0.8333, "columna giro" = 0, "columna lado" = 0, ladea = 0, giro = 0, peso = 10 },
+    { en = 0.9, como = "colgado", "cadera flexion Left" = 12, peso = 2.5 },
+    { en = 0.9333, "cadera flexion Left" = 12, "rodilla Left" = 35, "cadera flexion Right" = 20, "rodilla Right" = 35, peso = 12 },
+    { en = 1, "cadera flexion Left" = 15, "rodilla Left" = 40, "cadera apertura Left" = 8, peso = 3 },
+    { en = 1.1, como = "colgado", inclina = 5, "cadera flexion Left" = 25, "rodilla Left" = 55, "cadera apertura Left" = 15, peso = 2 },
+    { en = 0.9667, "muneca flexion Right" = 10, peso = 3 },
+    { en = 1.0333, "muneca flexion Right" = 10, peso = 3 },
+    { en = 1.1333, "muneca flexion Right" = 10, peso = 3 },
+    { en = 1.2, "muneca flexion Right" = 10, peso = 3 },
+    { en = 1.3667, como = "colgado", inclina = 5, giro = 18, "cadera flexion Left" = 78, "cadera apertura Left" = 38, "cadera rotacion Left" = 3, "rodilla Left" = 100, "tobillo Left" = 5, "cadera flexion Right" = 10, "rodilla Right" = 30, codo = 50, elevacion = 145, peso = 1.5 },
+    { en = 1.6, giro = 18, ladea = 0, "columna giro" = 0, peso = 3 },
+    { en = 1.7, giro = 16, ladea = 0, peso = 5 },
+    { en = 1.7667, inclina = 15, giro = 14, "cadera flexion Left" = 30, "cadera apertura Left" = 36, "cadera rotacion Left" = 3, "rodilla Left" = 45, "cadera flexion Right" = 70, "rodilla Right" = 90, "columna flexion" = 20, "cuello flexion" = -25 },
+    { en = 1.8333, giro = 10, ladea = 0, peso = 4 },
+    { en = 2.1333, "columna giro" = 0, "columna lado" = 0, peso = 5 },
+    { en = 2.2333, giro = 0, ladea = 0, "columna giro" = 0, "columna lado" = 0, inclina = 30, "cadera flexion Left" = 110, "cadera apertura Left" = 28, "cadera rotacion Left" = 3, "rodilla Left" = 120, "cadera flexion Right" = 25, "rodilla Right" = 45, "columna flexion" = 25, "cuello flexion" = -30, peso = 1.5 },
+    { en = 2.5667, inclina = 40, "cadera flexion Left" = 85, "cadera apertura Left" = 30, "cadera rotacion Left" = 3, "rodilla Left" = 100, "cadera flexion Right" = 60, "rodilla Right" = 100, "columna flexion" = 30, "cuello flexion" = -30 },
+    { en = 2.9, inclina = 25, cadera_flexion = 75, rodilla = 85, "columna flexion" = 25, "cuello flexion" = -20, rumbo = 40, elevacion = 40, codo = 40 },
+]

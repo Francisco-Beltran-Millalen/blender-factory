@@ -1,0 +1,7 @@
+# Correr, despegar del pie izquierdo, volar en zancada y caer sobre el derecho sin dejar de correr.
+nombre = "run-leap"
+duracion = 1.4333
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333 }
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.08 }]
+pose = [{ en = 0.6, como = "zancada derecha", inclina = 8 }]

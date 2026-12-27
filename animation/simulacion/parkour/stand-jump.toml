@@ -1,0 +1,14 @@
+# Salto en el lugar.
+nombre = "stand-jump"
+duracion = 2.0
+entra = { clip = "idle-loop", fase = 0.0, dura = 0.1 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = 0.0 }
+pie = [
+    { lado = "Left", desde = 0.1333, hasta = 0.6333, en = [0.09, -0.13, 0], talon = [0.0, 0.5333] }, { lado = "Right", desde = 0.1333, hasta = 0.6333, en = [-0.09, -0.13, 0], talon = [0.0, 0.5333] },
+    { lado = "Left", desde = 1.1667, hasta = 1.8667, en = [0.09, -0.13, 0], talon = [1.2333, 3.0] }, { lado = "Right", desde = 1.1667, hasta = 1.8667, en = [-0.09, -0.13, 0], talon = [1.2333, 3.0] },
+]
+cadera = [{ en = 0.4333, lugar = [0, 0.02, 0.45] }, { en = 0.6333, lugar = [0, 0, 0.7] }, { en = 1.1667, lugar = [0, 0, 0.64] }, { en = 1.3333, lugar = [0, 0.02, 0.48] }]
+pose = [
+    { en = 0.4333, como = "carga" }, { en = 0.6333, como = "estirado" },
+    { en = 0.9, como = "abierto", inclina = 5 }, { en = 1.1667, como = "recibe" }, { en = 1.3333, como = "hondo", cadera_flexion = 80, rodilla = 85 },
+]

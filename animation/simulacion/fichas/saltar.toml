@@ -1,0 +1,12 @@
+# Saltar hacia adelante y caer con los dos pies. En el aire manda la gravedad: la altura sale del tiempo sin apoyos.
+nombre = "saltar"
+empieza = "idle-loop"
+duracion = 2.2
+reposo = { hasta = 0.1, vuelve = 2.1 }
+apoyo = [
+    { pie = "Left", hasta = 0.70, con = ["talon"] }, { pie = "Left", hasta = 0.80, con = ["bola a", "bola b", "punta"] },
+    { pie = "Right", hasta = 0.70, con = ["talon"] }, { pie = "Right", hasta = 0.80, con = ["bola a", "bola b", "punta"] },
+    { pie = "Left", desde = 1.27, mueve = [0.0, -0.55] }, { pie = "Right", desde = 1.27, mueve = [0.0, -0.55] },
+]
+vuelve_a = [0.0, -0.55]
+mira = [{ desde = 0.0, lugar = [0.0, -2.5, 0.6] }]

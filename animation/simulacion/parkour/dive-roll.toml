@@ -1,0 +1,8 @@
+# Lanzarse de cabeza y rodar, y seguir corriendo.
+nombre = "dive-roll"
+duracion = 1.8667
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+tramo = [{ clip = "UAL1:Roll", desde = 0.4667, hasta = 1.0667, de = 0.25, peso = 2.0, y = -2.5 }]
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, inclina = 360, y = -7.4 }
+cuerpo = [{ desde = 0.5333, hasta = 1.1 }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.05 }, { lado = "Left", desde = 1.2, hasta = 1.3667 }]

@@ -1,0 +1,10 @@
+# El primer ligero de combat-godot: tajo diagonal, exagerado y con la espada pesando.
+nombre = "tajo-diagonal"
+con = "espada-2h"
+exagera = 2.1
+prepara = 0.42
+avance = 0.26
+[[golpes]]
+tipo = "derecha"
+corte = [0.80, 0.0, -0.60]
+velocidad = 19.0

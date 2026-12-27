@@ -1,0 +1,8 @@
+{
+  "name": "orca",
+  "rig": "OrcRig",
+  "foot": {
+    "heel_back": 0.106,
+    "ball_fwd": 0.182
+  }
+}

@@ -1,0 +1,19 @@
+# Pasar un muro girando una vuelta entera sobre las manos.
+nombre = "vault-spin"
+duracion = 1.8
+avance = 0.65
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, giro = 360 }
+caja = [{ de = [-1.2, -3.05, 0.0], a = [1.2, -2.7, 0.6] }]
+pie = [{ lado = "Left", desde = 0.2667, hasta = 0.4333, adelanta = -0.1 }]
+mano = [
+    { lado = "Left", desde = 0.6, hasta = 0.7667, en = [0.1, -2.8, 0.6] },
+    { lado = "Right", desde = 0.7333, hasta = 0.9333, en = [0.2, -2.92, 0.6] },
+]
+cadera = [{ en = 0.6667, lugar = [-0.15, -2.75, 0.98], peso = 8 }, { en = 0.8667, lugar = [-0.05, -3.2, 1.0], peso = 8 }]
+pose = [
+    { en = 0.4333, giro = 15, inclina = 15, "cadera flexion Right" = 60, "rodilla Right" = 80, "columna flexion" = 15 },
+    { en = 0.6667, giro = 75, codo = 12, inclina = 65, cadera_flexion = 70, rodilla = 70, "columna flexion" = 20, "cuello flexion" = -20 },
+    { en = 0.8667, giro = 160, inclina = 50, cadera_flexion = 75, rodilla = 70, "columna flexion" = 20, "cuello flexion" = -10, "cuello giro" = 0, "columna giro" = 12 },
+    { en = 1.1333, giro = 280, como = "recibe" },
+]

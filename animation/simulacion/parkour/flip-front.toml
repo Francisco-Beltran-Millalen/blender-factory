@@ -1,0 +1,15 @@
+# Mortal adelante en carrera: despegan los dos pies, se encoge, y cae corriendo.
+nombre = "flip-front"
+duracion = 1.7
+avance = 0.65
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, inclina = 360 }
+pie = [{ lado = "Left", desde = 0.3333, hasta = 0.5, adelanta = -0.14 }, { lado = "Right", desde = 0.3667, hasta = 0.5, adelanta = -0.14 }]
+cadera = [{ en = 0.3333, lugar = [0, -1.75, 0.55] }, { en = 0.5, lugar = [0, -2.35, 0.66] }]
+pose = [
+    { en = 0.3333, como = "recibe", inclina = 0, rumbo = -40, elevacion = 40 },
+    { en = 0.5, como = "estirado", inclina = 25, elevacion = 140, "columna flexion" = 20, codo = 40 },
+    { en = 0.7333, como = "agrupado", inclina = 150, peso = 2.5 },
+    { en = 0.9, como = "agrupado", inclina = 260, peso = 2.5 },
+    { en = 1.1333, como = "recibe", inclina = 348 },
+]

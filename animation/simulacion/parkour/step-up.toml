@@ -1,0 +1,10 @@
+# Subirse corriendo a un muro bajo pisando arriba y seguir corriendo.
+nombre = "step-up"
+duracion = 1.2667
+avance = 0.8
+entra = { clip = "run-loop", fase = 0.5, dura = 0.2 }
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, z = 0.6 }
+caja = [{ de = [-1.2, -9.0, 0.0], a = [1.2, -2.65, 0.6] }]
+pie = [{ lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.02 }, { lado = "Left", desde = 0.6, hasta = 0.7333, en = [0.055, -3.05, 0.6] }]
+cadera = [{ en = 0.6, lugar = [0.0, -2.9, 1.0] }, { en = 0.7333, lugar = [0.0, -3.4, 1.12] }]
+pose = [{ en = 0.5, inclina = 12, "cadera rotacion Left" = 0, "cadera apertura Left" = 3, "cadera rotacion Right" = 0, "cadera apertura Right" = 3, peso = 2, "cadera flexion Left" = 95, "rodilla Left" = 100, "cadera flexion Right" = 20, "rodilla Right" = 60, "columna flexion" = 22, "cuello flexion" = -25, "rumbo Right" = 80, "elevacion Right" = 60, "codo Right" = 60, "rumbo Left" = -40, "elevacion Left" = 45, "codo Left" = 50 }, { en = 0.7333, inclina = 15, "cadera rotacion Right" = 0, "cadera apertura Right" = 3, "cadera flexion Right" = 75, "rodilla Right" = 90, peso = 2 }]

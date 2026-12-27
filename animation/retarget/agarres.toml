@@ -1,0 +1,50 @@
+# Qué hace cada mano en cada categoría. Un agarre es una pose de los dedos (`manos.POSES`), o el nombre de un arma: los dedos se cierran
+# solos sobre su mango. El clip no sabe nada de esto: cambiar de arma es cambiar este nombre.
+#   left, right   el agarre de cada mano
+#   contacto      con qué agarre toca la mano una superficie (parkour): entra y sale según se acerca
+#   entre         [desde, hasta, agarre, mano]: entre dos marcadores del clip la mano cambia; `inicio` y `fin` son los del clip
+
+[magic]          # la mano va suelta y se abre al conjurar
+left = "relaxed"
+right = "relaxed"
+contacto = "flat"
+entre = [["cast", "exit", "open", "both"]]
+sin_marcas = "open"     # los ciclos que sostienen un hechizo
+
+[sword-2h]
+left = "sword-2h"
+right = "sword-2h"
+
+[sword-shield]
+left = "shield"
+right = "sword-1h"
+
+[bow]
+left = "bow"
+right = "relaxed"
+entre = [["inicio", "release", "string", "right"]]
+clips = { "bow-shoot-hold-loop" = { right = "string" } }
+
+[parkour]
+left = "relaxed"
+right = "relaxed"
+contacto = "flat"
+clips = { "hang-loop" = { left = "string", right = "string" }, "hang-r-loop" = { left = "string", right = "string" } }
+
+[climb]
+left = "string"
+right = "string"
+
+[jump]
+left = "relaxed"
+right = "relaxed"
+contacto = "flat"
+
+[locomotion]
+left = "relaxed"
+right = "relaxed"
+contacto = "flat"
+
+[upper-body]
+left = "fist"
+right = "fist"

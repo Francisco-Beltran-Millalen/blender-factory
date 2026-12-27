@@ -1,0 +1,13 @@
+# Caer de un techo y frenar hondo, con una mano al suelo.
+nombre = "drop-land"
+duracion = 2.6
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667, z = 1.4 }
+sale = { clip = "idle-loop", fase = 0.0, dura = 0.1, y = -4.600 }
+caja = [{ de = [-1.2, -2.400, 0.0], a = [1.2, 1.500, 1.4] }]
+pie = [
+    { lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.02, z = 1.4 },
+    { lado = "Left", desde = 0.9333, hasta = 2.4667, en = [0.09, -4.730, 0], talon = [1.0333, 3.0] }, { lado = "Right", desde = 0.9333, hasta = 2.4667, en = [-0.09, -4.730, 0], talon = [1.0333, 3.0] },
+]
+mano = [{ lado = "Right", desde = 1.2667, hasta = 1.4667, en = [-0.1, -4.930, 0], dedos = [0.2, -1, 0] }]
+cadera = [{ en = 0.9333, peso = 2, lugar = [0, -4.150, 0.68] }, { en = 1.2667, lugar = [0, -4.600, 0.32] }, { en = 1.5, lugar = [0, -4.600, 0.34] }]
+pose = [{ en = 0.6333, como = "zancada derecha", inclina = 5 }, { en = 0.9333, como = "recibe", inclina = 5, cadera_flexion = 35, rodilla = 12, rumbo = 60, elevacion = 90 }, { en = 1.3, como = "hondo", "columna giro" = 15, inclina = 40, "rumbo Left" = -40, "elevacion Left" = 70 }]

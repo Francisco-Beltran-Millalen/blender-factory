@@ -1,0 +1,20 @@
+{
+  "name": "goblin",
+  "rig": "GoblinRig",
+  "control": "GoblinControl",
+  "a_mano": ["walk-loop"],
+  "export_objects": ["Goblin", "GoblinRig", "Espada2H", "Espada1H", "Escudo", "Arco"],
+  "clips_con_filo": ["2h-*", "1h-*"],
+  "huesos_guia": ["Root"],
+  "foot": {
+    "heel_back": 0.060,
+    "ball_fwd": 0.130
+  },
+  "springs": {
+    "chains": [["LeftEar1", "LeftEar2"], ["RightEar1", "RightEar2"]],
+    "freq1": 6.0,
+    "freq2": 4.5,
+    "zeta": 0.5,
+    "max_deg": 40
+  }
+}

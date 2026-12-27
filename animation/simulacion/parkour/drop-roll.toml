@@ -1,0 +1,15 @@
+# Correr hasta el borde de un techo, caer y gastar el golpe rodando, para seguir corriendo.
+nombre = "drop-roll"
+duracion = 2.5333
+entra = { clip = "run-loop", fase = 0.5, dura = 0.1667, z = 1.4 }
+tramo = [{ clip = "UAL1:Roll", desde = 1.2333, hasta = 1.7333, de = 0.37, ritmo = 0.95, peso = 2.0, y = -5.750 }]
+sale = { clip = "run-loop", fase = 0.45, dura = 0.4333, inclina = 360, y = -10.000 }
+caja = [{ de = [-1.2, -2.400, 0.0], a = [1.2, 1.500, 1.4] }]
+cuerpo = [{ desde = 1.2333, hasta = 1.7667 }]
+pie = [
+    { lado = "Left", desde = 0.2333, hasta = 0.3667, adelanta = -0.05, z = 1.4 },
+    { lado = "Left", desde = 0.9667, hasta = 1.1667, en = [0.08, -5.000, 0] }, { lado = "Right", desde = 0.9667, hasta = 1.1667, en = [-0.08, -5.000, 0] },
+    { lado = "Left", desde = 1.8667, hasta = 2.0333 },
+]
+cadera = [{ en = 0.9667, lugar = [0, -4.800, 0.55] }, { en = 1.1, lugar = [0, -5.250, 0.38] }]
+pose = [{ en = 0.6333, como = "zancada derecha", inclina = 5 }, { en = 0.9667, como = "recibe", inclina = 12, rumbo = 80, elevacion = 90 }, { en = 1.1, como = "hondo", inclina = 60, rumbo = 80, elevacion = 90 }]
