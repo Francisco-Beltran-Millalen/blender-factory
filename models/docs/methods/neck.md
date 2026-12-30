@@ -1,6 +1,6 @@
-# Neck and top of the shoulders: measures for the next piece
+# Neck and top of the shoulders: measures
 
-Status: measured on 2026-12-30, nothing built. Over the height of the body; front is -y.
+Built in `parts/head.py`, rules P34 to P38. Over the height of the body; front is -y.
 
 | | Man | Woman |
 |---|---|---|
@@ -18,4 +18,4 @@ Status: measured on 2026-12-30, nothing built. Over the height of the body; fron
 
 ## What the chest gives
 
-The chest now ends at the base of the neck, front z 0.831, with 28 columns, trapezius and top of the shoulder included. The head takes 16 to 18: the neck has to close 10 to 12, in the hollow over the collar bone and at the nape. Open: columns that lean with the slanting muscle, or straight ones. Test with the head turned 60 degrees and nodding.
+The chest ends at the base of the neck, front z 0.831, with 28 columns, trapezius and top of the shoulder included. The neck keeps the 28, on the same edges of the reference mesh, so they run up into jaw and skull with no reduction in the neck. They lean as in the reference.

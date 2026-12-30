@@ -102,7 +102,9 @@ name volumes → measure landmarks on the ruler → build → compare (`face_she
 - Silhouette similarity between races warns, it does not fail.
 - No automatic remeshers: races must share one topology.
 
-## 5. GNM Head: optional ruler (not adopted)
+## 5. GNM Head: ruler and lender of expressions, not a style
+
+Used in `parts/head_bend.py`: 20 places that both heads have take each point of ours to that head, and the move of the expression comes back. The form of our faces comes from the orc and the goblin.
 
 Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 identity and 383 expression sliders, `mean + Σ slider × basis`. Local copy in `work/gnm/`; study file: `races/gnm_study.py`.
 

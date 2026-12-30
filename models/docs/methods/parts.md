@@ -47,6 +47,11 @@ How a character is made: part by part, each one shown and approved before the ne
 | P31 | Show a piece with smooth shading beside the reference, as a game shows it, and flat to judge the planes. Split each quad on its better diagonal | `work/parts/chest_male.png` |
 | P32 | Two pieces that meet lie on the same skin: the forms of both shape both, or a step shows at the border. The rows have the same spacing on each side of it | `trunk()` in `parts/belly.py` |
 | P33 | Test of the joint: spine 60 forward, 30 back, 35 to each side, 45 twisted both ways, with belly and chest joined: no quad folded. The whole armpit follows the rib cage, with no part of the turn left in it | `parts/chest_bend.py` |
+| P34 | Closing strips on the head: each edge has a wanted length by place (features, face, skull, neck) and the least needed strip goes first. The first ring round the eye, the lip and the columns of the chest are never closed. The opening of the eye keeps 10 points | `flow()` in `parts/head.py` |
+| P35 | A line of edges lies on the edge of the brow, from the middle outwards; what is round it makes room. Brow points moved one by one cross and fold | `brow()` |
+| P36 | Style is a move between the same places on two heads: 50 places on a person, on the orc and on the goblin; the share is a number per sex. The loops do not change | `[head.<sex>]`, `parts/head.json` |
+| P37 | The same loops, laid on the orc and on the goblin, must still read as orc and goblin | `head.py -- fit` |
+| P38 | Test of the head on its chest: 60 of turn, 40 of nod and of look up, 30 of tilt, and eight expressions lent by GNM: no quad folded | `parts/head_bend.py` |
 
 ### 1.0 Man and woman, measured
 

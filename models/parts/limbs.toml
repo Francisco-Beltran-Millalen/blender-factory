@@ -330,3 +330,45 @@ forms = [
     ["shoulder blade",        1, 0.066, 0.775, 0.016, 0.022,  0.0025],
     ["line of the spine",     1, 0.000, 0.745, 0.009, 0.050, -0.0040],
 ]
+
+[head]
+# Neck and head. Strips of quads of the reference mesh are closed one by one until `quads` are left in the half, the least needed first: the
+# need is the length of its edges over the length wanted at that place. `fine`: where the features are, seen from the front (middle across
+# and up, reach across and up).
+quads = 255
+feature = 0.0053
+face = 0.0155
+skull = 0.019
+neck = 0.015
+jaw = [0.878, -0.060, 0.38]             # for the bend test: the head turns whole over this line (height, at this depth, slope towards the back)
+pivot = [0.0, -0.010, 0.872]            # and the neck round this point, the middle of its bones
+fine = [[20, 935, 13, 9], [0, 896, 19, 10], [4, 911, 11, 10]]
+
+# style: how much of the way from the person to that character. eye: size of the opening over that. moves: places of parts/head.py pushed
+# outwards, back and up, in thousandths.
+[head.male]
+style = { orc = 0.20, goblin = 0.30 }
+eye = 1.12
+moves = [
+    ["eye above",            0.0,  0.0, -0.8],
+    ["brow inside",          0.0, -2.0, -0.5],
+    ["brow",                 0.0, -2.0,  0.0],
+    ["brow outside",         1.0, -1.0,  1.0],
+    ["cheekbone",            2.0,  0.0,  0.0],
+    ["corner of the jaw",    3.0,  0.0, -2.0],
+    ["jaw",                  2.5, -1.0, -1.0],
+    ["front of the jaw",     2.5, -2.0, -1.0],
+]
+
+[head.female]
+style = { orc = 0.40, goblin = 0.05 }
+eye = 1.22
+moves = [
+    ["eye above",            0.0,  0.0, -0.6],
+    ["brow inside",          0.0,  0.0,  1.0],
+    ["brow",                 0.0,  0.0,  1.5],
+    ["brow outside",         0.0,  0.0,  1.5],
+    ["cheekbone",            1.0,  0.0,  1.0],
+    ["corner of the jaw",   -2.0,  0.0,  1.0],
+    ["jaw",                 -1.5,  0.0,  0.5],
+]
