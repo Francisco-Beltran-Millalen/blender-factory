@@ -5,6 +5,7 @@ Specification format. One file per domain, no history.
 | File | Domain |
 |---|---|
 | [parts.md](parts.md) | **Start here:** order of the parts, approval, bend test |
+| [topology.md](topology.md) | Loop reduction, poles, triangles, density |
 | [body.md](body.md) | Topology, proportions, leg, foot, pelvis, torso, arm |
 | [face.md](face.md) | Head, face parts, hand |
 | [races.md](races.md) | Races from the goblin, female orc, tiefling, modular cut |

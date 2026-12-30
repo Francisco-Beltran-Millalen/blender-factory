@@ -5,7 +5,7 @@
 
 [torso]
 after      = []
-references = ["topology/torso/Topo_torso-williamson.jpg", "topology/torso/Topo_body-hippydrome.jpg", "topology/shoulder/PiorOberson_shoulder-compare.jpg", "topology/shoulder/Claydough_FrontShoulderLoops.JPG", "topology/shoulder/Claydough_BackShoulderLoops.JPG"]
+references = ["topology/legs/polycount-hip-arched-loops.png", "topology/torso/Topo_torso-williamson.jpg", "topology/torso/Topo_body-hippydrome.jpg", "topology/shoulder/PiorOberson_shoulder-compare.jpg", "topology/shoulder/Claydough_FrontShoulderLoops.JPG", "topology/shoulder/Claydough_BackShoulderLoops.JPG"]
 rules      = "body.md §5 Torso, races.md R30 to R34, R42 to R44"
 
 [arm]
@@ -20,7 +20,7 @@ rules      = "face.md §3 Hand"
 
 [leg]
 after      = ["torso"]
-references = ["topology/limbs/JeongSeongHwa_swordmaster_leg.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_types.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_compress.gif"]
+references = ["topology/reduction/topologyguides-reduction-flows.png", "topology/legs/blenderartists-game-legs-wire.jpg", "topology/legs/blenderartists-knee-ring-round-kneecap.jpg", "topology/limbs/JeongSeongHwa_swordmaster_leg.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_types.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_compress.gif"]
 rules      = "body.md B3, B12 and §5 Leg, races.md R40 and R41"
 
 [foot]

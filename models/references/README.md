@@ -81,6 +81,37 @@ From http://wiki.polycount.com/wiki/FaceTopology, except the first.
 | `topology/face/Topo_larking-nose.jpg` | A nose step by step | face.md §3 Nose |
 | `topology/face/Topo_samurai-spina.jpg` | Head, neck and collar bones, shape beside its mesh | face.md §3 Chin and neck |
 
+## Loop count, `topology/reduction/`
+
+Our own drawings of the patterns: `../docs/diagrams/reductions.svg`. Rules T: `../docs/methods/topology.md`.
+Third-party pictures, each its author's; the Polycount wiki page is http://wiki.polycount.com/wiki/Subdivision_Surface_Modeling.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/reduction/topologyguides-reduction-flows.png` | 2 to 1, 4 to 1, 3 to 1, 4 to 2, 5 to 3, flat; the first two keep triangles or n-gons. https://topologyguides.com/loop-reduction | T3, T4 |
+| `topology/reduction/topologyguides-reduction-subdivided.png` | The same subdivided: how much each pattern bends the grid | T3 |
+| `topology/reduction/PeterSatera-quad-reductions.jpg` | The same on one sheet, with 3 to 2 (a triangle, one loop out of the side) and two ways for 2 to 1 that use the sides. Polycount wiki, Subdivision Surface Modeling | T4 |
+| `topology/reduction/pixelandpoly-step-down.png` | The patterns side by side on one strip, before and after subdivision. From the same wiki page | T3, T4 |
+| `topology/reduction/PedroAmaro-moving-poles.png` | A lone pole moves only by adding or removing edges; a 3 and 5 pair moves freely. From the same wiki page | T11 |
+| `topology/reduction/topologyguides-move-3-pole.png` | A 3-pole moved step by step. https://topologyguides.com/manipulating-edge-poles | T11 |
+| `topology/reduction/topologyguides-move-5-pole.png` | The same for a 5-pole | T11 |
+| `topology/reduction/topologyguides-pole-off-the-corner.png` | A 5-pole pushed out of the root of a fin, to where nothing bends. https://topologyguides.com/modeling-for-animation | T1, T9 |
+| `topology/reduction/EricChadwick-ridge-valley.gif` | One quad cut both ways: a ridge or a valley. http://wiki.polycount.com/wiki/Polygon_Count | T8 |
+
+## Legs, knee and hip, `topology/legs/`
+
+From forum posts, each picture by its poster: **only to look at**. None of these is a measured or approved plan.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/legs/blenderartists-knee-ring-round-kneecap.jpg` | Drawn over a low-poly knee: a closed loop round the kneecap. https://blenderartists.org/t/how-do-i-fix-this-knee-topology/1653202 | T15, T16 |
+| `topology/legs/blenderartists-knee-u-loop-from-thigh.jpg` | The other way: a U from the thigh that turns under the kneecap; more loops above the knee than below. Same thread | T3, T15 |
+| `topology/legs/blenderartists-knee-cap-lowpoly-two.png` | Two low-poly knees with a kneecap, shaded: a few faces against a denser game one. https://blenderartists.org/t/how-do-i-get-this-knee-topology-to-match-the-topology-on-the-right/1653317 | T17 |
+| `topology/legs/blenderartists-game-legs-wire.jpg` | Legs of a game base mesh: plain tube, with loops that dip in a chevron under the kneecap; ankle and toes. Thread 1653202 | P4, T12, T15 |
+| `topology/legs/blenderartists-knee-bent-mid-bone.png` | A plain tube bent hard with a helper bone at half the angle: round outside, deep fold inside. Thread 1653202 | P4, P5 |
+| `topology/legs/polycount-hip-arched-loops.png` | Hips and groin: arches that follow the groin crease, and where their poles fall. https://forums.polycount.com/t/human-character-topology-question-female-hip/176973 | T9, T16 |
+| `topology/legs/polycount-hip-metahuman-grid.png` | The simpler way, shown there as MetaHuman: an almost plain grid, few poles beside the groin. Same thread | T9, T12 |
+
 ## Hard surfaces, `topology/hard-surface/`
 
 For weapons, buckles and armour. All of them are for subdivision or for baking a normal map; the first idea serves low poly too.
