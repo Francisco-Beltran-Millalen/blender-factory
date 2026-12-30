@@ -1,5 +1,5 @@
 # Writes base/body.blend from work/proto/fit.blend: one mesh, one shape key per race, one object per race showing its key.
-# From models/: blender -b --factory-startup --python research/prototypes/save_base.py
+# From models/: blender -b --factory-startup --python surface/save_base.py
 # The base is edited by hand, so this script never overwrites it.
 import bpy,os,sys,json
 OUT=os.path.abspath('base/body.blend')

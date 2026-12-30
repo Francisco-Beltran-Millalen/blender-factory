@@ -1,7 +1,7 @@
-# The whole loop in one command, from models/: python3 research/prototypes/make.py [race for the close pictures] [ids]
+# The whole loop in one command, from models/: python3 surface/make.py [race for the close pictures] [ids]
 # builds, then checks and draws at the same time; compares with the last accepted model (--accept keeps the present one); exit code 1 if anything fails.
 import subprocess,sys,os,shutil,json,time,concurrent.futures as cf
-P='research/prototypes/'; W='work/proto/'; args=[a for a in sys.argv[1:] if a!='--accept']; t0=time.time(); env={**os.environ,'FIT_ONLY':'none'}
+P='surface/'; W='work/proto/'; args=[a for a in sys.argv[1:] if a!='--accept']; t0=time.time(); env={**os.environ,'FIT_ONLY':'none'}
 def run(name,cmd,e=None):
     try:
         for go in(1,2):

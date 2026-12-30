@@ -1,6 +1,6 @@
-# Checks face.toml on work/proto/fit.json, part by part. From models/: python3 research/prototypes/face_rules.py
+# Checks face.toml on work/proto/fit.json, part by part. From models/: python3 surface/face_rules.py
 import json,tomllib,math,sys
-D=json.load(open('work/proto/fit.json')); T=tomllib.load(open('face.toml','rb')); K=D['face']; failed=0; table={}
+D=json.load(open('work/proto/fit.json')); T=tomllib.load(open('surface/face.toml','rb')); K=D['face']; failed=0; table={}
 sub=lambda a,b:[x-y for x,y in zip(a,b)]; norm=lambda a:math.sqrt(sum(x*x for x in a)); dist=lambda a,b:norm(sub(a,b))
 def angle(a,b,c): u,v=sub(a,b),sub(c,b); return math.degrees(math.acos(sum(x*y for x,y in zip(u,v))/norm(u)/norm(v)))
 def inside(q,ring):      # even-odd test

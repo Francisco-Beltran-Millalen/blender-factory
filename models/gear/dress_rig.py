@@ -1,6 +1,6 @@
 # Bones, weights, cloth chains and the glb of a dressed character. Runs inside accessories.py, from models/:
-#   blender -b --factory-startup --python research/prototypes/accessories.py -- races rig
-#   blender -b --factory-startup --python research/prototypes/accessories.py -- goblin-v14 wizard rig
+#   blender -b --factory-startup --python gear/accessories.py -- races rig
+#   blender -b --factory-startup --python gear/accessories.py -- goblin-v14 wizard rig
 # Writes godot/characters/<name>.glb and <name>_cloth.json, and work/rigged/<name>/<name>_game.blend.
 import json,itertools
 from mathutils.interpolate import poly_3d_calc

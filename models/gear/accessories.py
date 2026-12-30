@@ -1,13 +1,13 @@
 # Dresses a model of bodies.toml with the recipes of accessories.toml, checks everything and draws it. From models/:
-#   blender -b --factory-startup --python research/prototypes/accessories.py -- races
-#   blender -b --factory-startup --python research/prototypes/accessories.py -- goblin-v14 smith      (another outfit, or pieces: hood,beard,axe)
+#   blender -b --factory-startup --python gear/accessories.py -- races
+#   blender -b --factory-startup --python gear/accessories.py -- goblin-v14 smith      (another outfit, or pieces: hood,beard,axe)
 # Writes work/proto/dressed_<model>.blend and .png. Never writes the model's own file.
 import bpy,math,os,sys,tomllib,fnmatch
 from collections import defaultdict,Counter
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 arg=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['races']; FLAG={'check','rig'}&set(arg); arg=[a for a in arg if a not in FLAG]; BODY=arg[0]; W=os.path.abspath('work/proto')+'/'
-T=tomllib.load(open('accessories.toml','rb')); B=tomllib.load(open('bodies.toml','rb')); COL=T.pop('colors'); OUTFIT=T.pop('outfits'); T_CLOTH=T.pop('cloth'); T_GRIP=.45
+T=tomllib.load(open('gear/accessories.toml','rb')); B=tomllib.load(open('gear/bodies.toml','rb')); COL=T.pop('colors'); OUTFIT=T.pop('outfits'); T_CLOTH=T.pop('cloth'); T_GRIP=.45
 if BODY not in B: sys.exit('no such model; choose '+', '.join(B))
 B=B[BODY]
 clamp=lambda x,a=0,b=1:max(a,min(b,x))
@@ -446,7 +446,7 @@ def place(a,head):
             z=-TOP[r] if head else 0
             if o.get('held'): o.hide_render=head; o.rotation_euler=(math.pi/2,0,0); o.location=(i*W_+.62*S_[r]+.02,0,.95*S_[r])
             else: o.rotation_euler=(0,0,math.radians(a)); o.location=(i*(.44 if head else W_),0,z)
-if 'rig' in FLAG: exec(compile(open('research/prototypes/dress_rig.py').read(),'dress_rig.py','exec'))
+if 'rig' in FLAG: exec(compile(open('gear/dress_rig.py').read(),'dress_rig.py','exec'))
 if FLAG: sys.stdout.flush(); os._exit(int(bool(bad)))      # no file, no pictures
 place(0,False); bpy.ops.wm.save_as_mainfile(filepath=W+f'dressed_{BODY}.blend',copy=True)
 sc.render.engine='BLENDER_WORKBENCH'; sh=sc.display.shading; sh.light='STUDIO'; sh.color_type='MATERIAL'; sh.show_cavity=True; sc.render.film_transparent=False; sc.world=bpy.data.worlds.new('w'); sc.world.color=(.05,.05,.05)

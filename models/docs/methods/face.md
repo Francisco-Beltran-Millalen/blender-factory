@@ -1,6 +1,6 @@
 # Face and hand
 
-Status: draft. Ranges and rules: `face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
+Status: draft. Ranges and rules: `surface/face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
 
 ## 1. Build order
 
@@ -94,9 +94,9 @@ Not made: teeth, mouth bag, beard. The mouth is closed.
 
 name volumes → measure landmarks on the ruler → build → compare (`face_sheet.py`) → check (`face_rules.py`) → a defect that only the eye finds becomes a rule.
 
-    python3 research/prototypes/make.py            # build, rules, mesh, silhouettes, pictures: 45 s
-    python3 research/prototypes/make.py orc ids    # close-ups with vertex numbers
-    python3 research/prototypes/make.py --accept   # approved: new baseline
+    python3 surface/make.py            # build, rules, mesh, silhouettes, pictures: 45 s
+    python3 surface/make.py orc ids    # close-ups with vertex numbers
+    python3 surface/make.py --accept   # approved: new baseline
 
 - **Surface fit** (`surface_fit.py`; Hoppe, *Mesh Optimization*, 1993): moves vertices ≤ 7 mm so that faces, not vertices, lie on the skin. Hand-placed parts are locked. Only skin seen from outside counts.
 - Silhouette similarity between races warns, it does not fail.
@@ -117,7 +117,7 @@ Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 
 | eyes to mouth / eyes to chin | 0.62 | 0.61 | 0.65 |
 
 Reading: style lives in the widths; heights stay human. These ratios do not separate women from men.
-Never use it to replace the ranges of `face.toml`. The importer's optional skin texture is CC BY-NC-SA: not for a game.
+Never use it to replace the ranges of `surface/face.toml`. The importer's optional skin texture is CC BY-NC-SA: not for a game.
 
 ## Sources
 

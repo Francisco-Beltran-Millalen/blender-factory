@@ -1,5 +1,5 @@
 # THE FACE, part by part: what no race may break, and how far each proportion may go.
-# Checked by research/prototypes/face_rules.py on every race. Methods: docs/methods/face.md. Draft, not approved.
+# Checked by surface/face_rules.py on every race. Methods: docs/methods/face.md. Draft, not approved.
 #
 # [part.rules]        break one and the part no longer reads as that part. No race may change them.
 # [part.proportions]  human   = published mean ± 2 SD, unless the source line says otherwise

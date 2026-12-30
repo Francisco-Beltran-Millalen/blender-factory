@@ -4,6 +4,7 @@ Specification format. One file per domain, no history.
 
 | File | Domain |
 |---|---|
+| [parts.md](parts.md) | **Start here:** order of the parts, approval, bend test |
 | [body.md](body.md) | Topology, proportions, leg, foot, pelvis, torso, arm |
 | [face.md](face.md) | Head, face parts, hand |
 | [races.md](races.md) | Races from the goblin, female orc, tiefling, modular cut |
@@ -13,7 +14,7 @@ Specification format. One file per domain, no history.
 
 | Mark | Meaning |
 |---|---|
-| `B1`, `F1`, `R1`, `G1` | Rule id. Cite it in code and in pull requests |
+| `P1`, `B1`, `F1`, `R1`, `G1` | Rule id. Cite it in code and in pull requests |
 | **must** / **never** | Hard constraint. Breaking it makes the part invalid |
 | [p] | Proposal: our value, no source |
 | [O] | Style decision of the project |

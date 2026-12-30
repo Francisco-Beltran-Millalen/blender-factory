@@ -11,7 +11,7 @@ Status: leg, pelvis, torso v2 and arm pass their checks; foot approved; torso fi
 | Human baseline | `references/anthropometry/ansur2-ratios.json` | fixed |
 | Race multipliers | `races.toml` | varies |
 | Values without a source | `cases/*.json` → `proposals` | varies |
-| Limits: 16 rules, 11 proportions | `humanoid.toml` | fixed |
+| Limits: 16 rules, 11 proportions | `surface/humanoid.toml` | fixed |
 
 The goblin mesh is a source for topology, never for the shape of another race.
 
@@ -40,7 +40,7 @@ The goblin mesh is a source for topology, never for the shape of another race.
 | B9 | Geometry only for silhouette or deformation | triangle budget |
 | B10 | Front view sets X, side view sets Y only | silhouettes |
 | B11 | Rings tilt with the anatomy: calf up at the back, mid thigh down on the inside, groin along the crease | step checks |
-| B12 | **Hinge merge.** Loops at 1/3 of the way to the neighbouring rings. On each side merge the 3 side vertices at centre, then dissolve the edge of each triangle pair | valences, §5 |
+| B12 | **Hinge merge.** Loops at 1/3 of the way to the neighbouring rings, and within one radius of the joint (`parts.md` P4). On each side merge the 3 side vertices at centre, then dissolve the edge of each triangle pair | valences, §5 |
 | B13 | Shape beats girth: report a girth gap, never square the section to close it | report |
 | B14 | Judge a joint moving: rotate about the pivot and count folded faces | pose test |
 
@@ -125,7 +125,7 @@ Reason: v2 is one 10-side tube; the neck sat 49 mm behind the acromion, the limb
 | B26 | The mesh around a shoulder or hip lies on its ball; the limb axis passes through the centre |
 | B27 | The clavicle is a ridge between two hollows. For the female orc, R31 replaces this rule |
 
-Prototype: `research/prototypes/torso_figures.py`, 568 triangles (torso, pelvis, neck), no folds at rest. Arm raised 65° sideways and 75° forward: none. Leg raised 60°: 4 folds at the groin.
+Prototype: `surface/torso_figures.py`, 568 triangles (torso, pelvis, neck), no folds at rest. Arm raised 65° sideways and 75° forward: none. Leg raised 60°: 4 folds at the groin.
 Pending: ANSUR ratios instead of millimetres, races, elbow loops, pipeline steps, checks for B20 to B27.
 
 ## 7. Surface-first (draft)
@@ -137,7 +137,7 @@ Shape from a free body, topology from ours. The dense body is a ruler and never 
 3. Cast each ring from the axis of its figure to the surface. Find the armpit: it is where a sideways ray enters the arm.
 4. At a bent joint the rings turn gradually from bone to bone. Pelvis rows follow the leg's top ring.
 
-Code: `research/prototypes/fit_low_poly.py`. Result: 1224 triangles without head and hands, mean distance 6 to 9 mm, 95 % within 16 mm; one fold per side under the buttock in dwarf and orc.
+Code: `surface/fit_low_poly.py`. Result: 1224 triangles without head and hands, mean distance 6 to 9 mm, 95 % within 16 mm; one fold per side under the buttock in dwarf and orc.
 Pending: race recipes, hinge merges, pipeline steps, rest pose against the animation rig.
 
 ## 8. Pipeline contract

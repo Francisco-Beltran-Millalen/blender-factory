@@ -1,5 +1,5 @@
 # Do the legs stay inside the skirt while the character moves in Godot? Reads the glb and the poses Godot computed. From models/:
-#   blender -b --factory-startup --python research/prototypes/cloth_check.py -- <motion folder> human [picture]
+#   blender -b --factory-startup --python gear/cloth_check.py -- <motion folder> human [picture]
 import bpy,sys,json,struct,math
 import numpy as np
 from mathutils import Vector,Matrix

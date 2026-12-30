@@ -1,0 +1,54 @@
+# A character is made and approved part by part, in this order. Method: docs/methods/parts.md.
+# after       parts that must be approved first: this one is built on their border
+# references  pictures of references/ to look at while making it; `parts.py sheet` puts them beside the part
+# rules       where its rules are
+
+[torso]
+after      = []
+references = ["topology/limbs/JeongSeongHwa_swordmaster_joints.gif", "topology/limbs/Topo_arm-hippydrome.jpg"]
+rules      = "body.md §5 Torso, races.md R30 to R34, R42 to R44"
+
+[arm]
+after      = ["torso"]
+references = ["topology/limbs/JeongSeongHwa_swordmaster_arm.gif", "topology/limbs/BenMathis_limb_deformations.gif", "topology/limbs/JonathanRush_ex2.jpg"]
+rules      = "body.md B3, B12 and §5 Arm, races.md R40"
+
+[hand]
+after      = ["arm"]
+references = ["topology/limbs/Hands_BryanCavett.jpg", "topology/limbs/Dur_hand_wire.jpg", "topology/limbs/Leviathan_handrig.gif"]
+rules      = "face.md §3 Hand"
+
+[leg]
+after      = ["torso"]
+references = ["topology/limbs/JeongSeongHwa_swordmaster_leg.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_types.gif", "topology/limbs/JeongSeongHwa_swordmaster_leg_compress.gif"]
+rules      = "body.md B3, B12 and §5 Leg, races.md R40 and R41"
+
+[foot]
+after      = ["leg"]
+references = ["topology/limbs/Topo_foot-williamson.jpg"]
+rules      = "body.md §5 Foot"
+
+[head]
+after      = ["torso"]
+references = ["topology/face/face-guide.jpg"]
+rules      = "face.md §1 to §3, races.md R50 to R56"
+
+[features]      # eyes, brows, ears, tusks, horns, tail
+after      = ["head"]
+references = []
+rules      = "face.md §3 Eye and Ear, races.md R50 to R52 and R56"
+
+[hair]
+after      = ["features"]
+references = []
+rules      = "races.md"
+
+[gear]
+after      = ["torso", "arm", "leg", "hair"]
+references = ["topology/hard-surface/support-loops.png", "topology/hard-surface/nut.png"]
+rules      = "gear.md, races.md R60 to R65"
+
+[limits]
+volume = 0.65      # [p] least section left in a knee or elbow bent 90°. The approved goblin and female orc keep 0.73 to 0.77; the thin knees we see, 0.51 to 0.61
+outer  = 3         # loops on the side that stretches
+inner  = 2         # loops on the side that folds

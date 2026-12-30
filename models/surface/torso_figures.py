@@ -1,5 +1,5 @@
 # Draft of the torso rebuilt from its figures (docs/methods/body.md). Not part of the pipeline.
-# From models/: python3 research/prototypes/torso_figures.py work/proto/torso.json
+# From models/: python3 surface/torso_figures.py work/proto/torso.json
 import sys,json,math; sys.path.insert(0,".")
 from factory import body_spec as b
 from factory.body_spec import lerp,shoulder_fan

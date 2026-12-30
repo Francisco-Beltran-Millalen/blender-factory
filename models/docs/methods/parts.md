@@ -1,0 +1,53 @@
+# Parts
+
+How a character is made: part by part, each one shown and approved before the next. Commands from `models/`.
+
+## 1. Loop per part
+
+1. `parts/parts.py status <character>` says which part is next.
+2. Open its references (`parts/parts.toml`) and read its rules. Write down what the part has to do before modelling it.
+3. Model it on a copy, on the border of the part before it.
+4. `parts/parts.py check <character>`: errors to zero; explain each warning that stays.
+5. `parts/parts.py sheet <character> <part>`: look at it straight and bent, beside its references.
+6. The user judges. Only then `parts/parts.py approve <character> <part> --note "..."`.
+7. What the user corrects becomes a rule here or in the file of its domain.
+
+| Id | Rule | Check |
+|---|---|---|
+| P1 | One part at a time, in the order of `parts/parts.toml`; a part is never approved before the ones it grows from | `parts.py approve` refuses |
+| P2 | An approval belongs to one shape: if the mesh changes, the part shows `CHANGED` and is judged again | stamp in `parts/approved.json` |
+| P3 | A character has one file, the one in `parts/characters.toml` | eye |
+| P4 | Knee and elbow: three loops on the side that stretches, two on the side that folds, all **within one radius of the joint**. Copying the loops of a thicker limb leaves them too far apart: `parts/hinge.py` slides them in | `parts.py check` |
+| P5 | Weights: all of the upper bone on the upper loop, half on the middle one, all of the lower bone on the lower one | the bend test uses them |
+| P6 | Finger bones run near the back of the finger, not through its middle | eye |
+| P7 | Hard surfaces: a round part has its own ring and the flat part takes the difference; triangles are fine where nothing bends and the face is flat; an edge is as sharp as its support loops are close | eye |
+| P8 | Measure and look. A number that contradicts the picture means that one of the two is wrong: find out which | eye |
+
+## 2. The bend test (`parts/bend.py`)
+
+Bends a knee or elbow without a rig, with the weights of P5, and compares the cut through the joint with the one of a perfect mitre.
+It is the median of five angles, 70° to 110°. Differences under 10 points say nothing [p].
+
+| Joint | Section left |
+|---|---|
+| Three loops in front, two behind | 82 % |
+| Two full loops | 63 % |
+| Two that merge into one | 30 % |
+| Goblin and female orc, approved | 73 to 77 % |
+| Tiefling, knee: loops of the orc on a thinner leg | 52 % |
+| The same knee with `hinge.py` at 0.5 (trial, not approved) | 74 % |
+
+Limit: 65 % [p]. `parts/test_bend.py` fails if the test stops telling good joints from bad ones.
+It does not cover shoulder, hip, wrist or fingers.
+
+## 3. A new character
+
+Add it to `parts/characters.toml` (file, what belongs to each part, hinges). A new reference goes in its folder and in `references/README.md`.
+
+    python3 parts/test_bend.py && python3 parts/test_parts.py && python3 parts/parts.py references
+
+## Sources
+
+- The process, the references per part and the approval before going on: DRVEngine, "Tripo AI vs Opus 5.6", https://www.youtube.com/watch?v=u-ptlhet5g4 (9:47 to 12:23). The author gave 72 references and approved head, hair, hands, arms, legs and feet one by one.
+- From the same video (8:24): numbers besides screenshots, because a picture hides depth. There it was a distance field; here, the checks and the bend test.
+- Joints: Polycount wiki, `references/README.md`.

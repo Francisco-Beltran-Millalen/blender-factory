@@ -1,5 +1,5 @@
 # The Rigify control rig of a dressed character, with the scripts of animation/. Run after dress_rig. From models/:
-#   blender -b --factory-startup --python research/prototypes/rigify.py -- human
+#   blender -b --factory-startup --python gear/rigify.py -- human
 # Writes work/rigged/<name>/<name>_v01.blend; never over one that exists, because it is there to be animated by hand.
 import bpy,sys,os
 name=sys.argv[sys.argv.index('--')+1]; D=os.path.abspath(f'work/rigged/{name}'); out=f'{D}/{name}_v01.blend'; tmp=f'{D}/{name}_step.blend'

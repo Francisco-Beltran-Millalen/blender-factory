@@ -4,6 +4,9 @@ Low-poly models built in Blender by scripts, one checked step at a time. No pose
 
 | Need | Read |
 |---|---|
+| What is approved and what comes next | `python3 parts/parts.py status` |
+| How a character is made, part by part | `docs/methods/parts.md` |
+| What each reference teaches | `references/README.md` |
 | Rules, values and commands per domain | `docs/methods/README.md` |
 | Characters: goblin, orcs, dwarf, tiefling, hobgoblin | `docs/methods/races.md` |
 | Body parts and proportions | `docs/methods/body.md` |
@@ -22,12 +25,13 @@ Every part has a Mirror X modifier. The parts meet at shared rings, so joining t
 
 | Path | What |
 |---|---|
+| `parts/` | The characters (`characters.toml`), the order of the parts (`parts.toml`), approvals, checks and the bend test. |
 | `cases/<name>.json` | One modelling job. `generic-body.json` holds the measured values and every [proposal] for the generic parts. |
 | `ontology.toml` | What every race shares: operation, landmarks, hinges and ports of each part. |
-| `races.toml` | Numbers that make a race, over the human baseline. |
+| `races.toml` | Numbers that make a race of the generic body, over the human baseline. Not `races/races.toml`, the recipes of `make_race.py`. |
 | `factory/ontology.py` | Checks the finished meshes against the ontology. |
 | `factory/foot_spec.py`, `blender/foot_*.py` | The foot: spec, actions and checks. |
-| `references/` | Reference sheets, and `anthropometry/ansur2-ratios.json`. |
+| `references/` | By subject, with an index: joints, face, hard surfaces, whole meshes, proportions. Third-party files are not in git. |
 | `factory/pipeline.py` | The ordered step lists, one per part. Single source for the runner and Blender. |
 | `factory/reference_sheet.py` | Leg R00. Reads the sheet, checks it, and writes landmark heights and silhouette profiles. |
 | `factory/body_spec.py` | R00 for the generic parts. Computes every ring vertex from ANSUR II, the goblin and the finished leg. |
@@ -42,10 +46,9 @@ Every part has a Mirror X modifier. The parts meet at shared rings, so joining t
 | `races/`, `goblin/` | The characters and the scripts that make them. `versions/` holds earlier sculpts. |
 | `research/` | Source material: analyses and the ANSUR II script. |
 | `base/body.blend` | The approved body, edited by hand. |
-| `accessories.toml`, `bodies.toml` | Recipes for clothes, hair and held things, and the models that can wear them (`docs/methods/gear.md`). |
+| `gear/` | Clothes, hair and held things for any model: recipes (`accessories.toml`), models (`bodies.toml`) and their engine (`docs/methods/gear.md`). |
 | `godot/` | Test project: the dressed characters moving, and the `cloth_springs` add-on (`docs/methods/gear.md`). |
-| `humanoid.toml`, `face.toml` | Unbreakable rules and accepted proportions. |
-| `research/prototypes/` | The surface-first build, its checks and `make.py`. |
+| `surface/` | The build that made `base/`: `make.py`, its checks, and the limits in `humanoid.toml` and `face.toml`. |
 | `work/<case>/` | Generated, git-ignored: `ledger.json`, `steps/*.blend`, `results/*.json`, `renders/*.png`. |
 
 ## Usage

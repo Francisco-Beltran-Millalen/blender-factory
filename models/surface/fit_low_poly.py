@@ -1,5 +1,5 @@
 # Draft (docs/methods/body.md): our low-poly rings, landed on a CC0 body, then bound to it so every race moves them.
-# From models/: blender -b --factory-startup --python research/prototypes/fit_low_poly.py
+# From models/: blender -b --factory-startup --python surface/fit_low_poly.py
 import bpy,bmesh,gzip,math,json,os
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
@@ -165,10 +165,10 @@ for t in(.25,.50,.75):      # the shoulder ball
 ARMC=BALLC+[list(sum(p,Vector())/8) for p in arms]
 for k,p in enumerate(arms): cur=add(p); bridge(prev,cur,'girdle' if k==0 else 'arm'); prev=cur
 V[R2[4]]=V[R1[4]].copy(); loose=R2[4]
-exec(open('research/prototypes/low_poly_head.py').read())
-exec(open('research/prototypes/low_poly_hand.py').read())
+exec(open('surface/low_poly_head.py').read())
+exec(open('surface/low_poly_hand.py').read())
 KEEP={HX[i] for i in HX if STEP[i] in(0,1,2,5,6,9) or i in THROAT}|{HX[i] for i in HX if STEP[i] in(3,4) and HP[i].x<.046 and HP[i].z<1.545}|{i for f,m in zip(F,PART) if m.startswith(('eyeball','head lid','hand','foot')) for i in f}|{loose}
-exec(open('research/prototypes/surface_fit.py').read())
+exec(open('surface/surface_fit.py').read())
 if not os.environ.get('NO_FIT'): surface_fit()
 V[R2[4]]=V[R1[4]].copy()
 # ── bind: triangle of the human body, plus the offset in that triangle's own frame

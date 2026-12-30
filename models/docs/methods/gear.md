@@ -6,15 +6,15 @@ Status: draft. Any accessory on any upright two-legged model.
 
 | File | Holds |
 |---|---|
-| `accessories.toml` | recipes in body coordinates, outfits, `[cloth]` tuning |
-| `bodies.toml` | models: file, limb of each part, joints |
-| `research/prototypes/accessories.py` | engine: cut, offset, repair, check, draw |
+| `gear/accessories.toml` | recipes in body coordinates, outfits, `[cloth]` tuning |
+| `gear/bodies.toml` | models: file, limb of each part, joints |
+| `gear/accessories.py` | engine: cut, offset, repair, check, draw |
 
-    A="blender -b --factory-startup --python research/prototypes/accessories.py --"   # from models/
+    A="blender -b --factory-startup --python gear/accessories.py --"   # from models/
     $A races                       # dress every race, 10 s
     $A goblin-v14 wizard           # one outfit, or pieces: hood,belt,axe
     $A races rig                   # skeleton, weights, cloth chains, glb: 14 s
-    python3 research/prototypes/accessories_all.py    # every accessory on every model, checks only, 5 s
+    python3 gear/accessories_all.py    # every accessory on every model, checks only, 5 s
 
 Output: `work/proto/dressed_<model>.blend`, `dr_<model>_*.png`. The model's file is read-only.
 
@@ -62,7 +62,7 @@ Limit 5 %. Tune in `[cloth]`, or in the nodes `SkirtSprings`, `SkirtFollow`, `Ha
     godot --headless --path godot --import      # the add-on places the springs
     godot --path godot                          # keys 1 to 8 change the clip
     godot --headless --fixed-fps 60 --path godot -s test/record_cloth.gd -- <folder> human    # then cloth_check.py
-    blender -b --factory-startup --python research/prototypes/rigify.py -- human              # Rigify control rig
+    blender -b --factory-startup --python gear/rigify.py -- human              # Rigify control rig
 
 **Use in a game:** copy `godot/addons/cloth_springs`, enable it, copy `<name>.glb` with its `<name>_cloth.json`, import.
 
@@ -72,6 +72,6 @@ Limit 5 %. Tune in `[cloth]`, or in the nodes `SkirtSprings`, `SkirtFollow`, `Ha
 - The robe shows the calf at full back stretch. Held things and arms can cross the skirt.
 - Held things scale with the wearer's height, not with the hand. No finger bones here.
 - Automatic weights, no correctives at shoulder and hip.
-- Cape prototype: `research/prototypes/cape.py` (baked Blender cloth, to look at only).
+- Cape prototype: `gear/cape.py` (baked Blender cloth, to look at only).
 
 Sources: https://polycount.com/discussion/201547/using-shape-keys-in-a-modular-character-setup-to-handle-different-body-types, https://forums.unrealengine.com/t/best-workflow-for-a-clothing-swap-system-in-ue5-blender-auto-rig-pro/2763194.

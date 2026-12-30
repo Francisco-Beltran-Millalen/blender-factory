@@ -1,5 +1,5 @@
 # THE HUMANOID: what no race may break, and how far each proportion may go.
-# Checked by research/prototypes/humanoid_rules.py on every race. Draft, not approved.
+# Checked by surface/humanoid_rules.py on every race. Draft, not approved.
 #
 # [inviolable]  break one and it is no longer a humanoid (or no longer a sound mesh). No race may change them.
 # [proportion]  human   = 1st to 99th percentile of 6,068 adults (ANSUR II), or a drawing canon where noted

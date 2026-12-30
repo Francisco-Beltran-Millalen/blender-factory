@@ -1,6 +1,6 @@
-# Checks humanoid.toml on work/proto/fit.json. From models/: python3 research/prototypes/humanoid_rules.py
+# Checks humanoid.toml on work/proto/fit.json. From models/: python3 surface/humanoid_rules.py
 import json,tomllib,math,sys
-D=json.load(open('work/proto/fit.json')); T=tomllib.load(open('humanoid.toml','rb')); L=D['landmark']; F=D['faces']; PT=D['part']; failed=0; table={}
+D=json.load(open('work/proto/fit.json')); T=tomllib.load(open('surface/humanoid.toml','rb')); L=D['landmark']; F=D['faces']; PT=D['part']; failed=0; table={}
 dist=lambda a,b:math.dist(a,b)
 edges={}
 for f in F:

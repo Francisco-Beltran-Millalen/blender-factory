@@ -1,6 +1,6 @@
 # Head for fit_low_poly.py (run inside it): the build order of docs/methods/face.md, every ring landed on the CC0 body.
 import numpy as np
-HT=json.load(open('research/prototypes/head_topology.json')); HV={int(k):Vector(p) for k,p in HT['v'].items()}; HF=[list(f) for f in HT['f']]
+HT=json.load(open('surface/head_topology.json')); HV={int(k):Vector(p) for k,p in HT['v'].items()}; HF=[list(f) for f in HT['f']]
 STEPS=[('lips',[279,18,25,10,9,11,276,286,40,128],True),('mouth ring',[278,16,26,125,31,12,275],False),
 ('nose',[283,14,288,42,277,15,287,43,44,13],False),('cheek and chin',[27,8,53,121,32,7,280],False),
 ('jaw',[37,36,284,120,52,17,45,47,41,285,35,123,54,46],False),
@@ -31,7 +31,7 @@ def loop_cut(a,b,t=.5):      # a cut runs through opposite edges until it meets 
 done_pairs=[]; INNER={64,66,65,63}; HF=[f for f in HF if not set(f)&INNER]      # the eye is an opening with a ball behind it
 for i in INNER: HV.pop(i); STEP.pop(i)
 loop_cut(14,13); loop_cut(14,42,.55); loop_cut(38,73,.4); loop_cut(18,16); loop_cut(12,7)
-exec(open('research/prototypes/low_poly_ear.py').read())
+exec(open('surface/low_poly_ear.py').read())
 # lips: a ring inside the border gives each lip its own volume (docs/methods/face.md)
 LIP=[279,18,25,10,9,11,276]; LF={}
 for i in LIP: j=max(HV)+1; HV[j]=HV[i].copy(); STEP[j]=0; LF[i]=j

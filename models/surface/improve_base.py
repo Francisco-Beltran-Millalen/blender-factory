@@ -1,5 +1,5 @@
 # Brings to every race of base/body.blend what the goblin taught us: feet with toes, a third finger joint, eyelids, brow, nostrils.
-# From models/: blender -b --factory-startup --python research/prototypes/improve_base.py [-- output.blend]
+# From models/: blender -b --factory-startup --python surface/improve_base.py [-- output.blend]
 # Reads base/body.blend and goblin/versions/goblin_base_2026-12-24.blend, writes base/body_v2.blend. Never overwrites a file.
 import bpy,os,sys,math
 from collections import defaultdict

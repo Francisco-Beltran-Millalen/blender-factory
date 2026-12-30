@@ -1,4 +1,4 @@
-# After fit_low_poly.py: checks the meshes, saves work/proto/fit.blend and renders the faces. From models/: blender -b --factory-startup --python research/prototypes/fit_save.py
+# After fit_low_poly.py: checks the meshes, saves work/proto/fit.blend and renders the faces. From models/: blender -b --factory-startup --python surface/fit_save.py
 import bpy,json,os,bmesh,math
 from mathutils import Vector,Matrix
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)

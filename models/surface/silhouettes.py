@@ -1,5 +1,5 @@
 # The black-shape test (https://unity.com/blog/design-recognizable-video-game-characters), measured. From models/, after fit_low_poly.py:
-# blender -b --factory-startup --python research/prototypes/silhouettes.py
+# blender -b --factory-startup --python surface/silhouettes.py
 # 1. our human against the CC0 head, 2. every head against every other, both seen from the front and the side at the same height.
 import bpy,json,math,os,sys,tempfile,itertools
 import numpy as np

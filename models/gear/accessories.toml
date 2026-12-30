@@ -1,4 +1,4 @@
-# What a character wears or holds. Method: docs/methods/gear.md. Built and checked by research/prototypes/accessories.py on any model of bodies.toml.
+# What a character wears or holds. Method: docs/methods/gear.md. Built and checked by gear/accessories.py on any model of bodies.toml.
 # A new accessory is a new table here, no code. Lengths in millimetres on a body 1.69 m tall; they scale with the wearer.
 #
 # WORN: on = list of patches of skin. Body coordinates, the same on every model:

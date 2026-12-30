@@ -1,5 +1,5 @@
 # One picture per part of the face: CC0 ruler, ours, ours with wire. From models/, after fit_low_poly.py:
-# blender -b --factory-startup --python research/prototypes/face_sheet.py -- [race] [ids]      ids writes the vertex numbers of low_poly_head.py
+# blender -b --factory-startup --python surface/face_sheet.py -- [race] [ids]      ids writes the vertex numbers of low_poly_head.py
 import bpy,json,os,sys,math,bmesh
 from mathutils import Vector,Matrix
 arg=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; ids='ids' in arg; race=next((a for a in arg if a!='ids' and '=' not in a),'human')

@@ -1,5 +1,5 @@
 # A cape with Blender's cloth physics on the goblin, to see how it falls. Standing, jogging, running, stopping.
-# From models/: blender -b --factory-startup --python research/prototypes/cape.py -- output.blend
+# From models/: blender -b --factory-startup --python gear/cape.py -- output.blend
 # Reads goblin/versions/goblin_base_2026-12-24.blend and the rig and clips of goblin_v14.blend; never writes them, never overwrites the output.
 import bpy,os,sys,math,time
 from mathutils import Vector
