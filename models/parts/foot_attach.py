@@ -85,4 +85,5 @@ def main():
     print(f"ATTACH {name} {level}: {before} -> {sum(len(f.vertices) - 2 for f in mesh.polygons)} triangles, length {length:.3f} m, width x {ring ** .5:.2f}, ring moved {1000 * np.linalg.norm(move, axis=1).max():.0f} mm")
 
 
-main()
+if __name__ == "__main__":
+    main()

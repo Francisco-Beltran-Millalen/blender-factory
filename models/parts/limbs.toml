@@ -1,0 +1,169 @@
+# The arm and the leg as pieces: loops, columns and muscles. Read by parts/limb.py. Left limb.
+# Height: 0 at the end (ankle, wrist), 1 at the joint (knee, elbow), 2 at the root (hip, shoulder). Angle: 0 front, 90 outside, 180 back, 270 inside.
+# levels: L, M, H. Each level keeps every loop of the one below and adds its own. M is the standard (user, 2026-12-30).
+#
+# rings:   name, height, higher outside than inside, higher in front than behind, higher on the back seam than beside it, levels
+#          "joint" -1, 0, 1 instead of a height: the three rings of the joint, in radii
+# columns: name, levels, angles at `at`. A column runs along the crest or the groove it is named after.
+# muscles: name, height, angle, half height, half angle, how far out over the radius of the limb (minus: a groove)
+
+[leg]
+folds = "back"
+cap = "kneecap"
+zones = [["calf", "ankle", "knee low"], ["knee", "knee low", "knee high"], ["thigh", "knee high", "groin"]]
+rings = [
+    ["ankle",      0.13, 0.00, 0.00, 0.00, "LMH"],
+    ["shin",       0.33, 0.02, 0.00, 0.00, "MH"],
+    ["tendon",     0.43, 0.04, 0.00, 0.02, "H"],
+    ["belly end",  0.54, 0.05, 0.00, 0.05, "LMH"],
+    ["belly low",  0.64, 0.05, 0.00, 0.02, "H"],
+    ["belly",      0.74, 0.04, 0.00, 0.00, "LMH"],
+    ["below knee", 0.86, 0.01, 0.00, 0.00, "MH"],
+    ["knee low",  "joint", -1, 0, 0, "LMH"],
+    ["knee",      "joint",  0, 0, 0, "LMH"],
+    ["knee high", "joint",  1, 0, 0, "LMH"],
+    ["drop",       1.22, 0.05, 0.00, 0.00, "MH"],
+    ["thigh low",  1.34, 0.05, 0.00, 0.00, "LH"],
+    ["thigh",      1.46, 0.05, 0.00, 0.00, "MH"],
+    ["thigh high", 1.59, 0.07, 0.00, 0.00, "LMH"],
+    ["groin",      1.74, 0.13, 0.02, 0.00, "LMH"],
+]
+at = [0.1, 0.5, 0.74, 0.9, 1.0, 1.1, 1.25, 1.5, 1.8]
+columns = [
+    ["front",       "LMH", [  0, 352, 352, 358,   0,   0,   2,   6,  12]],     # shin bone, kneecap, straight muscle of the thigh
+    ["front out",   "MH",  [ 28,  22,  22,  28,  31,  31,  30,  34,  40]],     # edge of the shin muscle, of the kneecap, of the outer thigh
+    ["shin muscle", "H",   [ 45,  42,  42,  46,  48,  48,  46,  50,  56]],
+    ["outer",       "LMH", [ 62,  64,  64,  66,  66,  66,  64,  68,  74]],     # crest of the outer thigh
+    ["side",        "LMH", [ 95,  96,  96,  98,  98,  98,  98, 102, 108]],     # line of the thin bone; band down the thigh
+    ["belly out",   "H",   [112, 115, 116, 115, 113, 113, 114, 118, 123]],
+    ["calf out",    "LMH", [128, 134, 136, 132, 128, 128, 130, 134, 138]],     # outer belly of the calf; outer tendon of the knee
+    ["back out",    "MH",  [155, 163, 164, 158, 155, 155, 156, 160, 164]],
+    ["back",        "LMH", [180, 184, 184, 182, 180, 180, 180, 184, 188]],     # groove between the bellies, above and below the knee
+    ["back in",     "MH",  [205, 208, 208, 204, 205, 205, 206, 208, 212]],
+    ["calf in",     "LMH", [232, 236, 236, 230, 230, 230, 230, 234, 238]],     # inner belly of the calf; inner tendons
+    ["belly in",    "H",   [248, 254, 253, 247, 246, 246, 247, 250, 254]],
+    ["inner",       "LMH", [264, 272, 270, 264, 262, 262, 264, 266, 270]],     # edge of the shin bone; inner thigh
+    ["drop",        "LMH", [298, 304, 304, 296, 294, 294, 300, 300, 306]],     # flat of the shin bone; crest of the drop
+    ["groove in", "H", [315, 318, 318, 313, 312, 312, 317, 318, 324]],
+    ["front in",    "MH",  [332, 332, 332, 330, 329, 329, 334, 336, 342]],     # edge of the kneecap; groove beside the straight muscle
+]
+muscles = [
+    ["straight muscle",    1.52,   6, 0.21, 17,  0.10],
+    ["outer thigh",        1.42,  66, 0.20, 23,  0.13],
+    ["drop",               1.21, 304, 0.10, 22, 0.17],
+    ["groove out",         1.38,  34, 0.17,  8, -0.06],
+    ["groove in",          1.38, 334, 0.15,  8, -0.07],
+    ["above kneecap",      1.13,   0, 0.035, 22, -0.04],
+    ["groove of the drop", 1.42, 285, 0.16, 11, -0.05],
+    ["back thigh out",     1.40, 140, 0.18, 20,  0.07],
+    ["back thigh in",      1.40, 220, 0.18, 20,  0.07],
+    ["back thigh groove",  1.36, 182, 0.18, 10, -0.05],
+    ["kneecap",            0.985,   0, 0.060, 25,  0.11],
+    ["beside kneecap out", 0.97,  46, 0.05, 10, -0.05],
+    ["beside kneecap in",  0.97, 314, 0.05, 10, -0.05],
+    ["below kneecap",      0.88,   0, 0.03, 14,  0.05],
+    ["calf in",            0.72, 232, 0.12, 28,  0.28],
+    ["calf out",           0.79, 134, 0.11, 26,  0.24],
+    ["calf groove",        0.70, 184, 0.13, 11, -0.08],
+    ["shin muscle",        0.74,  30, 0.15, 18,  0.08],
+    ["flat of the shin",   0.62, 318, 0.20, 18, -0.07],
+    ["under the bellies",  0.42, 184, 0.09, 50, -0.06],
+    ["beside the tendon out", 0.26, 143, 0.10, 14, -0.07],
+    ["beside the tendon in",  0.26, 222, 0.10, 14, -0.07],
+]
+
+[arm]
+folds = "front"
+cap = "elbow tip"
+zones = [["forearm", "wrist", "elbow low"], ["elbow", "elbow low", "elbow high"], ["upper arm", "elbow high", "shoulder"]]
+rings = [
+    ["wrist",        0.05, 0.00, 0.00, 0.00, "LMH"],
+    ["above wrist",  0.17, 0.00, 0.00, 0.00, "MH"],
+    ["forearm low",  0.36, 0.02, 0.02, 0.00, "LMH"],
+    ["forearm mid",  0.56, 0.03, 0.03, 0.00, "MH"],
+    ["forearm",      0.76, 0.03, 0.04, 0.00, "LMH"],
+    ["elbow low",   "joint", -1, 0, 0, "LMH"],
+    ["elbow",       "joint",  0, 0, 0, "LMH"],
+    ["elbow high",  "joint",  1, 0, 0, "LMH"],
+    ["biceps low",   1.24, 0.03, -0.02, 0.00, "MH"],
+    ["biceps",       1.38, 0.08, -0.02, 0.00, "LMH"],
+    ["biceps high",  1.51, 0.15, -0.02, 0.00, "MH"],
+    ["shoulder",     1.68, 0.08, 0.00, 0.00, "LMH"],
+]
+at = [0.0, 0.5, 0.8, 1.0, 1.2, 1.5, 1.8]
+columns = [
+    ["front",        "LMH", [  0,   0,   0,   0,   0,   0,   0]],              # crest of the biceps, crease of the elbow, thumb side of the wrist
+    ["biceps out",   "H",   [ 24,  24,  24,  24,  24,  26,  28]],
+    ["thumb muscle", "LMH", [ 46,  46,  46,  48,  50,  54,  56]],              # crest of the muscle to the thumb; groove beside the biceps
+    ["outside",      "LMH", [ 88,  88,  90,  92,  92,  90,  90]],              # outer point of the elbow; tip of the shoulder muscle
+    ["triceps out",  "LMH", [128, 126, 126, 126, 128, 130, 130]],
+    ["tip out",      "MH",  [155, 154, 153, 153, 154, 156, 156]],
+    ["back",         "LMH", [180, 180, 180, 180, 180, 180, 180]],              # line of the ulna, tip of the elbow, tendon of the triceps
+    ["tip in",       "MH",  [205, 206, 207, 207, 206, 204, 204]],
+    ["triceps in",   "LMH", [232, 234, 234, 234, 232, 230, 230]],
+    ["inside",       "LMH", [272, 272, 270, 268, 270, 272, 272]],              # inner point of the elbow
+    ["fist muscle",  "LMH", [314, 312, 308, 310, 312, 310, 310]],              # bellies that close the hand; groove beside the biceps
+    ["biceps in",    "H",   [337, 336, 335, 335, 336, 336, 336]],
+]
+muscles = [
+    ["shoulder muscle",  1.78,  90, 0.17, 34,  0.08],
+    ["biceps",           1.44,   0, 0.13, 27,  0.14],
+    ["groove out",       1.42,  56, 0.15, 10, -0.06],
+    ["groove in",        1.42, 308, 0.16, 11, -0.06],
+    ["triceps out",      1.54, 132, 0.14, 22,  0.10],
+    ["triceps in",       1.46, 230, 0.14, 22,  0.07],
+    ["triceps tendon",   1.30, 180, 0.13, 13, -0.06],
+    ["elbow tip",        1.00, 180, 0.055, 22,  0.13],
+    ["beside the tip out", 1.00, 148, 0.05, 10, -0.05],
+    ["beside the tip in",  1.00, 212, 0.05, 10, -0.05],
+    ["inner point",      1.03, 268, 0.045, 14, 0.09],
+    ["outer point",      1.03,  92, 0.045, 14, 0.04],
+    ["crease",           1.00,   0, 0.05, 25, -0.06],
+    ["thumb muscle",     0.84,  44, 0.13, 25,  0.18],
+    ["fist muscle",      0.75, 296, 0.14, 28,  0.17],
+    ["back of the forearm", 0.74, 126, 0.15, 24, 0.07],
+    ["ulna line",        0.60, 180, 0.22, 10, -0.03],
+    ["ulna head",        0.10, 150, 0.04, 16,  0.10],
+]
+
+[torso]
+# One half, as a net: 9 lines from the middle of the front (0) by the side (4) to the middle of the back (8); 16 columns in the whole.
+# Heights over the height of the body; across: share of the half width, or metres over height above the armpit ("shoulder" rings).
+# The leg takes the 8 edges of the lowest ring and 4 under the crotch: 12. The arm takes the hole between lines 3 and 5 and rings
+# "chest" to "shoulder": 2 + 3 + 2 + 3 = 10.
+across = [0.0, 0.30, 0.62, 0.90, 1.0, 0.90, 0.62, 0.30, 0.0]
+rings = [
+    ["groin",    [0.482, 0.490, 0.506, 0.528, 0.540, 0.508, 0.478, 0.470, 0.474]],     # crease of the leg in front, fold of the buttock behind
+    ["hip",      [0.518, 0.522, 0.536, 0.556, 0.564, 0.544, 0.516, 0.508, 0.510]],     # thickest place of the buttock
+    ["pelvis",   [0.556, 0.560, 0.572, 0.588, 0.594, 0.584, 0.562, 0.552, 0.548]],     # edge of the hip bone, dimples of the back
+    ["waist",    [0.602, 0.604, 0.610, 0.618, 0.620, 0.618, 0.608, 0.602, 0.600]],
+    ["ribs",     [0.648, 0.646, 0.644, 0.646, 0.648, 0.648, 0.644, 0.642, 0.642]],
+    ["under the chest", [0.692, 0.690, 0.690, 0.684, 0.672, 0.674, 0.680, 0.680, 0.680]],
+    ["chest",    [0.722, 0.722, 0.724, 0.718, 0.700, 0.708, 0.716, 0.716, 0.716]],     # nipple; floor of the armpit
+    ["chest high", [0.752, 0.752, 0.752, 0.752, 0, 0.750, 0.750, 0.750, 0.750]],
+    ["collar",   [0.780, 0.780, 0.782, 0.786, 0, 0.784, 0.782, 0.780, 0.780]],
+    ["shoulder", [0.800, 0.803, 0.808, 0.808, 0.815, 0.810, 0.812, 0.812, 0.810]],     # collar bone, point of the shoulder, shoulder blade
+    ["neck low", [0.814, 0.820, 0.830, 0.836, 0.840, 0.842, 0.842, 0.840, 0.838]],
+    ["neck",     [0.834, 0.838, 0.846, 0.852, 0.856, 0.860, 0.864, 0.866, 0.866]],
+]
+# half widths above the armpit, over the height of the body
+wide = { "chest" = [0, 0.036, 0.070, 0.095], "chest high" = [0, 0.036, 0.074, 0.106], "collar" = [0, 0.034, 0.071, 0.108], "shoulder" = [0, 0.028, 0.066, 0.104, 0.112], "neck low" = [0, 0.018, 0.036, 0.046, 0.048], "neck" = [0, 0.013, 0.025, 0.033, 0.036] }
+narrow = { male = 1.0, female = 0.90 }
+crotch = [[-0.030, 0.470], [-0.004, 0.462], [0.022, 0.463]]
+# name, side (front -1, back 1), across, height, half width, half height, how far out; all over the height of the body
+muscles = [
+    ["chest",            -1, 0.060, 0.738, 0.034, 0.020,  0.009],
+    ["breast bone",      -1, 0.000, 0.735, 0.010, 0.030, -0.005],
+    ["under the chest",  -1, 0.050, 0.695, 0.040, 0.008, -0.004],
+    ["belly line",       -1, 0.000, 0.640, 0.009, 0.050, -0.004],
+    ["belly",            -1, 0.028, 0.630, 0.016, 0.050,  0.004],
+    ["edge of the belly", -1, 0.058, 0.615, 0.010, 0.045, -0.004],
+    ["side of the belly", -1, 0.085, 0.595, 0.020, 0.018,  0.005],
+    ["groin line",       -1, 0.060, 0.545, 0.022, 0.012, -0.004],
+    ["wing of the back",  1, 0.100, 0.690, 0.025, 0.035,  0.008],
+    ["shoulder blade",    1, 0.070, 0.755, 0.022, 0.024,  0.005],
+    ["neck to shoulder",  1, 0.040, 0.822, 0.030, 0.018,  0.006],
+    ["spine",             1, 0.000, 0.660, 0.011, 0.090, -0.006],
+    ["beside the spine",  1, 0.030, 0.620, 0.014, 0.045,  0.005],
+    ["buttock",           1, 0.055, 0.505, 0.034, 0.026,  0.008],
+]

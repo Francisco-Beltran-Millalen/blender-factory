@@ -28,7 +28,7 @@ How a character is made: part by part, each one shown and approved before the ne
 | P12 | A part is not another character's part stretched. It gets a plan of loops from a professional mesh and is fitted to a real one | `parts/fit.py`, eye |
 | P13 | Polygon count: fit the same plan at rising counts and stop where the error stops falling (§1.1) | `parts/foot.py` |
 | P14 | Foot: the leg's ring of 12 splits at the instep, 3 edges to the forefoot, 9 to the heel; the forefoot is a ring of 12 whose 5 top edges are the toes; one 5-edge pole on each side, and poles of 6 only between the toes (topology.md T10) | `parts/foot.py`, eye |
-| P15 | Muscles go on the character's own silhouette: a real leg is carried to its bones and to its thickness at every height, and only says how the flesh lies round the bone. Copying the thickness of a person too was tried and rejected: it took the calf and the thigh of the sheet away. Hip and ankle keep their shape, knee loops keep their height (trial, verdict pending) | `parts/leg.py`, `parts/leg_replace.py`, eye |
+| P15 | A part is a piece: a plan of loops with no character in it, right once and then moved to any body. Columns run along the crest of a muscle or the groove between two; muscles are data with one strength for all. Standard density: 12 columns in the leg, 10 in the arm; a denser level keeps every loop of the lighter one. Moving the loops of a finished character was tried and rejected (2026-12-30) | `parts/limbs.toml`, `parts/limb.py`, eye |
 | P16 | Before showing a part: `parts/topology.py <character> <part>` without errors, and a reason for each warning | `parts/topology.py` |
 
 ### 1.1 The least that is enough
@@ -44,7 +44,8 @@ Distance from the flat faces to "Foot - Realistic" (Human Base Meshes, CC0), ove
 
 Then `parts/foot_attach.py` welds it to the leg and says two things louder than in a person [p]: ankle bones +0.016 of the length, toes × 1.25 in height. On the tiefling and the female orc, approved on 2026-12-30.
 
-Legs, trial of 2026-12-30: the 328 triangles of the tiefling were enough (0.15 % off); one or two more rings gained 0.02 to 0.03 points each on the first goal. The hobgoblin wore the goblin's leg stretched, and the orc and the dwarf the same one subdivided: with the new leg and foot they go from 362 to 614, 884 to 814 and 884 to 814, without triangle faces.
+Pieces, 2026-12-30: leg 128, 280 and 472 triangles at three densities, arm 112, 236 and 280; the user likes the leg at 12 columns.
+`parts/body.py` joins them to a torso as a draft: **rejected**, it has no pelvis and no hips, only a band from belly to thigh.
 
 ## 2. The bend test (`parts/bend.py`)
 
