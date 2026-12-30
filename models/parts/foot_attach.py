@@ -1,6 +1,8 @@
 """Puts a foot of parts/foot.json on a character whose leg ends in a ring of 12, and welds it to the leg. Rules P12 to P14.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/foot_attach.py -- <character> <level> <out.blend>
+    blender -b --factory-startup --python-exit-code 1 --python parts/foot_attach.py -- <character> <level> <out.blend> [male|female]
+
+The foot is the man's, the default, or the woman's, made from it by foot.woman() (rule P22).
 
 Length, turn and place come from the foot that it replaces; the width follows the ring of the leg. It never writes over a file.
 """
@@ -14,6 +16,8 @@ import numpy as np
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from foot import BONE_Z, woman
 
 BONE = .016                     # how much further than in a person the ankle bones stand out, over the length of the foot [p]
 TOES = 1.25                     # toes thicker than in a person, only upwards [p]
@@ -22,7 +26,8 @@ TOES = 1.25                     # toes thicker than in a person, only upwards [p
 def accents(p, plan):
     """What a low-poly foot has to say louder than a real one."""
     p, port = p.copy(), len(plan["port"])
-    ring = range(port, 2 * port)                 # the ring under the port carries the bones
+    # the ring at the height of the ankle bones carries them; a dense foot has a shin ring above it
+    ring = min((range(k * port, (k + 1) * port) for k in (1, 2)), key=lambda r: abs(p[r, 2].mean() - BONE_Z))
     out, in_ = max(ring, key=lambda i: p[i, 0] - .5 * abs(p[i, 1] - .17)), min(ring, key=lambda i: p[i, 0] + .5 * abs(p[i, 1] - .23))
     p[out] += (BONE, 0, -.012)
     p[in_] += (-BONE, 0, .008)
@@ -32,13 +37,17 @@ def accents(p, plan):
 
 
 def main():
-    name, level, out = sys.argv[sys.argv.index("--") + 1:]
+    name, level, out, *sex = sys.argv[sys.argv.index("--") + 1:]
+    if sex not in ([], ["male"], ["female"]):
+        sys.exit("the last word is male or female")
     if os.path.exists(out):
         sys.exit(f"{out} exists")
     who = tomllib.load(open(os.path.join(HERE, "characters.toml"), "rb"))[name]
     if who["by"] != "objects":
         sys.exit(f"{name} is one single mesh: not supported yet")
     plan = json.load(open(os.path.join(HERE, "foot.json")))[level]
+    if sex == ["female"]:
+        plan["points"] = woman(np.array(plan["points"]))
     bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, "..", who["file"]))
     foot, leg = (bpy.data.objects[who["prefix"] + who[p][0]] for p in ("foot", "leg"))
     where = lambda ob: np.array([ob.matrix_world @ v.co for v in ob.data.vertices])

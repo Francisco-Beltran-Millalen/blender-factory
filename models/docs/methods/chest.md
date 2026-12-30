@@ -1,6 +1,6 @@
-# Rib cage: measures for the next piece
+# Rib cage: measures
 
-Status: measured on 2026-12-30, nothing built. Rows and poles are a proposal, untested. All over the height of the body; front is -y.
+Built in `parts/chest.py`, rules P26 to P28; the strips that stay are in `[chest]` of `parts/limbs.toml`. All over the height of the body; front is -y.
 
 ## Measured
 
@@ -20,10 +20,3 @@ Skeleton of the Human Base Meshes (one, male proportions): tip of the breast bon
 | Chest depth | +14 % | -4 % |
 | Chest circumference | +12 % | -2 % |
 | Waist circumference | +1 % | -12 % |
-
-## Proposal
-
-- Rows, 13 lines as in the belly: chest edge or breast fold 0.700, foremost point 0.725, armpit 0.750, 0.771, 0.793, collar 0.815 (middle of the front).
-- Hole of the arm: lines 5 to 7, from the armpit row to the collar row: 2 + 3 + 2 + 3 = 10 sides, as the arm. Its four corners are poles of 5, outside the folds, never in the crease (T9).
-- Woman: round loops on lines 1 to 4; the poles sit on the four diagonals at the foot of the breast, not on its tip nor on the fold. Man: the same net without them raised; the first row is the edge of the chest muscle.
-- Tight place: the upper outer pole of the breast (line 4) beside the front corner of the armpit (line 5).

@@ -5,7 +5,8 @@ Specification format. One file per domain, no history.
 | File | Domain |
 |---|---|
 | [parts.md](parts.md) | **Start here:** order of the parts, approval, bend test |
-| [chest.md](chest.md) | Measures and proposal for the rib cage, the next piece |
+| [chest.md](chest.md) | Measures of the rib cage |
+| [neck.md](neck.md) | Measures and proposal for the neck, the next piece |
 | [topology.md](topology.md) | Loop reduction, poles, triangles, density |
 | [body.md](body.md) | Topology, proportions, leg, foot, pelvis, torso, arm |
 | [face.md](face.md) | Head, face parts, hand |

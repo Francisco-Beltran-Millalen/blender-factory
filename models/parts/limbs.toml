@@ -250,19 +250,18 @@ rows = [
 ]
 
 [belly]
-# From the waist to the lower edge of the ribs, on the 13 lines of the pelvis. The last row IS that edge: high in front, low at the
-# side, as on the skeleton (0.71 in front, 0.66 at the side, 0.69 behind); in front it stays below the fold of the chest, 0.692 to 0.698 on the skin,
-# which needs a row of its own. So the rows are wide apart in front, where the belly folds and
-# stretches, and close at the side, where the waist is short. Line 0 is the line between the two straight muscles, line 3 their outer edge.
+# From the waist to the lower edge of the ribs, on the 13 lines of the pelvis. The last row runs nearly level, a little under the fold of
+# the chest: when it followed the arch of the ribs, one row was crushed under the chest muscle and the flank had four rows beside tall quads
+# of the chest. The rows are as far apart as those of the chest above. Line 0 lies between the two straight muscles, line 3 on their outer edge.
 spine = [0.0, 0.0, 0.640]           # middle of the lower back, for the bend test
 
 # forms: name, side (front -1, back 1), across, height, half width, half height, how far out; all over the height of the body
 [belly.male]            # nearly straight flanks; straight muscles with an edge, muscle over the hip bone, two columns beside the spine
 rows = [
-    { name = "navel",      strip = [0, 0], z = [0.626, 0.626, 0.626, 0.627, 0.629, 0.631, 0.633, 0.635, 0.637, 0.639, 0.641, 0.642, 0.642] },
-    { name = "belly",      strip = [0, 0], z = [0.647, 0.646, 0.645, 0.645, 0.645, 0.645, 0.645, 0.646, 0.648, 0.651, 0.655, 0.657, 0.657] },
-    { name = "belly high", strip = [0, 0], z = [0.669, 0.667, 0.664, 0.662, 0.660, 0.658, 0.656, 0.657, 0.659, 0.664, 0.669, 0.672, 0.673] },
-    { name = "rib edge",   strip = [0, 0], z = [0.690, 0.688, 0.683, 0.679, 0.675, 0.671, 0.668, 0.668, 0.670, 0.676, 0.683, 0.687, 0.688] },
+    { name = "navel",      strip = [0, 0], z = [0.624, 0.624, 0.625, 0.627, 0.630, 0.633, 0.635, 0.638, 0.640, 0.641, 0.642, 0.642, 0.642] },
+    { name = "belly",      strip = [0, 0], z = [0.643, 0.643, 0.643, 0.643, 0.645, 0.648, 0.650, 0.652, 0.654, 0.655, 0.657, 0.657, 0.657] },
+    { name = "belly high", strip = [0, 0], z = [0.662, 0.661, 0.660, 0.660, 0.661, 0.663, 0.665, 0.666, 0.668, 0.670, 0.671, 0.672, 0.672] },
+    { name = "rib edge",   strip = [0, 0], z = [0.681, 0.680, 0.678, 0.677, 0.677, 0.678, 0.679, 0.680, 0.682, 0.684, 0.686, 0.687, 0.687] },
 ]
 forms = [
     ["line of the belly",   -1, 0.000, 0.668, 0.009, 0.034, -0.0055],   # a furrow above the navel; below it the two muscles touch
@@ -278,10 +277,10 @@ forms = [
 
 [belly.female]          # hourglass: narrowest at the side in the first row; round lower belly, hollow back, no edges of muscle
 rows = [
-    { name = "navel",      strip = [0, 0], z = [0.625, 0.624, 0.627, 0.631, 0.635, 0.641, 0.647, 0.652, 0.656, 0.659, 0.660, 0.661, 0.661] },
-    { name = "belly",      strip = [0, 0], z = [0.645, 0.643, 0.644, 0.646, 0.649, 0.653, 0.657, 0.661, 0.665, 0.668, 0.671, 0.672, 0.673] },
-    { name = "belly high", strip = [0, 0], z = [0.664, 0.663, 0.661, 0.661, 0.663, 0.665, 0.667, 0.670, 0.674, 0.678, 0.682, 0.684, 0.685] },
-    { name = "rib edge",   strip = [0, 0], z = [0.684, 0.682, 0.679, 0.677, 0.676, 0.676, 0.677, 0.679, 0.683, 0.688, 0.693, 0.696, 0.697] },
+    { name = "navel",      strip = [0, 0], z = [0.623, 0.623, 0.626, 0.631, 0.636, 0.643, 0.649, 0.654, 0.658, 0.660, 0.660, 0.661, 0.661] },
+    { name = "belly",      strip = [0, 0], z = [0.641, 0.641, 0.643, 0.646, 0.651, 0.656, 0.661, 0.665, 0.668, 0.671, 0.672, 0.673, 0.673] },
+    { name = "belly high", strip = [0, 0], z = [0.660, 0.659, 0.659, 0.661, 0.665, 0.669, 0.673, 0.676, 0.679, 0.682, 0.683, 0.685, 0.685] },
+    { name = "rib edge",   strip = [0, 0], z = [0.678, 0.677, 0.676, 0.677, 0.679, 0.682, 0.685, 0.687, 0.690, 0.693, 0.695, 0.697, 0.697] },
 ]
 forms = [
     ["lower belly",         -1, 0.000, 0.585, 0.034, 0.018,  0.0045],   # round and soft under the navel
@@ -290,4 +289,44 @@ forms = [
     ["under the hip bone",  -1, 0.070, 0.585, 0.018, 0.012, -0.0025],
     ["columns of the back",  1, 0.026, 0.660, 0.011, 0.035,  0.0030],
     ["line of the spine",    1, 0.000, 0.650, 0.009, 0.045, -0.0050],
+]
+
+[chest]
+# Rib cage and shoulders, from the edge of the ribs to the base of the neck. The flow is that of the reference mesh: rows are rings round the
+# neck that pass over the shoulder, columns run from the neck down the trunk and out along the arm, as in a raglan sleeve.
+# A strip of quads of the reference is kept or closed as a whole, so the flow stays while the count falls. The numbers say which strips stay:
+# the ones that pass nearest to that place on the woman. Heights and places in thousandths of the height of the body.
+flank = [-18, -4, 9, 24]                            # from the belly, through the armpit, along the inside of the arm: depth at the belly
+front = [5, 24, 43, 62, 73]                         # from the belly to the neck, in front: distance from the middle
+back = [6, 18, 30]                                  # the same, behind
+under = [706]                                       # from the breast bone under the chest muscle into the arm: height at the breast bone
+sleeve = [-60, -15, 25, 60, 100]                    # from the neck along the arm: degrees round the arm, 0 on top, front negative
+fold = [814]                                        # from the back round the armpit and up the chest to the neck: height at the spine
+rings = [697, 729, 747, 767, 787, 805, 819]         # from the breast bone over the shoulder to the spine: height at the breast bone
+relax = 6
+# `weights`, for the pose test: the arm turns whole from `top` (on the shoulder) and `pit` (in the armpit) along the arm on, measured from the
+# joint; the skin gives down to `give` rows of the belly; the shoulder slides `forward` degrees when the arm points ahead
+
+[chest.male]
+weights = { top = 0.085, pit = 0.135, give = 3, forward = 10 }
+forms = [
+    ["chest muscle",         -1, 0.055, 0.738, 0.030, 0.020,  0.0060],
+    ["breast bone",          -1, 0.000, 0.745, 0.009, 0.035, -0.0060],
+    ["under the chest",      -1, 0.055, 0.695, 0.035, 0.006, -0.0020],
+    ["under the collar",     -1, 0.075, 0.806, 0.020, 0.009, -0.0040],
+    ["wing of the back",      1, 0.095, 0.715, 0.018, 0.030,  0.0050],
+    ["shoulder blade",        1, 0.075, 0.775, 0.018, 0.022,  0.0050],
+    ["beside the blade",      1, 0.042, 0.775, 0.009, 0.025, -0.0030],
+    ["line of the spine",     1, 0.000, 0.745, 0.008, 0.050, -0.0060],
+]
+
+[chest.female]
+weights = { top = 0.100, pit = 0.135, give = 3, forward = 0 }
+# quads: which quads of the flow the ring goes round, by their middle: from, to across; from, to up.
+# outline: middle across and up, half width and half height, and the inner ring over it.
+breast = { quads = [0.015, 0.070, 0.700, 0.763], outline = [0.048, 0.728, 0.034, 0.034, 0.68] }
+forms = [
+    ["under the collar",     -1, 0.066, 0.806, 0.018, 0.009, -0.0025],
+    ["shoulder blade",        1, 0.066, 0.775, 0.016, 0.022,  0.0025],
+    ["line of the spine",     1, 0.000, 0.745, 0.009, 0.050, -0.0040],
 ]

@@ -206,7 +206,7 @@ Measured by others: gap between the straight muscles 3 mm at the breast bone, 17
 
 ## Rib cage, `topology/chest/` and `anatomy/`
 
-For the next piece, `../docs/methods/chest.md`.
+Measures in `../docs/methods/chest.md`.
 
 | File | Source | Teaches |
 |---|---|---|
@@ -217,3 +217,27 @@ For the next piece, `../docs/methods/chest.md`.
 | `topology/chest/hbm-blenderstudio-wire-female.png`, `-male.png` | our render of the Human Base Meshes, CC0 | Flow at neck, shoulder and armpit |
 | `anatomy/hbm-blenderstudio-ribcage-scapula-clavicle.png` | our render, CC0 | The bones the piece is measured on |
 | `anatomy/scirep-bastir2020-ribcage-female-male-adult.png`, `...-overlaid-adult.png` | https://pmc.ncbi.nlm.nih.gov/articles/PMC7329879/ | Her cage is smaller and narrower below |
+| `topology/chest/quaternius-ubc-{man,woman}-{wire,loops}.png`, `quaternius-ubc-both-arm-up-and-down.png` | https://quaternius.itch.io/universal-base-characters, CC0, our render | **Best one.** Rigged game bodies of 10,000 triangles: no patch on the man, a ring round the breast on the woman, and the armpit with the arm up and down |
+| `topology/chest/plan-over-quaternius-{man,woman}.png` | our drawing over it | A plan with a square arm joint; not the one built |
+| `topology/chest/makehuman-{male1591,female1605}-loops.png` | https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip, CC0, our render | The same areas in 3,000 triangles |
+
+## Armpit, `topology/armpit/`
+
+| File | Source | Teaches |
+|---|---|---|
+| `topology/armpit/ours-hbm-{male,female}-armpit-loops.png` | our render of the Human Base Meshes, CC0 | **Followed in P26:** which loops go through the armpit, and its poles |
+| `topology/armpit/polycount-tellme-grid-socket-{front,back,arm-forward-shaded}.png` | https://polycount.com/discussion/173901 | A game woman with a grid at the shoulder, and the dent it makes with the arm forward |
+| `topology/armpit/blenderartists-Krisnack-{armpit-collapse,shoulder-rotated}-wire.jpg` | https://blenderartists.org/t/437336 | An armpit that fails |
+
+## Neck, `topology/neck/` and `anatomy/`
+
+For the next piece, `../docs/methods/neck.md`.
+
+| File | Source | Teaches |
+|---|---|---|
+| `topology/neck/blenderartists-Luggen-head-neck-muscle-loops.jpg` | https://blenderartists.org/t/1485323 | Bands of slanting muscle, throat and trapezius, front, side and back |
+| `topology/neck/blenderartists-Borbus-torso-collar-neck-wire.png` | https://blenderartists.org/t/1462192 | Collar bone, top of the shoulder and base of the neck |
+| `topology/neck/polycount-XSI-female-head-neck-lowpoly.jpg` | http://wiki.polycount.com/wiki/FaceTopology | Neck in few polygons, columns leaning under the ear |
+| `anatomy/gray1210-neck-slanting-muscle-side.png` | https://commons.wikimedia.org/wiki/File:Gray1210.png | Slanting muscle and edge of the trapezius |
+| `anatomy/gray409-trapezius-back.png` | https://commons.wikimedia.org/wiki/File:Gray409.png | Outline of the trapezius |
+| `anatomy/a4s-collarbone-relief-by-muscle.png`, `a4s-collarbone-angle-female.png` | https://anatomy4sculptors.com/blog/shoulder-bony-landmarks/ | How much the collar bone shows, and its angle |

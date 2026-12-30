@@ -23,13 +23,18 @@ from pelvis import build, row, weights
 BENDS = {"forward 45": (45, "X"), "back 25": (-25, "X"), "side 30": (30, "Y"), "other side 30": (-30, "Y"), "twist 35": (35, "Z"), "twist 35 mirrored": (-35, "Z")}
 
 
+def trunk(sex):
+    """The forms of belly and chest together: both pieces lie on the same skin, or a step shows where they meet."""
+    return LIMBS["belly"][sex]["forms"] + LIMBS["chest"][sex]["forms"]
+
+
 def belly(sex):
     """Pelvis, leg and belly: points, quads, zones, the rows of the belly, and which points do not follow the ribs."""
     d = LIMBS["belly"][sex]
     at, faces, zone, names, *_ = build(sex)
     body, body_faces = real_body(sex)
     tall = body[:, 2].max()
-    tree = tree_of(muscled(body, body_faces, tall, STRENGTH, d["forms"]) / tall, body_faces)
+    tree = tree_of(muscled(body, body_faces, tall, STRENGTH, trunk(sex)) / tall, body_faces)
     rows = [[i for i, n in enumerate(names) if n == "waist"]]
     for spec in d["rows"]:
         rows.append(list(range(len(at), len(at) + len(spec["z"]))))
