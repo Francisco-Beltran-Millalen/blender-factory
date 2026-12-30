@@ -1,7 +1,8 @@
 """A hand with its own loops, fitted to a real one at several polygon counts. Rules P12 and P13 of docs/methods/parts.md.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/hand.py -- <out.json> [level ...]
+    blender -b --factory-startup --python-exit-code 1 --python parts/hand.py -- <out.json> [male|female] [level ...]
 
+One piece for both sexes (rule P22): male, the default, is the fit; female is the same points and faces, narrower and flatter.
 Units: from the wrist crease to the tip of the middle finger is 1. x to the thumb, y to the finger tips, z out of the back; left hand.
 Plan: the arm arrives as a ring of 10 (5 on the back, 5 on the palm). Rings of 10: at the wrist before the palm widens (N,
 with the head of the ulna), round the heel of the hand (W), across the metacarpals (M), behind the web (R2) and behind the
@@ -80,6 +81,11 @@ KNUCKLE = .045                  # half the width of a knuckle
 WEBS = (0, 1, 0)                # which way the edge across each web runs: the choice that leaves no fold
 ASPECT = 4                      # most long side over short side of a quad of the palm (topology.md T14)
 LOOP = dict(dip=.028, pip=.036)  # from the middle of a joint to its outer loops
+
+# woman over man, each over the length of the hand: ANSUR II, people of normal weight, 936 women and 1061 men.
+# The palm length is 1.00, so nothing moves along y.
+WOMAN = dict(breadth=.958, circumference=.952, wrist_circumference=.954)
+BLEND = (.05, .35)              # from the wrist to the knuckles, where one set of factors passes into the other
 
 
 def real_hand():
@@ -250,6 +256,24 @@ def keep_in_place(points, rings, names):
     return points
 
 
+def woman(knuckles):
+    """The man's hand to the woman's, as a function of points, from the points of his knuckle ring.
+
+    Across (x) and through (z) only, by factors that change only along the hand. Past BLEND they are constant, so the fingers
+    shrink as one and cannot come to touch.
+    """
+    width, thick = np.ptp(knuckles[:, 0]), np.ptp(knuckles[:, 2])
+    breadth, wrist = WOMAN["breadth"], WOMAN["wrist_circumference"]
+    through = (WOMAN["circumference"] * (width + thick) - breadth * width) / thick      # a flat section is about 2 (width + thick) round
+
+    def reshape(p):
+        t = np.clip((p[:, 1] - BLEND[0]) / (BLEND[1] - BLEND[0]), 0, 1)
+        t = t * t * (3 - 2 * t)
+        return p * np.c_[wrist + (breadth - wrist) * t, np.ones(len(p)), wrist + (through - wrist) * t]
+
+    return reshape
+
+
 def aspect(points, face):
     """Long sides over short sides of a quad, as parts/topology.py measures it."""
     side = [np.linalg.norm(points[face[(i + 1) % 4]] - points[face[i]]) for i in range(4)]
@@ -318,6 +342,8 @@ def off(points, faces, target):
 
 def main():
     out, *levels = sys.argv[sys.argv.index("--") + 1:]
+    sex = "female" if "female" in levels else "male"
+    levels = [a for a in levels if a not in ("male", "female")]
     target = real_hand()
     result = {}
     for name in levels or LEVELS:
@@ -325,11 +351,15 @@ def main():
         first = points.copy()
         points, _ = fit(points, faces, target, lambda q: q[:, 1] > PORT, [(port, 1, PORT)])
         points = keep_in_place(points, rings, names)
-        far = off(points, faces, target)
-        poles, palm, worst = check(points, faces, names, port, target)
+        real = target
+        if sex == "female":
+            reshape = woman(points[[n.startswith("K.") for n in names]])
+            points, real = reshape(points), (reshape(target[0]), target[1])
+        far = off(points, faces, real)
+        poles, palm, worst = check(points, faces, names, port, real)
         result[name] = dict(points=points.round(5).tolist(), faces=faces, port=port, names=names, template=first.round(5).tolist())
-        print(f"HAND {name}: {len(triangles(faces))} triangles, off the real hand by {100 * far.mean():.2f} % of its length on average, {100 * np.percentile(far, 95):.2f} % at worst (95 %)")
-        print(f"HAND {name}: closed but for the wrist, no folds; worst aspect {palm:.1f} in the palm, {worst:.1f} in all; {len(poles)} poles: " + ", ".join(f"{n} ({v})" for n, v in poles.items()))
+        print(f"HAND {name} {sex}: {len(triangles(faces))} triangles, off the real hand by {100 * far.mean():.2f} % of its length on average, {100 * np.percentile(far, 95):.2f} % at worst (95 %)")
+        print(f"HAND {name} {sex}: closed but for the wrist, no folds; worst aspect {palm:.1f} in the palm, {worst:.1f} in all; {len(poles)} poles: " + ", ".join(f"{n} ({v})" for n, v in poles.items()))
     with open(out, "w") as f:
         json.dump(result, f)
 

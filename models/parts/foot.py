@@ -1,7 +1,8 @@
 """A foot with its own loops, fitted to a real one at several polygon counts. Rules P12 to P14 of docs/methods/parts.md.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/foot.py -- <out.json> [level ...]
+    blender -b --factory-startup --python-exit-code 1 --python parts/foot.py -- <out.json> [male|female] [level ...]
 
+One piece for both sexes (rule P22): male, the default, is the fit; female is the same points and faces, reshaped a little.
 Units: the length of the foot is 1. x to the outside, y from heel to toes, z up; left foot.
 Plan: the leg arrives as a ring of 12. At the instep it splits: 3 front edges start the forefoot, 9 go down as the heel.
 The forefoot is a ring of 12 too: its 5 top edges and the 5 below them are the five toes. One 5-edge pole on each side, none elsewhere.
@@ -13,9 +14,11 @@ import sys
 
 import bpy
 import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fit import fit, outwards, triangles
+from fit import fit, nearest, outwards, spread, triangles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUNDLE = os.path.join(ROOT, "work/vendor/hbm/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend")
@@ -35,6 +38,12 @@ CROTCH = dict(x=(-.183, -.061, .017, .076, .131, .178), y=(.77, .83, .835, .82, 
 TOES = [((.90, -.170, -.058, .016, .109), (.985, -.148, -.068, .035, .095)), ((.89, -.045, .012, .045, .117), (.97, -.034, .012, .035, .075)),
         ((.875, .023, .073, .040, .107), (.94, .030, .068, .035, .065)), ((.85, .079, .127, .032, .090), (.90, .085, .120, .030, .055)),
         ((.82, .133, .174, .030, .080), (.865, .138, .167, .030, .058))]
+
+# woman over man, each over the length of the foot: ANSUR II, people of normal weight, 936 women and 1061 men.
+# The ball length is 1.00, so the ball stays where it is. Breadth and circumference of the ball are both 1.01: one factor.
+WOMAN = dict(ball=1.01, heel_breadth=1.036, ankle_bone_height=.962, ankle_circumference=1.058)
+BONE_Z = .325                   # height of the outer ankle bone on the piece: the ankle ring, outside
+ANKLE_X = -.034                 # middle of the ring of the leg, across
 
 
 def real_foot():
@@ -119,8 +128,38 @@ def template(stations, toe, ankle, shin=False):
     return np.array(points), outwards(np.array(points), faces), port
 
 
+def smooth(v, a, b):
+    """0 below a, 1 above b, no corners between."""
+    t = np.clip((v - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def woman(p):
+    """Points of the man's foot, or of the real one, to the woman's. Heel and ankle change apart from the forefoot, blended."""
+    x, y, z = p.T
+    back = 1 - smooth(y, .40, .60)              # 1 in heel and ankle, 0 in the forefoot
+    ankle = smooth(z, .12, .24)                 # 0 at the heel, 1 round the ankle
+    ball, heel, round_ = WOMAN["ball"], WOMAN["heel_breadth"], WOMAN["ankle_circumference"]
+    across = ball + back * (heel + (round_ - heel) * ankle - ball)
+    lower = np.interp(z, (0, BONE_Z, PORT), (0, BONE_Z * WOMAN["ankle_bone_height"], PORT))     # the leg takes over where it did
+    axis = ANKLE_X * back
+    return np.c_[axis + (x - axis) * across,
+                 y * (1 + back * ankle * (round_ - 1)),     # from the back of the heel, so the length stays
+                 z + back * (lower - z) + (1 - back) * (ball - 1) * z]
+
+
+def off(points, faces, target):
+    """Distance of 5000 places of the real foot to the flat faces, as in fit."""
+    goal, goal_faces = target
+    q = spread(goal, triangles(goal_faces), 5000, np.random.default_rng(1))[0]
+    tree = BVHTree.FromPolygons([Vector(p) for p in points], triangles(faces).tolist())
+    return nearest(tree, q[q[:, 2] < PORT])[3]
+
+
 def main():
     out, *levels = sys.argv[sys.argv.index("--") + 1:]
+    sex = "female" if "female" in levels else "male"
+    levels = [a for a in levels if a not in ("male", "female")]
     target = real_foot()
     result = {"real": dict(points=target[0].tolist(), faces=target[1])}
     for name in levels or LEVELS:
@@ -128,8 +167,11 @@ def main():
         first = points.copy()
         points, far = fit(points, faces, target, lambda q: q[:, 2] < PORT, [(port, 2, PORT)])
         points[:, 2] = points[:, 2].clip(0)
+        if sex == "female":
+            points = woman(points)
+            far = off(points, faces, (woman(target[0]), target[1]))
         result[name] = dict(points=points.tolist(), faces=faces, port=port, template=first.tolist())
-        print(f"FOOT {name}: {len(triangles(faces))} triangles, off the real foot by {100 * far.mean():.2f} % of its length on average, {100 * np.percentile(far, 95):.2f} % at worst (95 %)")
+        print(f"FOOT {name} {sex}: {len(triangles(faces))} triangles, off the real foot by {100 * far.mean():.2f} % of its length on average, {100 * np.percentile(far, 95):.2f} % at worst (95 %)")
     with open(out, "w") as f:
         json.dump(result, f)
 

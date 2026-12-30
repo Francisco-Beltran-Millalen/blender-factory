@@ -35,7 +35,10 @@ How a character is made: part by part, each one shown and approved before the ne
 | P19 | Before showing a pelvis: straight, leg 75° forward and 35° open, no face folded on itself | `parts/pelvis.py` prints it |
 | P20 | Man and woman: the same loops, their own forms. In him the forms are muscles with grooves between them; in her they are the pads of fat over them, wide and without grooves: outer thigh, inner thigh, inside, below and behind the knee, back of the arm. The woman is never the man with weaker muscles | `[leg.male]`, `[leg.female]`, `[arm.male]`, `[arm.female]` in `parts/limbs.toml`; `references/anatomy/` |
 | P21 | The girth of each sex is checked against people, not only against the reference body: table below | ANSUR II |
-| P22 | Foot and hand: one piece for both. Over its own length her foot differs by 4 % or less (heel wider, ankle bone lower), her hand is 4 to 5 % narrower with the same palm | ANSUR II |
+| P22 | Foot and hand: one piece for both. Over its own length her foot differs by 4 % or less (heel wider, ankle bone lower), her hand is 4 to 5 % narrower with the same palm | `parts/foot.py`, `parts/hand.py` with `female`; ANSUR II |
+| P23 | The torso is two pieces, belly and rib cage, each done with its own references. The border is the lower edge of the ribs: high in front, low at the side. The last row of the belly lies on it, and in front just below the fold of the chest, which has its own row | `parts/belly.py`, `[belly]` in `parts/limbs.toml` |
+| P24 | Belly: a plain grid on the 24 columns of the pelvis, no poles. Line 0 between the two straight muscles, line 3 on their outer edge. Four steps from waist to ribs, wide apart in front and close at the side. The furrow of the middle is above the navel only; the navel is left to the texture | `references/topology/torso/polycount-nL-grid-against-muscle-loops.png`, `references/anatomy/gray392-abdomen-lines.png` |
+| P25 | Before showing a belly: spine 45° forward, 25° back, 30° to each side, 35° twisted both ways, no face folded on itself | `parts/belly.py` prints it |
 
 ### 1.0 Man and woman, measured
 

@@ -59,6 +59,9 @@ def row(tree, spec):
         out = []
         for a, h in zip(phi, height):
             v = Vector((np.sin(a), -np.cos(a), 0))
+            if h > .6:                          # above the hands: from the inside, the arms are not in the way
+                out.append(tree.ray_cast(Vector((0, -.012, h)), v)[0] or sys.exit(f"no skin at {np.degrees(a):.0f}°, height {h:.3f}"))
+                continue
             for up in range(12):                # beside the cleft there may be only air: a little higher there is skin
                 z_ = h + .003 * up
                 hit = tree.ray_cast(Vector((0, -.012, z_)) + v * (FROM[0] - FROM[1] * max(0, z_ - .5)), -v)[0]
@@ -186,8 +189,8 @@ def thigh(sex):
     return legs.Line(joints).back(h, np.c_[-at[:, 1], at[:, 0]]), faces, zone, rings[1]
 
 
-def main():
-    sex, out = sys.argv[sys.argv.index("--") + 1:][:2]
+def build(sex):
+    """Pelvis and leg joined, on the reference: points, quads, zones, names of the points of the pelvis, the loop where the leg begins, the points of the leg."""
     body, body_faces = real_body(sex)
     tall = body[:, 2].max()
     body = body / tall
@@ -216,6 +219,12 @@ def main():
     free[:base] = 1
     free[under] = 1
     at = swell(at, faces, tree, free)
+    return at, faces, zone, names, root, base, len(leg)
+
+
+def main():
+    sex, out = sys.argv[sys.argv.index("--") + 1:][:2]
+    at, faces, zone, names, root, base, leg = build(sex)
     twist, aspect = quality(at, faces)
     mine = np.isin(zone, ("pelvis", "strip", "seam", "reduction"))
     count = {}
@@ -233,7 +242,7 @@ def main():
     for i in np.where(mine & (twist > 35))[0]:
         print(f"   {zone[i]} {twist[i]:.0f}° at", np.round(at[faces[i]].mean(0), 3))
     fixed = {i: 0. for i, n in enumerate(names) if n in STILL or abs(at[i, 0]) < 1e-6}      # the middle belongs to both legs
-    fixed |= {i: 1. for i in range(base, base + len(leg)) if i not in root}
+    fixed |= {i: 1. for i in range(base, base + leg) if i not in root}
     share = weights(at, faces, fixed)
     hip = np.array(LIMBS["pelvis"]["hip"])
     poses = {"straight": at, "forward 75": turned(at, share, hip, -75, "X"), "open 35": turned(at, share, hip, -35, "Y")}

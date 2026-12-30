@@ -185,3 +185,35 @@ https://anatomy4sculptors.com/blog/butt-anatomy-muscles-and-fat/. Each picture b
 | `anatomy/a4s-fat-pads-female-back.png` | Pads of the inner thigh and behind the knee | P20 |
 | `anatomy/a4s-fat-pads-female-side.png` | Pad of the outer thigh, from the point of the hip to the middle of the thigh; pads round the knee | P20 |
 | `anatomy/a4s-buttock-male.jpg` | His buttock: flat side, hollow behind the hip point | P18 |
+
+## Belly, `topology/torso/` and `anatomy/`
+
+| File | Source | Teaches | Rule |
+|---|---|---|---|
+| `topology/torso/polycount-nL-grid-against-muscle-loops.png` | https://polycount.com/discussion/146865/chest-and-stomach-topology | Loops round every muscle against a plain grid whose rows arch towards the ribs. The answers prefer the grid for games | P24 |
+| `topology/torso/polycount-JWIndie-navel-lowpoly-torso.png` | https://polycount.com/discussion/207956/mesh-topology | A navel in few polygons, for when one is wanted. Work in progress | P24 |
+| `topology/torso/polycount-AudCavalier-female-belly-grid.png` | https://polycount.com/discussion/233340/human-character-topology-question-female-hip | Woman: rings level at the waist, dipping to the groin lower down | P24 |
+| `topology/torso/polycount-AudCavalier-female-belly-side-poles.png` | same | Second try, a band round the hip bone with poles at its corners | P24 |
+| `topology/torso/polycount-Tevin-female-front-wire.png` | https://polycount.com/discussion/205898/first-female-model-critique | How few columns draw a waist. Work in progress | P24 |
+| `topology/torso/polycount-EricChadwick-male-torso-front-back.jpg` | https://polycount.com/discussion/152881/normals-issue-on-the-six-pack-of-my-character | Rows that arch under the chest, close columns along the spine | P24 |
+| `anatomy/a4s-waist-height-female-male.png` | https://anatomy4sculptors.com/blog/butt-bones-and-body-proportions/ | Her waist is higher than his. A drawing, not a measure | P23 |
+| `anatomy/a4s-lower-back-female-male.png` | https://anatomy4sculptors.com/blog/butt-anatomy-muscles-and-fat/ | Furrow of the spine, columns beside it, dimples | P24 |
+| `anatomy/a4s-flank-pad-male.jpg` | same | The roll over his hip bone | P24 |
+| `anatomy/gray392-abdomen-lines.png` | https://commons.wikimedia.org/wiki/File:Gray392.png, public domain | Middle line, outer edge of the straight muscle, muscle of the flank | P24 |
+| `anatomy/gray112-costal-arch.png` | https://commons.wikimedia.org/wiki/File:Gray112.png, public domain | Lower edge of the ribs | P23 |
+
+Measured by others: gap between the straight muscles 3 mm at the breast bone, 17 to 25 mm down to the navel, 0 half way from navel to pubis (CT, 329 adults, https://pmc.ncbi.nlm.nih.gov/articles/PMC9012734/). Curve of the lower back 46° in women, 39° in men (2497 people, https://pmc.ncbi.nlm.nih.gov/articles/PMC11711162/).
+
+## Rib cage, `topology/chest/` and `anatomy/`
+
+For the next piece, `../docs/methods/chest.md`.
+
+| File | Source | Teaches |
+|---|---|---|
+| `topology/chest/polycount-carvuliero-breast-grid-and-rings.jpg` | https://polycount.com/t/137817 | Round loops of the breast inside a grid, poles on the four diagonals |
+| `topology/chest/polycount-crazyfool-torso-paintover-female.jpg` | https://polycount.com/t/74927 | Loops of breast and armpit, places without poles |
+| `topology/chest/polycount-shoulders-thread-chest-armpit-wire.jpg`, `...-armpit-arm-up.jpg` | https://polycount.com/t/11596 | Chest, collar and armpit in few polygons; the same with the arm raised |
+| `topology/chest/polycount-cgarena-big-male-chest-back.jpg` | https://polycount.com/t/114008 | Big male chest and back in quads |
+| `topology/chest/hbm-blenderstudio-wire-female.png`, `-male.png` | our render of the Human Base Meshes, CC0 | Flow at neck, shoulder and armpit |
+| `anatomy/hbm-blenderstudio-ribcage-scapula-clavicle.png` | our render, CC0 | The bones the piece is measured on |
+| `anatomy/scirep-bastir2020-ribcage-female-male-adult.png`, `...-overlaid-adult.png` | https://pmc.ncbi.nlm.nih.gov/articles/PMC7329879/ | Her cage is smaller and narrower below |

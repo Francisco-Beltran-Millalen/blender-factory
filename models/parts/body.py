@@ -39,7 +39,7 @@ def tree_of(points, faces):
     return BVHTree.FromPolygons([Vector(p) for p in points], faces)
 
 
-def muscled(points, faces, tall, strength):
+def muscled(points, faces, tall, strength, table=None):
     """The reference with the muscles of the torso on it."""
     tris = triangles(faces)
     normal = np.zeros_like(points)
@@ -48,7 +48,7 @@ def muscled(points, faces, tall, strength):
         np.add.at(normal, tris[:, c], n)
     normal /= np.linalg.norm(normal, axis=1, keepdims=True) + 1e-12
     p, out = points / tall, 0
-    for _, side, x, z, wide, high, far in LIMBS["torso"]["muscles"]:
+    for _, side, x, z, wide, high, far in table or LIMBS["torso"]["muscles"]:
         out = out + far * np.exp(-.5 * ((abs(p[:, 0]) - x) / wide) ** 2 - .5 * ((p[:, 2] - z) / high) ** 2) * np.clip(.5 + 2 * side * normal[:, 1], 0, 1)
     return points + normal * (strength * tall * out)[:, None]
 
