@@ -22,7 +22,7 @@ How a character is made: part by part, each one shown and approved before the ne
 | P6 | Finger bones run near the back of the finger, not through its middle | eye |
 | P7 | Hard surfaces: a round part has its own ring and the flat part takes the difference; triangles are fine where nothing bends and the face is flat; an edge is as sharp as its support loops are close | eye |
 | P8 | Measure and look. A number that contradicts the picture means that one of the two is wrong: find out which | eye |
-| P9 | Bone under the skin = one point that stands out, never a raised square. Outer ankle at 0.044 H and towards the back; inner ankle higher, 0.053 H, and further forward; ulna on the back of the wrist, little-finger side. The leg is narrowest just above, at 0.07 H | `parts/bones.py`, eye |
+| P9 | Where the bones show, over the height H: outer ankle 0.044 H and towards the back; inner ankle higher, 0.053 H, and further forward; ulna on the back of the wrist, little-finger side; the leg is narrowest at 0.07 H. Tried and rejected on 2026-12-30: a raised square on the face, and sliding the nearest point over the bone. The foot needs its own loops round the ankle first | eye |
 | P10 | Loops of the trunk follow the muscles, not the floor. Level rings one above the other read as bands | eye, §3 |
 | P11 | Shoulder: with our polygons, closer to a bent tube than to the muscle outline; the collar bone turns when the arm goes up | eye |
 
