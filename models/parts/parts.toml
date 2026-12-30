@@ -26,7 +26,7 @@ rules      = "body.md B3, B12 and §5 Leg, races.md R40 and R41"
 [foot]
 after      = ["leg"]
 references = ["topology/limbs/Topo_foot-williamson.jpg"]
-rules      = "body.md §5 Foot"
+rules      = "parts.md P12 to P14"
 
 [head]
 after      = ["torso"]

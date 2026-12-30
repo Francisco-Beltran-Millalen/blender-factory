@@ -25,6 +25,22 @@ How a character is made: part by part, each one shown and approved before the ne
 | P9 | Where the bones show, over the height H: outer ankle 0.044 H and towards the back; inner ankle higher, 0.053 H, and further forward; ulna on the back of the wrist, little-finger side; the leg is narrowest at 0.07 H. Tried and rejected on 2026-12-30: a raised square on the face, and sliding the nearest point over the bone. The foot needs its own loops round the ankle first | eye |
 | P10 | Loops of the trunk follow the muscles, not the floor. Level rings one above the other read as bands | eye, §3 |
 | P11 | Shoulder: with our polygons, closer to a bent tube than to the muscle outline; the collar bone turns when the arm goes up | eye |
+| P12 | A part is not another character's part stretched. It gets a plan of loops from a professional mesh and is fitted to a real one | `parts/fit.py`, eye |
+| P13 | Polygon count: fit the same plan at rising counts and stop where the error stops falling (§1.1) | `parts/foot.py` |
+| P14 | Foot: the leg's ring of 12 splits at the instep, 3 edges to the forefoot, 9 to the heel; the forefoot is a ring of 12 whose 5 top edges are the toes; one 5-edge pole on each side | `parts/foot.py`, eye |
+
+### 1.1 The least that is enough
+
+Distance from the flat faces to "Foot - Realistic" (Human Base Meshes, CC0), over the length of the foot. Measured on 2026-12-30, before the accents.
+
+| Level | Triangles | Mean | Worst 5 % |
+|---|---|---|---|
+| A | 194 | 0.37 % | 0.97 % |
+| B, ring at the ankle bones | 218 | 0.33 % | 0.91 % |
+| **C**, one more ring in the forefoot, toes with a joint | **282** | **0.26 %** | **0.71 %** |
+| D | 370 | 0.24 % | 0.65 % |
+
+Then `parts/foot_attach.py` welds it to the leg and says two things louder than in a person [p]: ankle bones +0.016 of the length, toes × 1.25 in height. On the tiefling and the female orc, approved on 2026-12-30.
 
 ## 2. The bend test (`parts/bend.py`)
 
