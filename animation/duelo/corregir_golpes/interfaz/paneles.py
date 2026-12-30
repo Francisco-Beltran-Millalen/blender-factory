@@ -1,0 +1,201 @@
+"""La pestaña «Golpes»: una sección por paso, en el orden en que se trabaja. Las que no se usan se pliegan."""
+import bpy
+
+from ..motor import camara_lenta as C
+from ..motor import curvas as K
+from ..motor import manijas as M
+from ..motor import poses as P
+from . import atajos
+from .estado import elegidas, en_curso, mia
+
+PAREJAS = (("cabeza", "cuello"), ("pecho", "cadera"), ("codo-izq", "codo-der"), ("muneca-izq", "palma-der"), ("pie-izq", "pie-der"),
+           ("espada", "mano-der"), ("espada-punta", "espada-puno"), ("espada-filo",))
+ICONO_DE_PAPEL = {"NADA": "KEYFRAME", "CORTE": "TRIA_RIGHT", "FIN": "TRIA_LEFT"}
+FLECHA = dict(zip((f[:3] for f in atajos.FLECHAS), ("TRIA_LEFT", "TRIA_RIGHT", "TRIA_UP", "TRIA_DOWN", "ADD", "REMOVE")))
+
+
+class Seccion:
+    bl_space_type, bl_region_type, bl_category = "VIEW_3D", "UI", "Golpes"
+
+
+class DeCorreccion(Seccion):
+    @classmethod
+    def poll(cls, contexto):
+        return mia(en_curso()[1])
+
+
+def aviso(l, texto):
+    f = l.row()
+    f.alert = True
+    f.label(text=texto, icon="ERROR")
+
+
+class GOLPES_PT_animacion(Seccion, bpy.types.Panel):
+    bl_label, bl_idname = "Animación", "GOLPES_PT_animacion"
+
+    def draw(self, contexto):
+        l, ajustes = self.layout, contexto.scene.golpes
+        ob, accion = en_curso()
+        if ob is None:
+            aviso(l, "Abre duelo/espada_larga.blend")
+            return
+        c = l.column(align=True)
+        c.prop(ajustes, "clip", text="", icon="VIEWZOOM")
+        f = c.row(align=True)
+        f.operator("golpes.ver", text="Ver original", icon="HIDE_OFF").accion = ajustes.clip
+        f.operator("golpes.corregir", text="Corregir", icon="ADD")
+        c.prop(ajustes, "cuantas")
+        if any(mia(a) for a in bpy.data.actions):
+            l.menu("GOLPES_MT_mias", icon="ACTION")
+        if accion:
+            self.en_pantalla(l.box().column(align=True), accion)
+
+    def en_pantalla(self, c, accion):
+        c.label(text=accion.name, icon="ACTION")
+        if mia(accion):
+            c.operator("golpes.ver", text="Comparar con el original", icon="ARROW_LEFTRIGHT").accion = accion["origen"]
+            return
+        c.label(text="Original: no se edita")
+        for a in bpy.data.actions:
+            if mia(a) and a.get("origen") == accion.name:
+                c.operator("golpes.ver", text=f"Volver a {a.name}", icon="ARROW_LEFTRIGHT").accion = a.name
+
+
+class GOLPES_PT_cuerpo(DeCorreccion, bpy.types.Panel):
+    bl_label, bl_idname = "Cuerpo", "GOLPES_PT_cuerpo"
+
+    def draw(self, contexto):
+        l, ajustes, ob = self.layout, contexto.scene.golpes, M.rig()
+        cuales = elegidas(ob)
+        c = l.box().column(align=True)
+        c.label(text=" + ".join(M.VISIBLES[m][2] for m in cuales) or "Haz clic en el dibujo del cuerpo", icon="BONE_DATA")
+        if len(cuales) == 1:
+            for trozo in M.AYUDA[cuales[0]].replace("; ", ". ").split(". "):
+                c.label(text=trozo[0].upper() + trozo[1:])
+        c = l.column(align=True)
+        c.enabled = bool(cuales)
+        for gira, titulo, con in ((False, "Mover", "Alt"), (True, "Girar", "Ctrl")):
+            f = c.row(align=True)
+            f.label(text=f"{titulo} ({con})")
+            for (_, eje, signo), icono in FLECHA.items():
+                b = f.operator("golpes.empujar", text="", icon=icono)
+                b.eje, b.signo, b.gira, b.fino = eje, signo, gira, False
+        f = l.row(align=True)
+        f.prop(ajustes, "paso")
+        f.prop(ajustes, "grados")
+        l.operator("golpes.volver", icon="SNAP_ON")
+        f = l.row(align=True)
+        f.prop(ajustes, "dibujo", text="Dibujo", toggle=True, icon="ARMATURE_DATA")
+        t = f.row(align=True)
+        t.active = ajustes.dibujo
+        t.prop(ajustes, "tamano")
+
+
+class GOLPES_PT_lista(DeCorreccion, bpy.types.Panel):
+    bl_label, bl_idname, bl_parent_id = "Lista de partes y atajos", "GOLPES_PT_lista", "GOLPES_PT_cuerpo"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, contexto):
+        c, huesos = self.layout.column(align=True), M.rig().pose.bones
+        for pareja in PAREJAS:
+            f = c.row(align=True)
+            for m in pareja:
+                f.operator("golpes.tomar", text=f"{M.VISIBLES[m][2]}  {atajos.de(m).removeprefix('Alt ')}", depress=huesos[m].select).manija = m
+        c = self.layout.column(align=True)
+        for texto in ("Alt + número elige. Mayús afina las flechas", "+ y -: Re Pág y Av Pág", "Flechas arriba y abajo: otra pose"):
+            c.label(text=texto)
+
+
+class GOLPES_UL_poses(bpy.types.UIList):
+    def draw_item(self, contexto, l, accion, pose, icono, activo, campo, indice):
+        aqui = pose.cuadro == contexto.scene.frame_current
+        f = l.row(align=True)
+        f.prop(pose, "name", text="", emboss=False, icon="KEYFRAME_HLT" if aqui else ICONO_DE_PAPEL[pose.papel])
+        t = f.row(align=True)
+        t.scale_x, t.enabled = .6, indice > 0
+        t.prop(pose, "tiempo", text="", emboss=False)
+
+
+class GOLPES_PT_poses(DeCorreccion, bpy.types.Panel):
+    bl_label, bl_idname = "Poses", "GOLPES_PT_poses"
+
+    def draw(self, contexto):
+        l, escena, accion = self.layout, contexto.scene, en_curso()[1]
+        poses, i = accion.golpe_poses, escena.golpes.pose
+        f = l.row()
+        f.template_list("GOLPES_UL_poses", "", accion, "golpe_poses", escena.golpes, "pose", rows=6, maxrows=16)
+        c = f.column(align=True)
+        c.operator("golpes.agregar", text="", icon="ADD")
+        q = c.row(align=True)
+        en_pose = poses[i].cuadro == escena.frame_current
+        q.enabled = en_pose and poses[i].papel == "NADA" and 0 < i < len(poses) - 1
+        q.operator("golpes.quitar", text="", icon="REMOVE").indice = i
+        l.prop(escena.golpes, "arrastra")
+        if C.andando():
+            return
+        if not en_pose:
+            aviso(l, f"Cuadro {escena.frame_current}: entre dos poses")
+            l.operator("golpes.agregar", icon="KEY_HLT")
+        if P.abierto(accion):
+            aviso(l, "El final no llega al principio: salta")
+            l.operator("golpes.cerrar", icon="FILE_REFRESH")
+        sueltos = P.sueltos(accion)
+        if sueltos:
+            aviso(l, f"Retoques sueltos: {', '.join(map(str, sueltos[:7]))}{'…' if len(sueltos) > 7 else ''}")
+            l.operator("golpes.limpiar", icon="BRUSH_DATA")
+
+
+class GOLPES_PT_recortar(DeCorreccion, bpy.types.Panel):
+    bl_label, bl_idname, bl_parent_id = "Borrar cuadros", "GOLPES_PT_recortar", "GOLPES_PT_poses"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, contexto):
+        c = self.layout.column(align=True)
+        c.label(text=f"Estás en el {contexto.scene.frame_current} de {K.largo(en_curso()[1])}")
+        f = c.row(align=True)
+        f.operator("golpes.borrar", text="Empezar aquí", icon="TRIA_RIGHT_BAR").parte = "ANTES"
+        f.operator("golpes.borrar", text="Terminar aquí", icon="TRIA_LEFT_BAR").parte = "DESPUES"
+        f = c.row(align=True)
+        f.operator("golpes.borrar", text="Borrar desde aquí", icon="TRASH").parte = "TRAMO"
+        f.prop(contexto.scene.golpes, "tramo")
+
+
+class GOLPES_PT_camara(Seccion, bpy.types.Panel):
+    bl_label, bl_idname = "Cámara lenta", "GOLPES_PT_camara"
+
+    @classmethod
+    def poll(cls, contexto):
+        return en_curso()[1] is not None
+
+    def draw(self, contexto):
+        l, ajustes, andando = self.layout, contexto.scene.golpes, C.andando()
+        f = l.row()
+        f.scale_y = 1.3
+        f.operator("golpes.reproducir", text="Parar (Alt V)" if andando else "Reproducir (Alt V)", icon="PAUSE" if andando else "PLAY", depress=andando)
+        l.row(align=True).prop(ajustes, "rapidez", expand=True)
+        c = l.column(align=True)
+        c.prop(ajustes, "cerca")
+        c.prop(ajustes, "esconde")
+
+
+class GOLPES_PT_terminar(DeCorreccion, bpy.types.Panel):
+    bl_label, bl_idname = "Suavizar, revisar y probar", "GOLPES_PT_terminar"
+
+    def draw(self, contexto):
+        l, ajustes = self.layout, contexto.scene.golpes
+        f = l.row(align=True)
+        f.operator("golpes.suavizar", icon="MOD_SMOOTH")
+        f.prop(ajustes, "fuerza")
+        c = l.column(align=True)
+        c.operator("golpes.recorrido", icon="CURVE_BEZCURVE")
+        c.operator("golpes.revisar", icon="CHECKMARK")
+        if ajustes.revisado and not ajustes.avisos:
+            c.label(text="Todo llega y nada se hunde")
+        for a in ajustes.avisos:
+            c.operator("golpes.ir", text=a.name, icon="ERROR").cuadro = a.cuadro
+        f = l.row()
+        f.scale_y = 1.3
+        f.operator("golpes.probar", icon="PLAY")
+
+
+CLASES = (GOLPES_UL_poses, GOLPES_PT_animacion, GOLPES_PT_cuerpo, GOLPES_PT_lista, GOLPES_PT_poses, GOLPES_PT_recortar, GOLPES_PT_camara, GOLPES_PT_terminar)

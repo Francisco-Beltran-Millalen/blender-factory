@@ -1,0 +1,266 @@
+"""Una corrección son pocas poses que se mueven en el tiempo como un bloque: mostrarla, cambiarla y revisarla."""
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+from . import curvas as K
+from . import manijas as M
+
+SUFIJO = "-mano"
+DESLIZA = (.02, .05)   # metros que la mano izquierda puede correrse por el puño: hacia el pomo y hacia la otra mano
+PALANCA = .3          # metros: dónde se mira el giro del pecho
+MANOS = {"muneca-izq": ("mano-izq", M.AGARRE, M.PALMA), "palma-der": ("mano-der", M.AGARRE_DER, M.PALMA_DER)}
+
+
+def muestrear(ob, huesos, cuadros):
+    """{hueso: [matriz por cuadro]} en el espacio del esqueleto, con las restricciones ya resueltas."""
+    escena, antes = bpy.context.scene, bpy.context.scene.frame_current
+    fuera = {h: [] for h in huesos}
+    for c in cuadros:
+        escena.frame_set(int(c), subframe=float(c) % 1)
+        for h in huesos:
+            fuera[h].append(ob.pose.bones[h].matrix.copy())
+    escena.frame_set(antes)
+    return fuera
+
+
+def es_ciclo(clip):
+    """Godot repite los clips que terminan en `-loop` (y les quita el sufijo al importar)."""
+    return clip.endswith("-loop")
+
+
+def nombre_libre(clip):
+    base, cola = clip.removesuffix("-loop"), "-loop" if es_ciclo(clip) else ""
+    i, nombre = 2, base + SUFIJO + cola
+    while nombre in bpy.data.actions:
+        nombre, i = f"{base}{SUFIJO}-{i}{cola}", i + 1
+    return nombre
+
+
+def cerrar(accion, desde, hasta):
+    """En un ciclo, la primera pose y la última son la misma: copia una en la otra."""
+    for fc in K.curvas(accion):
+        k = fc.keyframe_points.insert(hasta, fc.evaluate(desde))
+        k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
+        fc.update()
+
+
+def abierto(accion):
+    """Si es un ciclo cuyo final ya no llega al principio: daría un salto en cada vuelta."""
+    fin = K.largo(accion)
+    return es_ciclo(accion.name) and any(abs(fc.evaluate(0) - fc.evaluate(fin)) > .002 for fc in K.curvas(accion) if fc.data_path.split('"')[1] in M.VISIBLES)
+
+
+def mostrar(ob, accion):
+    """Pone un clip en pantalla: una corrección con sus manijas, o un original como viene del juego."""
+    es_mia = len(accion.golpe_poses) > 0
+    M.activar(ob, es_mia)
+    for pb in ob.pose.bones:
+        pb.matrix_basis = Matrix()
+    K.asignar(ob, accion)
+    escena = bpy.context.scene
+    escena.frame_start, escena.frame_end = 0, K.largo(accion)
+    escena.frame_set(min(escena.frame_current, escena.frame_end))
+
+
+def mover(accion, indice, cuadro, arrastra):
+    """Cambia el momento de una pose. `arrastra`: las siguientes se corren lo mismo."""
+    lista = accion.golpe_poses
+    viejo = lista[indice].cuadro
+    if indice == 0:
+        return viejo
+    cuadro = max(cuadro, lista[indice - 1].cuadro + 1)
+    if not arrastra and indice + 1 < len(lista):
+        cuadro = min(cuadro, lista[indice + 1].cuadro - 1)
+    corre = cuadro - viejo
+    claves = {round(k.co.x) for fc in K.curvas(accion) for k in fc.keyframe_points} | {p.cuadro for p in lista}
+    cambios = {c: c + corre for c in claves if c >= viejo} if arrastra else {viejo: cuadro}
+    K.correr(accion, cambios)
+    for p in lista:
+        p.cuadro = cambios.get(p.cuadro, p.cuadro)
+    return cuadro
+
+
+def agregar(ob, accion, cuadro):
+    """Una pose nueva con lo que se ve en `cuadro`."""
+    valores = [(fc, fc.evaluate(cuadro)) for fc in K.curvas(accion)]
+    for nombre in M.VISIBLES:                    # lo que se movió a mano y todavía no tiene clave
+        pb = ob.pose.bones[nombre]
+        for fc, _ in [v for v in valores if v[0].data_path.startswith(f'pose.bones["{nombre}"].')]:
+            campo = pb.location if fc.data_path.endswith("location") else pb.rotation_quaternion
+            valores[[v[0] for v in valores].index(fc)] = (fc, campo[fc.array_index])
+    for fc, v in valores:
+        k = fc.keyframe_points.insert(cuadro, v)
+        k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
+        fc.update()
+    if all(p.cuadro != cuadro for p in accion.golpe_poses):
+        p = accion.golpe_poses.add()
+        p.name, p.cuadro = "Pose nueva", cuadro
+        ordenar(accion)
+    if es_ciclo(accion.name) and cuadro in (0, K.largo(accion)):
+        cerrar(accion, cuadro, K.largo(accion) if cuadro == 0 else 0)
+
+
+def empujar(ob, accion, cuadro, giro, paso, sentido=1):
+    """Mueve o gira un poco las manijas elegidas y lo guarda. `giro`, `paso`: en los ejes del esqueleto. Devuelve lo que no pudo."""
+    no = []
+    for nombre in [m for m in M.VISIBLES if ob.pose.bones[m].select]:
+        pb = ob.pose.bones[nombre]
+        if (giro is not None and nombre in M.CODOS) or (giro is None and nombre in M.SOLO_GIRAN):
+            no.append(nombre)
+            continue
+        base = pb.matrix.to_quaternion() @ pb.matrix_basis.to_quaternion().inverted()
+        if nombre == "espada-filo":
+            pb.rotation_quaternion = Quaternion((0, 1, 0), sentido * giro.angle) @ pb.rotation_quaternion
+            continue
+        if giro is None:
+            pb.location += base.inverted() @ paso
+            continue
+        q = base.inverted() @ giro @ pb.matrix.to_quaternion()
+        pb.rotation_quaternion = -q if q.dot(pb.rotation_quaternion) < 0 else q
+    agregar(ob, accion, cuadro)
+    bpy.context.scene.frame_set(cuadro)
+    return no
+
+
+def asentar(ob, accion, cuadro):
+    """Pasa a la manija Espada lo que se retocó con Punta, Puño y Filo en `cuadro`, para que vuelva a girar en el puño. La pose no cambia."""
+    toques = [ob.pose.bones[m] for m in M.DE_LA_ESPADA]
+    if max(max(pb.location.length, pb.matrix_basis.to_quaternion().angle * PALANCA) for pb in toques) < .005:
+        return
+    pb = ob.pose.bones["espada"]
+    propia = pb.matrix_basis @ pb.matrix.inverted() @ ob.pose.bones["espada-filo"].matrix
+    q = propia.to_quaternion()
+    pb.location, pb.rotation_quaternion = propia.to_translation(), -q if q.dot(pb.rotation_quaternion) < 0 else q
+    for t in toques:
+        t.matrix_basis.identity()
+        t.location, t.rotation_quaternion = (0, 0, 0), (1, 0, 0, 0)
+    agregar(ob, accion, cuadro)
+    bpy.context.scene.frame_set(cuadro)
+
+
+def sueltos(accion):
+    """Cuadros con claves que no son de ninguna pose: alguien movió una manija entre dos poses."""
+    en_lista = {p.cuadro for p in accion.golpe_poses}
+    nombres = tuple(f'pose.bones["{m}"]' for m in M.VISIBLES)
+    return sorted({round(k.co.x) for fc in K.curvas(accion) if fc.data_path.startswith(nombres) for k in fc.keyframe_points} - en_lista)
+
+
+def copia_limpia(accion):
+    """Una copia en que sólo quedan las poses de la lista, unidas con K.curvas suaves."""
+    nueva = accion.copy()
+    nueva.name, nueva.use_fake_user = nombre_libre(accion["origen"]), True
+    en_lista = {p.cuadro for p in nueva.golpe_poses}
+    for fc in K.curvas(nueva):
+        for i in reversed([i for i, k in enumerate(fc.keyframe_points) if round(k.co.x) not in en_lista]):
+            fc.keyframe_points.remove(fc.keyframe_points[i], fast=True)
+        for k in fc.keyframe_points:
+            k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
+        fc.update()
+    return nueva
+
+
+def fijar(accion, cuadro):
+    """Una clave de todo en `cuadro`, sin que la animación cambie en ninguna parte."""
+    for fc in K.curvas(accion):
+        claves = fc.keyframe_points
+        i = next(i for i, k in enumerate(claves) if round(k.co.x) >= cuadro)
+        K.soltar(claves[i])
+        if round(claves[i].co.x) == cuadro:
+            continue
+        a, b = claves[i - 1], claves[i]
+        K.soltar(a)
+        asa_a, izq, medio, der, asa_b = K.partir([Vector(v) for v in (a.co, a.handle_right, b.handle_left, b.co)], cuadro)
+        claves.insert(cuadro, medio.y, options={"FAST"})
+        a, k, b = claves[i - 1], claves[i], claves[i + 1]
+        k.interpolation = "BEZIER"
+        K.soltar(k)
+        a.handle_right, k.handle_left, k.handle_right, b.handle_left = asa_a, izq, der, asa_b
+    if all(p.cuadro != cuadro for p in accion.golpe_poses):
+        p = accion.golpe_poses.add()
+        p.name, p.cuadro = "Pose nueva", cuadro
+        ordenar(accion)
+
+
+def impide(accion, desde, hasta):
+    """El nombre de la pose que no se puede borrar entre `desde` y `hasta` (sin incluirlo), o nada: el juego necesita saber cuándo se corta."""
+    return next((p.name for p in accion.golpe_poses if p.papel != "NADA" and desde <= p.cuadro < hasta), None)
+
+
+def borrar(accion, desde, hasta):
+    """Quita los cuadros desde `desde` hasta antes de `hasta` y adelanta lo que sigue.
+
+    Al principio o al final, lo que queda no cambia. En el medio, el movimiento pasa seguido de la pose anterior a la siguiente.
+    """
+    fin = K.largo(accion)
+    en_el_medio = desde > 0 and hasta <= fin
+    if not en_el_medio:
+        fijar(accion, hasta if hasta <= fin else desde - 1)
+    for fc in K.curvas(accion):
+        for k in [k for k in fc.keyframe_points if k.co.x < desde][-1:]:
+            if not en_el_medio:
+                K.soltar(k)
+        for i in reversed([i for i, k in enumerate(fc.keyframe_points) if desde <= round(k.co.x) < hasta]):
+            fc.keyframe_points.remove(fc.keyframe_points[i], fast=True)
+        fc.update()
+    lista = accion.golpe_poses
+    for i in reversed(range(len(lista))):
+        if desde <= lista[i].cuadro < hasta:
+            lista.remove(i)
+    claves = {round(k.co.x) for fc in K.curvas(accion) for k in fc.keyframe_points}
+    cambios = {c: c - (hasta - desde) for c in claves if c >= hasta}
+    K.correr(accion, cambios)
+    for p in lista:
+        p.cuadro = cambios.get(p.cuadro, p.cuadro)
+
+
+def volver_al_puno(ob, accion, cuadro, mano="muneca-izq"):
+    """La palma vuelve al puño de la espada sin perder el giro de la mano. Devuelve (metros que volvió, grados que queda cruzada)."""
+    clip, agarre, centro = MANOS[mano]
+    arma, antes, ahora = (ob.pose.bones[h].matrix.copy() for h in ("Weapon", clip, agarre))
+    a_lo_largo = (arma.inverted() @ antes @ centro).y
+    palma = antes.inverted() @ arma @ Vector((0, a_lo_largo, 0))           # el punto de la mano que tocaba el puño
+    y = (arma.inverted() @ ahora @ palma).y                                # si la corriste por el puño, se queda donde la dejaste
+    y = min(max(y, a_lo_largo - DESLIZA[0]), a_lo_largo + DESLIZA[1])
+    falta = arma @ Vector((0, y, 0)) - ahora @ palma
+    pb = ob.pose.bones[mano]
+    pb.location += (pb.matrix.to_quaternion() @ pb.matrix_basis.to_quaternion().inverted()).inverted() @ falta
+    eje = arma.to_3x3().col[1]
+    cruzada = (antes.to_3x3().inverted() @ eje).angle(ahora.to_3x3().inverted() @ eje)
+    agregar(ob, accion, cuadro)
+    bpy.context.scene.frame_set(cuadro)
+    return falta.length, np.degrees(cruzada)
+
+
+def ordenar(accion):
+    lista = accion.golpe_poses
+    for i in range(len(lista)):
+        menor = min(range(i, len(lista)), key=lambda j: lista[j].cuadro)
+        lista.move(menor, i)
+
+
+def quitar(accion, indice):
+    cuadro = accion.golpe_poses[indice].cuadro
+    for fc in K.curvas(accion):
+        for k in [k for k in fc.keyframe_points if round(k.co.x) == cuadro]:
+            fc.keyframe_points.remove(k)
+        fc.update()
+    accion.golpe_poses.remove(indice)
+
+
+def revisar(ob, accion):
+    """Lo que se ve mal sin mirar cuadro a cuadro: (gravedad, texto)."""
+    n = K.largo(accion) + 1
+    G = muestrear(ob, ["RightHand", M.AGARRE_DER, "LeftHand", M.AGARRE, "LeftFoot", "pie-izq", "RightFoot", "pie-der", "LeftToes", "RightToes"], range(n))
+    lejos = lambda a, b: np.array([(x.translation - y.translation).length for x, y in zip(G[a], G[b])])
+    fuera = []
+    for hueso, meta, titulo in (("RightHand", M.AGARRE_DER, "La mano derecha no llega a la espada"), ("LeftHand", M.AGARRE, "La mano izquierda no llega a la espada"),
+                                ("LeftFoot", "pie-izq", "La pierna izquierda no llega al pie"), ("RightFoot", "pie-der", "La pierna derecha no llega al pie")):
+        d = lejos(hueso, meta)
+        if d.max() > .015:
+            fuera.append((int(d.argmax()), f"{titulo}: faltan {d.max() * 100:.0f} cm"))
+    for lado, titulo in (("Left", "izquierdo"), ("Right", "derecho")):
+        alto = np.array([m.translation.z for m in G[lado + "Toes"]]) - ob.data.bones[lado + "Toes"].head_local.z
+        if alto.min() < -.03:
+            fuera.append((int(alto.argmin()), f"El pie {titulo} se hunde {-alto.min() * 100:.0f} cm"))
+    return sorted(fuera)
