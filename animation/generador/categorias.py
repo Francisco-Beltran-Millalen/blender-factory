@@ -13,7 +13,7 @@ CUERPO = os.environ.get("CUERPO", "goblin")
 EXPORTA = os.path.join(os.path.dirname(AQUI), "personajes", CUERPO, "export")
 FUENTES = {
     "goblin": ("goblin", "goblin_parkour", "goblin_magia", "goblin_heroic", "goblin_extra"),
-    "humano": ("humano_longsword", "humano_heroic", "humano_extra"),
+    "humano": ("humano_longsword", "humano_heroic", "humano_extra", "humano_axe", "humano_greataxe", "humano_longbow"),
     "orca": ("orca_marcha",),
 }[CUERPO]
 with open(os.path.join(AQUI, "categorias.toml"), "rb") as fh:

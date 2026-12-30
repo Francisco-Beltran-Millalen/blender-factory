@@ -136,7 +136,7 @@ Lo aplica `simulacion/parkour.py`; lo mide `simulacion/examen_parkour.py`. Valen
 | A29 | Un golpe que avanza con la derecha termina con la derecha delante (`lead-right`) |
 | A30 | Encadenar: usar el clip aprobado y resolver sólo entrada o salida (`disolver`, 14 cuadros). Nunca volver a resolverlo |
 
-Congelados: `espada/slashes/` y `espada/uppercuts/` (vale el `.blend`). Resolver: `espada/serie.py -- <módulo> [ficha…]`. Ver: `espada/ver.sh`, `espada/tiras.py`. Empaquetar: `espada/empaquetar.py`.
+Congelados: `espada/slashes/` y `espada/uppercuts/` (vale el `.blend`). Resolver: `espada/serie.py -- <módulo> [ficha…]`. Ver: `espada/ver.sh`, `espada/tiras.py`. Publicar: `espada/empaquetar.py`.
 
 ### Espada heroica (`heroica.py`, `sora.py`)
 
@@ -151,7 +151,7 @@ Congelados: `espada/slashes/` y `espada/uppercuts/` (vale el `.blend`). Resolver
 | A46 | Hojas en lados opuestos: clave intermedia por delante del cuerpo |
 | A47 | La rodilla se orienta con el giro mínimo desde la pierna colgando (`con_la_pierna`) |
 
-Resolver: `serie_heroica.py -- k/5` o `-- =sora k/8`. Empaquetar: `empaquetar_heroica.py [sora]`.
+Resolver: `serie_heroica.py -- k/5` o `-- =sora k/8`. Publicar: `empaquetar_heroica.py [sora]`.
 
 El taller entrega movimiento; el recorte, las fases y el ritmo se afinan en el panel **Combate** del juego.
 
@@ -197,12 +197,12 @@ Variante para comparar: `hornear(clip, into="<variante>-loop")`, sumarla a `FIRS
 
 ## 10. Biblioteca
 
-Una por cuerpo en `personajes/<cuerpo>/biblioteca/` (`index.html`, `manifest.json`). La rehace `generador/biblioteca.sh`.
+Una por cuerpo en `personajes/<cuerpo>/biblioteca/` (`index.html`, `manifest.json`). La rehace `generador/biblioteca.sh` desde `export/`, que es la fuente (`clips/LEEME.md`).
 
 | Cuerpo | Clips | En git |
 |---|---|---|
 | Goblin | 243 | no |
-| Humano | 149 | no |
+| Humano | 182 | no |
 | Orca | 64 | sí |
 
 - Un clip nuevo se clasifica en `generador/categorias.toml`; si no calza, la corrida se detiene.

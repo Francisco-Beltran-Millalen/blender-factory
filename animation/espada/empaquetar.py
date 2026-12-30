@@ -1,11 +1,12 @@
-"""Lleva los golpes de espada larga al bárbaro de combat-godot: un clip por golpe, el recorrido en `Root`, los huesos correctivos
-del juego y las fases en `_markers.json`. Escribe la biblioteca de clips y el modelo de la espada.
+"""Publica los golpes de espada larga en `personajes/humano/export/`: un clip por golpe, el recorrido en `Root`, los huesos correctivos
+y las fases en `_markers.json`. Escribe también el modelo de la espada. A los juegos se llevan con `clips/clips.py enviar`.
 
-    python3 espada/empaquetar.py        (antes: espada/juego.py con cada pieza y espada/serie.py con cada módulo)
+    python3 espada/empaquetar.py [--si]        (antes: espada/juego.py con cada pieza y espada/serie.py con cada módulo)
 """
 import json
 import os
 import struct
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -22,7 +23,8 @@ import hornear as H  # noqa: E402
 from clip import Archivo, cuaternion  # noqa: E402
 from glb import Glb, escribir  # noqa: E402
 
-CARPETA = os.path.join(JUEGO, "assets", "characters", "barbarian")
+CARPETA = os.path.join(JUEGO, "assets", "characters", "barbarian")          # de aquí sólo se lee el esqueleto
+PAQUETE = os.path.join(AQUI, "work", "paquete")
 FPS, FUNDE = 60, 14
 FUENTES = {"slashes": "work/juego/tajos", "uppercuts": "work/juego/rueda", "thrusts": "work/juego/estocadas-serie"}
 # clip: (fuente, desde, corte, recupera, de dónde sale la vuelta a la guardia). Segundos de la fuente.
@@ -43,6 +45,18 @@ CLIPS = {
 ENTRA = {"thrust-right": ("slashes", 1.42), "slash-left-to-rise": ("slashes", 1.42), "slash-right-to-rise": ("slashes", .70)}
 # las fichas de enlace corren .06 s antes que la estocada aprobada, que manda desde que la hoja ya apunta
 ADELANTO, APUNTA = .06, .30
+
+
+def publicar(cuerpo, fuente, prefijo, base, anims, marcas):
+    """Pasa por la puerta única: pone el prefijo, repone lo corregido a mano y no deja entrar lo que no cumple el estándar."""
+    os.makedirs(PAQUETE, exist_ok=True)
+    ruta = os.path.join(PAQUETE, fuente + ".glb")
+    escribir(ruta, base, anims, compacto=True)
+    with open(ruta[:-4] + "_markers.json", "w", encoding="utf-8") as fh:
+        json.dump({"fps": FPS, "clips": marcas}, fh, separators=(",", ":"))
+    if os.environ.get("SIN_PUBLICAR"):
+        return print("sin publicar:", ruta)
+    subprocess.run([sys.executable, os.path.join(TALLER, "clips", "clips.py"), "publicar", cuerpo, fuente, ruta, "--prefijo", prefijo, *(["--si"] if "--si" in sys.argv else [])], check=True)
 
 
 def cuadro(t):
@@ -209,10 +223,9 @@ def main():
             for h in sorted({k.split("|")[0] for k in p} & set(nodo), key=nodo.get):
                 quieto = np.repeat([base.j["nodes"][nodo[h]].get("translation", [0, 0, 0])], largo, 0)
                 anims[n][nodo[h]] = (p.get(h + "|translation", quieto), p[h + "|rotation"], p.get(h + "|scale", uno))
-    escribir(os.path.join(CARPETA, "barbarian_longsword.glb"), base, anims, compacto=True)
-    with open(os.path.join(CARPETA, "barbarian_longsword_markers.json"), "w", encoding="utf-8") as fh:
-        json.dump({"fps": FPS, "clips": marcas}, fh, separators=(",", ":"))
-    escribir_espada(ref, os.path.join(JUEGO, "assets", "weapons", "longsword.glb"))
+    publicar("humano", "humano_longsword", "longsword", base, anims, marcas)
+    if not os.environ.get("SIN_PUBLICAR"):
+        escribir_espada(ref, os.path.join(TALLER, "personajes", "humano", "modelo", "longsword.glb"))
     for n, p in clips.items():
         print(f"{n}: {len(p['Hips|translation']) / FPS:.2f} s, avanza {p['Root|translation'][-1, 2]:+.2f} m", {k: v for k, v in marcas.get(n, {}).items() if k in ("release", "recover")})
 

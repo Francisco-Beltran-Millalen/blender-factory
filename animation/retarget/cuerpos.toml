@@ -7,7 +7,16 @@
 #   ayudas   el esqueleto trae huesos de ayuda con sus reglas, y hay que conservarlas
 #   piezas   las mallas que se muestran; sin lista, todas. `corta` quita las caras de una pieza por debajo de una altura
 
-[goblin]     # de donde salen los clips: sólo las medidas
+[neutro]     # el esqueleto de `clips/oficial/`: las medidas del humano
+pulgar    = [0.447, -0.283, 1.011]
+mano      = 0.206
+suela     = [0.040, -0.221, -0.006]
+
+[goblin]     # de donde salen los clips de `llevar.py`
+archivo   = "personajes/goblin/goblin_v14.blend"
+esqueleto = "GoblinRig"
+piezas    = ["Goblin"]
+ayudas    = true
 muneca = [0.255, 0.040, 0.665]
 palma  = [0.275, 0.012, 0.575]     # la punta del hueso de la mano
 pulgar = [0.240, -0.080, 0.580]

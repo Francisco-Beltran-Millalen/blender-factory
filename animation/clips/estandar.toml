@@ -1,0 +1,79 @@
+# El estándar de los clips. Lo hace cumplir `clips.py revisar`: un nombre que no sale de aquí no entra.
+#
+#   [<set>-]<acción>[-<dirección o parte>...][-lead-right][-hold][-r][-loop]
+#
+# Agregar una palabra es agregarla aquí, y sólo si ninguna de las que hay dice lo mismo.
+
+final = ["lead-right", "hold", "r", "loop"]        # las colas van en este orden
+
+[marcas]      # las marcas van en cuadros, salvo `foot-*`: tramos [desde, hasta] en segundos en que el pie apoya
+cuadros = ["windup", "release", "recover", "swing2", "swing3", "swing4", "swing5", "swing6", "swing7", "takeoff", "land", "cast", "exit",
+           "hold", "hold_off", "hands", "hands_off", "ground", "ground_off", "wall", "wall_off"]
+tramos = ["foot-l", "foot-r"]
+banderas = ["lead-right"]
+orden = [["windup", "release", "recover"], ["takeoff", "land"], ["hold", "hold_off"], ["hands", "hands_off"], ["ground", "ground_off"], ["wall", "wall_off"]]
+
+# --- Sets: qué se lleva en las manos. El que no tiene prefijo es el cuerpo solo ---
+
+[set.cuerpo]
+acciones = ["idle", "walk", "jog", "run", "strafe", "jump", "roll", "guard", "shield", "step", "hit", "stagger", "getup",
+            "vault", "hurdle", "mantle", "ledge", "hang", "wall", "slide", "dive", "drop", "fall", "flip", "handspring", "cartwheel", "stand", "spin", "back"]
+partes = ["forward", "back", "left", "right", "center", "up", "front", "start", "stop", "turn", "pivot", "jump", "air", "land", "roll", "run", "climb",
+          "kong", "safety", "speed", "spin", "kick", "flip", "side", "webster", "handspring", "leap", "precision"]
+
+[set.climb]
+acciones = ["idle", "up", "down", "left", "right", "top"]
+partes = []
+
+[set.magic]
+acciones = ["blast", "bolt", "channel", "fireball", "heal", "slam", "summon", "sweep", "ward"]
+partes = []
+
+[set.1h]
+acciones = ["guard", "swing", "thrust", "block"]
+partes = ["left", "right", "up", "shield"]
+
+[set.2h]
+acciones = ["guard", "stance", "feet", "swing", "thrust", "block", "parry", "cut", "heavy", "lunge", "air"]
+partes = ["left", "right", "up", "down", "center", "thrust", "chain", "bounce", "hit", "light", "heavy", "to"]
+
+[set.bow]
+acciones = ["guard", "shoot"]
+partes = []
+
+[set.longsword]
+acciones = ["guard", "carry", "stance", "step", "slash", "thrust", "rise", "block", "parry", "bounce", "counter"]
+partes = ["forward", "back", "left", "right", "up", "down", "high", "low", "over", "advance", "retreat", "pass", "gather", "cross", "triangle", "switch", "shift",
+          "turn", "step", "lower", "hit", "lunge", "slash", "rise", "thrust", "to", "fool", "long", "ox", "plow", "roof", "tail"]
+
+[set.heroic]
+acciones = ["guard", "block", "parry", "bounce", "counter", "slash", "rise", "spin", "leap", "gravity", "ragnarok", "ars", "vortex", "slam", "aerial", "stun",
+            "ripple", "flash", "dash", "slapshot", "sliding", "sonic", "strike", "air", "hurricane"]
+partes = ["down", "across", "hit", "finisher", "slam", "break", "arcanum", "vortex", "sweep", "impact", "drive", "cut", "thrust", "dash", "blade", "raid", "slash",
+          "rise", "spin", "blast"]
+
+[set.axe]
+acciones = ["guard", "block", "parry", "bounce", "swing", "rise", "slam", "spin", "whirl", "air"]
+partes = ["left", "right", "hit", "chain", "swing", "slam"]
+
+[set.greataxe]
+acciones = ["guard", "block", "parry", "bounce", "chop", "sweep", "rise", "whirl", "leap", "air"]
+partes = ["left", "right", "hit", "slam", "sweep"]
+
+[set.longbow]
+acciones = ["guard", "draw", "loose"]
+partes = []
+
+# --- Nombres anteriores al estándar. La lista sólo puede achicarse: `revisar` avisa si uno ya no existe ---
+# Cambiarlos toca el generador, el laboratorio y mount-and-blade-godot a la vez.
+
+[heredados]
+"walk-loop" = "walk-forward-loop"
+"jog-loop" = "jog-forward-loop"
+"run-loop" = "run-forward-loop"
+"strafe-left-loop" = "jog-left-loop"
+"strafe-right-loop" = "jog-right-loop"
+"strafe-center-loop" = "jog-center-loop"
+"jump-start-ual" = "jump-start"
+"jump-air-ual-loop" = "jump-air-loop"
+"jump-land-ual" = "jump-land"

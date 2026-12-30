@@ -1,0 +1,64 @@
+# Qué recibe cada juego. `enviar` muestra qué cambiaría y no escribe sin `--si`. `quita`: el prefijo que el juego no usa. `espera`: por qué todavía no se puede enviar.
+# El goblin de `goblin.glb` va por `personajes/goblin/export_targets.json`, que además lleva su malla y su locomoción.
+
+[envio.duelo-longsword]
+cuerpo = "humano"
+fuente = "humano_longsword"
+quita = "longsword"
+carpeta = "../../duelo-godot/assets/characters/barbarian"
+archivo = "barbarian_longsword"
+
+[envio.combate-longsword]
+espera = "combat-godot tiene una versión posterior de 63 clips (25-dic, 18:50). Falta elegir cuál es la oficial"
+cuerpo = "humano"
+fuente = "humano_longsword"
+quita = "longsword"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_longsword"
+
+[envio.combate-heroic]
+cuerpo = "humano"
+fuente = "humano_heroic"
+quita = "heroic"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_heroic"
+
+[envio.combate-extra]
+cuerpo = "humano"
+fuente = "humano_extra"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_extra"
+
+[envio.combate-axe]
+cuerpo = "humano"
+fuente = "humano_axe"
+quita = "axe"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_axe"
+
+[envio.combate-greataxe]
+cuerpo = "humano"
+fuente = "humano_greataxe"
+quita = "greataxe"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_greataxe"
+
+[envio.combate-bow]
+cuerpo = "humano"
+fuente = "humano_longbow"
+quita = "longbow"
+carpeta = "../../combat-godot/assets/characters/barbarian"
+archivo = "barbarian_bow"
+
+[envio.combate-goblin-sora]
+cuerpo = "goblin"
+fuente = "goblin_heroic"
+quita = "heroic"
+carpeta = "../../combat-godot/assets/characters/goblin"
+archivo = "goblin_sora"
+
+[envio.combate-goblin-extra]
+cuerpo = "goblin"
+fuente = "goblin_extra"
+carpeta = "../../combat-godot/assets/characters/goblin"
+archivo = "goblin_extra"

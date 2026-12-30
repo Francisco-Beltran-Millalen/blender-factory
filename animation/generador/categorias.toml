@@ -255,3 +255,55 @@ grupos = [
     ["jog-*", "jog", "Jog cycle."],
     ["run-*", "run", "Run cycle."],
 ]
+
+[[categoria]]
+nombre = "axe"
+cuerpos = ["humano"]
+texto = "One-handed axe, exaggerated, for a stylised hack and slash."
+patrones = ["axe-*"]
+grupos = [
+    ["axe-guard", "guard", "Guard."],
+    ["axe-block-hold", "defense", "Sustained block."],
+    ["axe-block-hit", "defense", "The block takes a hit."],
+    ["axe-block", "defense", "Raises the block."],
+    ["axe-parry", "defense", "Knocks the attack away."],
+    ["axe-bounce", "defense", "The blade is stopped and bounces back."],
+    ["axe-air-*", "attack-air", "Strike in the air."],
+    ["axe-swing-*", "attack-light", "Side cut."],
+    ["axe-rise", "attack-heavy", "Upward cut."],
+    ["axe-slam", "attack-heavy", "Overhead strike."],
+    ["axe-spin*", "attack-area", "Spinning cut."],
+    ["axe-whirl", "attack-area", "Whirling cut all around."],
+]
+
+[[categoria]]
+nombre = "greataxe"
+cuerpos = ["humano"]
+texto = "Two-handed double axe, exaggerated, for a stylised hack and slash."
+patrones = ["greataxe-*"]
+grupos = [
+    ["greataxe-guard", "guard", "Guard."],
+    ["greataxe-block-hold", "defense", "Sustained block."],
+    ["greataxe-block-hit", "defense", "The block takes a hit."],
+    ["greataxe-block", "defense", "Raises the block."],
+    ["greataxe-parry", "defense", "Knocks the attack away."],
+    ["greataxe-bounce", "defense", "The blade is stopped and bounces back."],
+    ["greataxe-air-*", "attack-air", "Strike in the air."],
+    ["greataxe-chop", "attack-light", "Downward chop."],
+    ["greataxe-sweep-*", "attack-light", "Wide side cut."],
+    ["greataxe-rise", "attack-heavy", "Upward cut."],
+    ["greataxe-leap-slam", "attack-heavy", "Jumps and splits the ground."],
+    ["greataxe-whirl", "attack-area", "Whirling cut all around."],
+]
+
+[[categoria]]
+nombre = "longbow"
+cuerpos = ["humano"]
+texto = "Longbow, exaggerated, for a stylised hack and slash."
+patrones = ["longbow-*"]
+grupos = [
+    ["longbow-guard", "guard", "Bow lowered."],
+    ["longbow-draw-hold", "attack-hold", "Bow drawn, sustained."],
+    ["longbow-draw", "attack-ranged", "Draws the bow."],
+    ["longbow-loose", "attack-ranged", "Lets the arrow go."],
+]

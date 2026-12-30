@@ -6,6 +6,7 @@ Escribe `<nombre>_extra.glb` y `<nombre>_extra_markers.json` en el juego y las m
 """
 import json
 import os
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -40,7 +41,7 @@ def pistas(cuerpo, cuadros):
 
 
 def main():
-    args = sys.argv[1:]
+    args = [x for x in sys.argv[1:] if x != "--si"]
     solo = None
     if "--clips" in args:
         k = args.index("--clips")
@@ -79,6 +80,9 @@ def main():
         with open(os.path.join(JUEGO, "work", "anim", nombre + "_medidas.json"), "w", encoding="utf-8") as fh:
             json.dump(medidas, fh, indent=1)
         generar_espada.generar(nombre)
+        cuerpo_del_taller = {"barbarian": "humano"}.get(nombre, nombre)
+        subprocess.run([sys.executable, os.path.join(AQUI, "..", "clips", "clips.py"), "publicar", cuerpo_del_taller, cuerpo_del_taller + "_extra",
+                        os.path.join(carpeta, nombre + "_extra.glb"), *(["--si"] if "--si" in sys.argv else [])], check=True)
 
 
 main()

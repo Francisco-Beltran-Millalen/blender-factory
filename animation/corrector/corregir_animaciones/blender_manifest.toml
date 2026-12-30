@@ -1,0 +1,9 @@
+schema_version = "1.0.0"
+id = "corregir_animaciones"
+version = "2.0.0"
+name = "Corregir animaciones"
+tagline = "Corrige animaciones con un clic en el cuerpo y pocas poses"
+maintainer = "blender-factory"
+type = "add-on"
+blender_version_min = "5.0.0"
+license = ["SPDX:MIT"]
