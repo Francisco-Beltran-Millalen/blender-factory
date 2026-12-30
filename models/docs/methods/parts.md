@@ -30,6 +30,28 @@ How a character is made: part by part, each one shown and approved before the ne
 | P14 | Foot: the leg's ring of 12 splits at the instep, 3 edges to the forefoot, 9 to the heel; the forefoot is a ring of 12 whose 5 top edges are the toes; one 5-edge pole on each side, and poles of 6 only between the toes (topology.md T10) | `parts/foot.py`, eye |
 | P15 | A part is a piece: a plan of loops with no character in it, right once and then moved to any body. Columns run along the crest of a muscle or the groove between two; muscles are data with one strength for all. Standard density: 12 columns in the leg, 10 in the arm; a denser level keeps every loop of the lighter one. Moving the loops of a finished character was tried and rejected (2026-12-30) | `parts/limbs.toml`, `parts/limb.py`, eye |
 | P16 | Before showing a part: `parts/topology.py <character> <part>` without errors, and a reason for each warning | `parts/topology.py` |
+| P17 | Pelvis: a strip goes from the belly between the legs to the cleft; one 5-pole at each side of it, front and back; the loops of the leg end at the crease and do not climb to the hip; three loops where the leg folds; the rows of the buttock meet at the side of the hip and open towards the middle. 24 columns, 16 round the root of the leg, brought to 12 in the thigh by two 3-to-1 reductions away from the fold | `parts/pelvis.py`, `references/topology/pelvis/` |
+| P18 | Man and woman have their own rows in the pelvis, with the same number of loops so that the leg, the torso and the clothes fit both. Him: level, flanks nearly straight, fold of the buttock short and flat. Her: tilted forward, waist higher at the back, fold long and curved | `[pelvis.male]`, `[pelvis.female]` in `parts/limbs.toml` |
+| P19 | Before showing a pelvis: straight, leg 75° forward and 35° open, no face folded on itself | `parts/pelvis.py` prints it |
+| P20 | Man and woman: the same loops, their own forms. In him the forms are muscles with grooves between them; in her they are the pads of fat over them, wide and without grooves: outer thigh, inner thigh, inside, below and behind the knee, back of the arm. The woman is never the man with weaker muscles | `[leg.male]`, `[leg.female]`, `[arm.male]`, `[arm.female]` in `parts/limbs.toml`; `references/anatomy/` |
+| P21 | The girth of each sex is checked against people, not only against the reference body: table below | ANSUR II |
+| P22 | Foot and hand: one piece for both. Over its own length her foot differs by 4 % or less (heel wider, ankle bone lower), her hand is 4 to 5 % narrower with the same palm | ANSUR II |
+
+### 1.0 Man and woman, measured
+
+Circumference over stature, ANSUR II, people of normal weight (1061 men, 936 women). "Body": the reference body as it comes, over people. "Piece": with the girth and forms of `limbs.toml`.
+
+| | Men | Women | Women / men | Body, him | Body, her | Piece, him | Piece, her |
+|---|---|---|---|---|---|---|---|
+| Thigh | 0.319 | 0.355 | 1.11 | 1.14 | 0.94 | 1.16 | 0.96 |
+| Above the knee | 0.215 | 0.233 | 1.09 | 1.05 | 0.92 | 1.08 | 1.00 |
+| Calf | 0.207 | 0.220 | 1.06 | 1.02 | 0.91 | 1.12 | 1.00 |
+| Ankle | 0.125 | 0.129 | 1.04 | 0.99 | 0.93 | 0.99 | 0.98 |
+| Biceps, flexed | 0.184 | 0.175 | 0.95 | 1.13 | 0.88 | 1.19 | 0.96 |
+| Forearm, flexed | 0.165 | 0.156 | 0.94 | 1.01 | 0.89 | 1.07 | 0.98 |
+| Wrist | 0.097 | 0.093 | 0.96 | 1.08 | 1.02 | 1.08 | 1.02 |
+
+The reference man is an athlete and the reference woman is thin: taken as they come they hide that a woman's leg is the thicker one. She is brought to people; he is left athletic on purpose.
 
 ### 1.1 The least that is enough
 
@@ -45,7 +67,7 @@ Distance from the flat faces to "Foot - Realistic" (Human Base Meshes, CC0), ove
 Then `parts/foot_attach.py` welds it to the leg and says two things louder than in a person [p]: ankle bones +0.016 of the length, toes × 1.25 in height. On the tiefling and the female orc, approved on 2026-12-30.
 
 Pieces, 2026-12-30: leg 128, 280 and 472 triangles at three densities, arm 112, 236 and 280; the user likes the leg at 12 columns.
-`parts/body.py` joins them to a torso as a draft: **rejected**, it has no pelvis and no hips, only a band from belly to thigh.
+`parts/body.py` joins them to a torso as a draft: **rejected**, it has no pelvis and no hips, only a band from belly to thigh. The pelvis is now its own piece, `parts/pelvis.py` (P17 to P19), waiting for approval.
 
 ## 2. The bend test (`parts/bend.py`)
 

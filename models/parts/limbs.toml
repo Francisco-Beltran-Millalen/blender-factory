@@ -5,7 +5,13 @@
 # rings:   name, height, higher outside than inside, higher in front than behind, higher on the back seam than beside it, levels
 #          "joint" -1, 0, 1 instead of a height: the three rings of the joint, in radii
 # columns: name, levels, angles at `at`. A column runs along the crest or the groove it is named after.
-# muscles: name, height, angle, half height, half angle, how far out over the radius of the limb (minus: a groove)
+#
+# The loops are the same for man and woman, so that clothes, weights and textures fit both. What each sex has of its own is in
+# [leg.male], [leg.female], [arm.male], [arm.female]:
+# forms:   name, height, angle, half height, half angle, how far out over the radius of the limb (minus: a groove).
+#          In him they are muscles, with the grooves between them. In her, mostly the pads of fat that cover them, wide and without grooves.
+# rings:   rings that sit elsewhere: height, higher outside, higher in front, higher on the back seam
+# girth:   height, by how much the reference is made thicker to be a person of normal weight (ANSUR II, see parts.md P21)
 
 [leg]
 folds = "back"
@@ -47,7 +53,9 @@ columns = [
     ["groove in", "H", [315, 318, 318, 313, 312, 312, 317, 318, 324]],
     ["front in",    "MH",  [332, 332, 332, 330, 329, 329, 334, 336, 342]],     # edge of the kneecap; groove beside the straight muscle
 ]
-muscles = [
+
+[leg.male]
+forms = [
     ["straight muscle",    1.52,   6, 0.21, 17,  0.10],
     ["outer thigh",        1.42,  66, 0.20, 23,  0.13],
     ["drop",               1.21, 304, 0.10, 22, 0.17],
@@ -70,6 +78,27 @@ muscles = [
     ["under the bellies",  0.42, 184, 0.09, 50, -0.06],
     ["beside the tendon out", 0.26, 143, 0.10, 14, -0.07],
     ["beside the tendon in",  0.26, 222, 0.10, 14, -0.07],
+]
+
+[leg.female]
+rings = { "belly end" = [0.54, 0.03, 0.00, 0.04], "belly" = [0.74, 0.025, 0.00, 0.00], "drop" = [1.23, 0.02, 0.00, 0.00], "thigh" = [1.46, 0.03, 0.00, 0.00] }
+girth = [[0.05, 1.05], [0.15, 1.07], [0.68, 1.04], [0.95, 1.05], [1.13, 1.08], [1.45, 1.08], [1.60, 1.05], [1.72, 1.00]]
+forms = [
+    ["pad of the outer thigh", 1.58, 100, 0.17, 30,  0.07],     # from the point of the hip to the middle of the thigh
+    ["pad of the inner thigh", 1.56, 262, 0.15, 28,  0.05],
+    ["front of the thigh",     1.44,   4, 0.24, 36,  0.05],     # one round front: the three muscles do not show
+    ["back of the thigh",      1.42, 182, 0.20, 46,  0.04],
+    ["above kneecap",          1.13,   0, 0.040, 26, -0.03],
+    ["pad inside the knee",    1.05, 286, 0.070, 24,  0.05],
+    ["kneecap",                0.985,  0, 0.055, 28,  0.07],
+    ["pad below the kneecap",  0.89,   0, 0.035, 20,  0.04],
+    ["pad behind the knee",    0.98, 182, 0.070, 24,  0.05],
+    ["calf in",                0.71, 228, 0.14, 34,  0.15],
+    ["calf out",               0.76, 138, 0.13, 32,  0.13],
+    ["flat of the shin",       0.62, 318, 0.20, 18, -0.03],
+    ["under the bellies",      0.42, 184, 0.10, 50, -0.05],
+    ["beside the tendon out",  0.24, 143, 0.10, 14, -0.05],
+    ["beside the tendon in",   0.24, 222, 0.10, 14, -0.05],
 ]
 
 [arm]
@@ -105,7 +134,9 @@ columns = [
     ["fist muscle",  "LMH", [314, 312, 308, 310, 312, 310, 310]],              # bellies that close the hand; groove beside the biceps
     ["biceps in",    "H",   [337, 336, 335, 335, 336, 336, 336]],
 ]
-muscles = [
+
+[arm.male]
+forms = [
     ["shoulder muscle",  1.78,  90, 0.17, 34,  0.08],
     ["biceps",           1.44,   0, 0.13, 27,  0.14],
     ["groove out",       1.42,  56, 0.15, 10, -0.06],
@@ -124,6 +155,23 @@ muscles = [
     ["back of the forearm", 0.74, 126, 0.15, 24, 0.07],
     ["ulna line",        0.60, 180, 0.22, 10, -0.03],
     ["ulna head",        0.10, 150, 0.04, 16,  0.10],
+]
+
+[arm.female]
+rings = { "biceps" = [1.38, 0.04, -0.02, 0.00], "biceps high" = [1.51, 0.08, -0.02, 0.00] }
+girth = [[0.05, 1.00], [0.30, 1.04], [0.76, 1.07], [1.00, 1.02], [1.20, 1.05], [1.45, 1.07], [1.68, 1.02], [1.80, 1.00]]
+forms = [
+    ["shoulder muscle",     1.76,  90, 0.16, 36,  0.03],
+    ["back of the arm",     1.50, 186, 0.17, 38,  0.07],        # the pad over the triceps: the arm is fuller behind than in front
+    ["biceps",              1.44,   0, 0.15, 34,  0.04],
+    ["elbow tip",           1.00, 180, 0.050, 22, 0.09],
+    ["beside the tip out",  1.00, 146, 0.05, 11, -0.03],
+    ["beside the tip in",   1.00, 214, 0.05, 11, -0.03],
+    ["inner point",         1.03, 268, 0.045, 14, 0.06],
+    ["crease",              1.00,   0, 0.05, 25, -0.04],
+    ["thumb muscle",        0.82,  44, 0.15, 30,  0.08],
+    ["fist muscle",         0.74, 296, 0.16, 32,  0.07],
+    ["ulna head",           0.10, 150, 0.035, 15, 0.08],
 ]
 
 [torso]
@@ -166,4 +214,37 @@ muscles = [
     ["spine",             1, 0.000, 0.660, 0.011, 0.090, -0.006],
     ["beside the spine",  1, 0.030, 0.620, 0.014, 0.045,  0.005],
     ["buttock",           1, 0.055, 0.505, 0.034, 0.026,  0.008],
+]
+
+[pelvis]
+# One half: 13 lines from the middle of the front (0) by the side (6) to the middle of the back (12); 24 columns in the whole. Lines 1 and 11 are
+# the borders of the strip that runs from the belly between the legs to the cleft. The leg takes the 10 edges from line 1 to line 11 and the
+# 6 of the strip: 16, which two reductions of 3 to 1, outside and inside the thigh, bring down to the 12 of the leg.
+# Rows meet at the side as round a pivot and open towards the middle, front and back (polycount-Quasar-buttock-pivot.jpg).
+# strip: arc from the middle to line 1 and from line 11 to the middle; 0: all the lines evenly spread. z: over the height of the body.
+floor = 0.009           # half the width of the strip under the body: from there out the inner side of the thigh begins
+hip = [0.049, -0.012, 0.525]        # centre of the head of the thigh bone
+
+# Man and woman have their own rows, tilted as in a4s-tilt-female-male.jpg (about 15 degrees in him, 29 in her, read off the picture);
+# here 12 and 24, so that the waist keeps its height on the reference bodies.
+[pelvis.male]           # level; fold of the buttock short and flat, over lines 9 to 11
+rows = [
+    { name = "crease", strip = [0.019, 0.013], z = [0.483, 0.487, 0.502, 0.520, 0.535, 0.545, 0.547, 0.532, 0.503, 0.474, 0.460, 0.464, 0.476] },
+    { name = "seat low", strip = [0.020, 0.015], z = [0.503, 0.505, 0.516, 0.532, 0.547, 0.556, 0.558, 0.548, 0.524, 0.501, 0.485, 0.483, 0.488] },
+    { name = "seat", strip = [0.021, 0.017], z = [0.523, 0.525, 0.534, 0.548, 0.560, 0.568, 0.570, 0.562, 0.544, 0.525, 0.510, 0.507, 0.508] },
+    { name = "hip low", strip = [0.021, 0.019], z = [0.544, 0.545, 0.552, 0.563, 0.573, 0.580, 0.582, 0.576, 0.564, 0.550, 0.538, 0.534, 0.534] },
+    { name = "hip", strip = [0, 0], z = [0.564, 0.565, 0.570, 0.579, 0.587, 0.592, 0.594, 0.591, 0.584, 0.575, 0.567, 0.563, 0.562] },
+    { name = "crest", strip = [0, 0], z = [0.585, 0.586, 0.589, 0.595, 0.601, 0.605, 0.607, 0.607, 0.605, 0.601, 0.597, 0.594, 0.593] },
+    { name = "waist", strip = [0, 0], z = [0.605, 0.605, 0.607, 0.610, 0.614, 0.618, 0.621, 0.624, 0.626, 0.627, 0.627, 0.627, 0.627] },
+]
+
+[pelvis.female]         # tilted: back of the waist 0.044 higher than its front; fold long, curved and lower, over lines 8 to 11
+rows = [
+    { name = "crease", strip = [0.019, 0.013], z = [0.483, 0.487, 0.498, 0.515, 0.531, 0.541, 0.541, 0.519, 0.485, 0.464, 0.458, 0.466, 0.472] },
+    { name = "seat low", strip = [0.020, 0.015], z = [0.503, 0.505, 0.515, 0.530, 0.544, 0.552, 0.551, 0.536, 0.511, 0.493, 0.484, 0.483, 0.488] },
+    { name = "seat", strip = [0.021, 0.017], z = [0.523, 0.525, 0.533, 0.546, 0.558, 0.564, 0.564, 0.554, 0.536, 0.520, 0.510, 0.508, 0.509] },
+    { name = "hip low", strip = [0.021, 0.019], z = [0.543, 0.544, 0.551, 0.562, 0.572, 0.578, 0.580, 0.575, 0.563, 0.551, 0.542, 0.538, 0.538] },
+    { name = "hip", strip = [0, 0], z = [0.563, 0.564, 0.570, 0.579, 0.587, 0.594, 0.598, 0.598, 0.592, 0.584, 0.577, 0.573, 0.572] },
+    { name = "crest", strip = [0, 0], z = [0.583, 0.584, 0.588, 0.596, 0.604, 0.611, 0.617, 0.620, 0.620, 0.617, 0.613, 0.610, 0.609] },
+    { name = "waist", strip = [0, 0], z = [0.605, 0.605, 0.609, 0.615, 0.622, 0.630, 0.637, 0.643, 0.647, 0.649, 0.649, 0.649, 0.649] },
 ]

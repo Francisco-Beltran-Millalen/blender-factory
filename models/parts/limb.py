@@ -2,9 +2,9 @@
 
     blender -b --factory-startup --python-exit-code 1 --python parts/limb.py -- <leg|arm> <out.json> [strength]
 
-limbs.toml says where loops, columns and muscles are. To make a limb:
+limbs.toml says where loops and columns are, and the forms of man and woman. To make a limb:
 1. the reference is measured from the line of the bones: how far the skin is at every height and angle;
-2. the muscles are added on top, as strong as asked: 0 is the reference as it is, 1 the standard, more for a brute;
+2. the girth and the forms of that sex are added on top, as strong as asked: 0 is without forms, 1 the standard, more for a brute;
 3. every point of the plan goes to its height and angle on that skin, then out until the flat faces hold the same volume.
 Another body is another reference: the points move, the faces stay the same.
 """
@@ -28,16 +28,17 @@ LEVELS = "LMH"
 HINGE = .85                     # the outer rings of the joint stand this many radii from it on the side of the cap, nearer in the fold [p]
 DRAWN = .3                      # how far the inner ring of the cap is drawn in towards its middle [p]
 SWELL = 12                      # rounds of the volume fit [p]
-STRENGTH = {"male": 1., "female": .6}       # [p]
+STRENGTH = 1.                   # of the forms; each sex has its own in limbs.toml
 WARP, ASPECT = 35, 6            # limits of topology.md
 with open(os.path.join(HERE, "limbs.toml"), "rb") as fh:
     LIMBS = tomllib.load(fh)
 
 
-def plan(limb, level):
+def plan(limb, level, sex="male"):
     """Points as (height or ("joint", radii), angle or (column, column, share)), faces, the zone of each face, the rings and their names."""
     d = LIMBS[limb]
-    rings = [r for r in d["rings"] if level in r[5]]
+    moved = d[sex].get("rings", {})
+    rings = [[r[0], *moved.get(r[0], r[1:5]), r[5]] for r in d["rings"] if level in r[5]]
     columns = [c for c in d["columns"] if level in c[1]]
     n, names = len(columns), [r[0] for r in rings]
     front = 1 if d["folds"] == "back" else -1
@@ -140,14 +141,15 @@ class Skin:
         h = np.asarray(h, float)
         return np.where(h < 1, (h - 1) * self.sizes[0], (h - 1) * self.sizes[1])
 
-    def muscles(self, table, strength):
-        """The same skin with the muscles on it."""
+    def formed(self, own, strength):
+        """The same skin with the girth and the forms of one sex on it."""
         h, a = self.heights[:, None], np.degrees(self.angles)[None]
         add = 0
-        for _, at, angle, tall, wide, out in table:
+        for _, at, angle, tall, wide, out in own["forms"]:
             turn = (a - angle + 180) % 360 - 180
             add = add + out * np.exp(-.5 * ((h - at) / tall) ** 2 - .5 * (turn / wide) ** 2)
-        return self.grid + strength * add * self.grid.mean(1, keepdims=True)
+        grid = self.grid * np.interp(self.heights, *zip(*own["girth"]))[:, None] if "girth" in own else self.grid
+        return grid + strength * add * grid.mean(1, keepdims=True)
 
     def at(self, grid, h, a):
         """The points of the skin at heights and angles (radians)."""
@@ -160,7 +162,7 @@ class Skin:
         return np.c_[c[0] + r * np.sin(a), c[1] - r * np.cos(a), self.z(h)]
 
 
-def lay(limb, points, faces, rows, skin, strength):
+def lay(limb, points, faces, rows, skin, strength, sex="male"):
     """The points of the plan on the skin with its muscles; how far the result is from it, on average, over the length of the limb."""
     d = LIMBS[limb]
     front = 1 if d["folds"] == "back" else -1
@@ -181,7 +183,7 @@ def lay(limb, points, faces, rows, skin, strength):
         H.append(h)
         A.append(np.radians(angle(column, h)))
     H, A = np.array(H), np.array(A)
-    grid = skin.muscles(d["muscles"], strength)
+    grid = skin.formed(d[sex], strength)
     at = skin.at(grid, H, A)
     n = len(skin.angles)
     hh, aa = np.meshgrid(skin.heights, skin.angles, indexing="ij")
@@ -235,13 +237,15 @@ def main():
     skins = {f"{s} {k}": reference(limb, s, k) for s, k in kinds}
     result = {}
     for level in LEVELS:
-        points, faces, zone, rows = plan(limb, level)
+        plans = {sex: plan(limb, level, sex) for sex in ("male", "female")}
+        _, faces, zone, rows = plans["male"]
         result[level] = dict(zone=zone, rows=rows, bodies={})
         print(f"PLAN {limb} {level}: {len(faces)} quads = {2 * len(faces)} triangles, {len(next(iter(rows.values())))} columns, {len(rows)} rings")
-        jobs = [(name, skins[name], float(args[2]) if len(args) > 2 else STRENGTH[name.split()[0]]) for name in skins]
-        jobs += [(f"male realistic x{s}", skins["male realistic"], s) for s in (0, .5, 1.7)]
+        jobs = [(name, skins[name], float(args[2]) if len(args) > 2 else STRENGTH) for name in skins]
+        jobs += [(f"{sex} realistic x{s}", skins[f"{sex} realistic"], s) for sex, s in (("male", 0), ("male", 1.7), ("female", 0))]
         for name, skin, strength in jobs:
-            at, turned, off = lay(limb, points, faces, rows, skin, strength)
+            sex = name.split()[0]
+            at, turned, off = lay(limb, plans[sex][0], faces, rows, skin, strength, sex)
             twist, aspect = quality(at, turned)
             joints = np.array([[0, 0, float(skin.z(h))] for h in (2, 1, 0)])
             joints[:, :2] = [skin.middle[abs(skin.heights - h).argmin()] for h in (2, 1, 0)]

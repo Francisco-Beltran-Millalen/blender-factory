@@ -154,3 +154,34 @@ Each has a `.blend` beside the original, made with the extensions `autodesk_3ds_
 |---|---|
 | `anthropometry/ansur2-ratios.json` | measured proportions, `body.md` §4 |
 | `generic-leg/sheet-chatgpt-v1.png` | sheet of the generic leg |
+
+## Pelvis, `topology/pelvis/`
+
+Topology: https://polycount.com/discussion/221096/help-face-loops-for-the-hips and https://polycount.com/discussion/comment/2771315.
+Man and woman: https://anatomy4sculptors.com/blog/butt-bones-and-body-proportions/. Each picture belongs to its author.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/pelvis/polycount-JosephBramlett-hip-front-back.png` | Mesh for a game engine: rows arch round the crotch, front and back the same way; one pole on each side of the groin | P17 |
+| `topology/pelvis/polycount-JosephBramlett-hip-zones.png` | The same by zones: the loops of the leg end where the crotch meets the leg, they do not climb to the hip | P17 |
+| `topology/pelvis/polycount-Quasar-game-hip.jpg` | Finished game character, back and front: crease line from hip bone to crotch, own line under the buttock | P17 |
+| `topology/pelvis/polycount-Quasar-buttock-pivot.jpg` | The rows of the buttock meet at the side of the hip, as round a pivot, and open towards the middle: it stretches when the leg goes forward | P17 |
+| `topology/pelvis/polycount-leg-loops-follow-hip.png` | Loops of the leg that follow the slant of the hip | P17 |
+| `topology/pelvis/a4s-tilt-female-male.jpg` | Tilt of the pelvis from the side: about 29 degrees in her, 15 in him, read off the picture | P18 |
+| `topology/pelvis/a4s-outline-female-male.jpg` | Fold of the buttock: long, curved and low in her, short and level in him; his flanks nearly straight | P18 |
+| `topology/pelvis/a4s-basic-shapes-female-male.jpg` | Three blocks: her pelvis is the widest one, his is as wide as the thighs | P18 |
+| `topology/pelvis/a4s-landmarks-back-female-male.jpg` | Dimples of the back, trochanter, hollow at the side of his buttock | P18 |
+| `topology/pelvis/a4s-landmarks-front-male-female.jpg` | Front point of the hip bone | P18 |
+| `topology/pelvis/a4s-cross-sections.png` | The seat is narrower than the hips; the section is a trapeze | P18 |
+
+## Man and woman, `anatomy/`
+
+https://anatomy4sculptors.com/blog/butt-anatomy-muscles-and-fat/. Each picture belongs to its author. Measures: ANSUR II, https://www.openlab.psu.edu/ansur2/.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `anatomy/a4s-fat-scan-female-male.png` | Scan: where fat lies in each; hers on hip, thigh and back of the arm | P20 |
+| `anatomy/a4s-fat-pads-female-male.png` | Pads that cover her muscles, muscles that show in him | P20 |
+| `anatomy/a4s-fat-pads-female-back.png` | Pads of the inner thigh and behind the knee | P20 |
+| `anatomy/a4s-fat-pads-female-side.png` | Pad of the outer thigh, from the point of the hip to the middle of the thigh; pads round the knee | P20 |
+| `anatomy/a4s-buttock-male.jpg` | His buttock: flat side, hollow behind the hip point | P18 |

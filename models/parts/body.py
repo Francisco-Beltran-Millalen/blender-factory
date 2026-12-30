@@ -129,8 +129,8 @@ def limb(kind, sex, strength):
     The last ring of the piece stays out: the loop of the torso takes its place."""
     points, faces, joints = legs.real_leg(sex) if kind == "leg" else arms.real_arm(sex)
     skin = Skin(kind, points, faces, joints[::-1])
-    p, quads, zone, rows = plan(kind, "M")
-    at, quads, _ = lay(kind, p, quads, rows, skin, strength)
+    p, quads, zone, rows = plan(kind, "M", sex)
+    at, quads, _ = lay(kind, p, quads, rows, skin, strength, sex)
     h = 1 + np.where(at[:, 2] < 0, at[:, 2] / skin.sizes[0], at[:, 2] / skin.sizes[1])
     off = np.c_[-at[:, 1], at[:, 0]]
     at = legs.Line(joints).back(h, off) if kind == "leg" else arms.Line(joints).back(2 - h, off)
@@ -190,7 +190,7 @@ def build(sex, strength):
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     sex, out = args[:2]
-    strength = float(args[2]) if len(args) > 2 else STRENGTH[sex]
+    strength = float(args[2]) if len(args) > 2 else STRENGTH
     at, faces, zone, tall = build(sex, strength)
     twist, aspect = quality(at, faces)
     zone_ = np.array(zone)
