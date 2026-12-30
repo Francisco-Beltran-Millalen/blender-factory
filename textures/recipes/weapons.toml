@@ -1,0 +1,28 @@
+# Not a model of the library: the small case the tests run on.
+model  = "models/work/proto/accessories.blend"    # built by models/, not in git
+view_scale = 0.45
+figure = false
+flow   = [0, 1, 0]                       # the grain of the wood
+
+[sets.weapons]
+size    = 1024
+padding = 6
+objects = ["sword", "axe", "hammer"]
+
+[light]
+dir      = [0.0, -0.3, 0.95]             # they lie flat: up is the side that is seen
+strength = 1.0
+final_gradient = 0.0
+gradient = 0.0                           # nor do they stand on the floor
+
+[zones]
+wood   = { use = "wood", color = "#6e4526" }
+brass  = { use = "metal", color = "#b08535" }
+sword  = { use = "metal", color = "#98a0a8" }
+axe    = { use = "metal", color = "#7f858c" }
+hammer = { use = "metal", color = "#6c6f76" }
+
+[shots]
+sword  = { from = [-1.2, 0.0, 1.35], at = [-1.2, 0.17, 0.0], lens = 45, size = [600, 900] }
+axe    = { from = [-1.6, 0.0, 1.05], at = [-1.6, 0.13, 0.0], lens = 45, size = [600, 900] }
+hammer = { from = [-2.0, 0.0, 0.6], at = [-2.0, 0.05, 0.0], lens = 45, size = [600, 900] }

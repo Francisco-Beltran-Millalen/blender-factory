@@ -1,0 +1,280 @@
+# Smart materials. None names a model: a recipe gives the colour and may change any value.
+# shadow, light: value scales lightness, lift moves it to white, saturation scales, hue turns (from green, + to blue, - to yellow).
+# fibre: strands of a width and length in metres that follow the fall over the surface.
+# layers: color (#hex, shadow, base, light, deep, lighten x, darken x, saturate x), roughness, metallic, height in metres; mask = generator.
+
+[skin]
+roughness = 0.62
+relief    = 1.5
+strokes   = 0.75
+shadow    = { value = 0.46, saturation = 0.78, hue = 0.055 }
+light     = { lift = 0.24, saturation = 1.0, hue = -0.03 }
+[[skin.layers]]
+pass    = "under"
+color   = "saturate 1.12"
+opacity = 0.7
+mask    = { gen = "noise", scale = 7, from = 0.45, to = 0.7 }
+[[skin.layers]]
+pass    = "under"                       # temperature: cooler patches
+color   = "shadow"
+opacity = 0.16
+mask    = { gen = "noise", scale = 5, seed = 4, from = 0.5, to = 0.72 }
+[[skin.layers]]
+pass    = "under"                       # blood close to the surface where the form stands out
+color   = "#b4553c"
+blend   = "tint"
+opacity = 0.34
+mask    = { gen = "convex", from = 0.42, to = 1.0 }
+[[skin.layers]]
+color     = "light"
+opacity   = 0.38
+roughness = 0.48
+mask      = { gen = "convex", from = 0.35, to = 0.85, times = [{ gen = "light", from = 0.45, to = 0.8 }] }
+[[skin.layers]]
+color   = "deep"
+opacity = 0.42
+mask    = { gen = "cavity", from = 0.88, to = 0.3 }
+[[skin.layers]]
+color   = "deep"
+opacity = 0.4
+mask    = { gen = "convex", from = 0.02, to = -0.35 }
+
+[lips]
+roughness = 0.42
+strokes   = 0.3
+shadow    = { value = 0.5, hue = 0.02 }
+light     = { lift = 0.3, hue = -0.01 }
+[[lips.layers]]
+color   = "deep"
+opacity = 0.75
+mask    = { gen = "cavity", from = 0.9, to = 0.5 }
+
+[cloth]
+roughness = 0.88
+relief    = 1.6
+shadow    = { value = 0.44, saturation = 0.86, hue = -0.012 }
+light     = { lift = 0.17, saturation = 1.08, hue = 0.018 }
+[[cloth.layers]]
+pass    = "under"                       # folds, long and downwards
+color   = "shadow"
+opacity = 0.55
+height  = -0.003
+mask    = { gen = "noise", scale = 26, stretch = [1.0, 1.0, 0.12], octaves = 2, from = 0.52, to = 0.30 }
+[[cloth.layers]]
+pass    = "under"
+color   = "light"
+opacity = 0.34
+height  = 0.002
+mask    = { gen = "noise", scale = 26, stretch = [1.0, 1.0, 0.12], octaves = 2, from = 0.60, to = 0.80 }
+[[cloth.layers]]
+pass    = "under"                       # faded and dusty towards the floor
+color   = "#7a5a40"
+opacity = 0.4
+mask    = { gen = "height", from = 0.42, to = 0.12, times = [{ gen = "noise", scale = 14, from = 0.3, to = 0.7 }] }
+[[cloth.layers]]
+color   = "deep"
+opacity = 0.75
+mask    = { gen = "cavity", from = 0.88, to = 0.45 }
+[[cloth.layers]]
+color     = "light"
+opacity   = 0.6
+roughness = 0.95
+mask      = { gen = "hem", from = 0.0055, to = 0.0015 }
+[[cloth.layers]]                        # the seam a finger away from the hem
+color   = "shadow"
+opacity = 0.7
+height  = -0.0008
+mask    = { gen = "stitch", on = "hem", at = 0.012, width = 0.0016, step = 0.013 }
+
+[leather]
+roughness = 0.58
+relief    = 1.4
+shadow    = { value = 0.42, saturation = 0.8, hue = -0.03 }
+light     = { lift = 0.24, saturation = 1.1, hue = 0.015 }
+[[leather.layers]]
+pass    = "under"
+color   = "light"
+opacity = 0.36
+mask    = { gen = "noise", scale = 16, from = 0.52, to = 0.78 }
+[[leather.layers]]
+pass    = "under"
+color   = "shadow"
+opacity = 0.42
+mask    = { gen = "noise", scale = 11, seed = 2, from = 0.5, to = 0.28 }
+[[leather.layers]]
+color   = "deep"
+opacity = 0.85
+mask    = { gen = "cavity", from = 0.9, to = 0.5 }
+[[leather.layers]]                      # rubbed rim
+color     = "light"
+opacity   = 0.75
+roughness = 0.42
+mask      = { gen = "edge", from = 0.004, to = 0.05, times = [{ gen = "noise", scale = 40, from = 0.2, to = 0.55 }] }
+[[leather.layers]]                      # groove and thread
+color   = "deep"
+opacity = 0.55
+height  = -0.0012
+mask    = { gen = "hem", from = 0.0045, to = 0.0, amount = 0.6, times = [{ gen = "edge", from = 0.05, to = 0.004 }] }
+[[leather.layers]]
+color   = "light"
+opacity = 0.8
+height  = 0.0008
+mask    = { gen = "stitch", on = "hem", at = 0.0085, width = 0.0019, step = 0.012 }
+[[leather.layers]]                      # scratches
+color   = "light"
+opacity = 0.35
+height  = -0.0004
+mask    = { gen = "noise", scale = 90, stretch = [1.0, 1.0, 0.1], octaves = 1, from = 0.84, to = 0.93, times = [{ gen = "noise", scale = 9, seed = 8, from = 0.5, to = 0.65 }] }
+
+[fur]
+roughness = 0.95
+strokes   = 0.35
+relief    = 1.2
+shadow    = { value = 0.46, saturation = 0.95, hue = -0.035 }
+light     = { lift = 0.42, saturation = 0.7, hue = 0.01 }
+[[fur.layers]]
+color   = "shadow"
+opacity = 0.62
+height  = -0.002
+mask    = { gen = "fibre", width = 0.0045, length = 0.045, from = 0.55, to = 0.12 }
+[[fur.layers]]
+color   = "light"
+opacity = 0.62
+height  = 0.002
+mask    = { gen = "fibre", width = 0.0045, length = 0.045, seed = 6, from = 0.52, to = 0.92, times = [{ gen = "light", from = 0.2, to = 0.6 }] }
+[[fur.layers]]
+color   = "deep"
+opacity = 0.45
+mask    = { gen = "cavity", from = 0.7, to = 0.25 }
+
+[hair]
+roughness = 0.55
+strokes   = 0.35
+relief    = 1.8
+shadow    = { value = 0.42, saturation = 0.9, hue = 0.0 }
+light     = { lift = 0.22, saturation = 1.0, hue = 0.0 }
+[[hair.layers]]                         # big locks first
+color   = "shadow"
+opacity = 0.8
+height  = -0.004
+mask    = { gen = "fibre", width = 0.014, length = 0.30, from = 0.56, to = 0.12 }
+[[hair.layers]]
+color   = "light"
+opacity = 0.55
+height  = 0.003
+mask    = { gen = "fibre", width = 0.006, length = 0.22, seed = 3, from = 0.52, to = 0.92, times = [{ gen = "light", from = 0.25, to = 0.6 }] }
+[[hair.layers]]                         # the band of shine
+color     = "light"
+opacity   = 0.7
+roughness = 0.4
+mask      = { gen = "up", from = 0.25, to = 0.62, times = [{ gen = "fibre", width = 0.004, length = 0.10, seed = 9, from = 0.42, to = 0.62 }] }
+[[hair.layers]]
+color   = "deep"
+opacity = 0.7
+mask    = { gen = "cavity", from = 0.85, to = 0.4 }
+
+[metal]
+shine     = "metal"
+roughness = 0.36
+metallic  = 1.0
+strokes   = 0.45
+steps     = 6
+shadow    = { value = 0.30, saturation = 1.2, hue = 0.0 }
+light     = { lift = 0.72, saturation = 0.5, hue = 0.0 }
+[[metal.layers]]                        # dull patches
+pass      = "under"
+color     = "shadow"
+opacity   = 0.35
+roughness = 0.6
+mask      = { gen = "noise", scale = 30, from = 0.5, to = 0.75 }
+[[metal.layers]]
+color     = "deep"
+opacity   = 0.85
+roughness = 0.8
+metallic  = 0.4
+mask      = { gen = "cavity", from = 0.85, to = 0.45 }
+[[metal.layers]]
+color     = "light"
+opacity   = 0.9
+roughness = 0.25
+mask      = { gen = "edge", from = 0.01, to = 0.06 }
+[[metal.layers]]
+color   = "deep"
+opacity = 0.18
+height  = -0.0005
+mask    = { gen = "noise", scale = 90, octaves = 2, from = 0.74, to = 0.9 }
+
+[wood]
+roughness = 0.78
+shadow    = { value = 0.45, saturation = 0.85, hue = -0.02 }
+light     = { lift = 0.25, saturation = 0.95, hue = 0.01 }
+[[wood.layers]]
+color   = "shadow"
+opacity = 0.7
+height  = -0.0015
+mask    = { gen = "fibre", width = 0.005, length = 0.15, from = 0.46, to = 0.30 }
+[[wood.layers]]
+color   = "light"
+opacity = 0.45
+mask    = { gen = "fibre", width = 0.009, length = 0.20, seed = 5, from = 0.58, to = 0.76 }
+[[wood.layers]]
+color   = "light"
+opacity = 0.7
+mask    = { gen = "edge", from = 0.01, to = 0.06 }
+[[wood.layers]]
+color   = "deep"
+opacity = 0.7
+mask    = { gen = "cavity", from = 0.88, to = 0.5 }
+
+[bone]
+roughness = 0.45
+strokes   = 0.4
+shadow    = { value = 0.52, saturation = 1.5, hue = -0.03 }
+light     = { lift = 0.6, saturation = 0.6, hue = 0.0 }
+[[bone.layers]]                         # stained at the root
+color   = "shadow"
+opacity = 0.75
+mask    = { gen = "local", axis = "z", from = 0.0, to = -0.8 }
+[[bone.layers]]
+color   = "light"
+opacity = 0.7
+mask    = { gen = "local", axis = "z", from = 0.2, to = 0.9 }
+
+[eye]
+roughness = 0.2
+strokes   = 0.0
+steps     = 0
+occlusion = 0.9
+shadow    = { value = 0.5, saturation = 1.2, hue = -0.05 }
+light     = { lift = 0.35, saturation = 0.6, hue = 0.0 }
+
+[iris]
+roughness = 0.12
+strokes   = 0.0
+steps     = 0
+occlusion = 0.45
+shadow    = { value = 0.55, saturation = 1.0, hue = -0.05 }
+light     = { lift = 0.3, saturation = 1.1, hue = 0.02 }
+[[iris.layers]]
+color   = "light"
+opacity = 0.9
+mask    = { gen = "local", axis = "z", from = 0.15, to = -0.65 }
+[[iris.layers]]
+color   = "deep"
+opacity = 0.95
+mask    = { gen = "radial", from = 0.70, to = 0.95 }
+[[iris.layers]]
+color   = "deep"
+opacity = 0.75
+mask    = { gen = "local", axis = "z", from = 0.25, to = 0.85 }
+[[iris.layers]]
+color    = "#fffdf4"
+emission = 0.4
+mask     = { gen = "radial", centre = [-0.32, 0.34], from = 0.24, to = 0.16 }
+
+[ink]                                   # pupils, lashes, brows
+roughness = 0.6
+strokes   = 0.2
+steps     = 0
+shadow    = { value = 0.6 }
+light     = { lift = 0.16 }

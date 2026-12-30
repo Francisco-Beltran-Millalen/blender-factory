@@ -31,7 +31,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 |---|---|
 | Modelling | tiefling horns, hair and tail; bare male orc, dwarf and hobgoblin; a second armour set for the modular orc |
 | Topology | shoulder with the arm raised; groin with the leg raised |
-| Texture | UVs and one palette or atlas for the female orc |
+| Texture | hand paint on the female orc and the goblin |
 | Rig | corrective shapes; fingers on the goblin; hair and loincloth physics |
 | Animation | backward run and moving jumps of the orc (the manifest marks them in `issues`) |
 
@@ -41,6 +41,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 |---|---|---|---|
 | `models/` | Low-poly body parts built by scripts, step by checked step (leg, pelvis, torso, arm) | English | `models/README.md`, then `models/docs/methods/README.md` |
 | `animation/` | Character animation: generator, control rig, Universal Animation Library retargeting, export to Godot, and the Godot movement lab | Spanish | `animation/CLAUDE.md`, then `animation/PLAYBOOK.md` |
+| `textures/` | Stylised PBR textures by recipe: UVs, maps, smart materials, hand paint, export | English | `textures/README.md`, then `textures/docs/method.md` |
 
 `animation/` was the `animacion-personajes` repo until 2026-12-17.
 

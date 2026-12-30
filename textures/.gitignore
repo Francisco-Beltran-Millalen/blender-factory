@@ -1,0 +1,6 @@
+work/
+out/
+__pycache__/
+*.blend1
+.godot/
+.venv/

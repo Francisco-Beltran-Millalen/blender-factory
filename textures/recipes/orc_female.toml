@@ -1,0 +1,106 @@
+model  = "models/races/orc_female_modular.blend"
+prefix = "OrcF_"
+focal  = { at = [0.0, -0.10, 1.76], radius = 0.13 }     # the face
+
+[rig]                                    # what the game receives: the same meshes on their skeleton
+model = "animation/personajes/orca/orca_marcha.blend"
+clips = ["idle-loop", "walk-forward-loop", "jog-forward-loop", "run-forward-loop", "jump-forward"]
+
+[sets.body]
+size    = 2048
+padding = 10
+objects = ["OrcF_Body", "OrcF_Features"]
+density = { Head = 2.0, Eyes = 4.0, Brows = 1.6, Tusks = 2.0, Ears = 1.5, "Hand*" = 1.3, Hair = 0.75 }
+mirror  = ["UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot"]
+flat    = { Foot = [0, 0, -1] }          # the sole is a chart of its own
+
+[sets.gear]
+around  = ["body"]
+size    = 2048
+padding = 10
+objects = ["OrcF_Gear"]
+density = { Gear_Earrings = 1.3 }
+mirror  = ["Gear_Boot", "Gear_Bracer", "Gear_Armband"]
+
+[light]
+dir      = [0.0, -0.62, 0.72]            # no sideways part: mirrored limbs share texels
+strength = 1.0
+final_gradient = 0.26                          # her boots carry light fur: the feet need more to stay below the face
+
+[zones]
+"Eyes:OrcF_brow"  = { use = "ink", color = "#17100c" }
+"Brows:OrcF_brow" = { use = "hair", color = "#33241f", strokes = 0.2 }
+OrcF_skin         = { use = "skin", color = "#6d8b40", ease = { gen = "height", from = 0.835, to = 0.875, amount = 0.6 } }   # hair must not blacken the face
+OrcF_shade        = { use = "skin", color = "#587236" }
+OrcF_nose         = { use = "skin", color = "#62793a" }
+OrcF_ear          = { use = "skin", color = "#9a6a45" }
+OrcF_lips         = { use = "lips", color = "#80573f" }
+OrcF_lash         = { use = "ink", color = "#1b1410" }
+OrcF_iris         = { use = "iris", color = "#e39a1c" }
+OrcF_eyes         = { use = "eye", color = "#ddd3a8" }
+OrcF_tusk         = { use = "bone", color = "#dccda0" }
+OrcF_hair         = { use = "hair", color = "#4a3a3c" }
+OrcF_under        = { use = "cloth", color = "#6d2a22" }
+OrcF_cloth        = { use = "cloth", color = "#a5382a" }
+OrcF_cloth_dark   = { use = "cloth", color = "#74271f" }
+OrcF_leather      = { use = "leather", color = "#75472f" }
+OrcF_leather_dark = { use = "leather", color = "#573424" }
+OrcF_fur          = { use = "fur", color = "#cfa87a" }
+OrcF_fur_dark     = { use = "fur", color = "#a37b52" }
+OrcF_metal        = { use = "metal", color = "#8c9099" }
+OrcF_copper       = { use = "metal", color = "#b0693c" }
+
+# Touches of the hand, in metres on the model. On both sides unless mirror = false.
+[[marks]]                                # bridge and tip of the nose
+on = ["Head:*"]
+points = [[0.0, -0.134, 1.806], [0.0, -0.152, 1.768]]
+width = [0.004, 0.007]
+color = "lighten 0.09"
+[[marks]]                                # cheekbone
+on = ["Head:OrcF_skin"]
+points = [[0.034, -0.120, 1.772], [0.064, -0.096, 1.786]]
+width = [0.008, 0.011]
+color = "lighten 0.06"
+[[marks]]                                # hollow under it
+on = ["Head:OrcF_skin"]
+points = [[0.044, -0.110, 1.742], [0.070, -0.078, 1.764]]
+width = [0.007, 0.012]
+color = "darken 0.13"
+[[marks]]                                # blood in cheek and nose
+on = ["Head:*"]
+points = [[0.0, -0.150, 1.762], [0.050, -0.112, 1.768]]
+width = [0.013, 0.018]
+color = "#a8573c"
+blend = "tint"
+opacity = 0.42
+hard = 0.0
+[[marks]]                                # brow ridge
+on = ["Head:OrcF_skin"]
+points = [[0.016, -0.136, 1.838], [0.056, -0.122, 1.846]]
+width = [0.007, 0.008]
+color = "lighten 0.05"
+[[marks]]                                # frown
+on = ["Head:OrcF_skin"]
+points = [[0.007, -0.136, 1.812], [0.009, -0.136, 1.836]]
+width = 0.0022
+color = "darken 0.28"
+[[marks]]                                # fold from nose to mouth
+on = ["Head:OrcF_skin"]
+points = [[0.018, -0.134, 1.758], [0.036, -0.118, 1.738]]
+width = 0.003
+color = "darken 0.16"
+[[marks]]                                # lower lip
+on = ["Head:OrcF_lips"]
+points = [[0.0, -0.139, 1.715], [0.018, -0.134, 1.7155]]
+width = [0.0042, 0.003]
+color = "lighten 0.14"
+[[marks]]                                # line between the lips
+on = ["Head:OrcF_lips"]
+points = [[0.0, -0.137, 1.7215], [0.038, -0.112, 1.7215]]
+width = 0.0017
+color = "darken 0.42"
+[[marks]]                                # chin
+on = ["Head:OrcF_skin"]
+points = [[0.0, -0.124, 1.688], [0.010, -0.122, 1.690]]
+width = 0.010
+color = "lighten 0.05"
