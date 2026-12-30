@@ -33,11 +33,53 @@ From the Polycount wiki, http://wiki.polycount.com/wiki/Limb_Topology (CC BY-SA;
 
 `topology/limbs/saved-page/` is what the browser saved with them.
 
+## Torso, `topology/torso/`
+
+From http://wiki.polycount.com/wiki/BodyTopology; each picture belongs to its author.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/torso/Topo_torso-williamson.jpg` | Female and male torso by zones: loops round each breast, a band under the chest muscles, an oval round the belly, a V to the groin | P10 |
+| `topology/torso/Topo_body-hippydrome.jpg` | Whole body without head: loops round shoulder and hip, fan at the buttock | P10 |
+| `topology/torso/Topo_body-BenMathis.jpg` | Man, front and back, shape beside its mesh | P10 |
+| `topology/torso/JesseSosa_BloodRayne2.jpg` | Game woman, low poly: how few lines draw waist and hips | P10 |
+| `topology/torso/JesseSosa_SpyHunter.jpg` | Game man, low poly, clothed | |
+| `topology/torso/JesseSosa_AeonFlux1.jpg` | One body under nine clothes | gear.md |
+| `topology/torso/Topo_StreetCop1_MashruMishu.jpg` | Clothes with folds, 6,000 triangles or so | gear.md |
+| `topology/torso/Topo_altair-buxheli.jpg` | A whole character in 667 triangles: the texture does the rest | |
+
+## Shoulder, `topology/shoulder/`
+
+From http://wiki.polycount.com/wiki/ShoulderTopology.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/shoulder/BenMathis_shoulder_deform.jpg` | The fewer polygons, the closer to a bent tube; muscle loops need more bones | P11 |
+| `topology/shoulder/PiorOberson_shoulder-compare.jpg` | The two ways side by side: muscle outline (1), bent tube (2) | P11 |
+| `topology/shoulder/Claydough_FrontShoulderLoops.JPG` | A mix of both on a goblin-like body, front | P11 |
+| `topology/shoulder/Claydough_FrontShoulderLoopsClavUp.JPG` | The same with the arm up: the collar bone turns too | P11 |
+| `topology/shoulder/Claydough_BackShoulderLoops.JPG` | The same, back | P11 |
+| `topology/shoulder/Claydough_BackShoulderLoopsClavUp.JPG` | The same, back, arm up | P11 |
+| `topology/shoulder/Topo_Buzzy-ogre.jpg` | Ogre: chest, back and shoulder of a very big body | P11 |
+| `topology/shoulder/Topo_shoulder-hippydrome.gif` | Bands that pass under the arm and over the shoulder | P11 |
+| `topology/shoulder/Topo_shoulder-williamson.png` | Shoulder by zones | P11 |
+
 ## Face, `topology/face/`
+
+From http://wiki.polycount.com/wiki/FaceTopology, except the first.
 
 | File | Teaches | Rule |
 |---|---|---|
 | `topology/face/face-guide.jpg` | Loops round eye and mouth, 5-poles on forehead and between the brows. **Careful:** it looks generated; its "triangle" and "n-gon" labels point at places that are neither. Use only for the eye and nose loops | face.md F1, F2 |
+| `topology/face/Bunk_minimum_1.jpg` | The fewest polygons that still move a whole face | face.md §1 |
+| `topology/face/Bunk_poly_regions.jpg` | Which loop draws which form: brow, eye, nose to mouth, jaw | face.md F3 |
+| `topology/face/TomCrazyfoolParker_topology_breakdown.jpg` | The same by colour, on a game head | face.md F3 |
+| `topology/face/Nazar_Noschenko_topology.jpg` | The same on a stylised woman | face.md F3 |
+| `topology/face/Ex_head_wireframe.gif` | Four low-poly heads, an ear and an eye | face.md §3 |
+| `topology/face/Topo_larking-eye.jpg` | An eye step by step | face.md §3 Eye |
+| `topology/face/Topo_larking-mouth.jpg` | A mouth step by step | face.md §3 Lips |
+| `topology/face/Topo_larking-nose.jpg` | A nose step by step | face.md §3 Nose |
+| `topology/face/Topo_samurai-spina.jpg` | Head, neck and collar bones, shape beside its mesh | face.md §3 Chin and neck |
 
 ## Hard surfaces, `topology/hard-surface/`
 
@@ -54,16 +96,26 @@ For weapons, buckles and armour. All of them are for subdivision or for baking a
 
 Dense models from 2006 without a licence inside. **Source unknown: only to look at.** Each folder has the original archive, the file and its picture.
 
-| Folder | What | Opens in Blender |
+Each has a `.blend` beside the original, made with the extensions `autodesk_3ds_format` and `io_scene_max` of extensions.blender.org.
+
+| Folder | What | Mesh |
 |---|---|---|
-| `meshes/man/` | nude man, arms open | no: `.3DS`, needs an extension |
-| `meshes/women/` | nude woman, arms open | no: `.3DS` |
-| `meshes/dragon/` | four legs and two wings: the only body plan here with wings | no: `.3DS` |
-| `meshes/creature/` | goblin-like creature with wraps on arms and legs | no: `.max` |
-| `meshes/chair/` | chair | no: `.max` |
-| `meshes/cupboard/` | cupboard | no: `.max` |
+| `meshes/man/` | nude man, arms open | triangles, dense |
+| `meshes/women/` | nude woman, arms open | triangles, dense |
+| `meshes/dragon/` | four legs and two wings: the only body plan here with wings | 48,000 triangles |
+| `meshes/creature/` | goblin-like creature with wraps on arms and legs | **the useful one:** an orc soldier in 17,000 quads, with its armour |
+| `meshes/chair/` | chair | triangles |
+| `meshes/cupboard/` | cupboard | triangles |
 
 `warcraft_rumble_alliance_huntress/`: printable figure, for how the style exaggerates shapes. Not to be copied.
+
+## Free to use, not only to look at
+
+| Where | What |
+|---|---|
+| `../work/vendor/hbm/` | Human Base Meshes 1.4.1, Blender Studio, CC0, https://www.blender.org/download/demo-files/: man and woman, realistic and stylised; hands, feet, heads, jaws; **a whole skeleton**. Our ruler for bones and muscles |
+| `../work/vendor/mpfb/` | MakeHuman targets, CC0 |
+| `../work/gnm/` | GNM Head, Apache 2.0: 253 sliders of real heads. Studied, not used yet: `../docs/methods/face.md` §5 |
 
 ## Ours, in git
 

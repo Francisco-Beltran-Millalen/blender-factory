@@ -149,7 +149,7 @@ These commands give the head from before the hand sculpt; `races/tiefling_head_f
 | R73 | V face, low and short jaw angle, tiny pointed nose, chin behind the lips |
 | R74 | Brow low at the nose, highest at 2/3, thin at the end; ear top edge almost level |
 
-Pending: horns, hair, tail, clothes, UVs. Knee: its loops are too far apart (`parts.md` §2), trial made, verdict pending.
+Pending: horns, hair, tail, clothes, UVs. Knee loops brought in and approved on 2026-12-30.
 
 ## 4. Modular cut (`races/modular.py`)
 

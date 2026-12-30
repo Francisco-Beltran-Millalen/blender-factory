@@ -22,6 +22,9 @@ How a character is made: part by part, each one shown and approved before the ne
 | P6 | Finger bones run near the back of the finger, not through its middle | eye |
 | P7 | Hard surfaces: a round part has its own ring and the flat part takes the difference; triangles are fine where nothing bends and the face is flat; an edge is as sharp as its support loops are close | eye |
 | P8 | Measure and look. A number that contradicts the picture means that one of the two is wrong: find out which | eye |
+| P9 | Bone under the skin = one point that stands out, never a raised square. Outer ankle at 0.044 H and towards the back; inner ankle higher, 0.053 H, and further forward; ulna on the back of the wrist, little-finger side. The leg is narrowest just above, at 0.07 H | `parts/bones.py`, eye |
+| P10 | Loops of the trunk follow the muscles, not the floor. Level rings one above the other read as bands | eye, §3 |
+| P11 | Shoulder: with our polygons, closer to a bent tube than to the muscle outline; the collar bone turns when the arm goes up | eye |
 
 ## 2. The bend test (`parts/bend.py`)
 
@@ -35,12 +38,28 @@ It is the median of five angles, 70° to 110°. Differences under 10 points say 
 | Two that merge into one | 30 % |
 | Goblin and female orc, approved | 73 to 77 % |
 | Tiefling, knee: loops of the orc on a thinner leg | 52 % |
-| The same knee with `hinge.py` at 0.5 (trial, not approved) | 74 % |
+| The same knee with `hinge.py` at 0.5, approved 2026-12-30 | 74 % |
 
 Limit: 65 % [p]. `parts/test_bend.py` fails if the test stops telling good joints from bad ones.
 It does not cover shoulder, hip, wrist or fingers.
 
-## 3. A new character
+## 3. Muscles: what ours lack
+
+Compared on 2026-12-30 with the CC0 man and woman, same light and views. In order of how much each one shows:
+
+| Zone | In the body | In ours |
+|---|---|---|
+| Back | wedge from the armpits to the waist, groove of the spine, shoulder blades | level bands (hobgoblin, tiefling, female orc) |
+| Chest, man | two plates with a lower edge that climbs to the armpit | one band (hobgoblin) |
+| Calf | the outer belly is higher, the inner one lower and fuller | both at one height and too sharp (hobgoblin); almost a tube (tiefling) |
+| Thigh | the outer line is long, the inner one bulges above the knee | a tube (tiefling, female orc) |
+| Forearm | thick below the elbow, flat at the wrist | nearly a tube (tiefling) |
+| Belly | oval down to the navel and a V to the groin | bands |
+
+**Man and woman** share the muscles and their places. In her: shoulders and chest smaller, softer edges, pelvis wider than the ribs, and the calf's difference in height is kept.
+Work order: calf and thigh, back, chest and belly, forearm. Points move first; a loop is added only where P10 cannot be met without it.
+
+## 4. A new character
 
 Add it to `parts/characters.toml` (file, what belongs to each part, hinges). A new reference goes in its folder and in `references/README.md`.
 

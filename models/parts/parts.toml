@@ -5,7 +5,7 @@
 
 [torso]
 after      = []
-references = ["topology/limbs/JeongSeongHwa_swordmaster_joints.gif", "topology/limbs/Topo_arm-hippydrome.jpg"]
+references = ["topology/torso/Topo_torso-williamson.jpg", "topology/torso/Topo_body-hippydrome.jpg", "topology/shoulder/PiorOberson_shoulder-compare.jpg", "topology/shoulder/Claydough_FrontShoulderLoops.JPG", "topology/shoulder/Claydough_BackShoulderLoops.JPG"]
 rules      = "body.md §5 Torso, races.md R30 to R34, R42 to R44"
 
 [arm]
@@ -30,12 +30,12 @@ rules      = "body.md §5 Foot"
 
 [head]
 after      = ["torso"]
-references = ["topology/face/face-guide.jpg"]
+references = ["topology/face/Bunk_poly_regions.jpg", "topology/face/Bunk_minimum_1.jpg", "topology/face/Topo_samurai-spina.jpg"]
 rules      = "face.md §1 to §3, races.md R50 to R56"
 
 [features]      # eyes, brows, ears, tusks, horns, tail
 after      = ["head"]
-references = []
+references = ["topology/face/Topo_larking-eye.jpg", "topology/face/Ex_head_wireframe.gif"]
 rules      = "face.md §3 Eye and Ear, races.md R50 to R52 and R56"
 
 [hair]
