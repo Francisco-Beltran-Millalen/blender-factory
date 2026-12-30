@@ -80,11 +80,19 @@ def main():
     for game_name, meta_name in names.items():
         parent = rest[game_name][3]
         eb = data.edit_bones[meta_name]
-        if parent:
+        if parent in names:      # `Root` lleva el desplazamiento y no tiene control: `Hips` queda sin padre en el metarig
             eb.parent = data.edit_bones[names[parent]]
             # El cuello empieza donde termina el pecho pero no va "conectado": así Rigify lo toma como
             # el inicio de otra pieza (cuello y cabeza) y no como un hueso más de la columna.
             eb.use_connect = (eb.head - eb.parent.tail).length < 1e-4 and meta_name != "spine.003"
+    # Rigify exige que cada cadena se toque. Un esqueleto mudado a otro cuerpo (`montar_raza.py`) puede dejar milímetros entre
+    # un hueso y el siguiente: se juntan sólo aquí, en el metarig; el esqueleto del juego no cambia.
+    for eb in data.edit_bones:
+        padre = eb.parent
+        if padre and (eb.name in ("spine.001", "spine.002", "spine.003", "spine.004") or eb.name.split(".")[0] in CONNECTED):
+            if 1e-4 < (eb.head - padre.tail).length < 0.08:
+                padre.tail = eb.head
+                eb.use_connect = eb.name != "spine.003"      # el cuello se toca con el pecho, pero es otra pieza
     for suffix, sign in ((".L", 1.0), (".R", -1.0)):         # el talón: Rigify lo usa para rodar el pie
         foot = data.edit_bones["foot" + suffix]
         heel_back = character["foot"]["heel_back"]

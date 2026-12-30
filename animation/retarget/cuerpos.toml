@@ -34,3 +34,13 @@ palma     = [0.372, -0.064, 0.880]
 pulgar    = [0.280, -0.155, 0.830]
 mano      = 0.26
 suela     = [0.151, -0.246, 0.0]
+
+[lagarto]    # la arma `rig/montar_lagarto.py`; la mano es un solo hueso y la cola no la mueven los clips
+archivo   = "personajes/lagarto/lagarto_cuerpo.blend"
+esqueleto = "LagartoRig"
+ayudas    = true
+muneca    = [0.465, 0.046, 0.825]
+palma     = [0.540, 0.015, 0.700]
+pulgar    = [0.450, -0.060, 0.700]
+mano      = 0.26
+suela     = [0.160, -0.145, 0.0]

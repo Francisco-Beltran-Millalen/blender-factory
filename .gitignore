@@ -2,3 +2,6 @@
 __pycache__/
 work/
 *.blend1
+
+# third-party art: never in git
+models/references/warcraft_rumble_alliance_huntress/

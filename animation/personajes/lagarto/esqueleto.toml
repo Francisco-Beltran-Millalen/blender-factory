@@ -1,0 +1,29 @@
+# Dónde va cada articulación del lagarto, en metros, lado izquierdo (+X). El derecho es su espejo. El frente es -Y.
+modelo = "models/races/lizard.blend"
+rig = "LagartoRig"
+
+[articulaciones]
+Hips     = [0.0, 0.000, 0.820]
+Spine    = [0.0, -0.005, 0.920]
+Chest    = [0.0, -0.010, 1.080]
+Neck     = [0.0, 0.005, 1.370]
+Head     = [0.0, -0.005, 1.475]
+HeadEnd  = [0.0, -0.005, 1.730]
+Shoulder = [0.030, 0.010, 1.300]
+UpperArm = [0.165, 0.052, 1.250]
+LowerArm = [0.335, 0.112, 1.015]
+Hand     = [0.465, 0.046, 0.825]
+Palma    = [0.540, 0.015, 0.700]
+UpperLeg = [0.100, 0.000, 0.800]
+LowerLeg = [0.172, -0.042, 0.522]
+Foot     = [0.262, 0.072, 0.120]
+Toes     = [0.275, -0.045, 0.030]
+ToesEnd  = [0.295, -0.145, 0.020]
+Ear1     = [0.130, 0.010, 1.625]
+Ear2     = [0.208, 0.090, 1.672]
+EarEnd   = [0.290, 0.174, 1.723]
+Pulgar   = [0.450, -0.060, 0.700]
+
+# la cola no existe en el goblin: cadena propia colgada de `Hips`, de la raíz a la punta
+[cola]
+puntos = [[0.10, 0.860], [0.23, 0.660], [0.34, 0.465], [0.46, 0.270], [0.62, 0.150], [0.77, 0.165], [0.755, 0.335]]     # [y, z]

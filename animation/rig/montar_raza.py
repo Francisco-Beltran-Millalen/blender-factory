@@ -476,4 +476,5 @@ def main():
     print("MONTADO", salida, len(rig.data.bones), "huesos,", len(P), "vértices de piel, hasta", max(cuantos), "huesos por vértice; reglas rotas:", malos)
 
 
-main()
+if __name__ == "__main__":
+    main()

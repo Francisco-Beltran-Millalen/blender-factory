@@ -1,0 +1,17 @@
+{
+  "name": "lagarto",
+  "rig": "LagartoRig",
+  "control": "LagartoControl",
+  "export_objects": ["Lizard", "LagartoRig"],
+  "foot": {
+    "heel_back": 0.085,
+    "ball_fwd": 0.120
+  },
+  "springs": {
+    "chains": [["LeftEar1", "LeftEar2"], ["RightEar1", "RightEar2"], ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5", "Tail6"]],
+    "freq1": 6.0,
+    "freq2": 4.5,
+    "zeta": 0.5,
+    "max_deg": 40
+  }
+}

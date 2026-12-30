@@ -69,6 +69,18 @@ Orden: ficha → `llevar.sh` → `medidas.json` → tiras → muestra.
 | T34 | El eje de la palma sale de los dedos de la malla: 13° de error quiebran la mano en todos los clips |
 | T35 | La locomoción de una raza no se escala: se genera (`ocho_direcciones.py`, `marcha.toml`) |
 
+Lagarto (`rig/montar_lagarto.py`): una sola malla (`models/races/lizard.blend`), 6 huesos de cola y la mano
+como un solo hueso (tiene cuatro dedos). Los clips llevados no traen cola: después de `llevar.py` se corre `rig/mover_cola.py` sobre
+`lagarto.blend` (resorte desde la cadera, onda, suelo y piernas; no conoce los obstáculos).
+
+```
+blender -b --factory-startup --python rig/montar_lagarto.py
+blender -b personajes/lagarto/lagarto_cuerpo.blend --python rig/construir_rig_control.py -- personajes/lagarto/lagarto_rig.blend
+blender -b --factory-startup --python retarget/llevar.py -- lagarto locomotion parkour
+blender -b personajes/lagarto/lagarto.blend --python rig/mover_cola.py
+blender -b personajes/lagarto/lagarto.blend --python rig/muestra_raza.py -- parkour personajes/lagarto/lagarto_parkour.blend   # y `locomotion` -> lagarto_muestra.blend
+```
+
 ## 6. Marcha propia: orca
 
 Entrada `marcha.toml`; salida `orca_marcha.blend`, `marcha.json`, muestra. 64 clips: reposo, caminar, trotar y correr en 8 direcciones, 9 saltos

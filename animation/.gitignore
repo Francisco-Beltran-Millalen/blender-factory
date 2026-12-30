@@ -14,6 +14,10 @@ personajes/orca/orca.blend
 personajes/orca/orca_muestra.blend
 personajes/orca/orca_parkour.blend
 personajes/orca/orca_marcha_muestra.blend
+# se rehacen con los comandos del lagarto en `retarget/RETARGET.md`
+personajes/lagarto/lagarto.blend
+personajes/lagarto/lagarto_muestra.blend
+personajes/lagarto/lagarto_parkour.blend
 
 # bibliotecas que se rehacen con `generador/biblioteca.sh goblin|humano`: 206 MB
 personajes/goblin/biblioteca/

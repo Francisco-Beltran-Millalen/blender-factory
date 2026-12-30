@@ -1,0 +1,843 @@
+{
+ "escala": 1.2121,
+ "escala_del_arma": 1.3664,
+ "clips": {
+  "idle-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-back-left-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-back-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-back-right-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-forward-left-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-forward-right-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-pivot": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.27,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-pivot-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.27,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-start": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-stop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-stop-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-turn": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "jog-turn-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-pivot": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.11,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-pivot-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.11,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-start": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-stop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.45,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-stop-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.45,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-turn": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-turn-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "strafe-center-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "strafe-left-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "strafe-right-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.01,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-start": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.19,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-stop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.03,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-stop-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.03,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-turn": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.01,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "walk-turn-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.01,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "back-handspring": {
+   "cadera_corrida_cm": 0.36,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.14,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "back-handspring-r": {
+   "cadera_corrida_cm": 0.36,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.14,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "cartwheel": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.65,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.91
+  },
+  "cartwheel-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.64,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.91
+  },
+  "dive-roll": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.16,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.25,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "dive-roll-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.16,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.24,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-land": {
+   "cadera_corrida_cm": 0.98,
+   "pie_no_llega_cm": 0.12,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.22,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-land-r": {
+   "cadera_corrida_cm": 0.98,
+   "pie_no_llega_cm": 0.12,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.22,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-roll": {
+   "cadera_corrida_cm": 0.71,
+   "pie_no_llega_cm": 0.05,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.23,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-roll-r": {
+   "cadera_corrida_cm": 0.71,
+   "pie_no_llega_cm": 0.05,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.22,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-run": {
+   "cadera_corrida_cm": 0.52,
+   "pie_no_llega_cm": 0.28,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.51,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "drop-run-r": {
+   "cadera_corrida_cm": 0.52,
+   "pie_no_llega_cm": 0.28,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.5,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "fall-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "fall-r-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-back": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.12,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-back-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.12,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-front": {
+   "cadera_corrida_cm": 1.06,
+   "pie_no_llega_cm": 0.16,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.8,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-front-r": {
+   "cadera_corrida_cm": 1.06,
+   "pie_no_llega_cm": 0.16,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.81,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-side": {
+   "cadera_corrida_cm": 0.17,
+   "pie_no_llega_cm": 0.44,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.75,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-side-r": {
+   "cadera_corrida_cm": 0.17,
+   "pie_no_llega_cm": 0.44,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.76,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-webster": {
+   "cadera_corrida_cm": 0.19,
+   "pie_no_llega_cm": 0.24,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.89,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "flip-webster-r": {
+   "cadera_corrida_cm": 0.19,
+   "pie_no_llega_cm": 0.24,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.9,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "handspring": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.71,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.61
+  },
+  "handspring-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.71,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.61
+  },
+  "hang-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "hang-r-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "hurdle": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.18,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.46,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "hurdle-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.18,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.45,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "ledge-climb": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.09,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.21,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 2.32
+  },
+  "ledge-climb-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.09,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.21,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 2.32
+  },
+  "mantle": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.14,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 3.66
+  },
+  "mantle-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.14,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 3.66
+  },
+  "run-leap": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.39,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.48,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-leap-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.39,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.48,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-precision": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.16,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "run-precision-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.16,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "slide": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.84,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "slide-hold-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "slide-hold-r-loop": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.0,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "slide-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.84,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "spin-leap": {
+   "cadera_corrida_cm": 0.2,
+   "pie_no_llega_cm": 0.43,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.75,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "spin-leap-r": {
+   "cadera_corrida_cm": 0.2,
+   "pie_no_llega_cm": 0.43,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.76,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "stand-jump": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.08,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "stand-jump-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.08,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "stand-leap": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.13,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.13,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "stand-leap-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.13,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.13,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "step-up": {
+   "cadera_corrida_cm": 0.28,
+   "pie_no_llega_cm": 0.27,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.69,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "step-up-r": {
+   "cadera_corrida_cm": 0.28,
+   "pie_no_llega_cm": 0.27,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.69,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "vault-kong": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.36,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.72
+  },
+  "vault-kong-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.35,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.72
+  },
+  "vault-safety": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.38,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.23
+  },
+  "vault-safety-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.38,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.23
+  },
+  "vault-speed": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.59,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.03
+  },
+  "vault-speed-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.59,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 1.03
+  },
+  "vault-spin": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.41,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.37
+  },
+  "vault-spin-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.4,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.37
+  },
+  "wall-flip": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.28,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "wall-flip-r": {
+   "cadera_corrida_cm": 0.0,
+   "pie_no_llega_cm": 0.0,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.28,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "wall-kick": {
+   "cadera_corrida_cm": 1.11,
+   "pie_no_llega_cm": 0.57,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.67,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "wall-kick-r": {
+   "cadera_corrida_cm": 1.11,
+   "pie_no_llega_cm": 0.57,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.67,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "wall-run": {
+   "cadera_corrida_cm": 1.15,
+   "pie_no_llega_cm": 0.51,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.74,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  },
+  "wall-run-r": {
+   "cadera_corrida_cm": 1.15,
+   "pie_no_llega_cm": 0.51,
+   "mano_no_llega_cm": 0.0,
+   "mano_del_arma_cm": 0.0,
+   "pie_resbala_cm": 0.75,
+   "suela_hundida_cm": 0.0,
+   "mano_lejos_cm": 0.0
+  }
+ }
+}
