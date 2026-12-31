@@ -1,0 +1,99 @@
+# The pieces (docs/methods/standard.md, S1): nothing else lists them. One table per piece, in the order in which they are joined.
+# module: file in pieces/ with `build(sex)` and `poses(piece)`. joined: the pieces it shares a port with. ports: points of each ring; a ring
+# that starts and ends on the middle line is a half ring. quads: most quads of the piece in a whole body,
+# both sides, without the pieces below it.
+# tests: the poses that `poses(piece)` must give, in which no quad may fold over 90 degrees (S10); no_poses: why there is none.
+# stretch: no edge
+# over this many times its length in those poses. level: level of the plan of loops that is used. accept: known defects, the exact text of
+# `check`, with a comment that says why.
+# space = "own": fitted apart, its own length is 1, not the height of the body (S4). show: the turn that stands it up for `show`.
+# own: zones that only one sex has (S7). poles_of_six: zones in which a pole of six is no defect (S5): one with most of its faces in them.
+
+[piece.leg]
+module = "leg"                                      # its file has the foot on it, at `ankle`
+joined = ["foot", "pelvis"]
+ports = { ankle = 12, thigh = 12, groin = 12 }   # the pelvis takes over at `thigh`: the two rings above are only there without a pelvis
+quads = 280
+sexes = ["male", "female"]
+tests = ["knee 90"]
+level = "M"                                         # pieces.md P15
+
+[piece.foot]
+module = "leg_foot"                                 # the plan and its fit are in foot.py and foot.json
+space = "own"
+poles_of_six = ["toes"]                             # pieces.md P14: eight, between the toes
+joined = ["leg"]
+ports = { ankle = 12 }
+quads = 282
+sexes = ["male", "female"]
+tests = ["ankle down 40", "ankle up 20"]            # pieces.md P29
+level = "C"                                         # pieces.md §4
+
+[piece.pelvis]
+module = "pelvis"
+joined = ["leg", "belly"]
+ports = { thigh = 12, waist = 13 }
+quads = 288                                     # with the two reductions, the 16 round the root of the leg and the seam under the crease
+sexes = ["male", "female"]
+tests = ["straight", "forward 75", "open 35"]       # pieces.md P19
+
+[piece.belly]
+module = "belly"
+joined = ["pelvis", "chest"]
+ports = { waist = 13, ribs = 13 }
+quads = 96
+sexes = ["male", "female"]
+tests = ["straight", "forward 45", "back 25", "side 30", "other side 30", "twist 35", "twist 35 mirrored"]     # pieces.md P25
+
+[piece.arm]
+module = "arm"
+joined = ["chest", "hand"]
+ports = { wrist = 10, arm = 10, shoulder = 10 }  # the chest takes over at `arm`: the ring above, `shoulder`, is only there without a chest
+quads = 236
+sexes = ["male", "female"]
+tests = ["elbow 90"]
+level = "M"                                         # pieces.md P15
+
+[piece.chest]
+module = "chest"
+joined = ["belly", "arm", "head"]
+ports = { ribs = 13, arm = 10, neck = 15 }
+quads = 290
+sexes = ["male", "female"]
+tests = ["arm side 90", "arm up 150", "arm forward 90", "arm back 40", "arm down", "arm across",
+         "spine forward 60", "spine back 30", "spine side 35", "spine other side 35", "spine twist 45", "spine other twist 45"]  # P28, P33
+stretch = 4.0                                       # pieces.md P28
+own = { female = ["breast"] }                       # P27
+
+[piece.head]
+module = "head"
+joined = ["chest"]
+ports = { neck = 15, eye = 10, mouth = 12 }
+quads = 516
+sexes = ["male", "female"]
+tests = ["turn 60", "other turn 60", "nod 40", "look up 40", "tilt 30",                                             # pieces.md P38
+         "happy", "wide smile", "surprise", "disgust", "snarl", "corners down", "squint", "kiss"]
+
+[piece.hand]
+module = "hand"
+joined = ["arm"]
+ports = { wrist = 10 }
+quads = 400
+sexes = ["male", "female"]
+tests = []
+no_poses = "the finger joints have no weights yet and the hand is not on the arm"
+space = "own"
+show = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]           # fingers up, the back of the hand to the front
+level = "C"
+
+# Third-party files (S12). `optional`: without them the piece is built, and only the tests that need them are not run.
+[vendor.hbm]
+files = ["work/vendor/hbm/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend"]
+get = "Human Base Meshes 1.4.1 of Blender Studio (CC0), https://www.blender.org/download/demo-files/, unpacked into work/vendor/hbm/x/"
+pieces = ["leg", "foot", "pelvis", "belly", "arm", "chest", "head", "hand"]
+
+[vendor.gnm]
+files = ["work/gnm/head.npz", "work/gnm/ex.npz", "work/gnm/head_sparse_68.txt"]
+get = "GNM head of Google (Apache 2.0), https://github.com/google/GNM, see docs/methods/face.md"
+pieces = ["head"]
+optional = true

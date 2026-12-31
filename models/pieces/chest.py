@@ -1,11 +1,8 @@
 """Rib cage and shoulders as a piece: from the edge of the ribs to the base of the neck, on the belly, with the arm on it. No character is touched.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/chest.py -- <male|female> <out.json>
-
 The flow comes from the reference mesh: whole strips of its quads are closed until the count is ours ([chest] in limbs.toml). Man and woman
-have the same loops, each on the own skin. Writes one half with arm, belly, pelvis and leg; the other half is its mirror.
+have the same loops, each on the own skin. One half, with arm, belly, pelvis and leg; the other is its mirror.
 """
-import json
 import os
 import sys
 
@@ -15,28 +12,29 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import arm as arms
-from belly import belly, trunk
-from body import limb, match, muscled, real_body, swell, tree_of
+import belly
+import chest_bend
+import chest_pose
+from body import muscled, real_arm, real_body, swell, tree_of
 from fit import outwards
-from limb import LIMBS, STRENGTH, quality
+from limb import LIMBS, STRENGTH
+from mesh import around, edges_of, key, memo
+from piece import Piece
 
 # points of the reference mesh, the same in both sexes: poles where the arm begins, in front and behind; pole of the flank; a place inside the chest
 ARM_FRONT, ARM_BACK, FLANK, INSIDE = 8246, 8339, 8498, 7519
 PIT = .831                              # the ring at the base of the neck, height in front
 ARM_ZONES = ("upper arm", "elbow", "ring", "cap", "forearm")
-key = lambda a, b: (min(a, b), max(a, b))
 
 
 class Mesh:
     """Quads with what is needed to walk along their loops."""
 
     def __init__(self, p, faces):
-        self.p, self.faces, self.near, self.of, self.at = p, faces, {}, {}, {}
+        self.p, self.faces, self.near, self.of, self.at = p, faces, around(faces), edges_of(faces), {}
         for k, f in enumerate(faces):
-            for i in range(4):
-                self.near.setdefault(f[i], set()).update((f[i - 1], f[(i + 1) % 4]))
-                self.at.setdefault(f[i], set()).add(k)
-                self.of.setdefault(key(f[i - 1], f[i]), []).append(k)
+            for i in f:
+                self.at.setdefault(i, set()).add(k)
 
     def middle(self, i):
         return abs(self.p[i][0]) < .0008
@@ -163,10 +161,7 @@ def closed(m, all_strips, keep):
 
 def spread(at, quads, onto, still, middle, times):
     """The points evenly spread on the skin; those of `middle` stay on the middle line."""
-    near = {}
-    for q in quads:
-        for i in range(4):
-            near.setdefault(q[i], set()).update((q[i - 1], q[(i + 1) % 4]))
+    near = around(quads)
     for _ in range(times):
         old = at.copy()
         for i in set(near) - still:
@@ -214,10 +209,7 @@ def breast(at, quads, tree, spec):
         at.append(front(x + inner * wide * np.cos(a), z + inner * high * np.sin(a)))
     quads = [[twin.get(i, i) for i in q] if k in inside else q for k, q in enumerate(quads)]
     quads += [[a, b, twin[b], twin[a]] for a, b in zip(border, border[1:] + border[:1])]
-    near = {}
-    for k in inside:
-        for i in range(4):
-            near.setdefault(quads[k][i], set()).update((quads[k][i - 1], quads[k][(i + 1) % 4]))
+    near = around([quads[k] for k in inside])
     net = [i for i in near if i not in twin.values()]
     for _ in range(40):
         for i in net:
@@ -227,8 +219,9 @@ def breast(at, quads, tree, spec):
     return np.array(at), quads, inside + list(range(len(quads) - len(border), len(quads))), set(border) | set(twin.values()) | set(net)
 
 
-def chest(sex):
-    """Everything below, and the chest with the arm: points, quads, zones, the points of the arm, those that never follow it, the neck."""
+@memo
+def build(sex):
+    """Everything below, and the chest with the arm; with what the poses need: the points that follow the arm, the joints, the weights."""
     d = LIMBS["chest"]
     plan_body, plan_faces = real_body("female")
     half = [f for f in plan_faces if len(f) == 4 and plan_body[f][:, 0].min() > -.0014]
@@ -238,7 +231,7 @@ def chest(sex):
     body, body_faces = real_body(sex)
     tall = body[:, 2].max()
     body = body / tall
-    tree = tree_of(muscled(body * tall, body_faces, tall, STRENGTH, trunk(sex)) / tall, body_faces)
+    tree = tree_of(muscled(body * tall, body_faces, tall, STRENGTH, belly.trunk(sex)) / tall, body_faces)
     onto = lambda p: np.array(tree.find_nearest(Vector(p))[0])
     p = []
     for g in groups:
@@ -247,11 +240,12 @@ def chest(sex):
     p = np.array(p)
     ring, low, neck = short(loops["arm"]), short(loops["belly"]), short(loops["neck"])
     # on the belly and on the arm
-    at, faces, zone, rows, _ = belly(sex)
+    under = belly.build(sex)
+    at, faces, zone, rows = under.points, under.faces, under.zone, under.data["rows"]
     below = len(at)
-    arm, arm_quads, arm_zone, root = limb("arm", sex, STRENGTH)
-    arm = arm / tall
-    root = match(ring, [len(p) + i for i in root], np.r_[p, arm])
+    arm, arm_quads, arm_zone, arm_rows = arms.under_chest(sex)
+    root = [len(p) + i for i in arm_rows[arms.TAKEN]]
+    root = root[d["arm_turn"]:] + root[:d["arm_turn"]]
     if len(low) != 13 or len(ring) != 10:
         sys.exit(f"{len(low)} points on the belly, {len(ring)} round the arm: 13 and 10 needed")
     same = {a: b for a, b in zip(low, rows[-1])} | {a: below + b for a, b in zip(ring, root)}
@@ -274,12 +268,20 @@ def chest(sex):
     used = sorted({i for f in faces for i in f})
     again = {i: n for n, i in enumerate(used)}
     faces = outwards(all_points[used], [[again[i] for i in f] for f in faces])
-    limb_points = [again[below + len(p) + i] for i in range(len(arm))]
     free = np.zeros(len(used))
     free[[again[i] for i in {i for q in new for i in q} - still - {same[i] for i in ring}]] = 1
     free[[again[now(i)] for i in neck]] = .3
     at = swell(all_points[used], faces, tree, free)
-    return at, faces, zone, limb_points, below, [again[now(i)] for i in neck]
+    owner = under.owner + ["chest"] * len(p) + ["arm"] * len(arm)
+    owner += ["chest"] * (len(all_points) - len(owner))       # the inner ring round the breast is added after the arm
+    renamed = lambda ids: [again[i] for i in ids]
+    ports = {k: renamed(v) for k, v in under.ports.items()} | dict(arm=renamed(now(i) for i in ring), neck=renamed(now(i) for i in neck),
+                                                                   wrist=renamed(below + len(p) + i for i in arm_rows["wrist"]))
+    joints = real_arm(sex)[2] / real_body(sex)[0][:, 2].max()
+    w = d[sex]["weights"]
+    data = dict(below=below, arm=follows(at, faces, zone, below, joints, w), still=list(range(below - 13 * w["give"])), joints=joints,
+                reach=w["forward"])
+    return Piece("chest", sex, at, faces, zone, [owner[i] for i in used], ports, data=data)
 
 
 def follows(at, faces, zone, below, joints, d):
@@ -299,29 +301,7 @@ def follows(at, faces, zone, below, joints, d):
     return out
 
 
-def main():
-    sex, out = sys.argv[sys.argv.index("--") + 1:][:2]
-    at, faces, zone, arm, below, neck = chest(sex)
-    mine = np.isin(zone, ("chest", "breast", "hole"))
-    twist, aspect = quality(at, faces)
-    near, edge = {}, {}
-    for f in faces:
-        for i in range(4):
-            near.setdefault(f[i], set()).update((f[i - 1], f[(i + 1) % 4]))
-            edge[key(f[i - 1], f[i])] = edge.get(key(f[i - 1], f[i]), 0) + 1
-    border = {i for e, n in edge.items() if n == 1 for i in e}
-    poles = [(len(near[i]), np.round(at[i], 3).tolist()) for i in range(below, len(at)) if i not in border and i not in arm and len(near[i]) != 4]
-    print(f"CHEST {sex}: {2 * mine.sum()} quads in the whole, neck of {2 * len(neck) - 2}, twist {twist[mine].max():.0f}°, {(twist[mine] > 35).sum()} over 35° in the half, "
-          f"aspect {aspect[mine].max():.1f}, more than two faces on an edge: {sum(n > 2 for n in edge.values())}")
-    print("   poles in the half:", *poles)
-    for i in np.where(mine & (twist > 35))[0]:
-        print(f"   {zone[i]} {twist[i]:.0f}° at", np.round(at[faces[i]].mean(0), 3))
-    joints = arms.real_arm(sex)[2] / real_body(sex)[0][:, 2].max()
-    d = LIMBS["chest"][sex]["weights"]
-    fixed = follows(at, faces, zone, below, joints, d)
-    with open(out, "w") as f:
-        json.dump(dict(points=at.tolist(), faces=faces, zone=zone, arm=fixed, below=below, still=list(range(below - 13 * d["give"])), neck=neck, reach=d["forward"], joints=joints.tolist()), f)
-
-
-if __name__ == "__main__":
-    main()
+def poses(piece):
+    """The arm in the poses of the shoulder, and the spine bent with belly and chest joined."""
+    d = dict(piece.data, points=piece.points, faces=piece.faces, zone=piece.zone)
+    return chest_pose.poses(d) | chest_bend.poses(d)

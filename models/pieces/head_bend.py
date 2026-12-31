@@ -1,11 +1,8 @@
-"""Turns the neck and moves the face of a head joined to its chest, and says where the skin folds.
-
-    blender -b --factory-startup --python-exit-code 1 --python parts/head_bend.py -- <bust.json> [name] [poses.json]
+"""The neck turned and the face moved, on a head joined to its chest (rule P38).
 
 The face moves with the expressions of GNM (work/gnm, see docs/methods/face.md 5): each point of ours finds its place on that head through
 the landmarks both have, and takes the move from there. GNM lends the movement, not the form. Without work/gnm only the neck is tested.
 """
-import json
 import os
 import sys
 
@@ -14,11 +11,11 @@ from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from belly import bent
 from body import tree_of
-from head import warp
-from limb import LIMBS, quality
-from pelvis import weights
+from limb import LIMBS
+from mesh import warp
+from piece import missing
+from skin import bent, harmonic
 
 GNM = os.path.join(HERE, "..", "work", "gnm")
 BENDS = {"turn 60": (60, "Z"), "other turn 60": (-60, "Z"), "nod 40": (40, "X"), "look up 40": (-40, "X"), "tilt 30": (30, "Y")}
@@ -81,19 +78,14 @@ def expressions(d, at):
         w = 1 / (np.linalg.norm(rest[v] - np.array(q), axis=1) + 1e-6)
         for n, m in enumerate(moves):
             out[n, i] = w @ m[v] / w.sum() * size
-    corner = up[-1]
     for i in np.where(np.abs(at[:, 0]) < 1e-6)[0]:
         out[:, i, 0] = 0
-    print(f"   landmarks {len(ours)}, a head {1 / size:.2f} m per height, corner of the mouth moves {np.linalg.norm(out[:, corner], axis=1).max() * 1000:.1f} thousandths at most")
     return dict(zip(FACES, out))
 
 
-def main():
-    path, *more = sys.argv[sys.argv.index("--") + 1:]
-    with open(path) as f:
-        d = json.load(f)
-    name = more[0] if more else ""
-    at, faces, zone, below = np.array(d["points"]), d["faces"], d["zone"], d["below"]
+def poses(d):
+    """d: points, faces, below (points under the head), neck, places, lips, brow and eye of a head on its chest."""
+    at, faces, below = d["points"], d["faces"], d["below"]
     n, lims = len(at), LIMBS["head"]
     # the head turns whole from the jaw up; the neck shares the turn out, down to one row of the chest
     ring = set(d["neck"])
@@ -101,30 +93,9 @@ def main():
     still = {i: 0. for i in range(below) if i not in beside}
     line = lambda q: lims["jaw"][0] + (q[1] - lims["jaw"][1]) * lims["jaw"][2]
     whole = {i: 1. for i in range(below, n) if at[i][2] > line(at[i])}
-    share = weights(at, faces, still | whole)
+    share = harmonic(at, faces, still | whole)
     pivot = np.array(lims["pivot"])
-    poses, near = {}, [k for k, f in enumerate(faces) if max(f) >= below or set(f) & beside]
-    for bend, (degrees, axis) in BENDS.items():
-        poses[bend] = bent(at, share, degrees, axis, pivot)
-    if os.path.exists(os.path.join(GNM, "ex.npz")):
-        poses |= {k: at + m for k, m in expressions(d, at).items()}
-    else:
-        print("   work/gnm is missing: the face was NOT tested")
-    folded = 0
-    base = quality(at, faces)[0]
-    for pose, p in poses.items():
-        twist = quality(p, faces)[0]
-        bad = [k for k in near if twist[k] > 90]
-        folded += len(bad)
-        far = max((np.linalg.norm(p[f[i]] - p[f[i - 1]]) / np.linalg.norm(at[f[i]] - at[f[i - 1]]) for k in near for f in [faces[k]] for i in range(4)))
-        worst = near[int(twist[near].argmax())]
-        print(f"BEND {name} {pose}: folded {len(bad)}, twist {twist[worst]:.0f}° ({base[worst]:.0f}° at rest) {zone[worst]} at {np.round(at[faces[worst]].mean(0), 3)}, stretch {far:.2f}")
-    if len(more) > 1:
-        with open(more[1], "w") as f:
-            json.dump({k: p.tolist() for k, p in poses.items()}, f)
-    if folded:
-        sys.exit(f"{folded} folded quads")
-
-
-if __name__ == "__main__":
-    main()
+    out = {name: bent(at, share, degrees, axis, pivot) for name, (degrees, axis) in BENDS.items()}
+    if not missing("gnm"):
+        out |= {name: at + move for name, move in expressions(d, at).items()}
+    return out

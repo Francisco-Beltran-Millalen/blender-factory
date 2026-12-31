@@ -1,6 +1,8 @@
-"""A hand with its own loops, fitted to a real one at several polygon counts. Rules P12 and P13 of docs/methods/parts.md.
+"""A hand with its own loops, fitted to a real one at several polygon counts. Rules P12 and P13 of docs/methods/pieces.md.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/hand.py -- <out.json> [male|female] [level ...]
+    python3 pieces/pieces.py job hand fit <out.json> [male|female] [level ...]      # fits the plan again: hand.json is its result
+
+The piece is in its own place, not yet on the arm: the units and directions are those below.
 
 One piece for both sexes (rule P22): male, the default, is the fit; female is the same points and faces, narrower and flatter.
 Units: from the wrist crease to the tip of the middle finger is 1. x to the thumb, y to the finger tips, z out of the back; left hand.
@@ -16,16 +18,16 @@ import json
 import os
 import sys
 
-import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from body import faces_of, objects, points_of
 from fit import fit, outwards, triangles
+from piece import PIECES, Piece
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUNDLE = os.path.join(ROOT, "work/vendor/hbm/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend")
 
 WRIST = (1.405, -.335, -.011)   # wrist crease of the real hand, after mirroring
 LENGTH = .186                   # crease to middle tip, metres
@@ -89,12 +91,10 @@ BLEND = (.05, .35)              # from the wrist to the knuckles, where one set 
 
 
 def real_hand():
-    with bpy.data.libraries.load(BUNDLE) as (_, to):
-        to.objects = ["Hand  - Realistic"]
-    ob = to.objects[0]
-    p = np.array([ob.matrix_basis @ v.co for v in ob.data.vertices])
+    ob = objects("Hand  - Realistic")[0]
+    p = points_of(ob)
     p = (np.c_[p[:, 0], -p[:, 2], -p[:, 1]] - WRIST) / LENGTH
-    faces = [list(f.vertices)[::-1] for f in ob.data.polygons]
+    faces = [f[::-1] for f in faces_of(ob)]
     return p, [f for f in faces if len(f) == 4]
 
 
@@ -340,8 +340,8 @@ def off(points, faces, target):
     return np.array([tree.find_nearest(Vector(p))[3] for p in q])
 
 
-def main():
-    out, *levels = sys.argv[sys.argv.index("--") + 1:]
+def fit_job(out, *levels):
+    """Fits the plan of every level, or of those named, to the real hand, and checks it."""
     sex = "female" if "female" in levels else "male"
     levels = [a for a in levels if a not in ("male", "female")]
     target = real_hand()
@@ -364,5 +364,17 @@ def main():
         json.dump(result, f)
 
 
-if __name__ == "__main__":
-    main()
+def build(sex):
+    with open(os.path.join(HERE, "hand.json")) as fh:
+        d = json.load(fh)[PIECES["hand"]["level"]]
+    p = np.array(d["points"])
+    if sex == "female":
+        p = woman(p[[n.startswith("K.") for n in d["names"]]])(p)
+    return Piece("hand", sex, p, d["faces"], ["hand"] * len(d["faces"]), ["hand"] * len(p), dict(wrist=list(d["port"])))
+
+
+def poses(piece):
+    return {}
+
+
+JOBS = {"fit": fit_job}

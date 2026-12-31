@@ -1,6 +1,6 @@
-"""A foot with its own loops, fitted to a real one at several polygon counts. Rules P12 to P14 of docs/methods/parts.md.
+"""A foot with its own loops, fitted to a real one at several polygon counts. Rules P12 to P14 of docs/methods/pieces.md.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/foot.py -- <out.json> [male|female] [level ...]
+    python3 pieces/pieces.py job foot fit <out.json> [male|female] [level ...]   # fits the plan again; foot.json: to 5 decimals
 
 One piece for both sexes (rule P22): male, the default, is the fit; female is the same points and faces, reshaped a little.
 Units: the length of the foot is 1. x to the outside, y from heel to toes, z up; left foot.
@@ -12,16 +12,13 @@ import json
 import os
 import sys
 
-import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from body import faces_of, objects, points_of
 from fit import fit, nearest, outwards, spread, triangles
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BUNDLE = os.path.join(ROOT, "work/vendor/hbm/x/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend")
 
 PORT = .49                      # height where the leg takes over
 # stations: extra rings of the forefoot (y); toe: segments per toe; ankle: ring at the bones; shin: ring above them
@@ -44,18 +41,18 @@ TOES = [((.90, -.170, -.058, .016, .109), (.985, -.148, -.068, .035, .095)), ((.
 WOMAN = dict(ball=1.01, heel_breadth=1.036, ankle_bone_height=.962, ankle_circumference=1.058)
 BONE_Z = .325                   # height of the outer ankle bone on the piece: the ankle ring, outside
 ANKLE_X = -.034                 # middle of the ring of the leg, across
+BONE = .016                     # how much further than in a person the ankle bones stand out, over the length of the foot [p]
+TOES_UP = 1.25                  # toes thicker than in a person, only upwards [p]
 
 
 def real_foot():
-    with bpy.data.libraries.load(BUNDLE) as (_, to):
-        to.objects = ["Foot - Realistic"]
-    ob = to.objects[0]
-    p = np.array([ob.matrix_basis @ v.co for v in ob.data.vertices])
+    ob = objects("Foot - Realistic")[0]
+    p = points_of(ob)
     p[:, 2] -= p[:, 2].min()
     sole = p[p[:, 2] < .05]
     length = np.ptp(sole[:, 1])
     p = np.c_[p[:, 0] - (p[:, 0].min() + p[:, 0].max()) / 2, sole[:, 1].max() - p[:, 1], p[:, 2]] / length
-    faces = [list(f.vertices)[::-1] for f in ob.data.polygons]
+    faces = [f[::-1] for f in faces_of(ob)]
     return p, [f for f in faces if len(f) == 4]
 
 
@@ -156,8 +153,27 @@ def off(points, faces, target):
     return nearest(tree, q[q[:, 2] < PORT])[3]
 
 
-def main():
-    out, *levels = sys.argv[sys.argv.index("--") + 1:]
+def accents(p, plan):
+    """What a low-poly foot has to say louder than a real one."""
+    p, port = p.copy(), len(plan["port"])
+    # the ring at the height of the ankle bones carries them; a dense foot has a shin ring above it
+    ring = min((range(k * port, (k + 1) * port) for k in (1, 2)), key=lambda r: abs(p[r, 2].mean() - BONE_Z))
+    out, in_ = max(ring, key=lambda i: p[i, 0] - .5 * abs(p[i, 1] - .17)), min(ring, key=lambda i: p[i, 0] + .5 * abs(p[i, 1] - .23))
+    p[out] += (BONE, 0, -.012)
+    p[in_] += (-BONE, 0, .008)
+    tips = p[:, 1] > .80
+    p[tips, 2] = p[tips, 2] * TOES_UP
+    return p
+
+
+def toes(faces, level):
+    """The zone of each face of a level: the toes are the last ones that template() makes, a tube of four sides and a cap each."""
+    n = len(TOES) * (4 * LEVELS[level]["toe"] + 1)
+    return ["foot"] * (len(faces) - n) + ["toes"] * n
+
+
+def fit_job(out, *levels):
+    """Fits the plan of every level, or of those named, to the real foot."""
     sex = "female" if "female" in levels else "male"
     levels = [a for a in levels if a not in ("male", "female")]
     target = real_foot()
@@ -176,5 +192,4 @@ def main():
         json.dump(result, f)
 
 
-if __name__ == "__main__":
-    main()
+JOBS = {"fit": fit_job}

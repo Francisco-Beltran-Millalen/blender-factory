@@ -2,15 +2,16 @@
 
 Frame: z = 0 at the ankle ring, X outward, -Y forward, metres. One half plus Mirror X with Clipping.
 Status: leg, pelvis, torso v2 and arm pass their checks; foot approved; torso figures and surface-first are drafts.
+Scope: the earlier build, now in the archive except `surface/` (`archive/step-pipeline/factory/`, `surface/`). The pieces of `pieces/` follow [pieces.md](pieces.md), with other ring counts; `B` rules that other files cite still hold.
 
 ## 1. Layers
 
 | Layer | File | Per race |
 |---|---|---|
-| Topology: operation, landmarks, hinges, ports | `ontology.toml` | fixed |
+| Topology: operation, landmarks, hinges, ports | `archive/step-pipeline/ontology.toml` | fixed |
 | Human baseline | `references/anthropometry/ansur2-ratios.json` | fixed |
-| Race multipliers | `races.toml` | varies |
-| Values without a source | `cases/*.json` → `proposals` | varies |
+| Race multipliers | `archive/step-pipeline/races.toml` | varies |
+| Values without a source | `archive/step-pipeline/cases/*.json` → `proposals` | varies |
 | Limits: 16 rules, 11 proportions | `surface/humanoid.toml` | fixed |
 
 The goblin mesh is a source for topology, never for the shape of another race.
@@ -30,13 +31,13 @@ The goblin mesh is a source for topology, never for the shape of another race.
 | Id | Rule | Check |
 |---|---|---|
 | B1 | Order: mass → planes → loops → features [p] | eye |
-| B2 | One ring per landmark; no ring without a landmark | `factory/ontology.py` |
-| B3 | A hinge has 3 loops: pivot, above, below | `factory/ontology.py` |
-| B4 | Ports match the neighbour's real mesh with a 0 mm gap | `factory/ontology.py`, step checks |
+| B2 | One ring per landmark; no ring without a landmark | `archive/step-pipeline/factory/ontology.py` |
+| B3 | A hinge has 3 loops: pivot, above, below | `archive/step-pipeline/factory/ontology.py` |
+| B4 | Ports match the neighbour's real mesh with a 0 mm gap | `archive/step-pipeline/factory/ontology.py`, step checks |
 | B5 | Poles only where a tube turns, joins or branches, and at knee and elbow (B12) | step checks |
 | B6 | All quads, none folded, manifold | step checks |
-| B7 | A part takes its scale from its port [p] | `foot_spec.py` |
-| B8 | A race changes numbers, not topology [p]. Other topology = another body plan | `factory/ontology.py` |
+| B7 | A part takes its scale from its port [p] | `archive/step-pipeline/factory/foot_spec.py` |
+| B8 | A race changes numbers, not topology [p]. Other topology = another body plan | `archive/step-pipeline/factory/ontology.py` |
 | B9 | Geometry only for silhouette or deformation | triangle budget |
 | B10 | Front view sets X, side view sets Y only | silhouettes |
 | B11 | Rings tilt with the anatomy: calf up at the back, mid thigh down on the inside, groin along the crease | step checks |
@@ -63,7 +64,7 @@ The goblin mesh is a source for topology, never for the shape of another race.
 | Torso | 10 | waist, 10th rib, chest, axilla, shoulder, neck base, neck top | shoulder: 3 loops | 80 per half |
 | Arm | 6 | armpit, biceps, above elbow, elbow, below elbow, forearm, wrist | elbow `[3,3,3,3,6,6]`, loops of 4 | 88 |
 
-Build order: leg → pelvis → torso → arm. Steps and their checks: `factory/pipeline.py`.
+Build order: leg → pelvis → torso → arm. Steps and their checks: `archive/step-pipeline/factory/pipeline.py`.
 
 ### Leg
 - Build bottom-up from the ankle. Exclude foot, glutes and hip junction.
@@ -91,7 +92,7 @@ Build order: leg → pelvis → torso → arm. Steps and their checks: `factory/
 - No shelf: from acromion to biceps the outline never turns back more than 15° nor bends more than 45° at one vertex.
 - Rib ring rises to the sternum. Shoulder line follows the trapezius, highest at the acromion. Neck base tilts from the suprasternal notch to C7.
 - Lumbar back in front of thoracic back. 60 to 140 triangles per half.
-- [p] values: `cases/generic-body.json`.
+- [p] values: `archive/step-pipeline/cases/generic-body.json`.
 
 ### Arm
 - Axis 16.3° from vertical, 0.008 × stature behind the body centre [p].
@@ -125,7 +126,7 @@ Reason: v2 is one 10-side tube; the neck sat 49 mm behind the acromion, the limb
 | B26 | The mesh around a shoulder or hip lies on its ball; the limb axis passes through the centre |
 | B27 | The clavicle is a ridge between two hollows. For the female orc, R31 replaces this rule |
 
-Prototype: `surface/torso_figures.py`, 568 triangles (torso, pelvis, neck), no folds at rest. Arm raised 65° sideways and 75° forward: none. Leg raised 60°: 4 folds at the groin.
+Prototype: `archive/step-pipeline/torso_figures.py`, 568 triangles (torso, pelvis, neck), no folds at rest. Arm raised 65° sideways and 75° forward: none. Leg raised 60°: 4 folds at the groin.
 Pending: ANSUR ratios instead of millimetres, races, elbow loops, pipeline steps, checks for B20 to B27.
 
 ## 7. Surface-first (draft)
@@ -144,7 +145,7 @@ Pending: race recipes, hinge merges, pipeline steps, rest pose against the anima
 
 - A step is refused until its predecessors and the required parts have passed.
 - R00 stores the sha256 of its inputs and of the required meshes; any change → `STALE` until R00 runs again.
-- `factory/assemble.py` needs the four parts finished and fresh.
+- `archive/step-pipeline/factory/assemble.py` needs the four parts finished and fresh.
 - Checks compare a mesh with its own spec: they find a broken step, not a wrong spec. Look at the render too.
 
 ## Sources

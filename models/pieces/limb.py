@@ -1,6 +1,6 @@
-"""The arm and the leg as pieces: the loops of a game mesh at three densities, laid on any body. No character is touched.
+"""The plan of loops of the arm and the leg at three densities, laid on any body. No character is touched.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/limb.py -- <leg|arm> <out.json> [strength]
+    python3 pieces/pieces.py job limb study <leg|arm> <out.json> [strength]     # every level, body and strength, to compare them
 
 limbs.toml says where loops and columns are, and the forms of man and woman. To make a limb:
 1. the reference is measured from the line of the bones: how far the skin is at every height and angle;
@@ -19,10 +19,10 @@ from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import arm as arms
-import leg as legs
-from bend import bend
+from body import ArmLine, LegLine, real_arm, real_leg
 from fit import nearest, outwards, spread, triangles
+from mesh import memo, quality
+from bend import bend                               # parts/bend.py: body.py, through piece.py, puts it in reach
 
 LEVELS = "LMH"
 HINGE = .85                     # the outer rings of the joint stand this many radii from it on the side of the cap, nearer in the fold [p]
@@ -96,11 +96,9 @@ class Skin:
         """joints: end, middle joint, root."""
         self.sizes = np.linalg.norm(joints[1] - joints[0]), np.linalg.norm(joints[2] - joints[1])
         if limb == "leg":
-            line = legs.Line(joints[::-1])
-            t, off = line.place(points)
+            t, off = LegLine(joints[::-1]).place(points)
         else:
-            line = arms.Line(joints[::-1])
-            t, off = line.place(points)
+            t, off = ArmLine(joints[::-1]).place(points)
             t = 2 - t
         self.points, self.faces = np.c_[off[:, 1], -off[:, 0], self.z(t)], faces
         tree = BVHTree.FromPolygons([Vector(p) for p in self.points], faces)
@@ -210,29 +208,30 @@ def lay(limb, points, faces, rows, skin, strength, sex="male"):
     return at, faces, nearest(tree, s)[3].mean() / sum(skin.sizes)
 
 
-def quality(at, faces):
-    """Worst twist of a quad in degrees, and long side over short side."""
-    unit = lambda v: v / max(np.linalg.norm(v), 1e-12)
-    twist, aspect = [], []
-    for f in faces:
-        q = at[f]
-        one = unit(np.cross(q[1] - q[0], q[2] - q[0])) @ unit(np.cross(q[2] - q[0], q[3] - q[0]))
-        two = unit(np.cross(q[1] - q[0], q[3] - q[0])) @ unit(np.cross(q[2] - q[1], q[3] - q[1]))
-        twist.append(np.degrees(np.arccos(np.clip(max(one, two), -1, 1))))
-        e = np.linalg.norm(q - np.roll(q, 1, 0), axis=1)
-        r = (e[0] + e[2]) / (e[1] + e[3])
-        aspect.append(max(r, 1 / r))
-    return np.array(twist), np.array(aspect)
-
-
-def reference(limb, sex, kind):
-    points, faces, joints = legs.real_leg(sex, kind) if limb == "leg" else arms.real_arm(sex)
+@memo
+def reference(limb, sex, kind="realistic"):
+    points, faces, joints = real_leg(sex, kind) if limb == "leg" else real_arm(sex)
     return Skin(limb, points, faces, joints[::-1])
 
 
-def main():
-    args = sys.argv[sys.argv.index("--") + 1:]
-    limb, out = args[:2]
+@memo
+def laid(limb, sex, level):
+    """The plan of one level on the reference of that sex, in the space of the limb: points, faces, zones, rings by name."""
+    points, faces, zone, rows = plan(limb, level, sex)
+    at, faces, _ = lay(limb, points, faces, rows, reference(limb, sex), STRENGTH, sex)
+    return at, faces, zone, rows
+
+
+def on_body(limb, at, sex):
+    """Points from the space of the limb back to the reference body, in metres."""
+    sizes, joints = reference(limb, sex).sizes, (real_leg(sex) if limb == "leg" else real_arm(sex))[2]
+    h = 1 + np.where(at[:, 2] < 0, at[:, 2] / sizes[0], at[:, 2] / sizes[1])
+    off = np.c_[-at[:, 1], at[:, 0]]
+    return LegLine(joints).back(h, off) if limb == "leg" else ArmLine(joints).back(2 - h, off)
+
+
+def study(limb, out, strength=STRENGTH):
+    """Every level on every reference body, and the standard one without forms and with more."""
     kinds = [("male", "realistic"), ("female", "realistic")] + ([("male", "stylized"), ("female", "stylized")] if limb == "leg" else [])
     skins = {f"{s} {k}": reference(limb, s, k) for s, k in kinds}
     result = {}
@@ -241,21 +240,22 @@ def main():
         _, faces, zone, rows = plans["male"]
         result[level] = dict(zone=zone, rows=rows, bodies={})
         print(f"PLAN {limb} {level}: {len(faces)} quads = {2 * len(faces)} triangles, {len(next(iter(rows.values())))} columns, {len(rows)} rings")
-        jobs = [(name, skins[name], float(args[2]) if len(args) > 2 else STRENGTH) for name in skins]
+        jobs = [(name, skins[name], float(strength)) for name in skins]
         jobs += [(f"{sex} realistic x{s}", skins[f"{sex} realistic"], s) for sex, s in (("male", 0), ("male", 1.7), ("female", 0))]
-        for name, skin, strength in jobs:
+        for name, skin, strength_ in jobs:
             sex = name.split()[0]
-            at, turned, off = lay(limb, plans[sex][0], faces, rows, skin, strength, sex)
+            at, turned, off = lay(limb, plans[sex][0], faces, rows, skin, strength_, sex)
             twist, aspect = quality(at, turned)
             joints = np.array([[0, 0, float(skin.z(h))] for h in (2, 1, 0)])
             joints[:, :2] = [skin.middle[abs(skin.heights - h).argmin()] for h in (2, 1, 0)]
             kept = bend(at, turned, *joints, (0, 1, 0) if limb == "leg" else (0, -1, 0))["volume"]
             result[level]["faces"] = turned
             result[level]["bodies"][name] = dict(points=at.tolist(), joints=joints.tolist())
-            print(f"   {name:18} strength {strength}: off {100 * off:.2f} %, bent 90° keeps {100 * kept:.0f} %, twist {twist.max():.0f}° ({zone[twist.argmax()]}), {(twist > WARP).sum()} over {WARP}°, aspect {aspect.max():.1f} ({zone[aspect.argmax()]})")
+            print(f"   {name:18} strength {strength_}: off {100 * off:.2f} %, bent 90° keeps {100 * kept:.0f} %, "
+                  f"twist {twist.max():.0f}° ({zone[twist.argmax()]}), {(twist > WARP).sum()} over {WARP}°, "
+                  f"aspect {aspect.max():.1f} ({zone[aspect.argmax()]})")
     with open(out, "w") as f:
         json.dump(result, f)
 
 
-if __name__ == "__main__":
-    main()
+JOBS = {"study": study}

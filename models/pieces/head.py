@@ -1,8 +1,7 @@
 """Neck and head as a piece, on the ring that the chest leaves at the base of the neck. No character is touched.
 
-    blender -b --factory-startup --python-exit-code 1 --python parts/head.py -- <male|female> <out.json> [chest.json]
-    blender -b --factory-startup --python-exit-code 1 --python parts/head.py -- marks          # reads the style off goblin and orc again
-    blender -b --factory-startup --python-exit-code 1 --python parts/head.py -- fit <out.json>  # the same loops on the orc and on the goblin
+    python3 pieces/pieces.py job head marks [out.json]      # reads the style off goblin and orc again: head.json
+    python3 pieces/pieces.py job head fit <out.json>        # the same loops on the orc and on the goblin
 
 The flow is that of the reference mesh, the same as the chest: strips of its quads are closed one after another, the least needed first,
 until the count is ours. The shape goes from the skin of a person towards that of the orc and the goblin ([head] in limbs.toml).
@@ -18,10 +17,13 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import chest as C
+import head_bend
 from body import real_body, tree_of
-from chest import Mesh, key
+from chest import Mesh
 from fit import outwards
-from limb import LIMBS, quality
+from limb import LIMBS
+from mesh import around, borders, edges_of, key, memo, quality, warp
+from piece import Piece
 
 MARKS = os.path.join(HERE, "head.json")
 LIPS = (8004, 8005)                 # edge of the reference mesh on the middle line, just inside the line where the lips meet
@@ -50,40 +52,6 @@ PLACES = {
     "side of the neck": ("S", -12, 870, 130, 188), "side of the skull": ("S", -14, 972, 364, 437)}
 EYE = [n for n in PLACES if n.startswith("eye ")]
 BROW = ("brow inside", "brow", "brow outside")
-
-
-def edges_of(faces):
-    of = {}
-    for k, f in enumerate(faces):
-        for i in range(len(f)):
-            of.setdefault(key(f[i - 1], f[i]), []).append(k)
-    return of
-
-
-def around(faces):
-    near = {}
-    for f in faces:
-        for i in range(len(f)):
-            near.setdefault(f[i], set()).update((f[i - 1], f[(i + 1) % len(f)]))
-    return near
-
-
-def borders(faces):
-    """The open edges, as loops."""
-    of, after, out = edges_of(faces), {}, []
-    for f in faces:
-        for i in range(len(f)):
-            if len(of[key(f[i - 1], f[i])]) == 1:
-                after[f[i - 1]] = f[i]
-    while after:
-        start, i = next(iter(after.items()))
-        del after[start]
-        loop = [start]
-        while i != start and i in after:
-            loop.append(i)
-            i = after.pop(i)
-        out.append(loop + ([i] if i != start else []))
-    return out
 
 
 def joined(faces, wall, point):
@@ -242,16 +210,6 @@ def look(tree, kind, a, b):
     return np.array(tree.ray_cast(Vector(start), Vector(way))[0])
 
 
-def warp(a, b, soft=1e-5):
-    """The smoothest move of space that takes the places a to b, the same on both sides."""
-    side = a[:, 0] > 1e-4
-    a, b = np.r_[a, a[side] * [-1, 1, 1]], np.r_[b, b[side] * [-1, 1, 1]]
-    n, one = len(a), np.c_[np.ones(len(a)), a]
-    m = np.block([[np.linalg.norm(a[:, None] - a[None], axis=2) + soft * np.eye(n), one], [one.T, np.zeros((4, 4))]])
-    w = np.linalg.solve(m, np.r_[b, np.zeros((4, 3))])
-    return lambda q: np.linalg.norm(q[:, None] - a[None], axis=2) @ w[:n] + np.c_[np.ones(len(q)), q] @ w[n:]
-
-
 def style_mesh(name):
     path, parts, tall = STYLES[name]
     with bpy.data.libraries.load(os.path.join(HERE, "..", path)) as (here, to):
@@ -264,15 +222,15 @@ def style_mesh(name):
     return np.array(p) / tall, faces
 
 
-def marks():
+def marks(out=MARKS):
     """The places on orc and goblin, kept in head.json so that building a piece does not read the characters."""
-    out = {}
+    found = {}
     for n, name in enumerate(STYLES):
         p, _ = style_mesh(name)
-        out[name] = {k: np.round(p[v[3 + n]] * ([0, 1, 1] if v[0] == "M" else [1, 1, 1]), 5).tolist() for k, v in PLACES.items()}
-    with open(MARKS, "w") as f:
-        json.dump(out, f, indent=1)
-    print("MARKS", {k: len(v) for k, v in out.items()})
+        found[name] = {k: np.round(p[v[3 + n]] * ([0, 1, 1] if v[0] == "M" else [1, 1, 1]), 5).tolist() for k, v in PLACES.items()}
+    with open(out, "w") as f:
+        json.dump(found, f, indent=1)
+    print("MARKS", {k: len(v) for k, v in found.items()})
 
 
 def on_line(line, n):
@@ -299,7 +257,7 @@ class Head:
         self.spots = skin[points] * np.where(spots[:, :1] < 1e-4, [[0, 1, 1]], [[1, 1, 1]])
         line = [[i for i in g if abs(ref[i][0]) < .0008] or g for g in groups]
         at = np.array([skin[g].mean(0) for g in line])
-        size = np.array([ref[g].mean(0) for g in line])
+        size = self.plan = np.array([ref[g].mean(0) for g in line])
         # the first border runs down the middle line too: only its two open parts count, from the middle to the middle
         main, eye, ear = sorted(borders(self.faces), key=lambda b: (len(b) < 12, size[b][:, 0].mean()))
         side = [n for n, (a, b) in enumerate(zip(main, main[1:] + main[:1])) if not (self.middle[a] and self.middle[b])]
@@ -388,20 +346,20 @@ class Head:
         return at
 
 
-def patched(at, faces, rim):
-    """Six quads over the opening of the ear, which has ten points: the ear is a piece of its own that sits on them."""
+def patched(at, faces, rim, plan):
+    """Six quads over the opening of the ear, which has ten points: the ear is a piece of its own that sits on them.
+
+    plan: the points on the reference of the flow, where the turn is chosen, so that every head gets the same quads (S7)."""
     n, best = len(at), None
     if len(rim) != 10:
         sys.exit(f"the opening of the ear has {len(rim)} points: 10 needed")
     for turn in range(10):
         r = rim[turn:] + rim[:turn]
-        a = (at[r[1]] + at[r[7]] + at[r[9]] + (at[r[2]] + at[r[6]]) / 2) / 4
-        b = (at[r[2]] + at[r[6]] + at[r[4]] + (at[r[1]] + at[r[7]]) / 2) / 4
+        inside = lambda p: [(p[r[1]] + p[r[7]] + p[r[9]] + (p[r[2]] + p[r[6]]) / 2) / 4, (p[r[2]] + p[r[6]] + p[r[4]] + (p[r[1]] + p[r[7]]) / 2) / 4]
         new = [[r[0], r[1], n, r[9]], [r[1], r[2], n + 1, n], [r[2], r[3], r[4], n + 1], [r[9], n, r[7], r[8]], [n, n + 1, r[6], r[7]], [n + 1, r[4], r[5], r[6]]]
-        p = np.r_[at, [a, b]]
-        bad = sum(quality(p, new)[1])
+        bad = sum(quality(np.r_[plan, inside(plan)], new)[1])
         if best is None or bad < best[0]:
-            best = bad, p, new
+            best = bad, np.r_[at, inside(at)], new
     return best[1], faces + best[2]
 
 
@@ -416,7 +374,7 @@ def lips_shut(at, rim):
     return rows
 
 
-def head(sex):
+def alone(sex):
     """Points, quads, zones, the named lines of points (the neck from front to back), and the places of PLACES on the finished form."""
     h, d = Head(sex), LIMBS["head"][sex]
     at = h.styled(d)
@@ -424,11 +382,12 @@ def head(sex):
     lids_apart(at, h)
     zone = ["head"] * len(h.faces)
     count = len(h.faces)
-    at, faces = patched(at, h.faces, h.rims["ear"])
+    at, faces = patched(at, h.faces, h.rims["ear"], h.plan)
     zone += ["ear"] * (len(faces) - count)
     ring = set(h.rims["eye"])
-    zone = ["lids" if set(f) & ring else "lips" if set(f) & {i for r in lips for i in r} else "neck" if at[f][:, 2].mean() < .862 else z for f, z in zip(faces, zone)]
-    return at, outwards(at, faces), zone, dict(neck=h.rims["neck"], eye=h.rims["eye"], lids=sorted(h.lids), brow=h.brows, lips=lips), h.styled_places
+    zone = ["lids" if set(f) & ring else "lips" if set(f) & {i for r in lips for i in r} else "neck" if max(f) < len(h.plan) and h.plan[f][:, 2].mean() < .862 else z for f, z in zip(faces, zone)]
+    lines = dict(neck=h.rims["neck"], eye=h.rims["eye"], ear=h.rims["ear"], lids=sorted(h.lids), brow=h.brows, lips=lips)
+    return at, outwards(at, faces), zone, lines, h.styled_places
 
 
 def lids_apart(at, h, least=.0022):
@@ -455,50 +414,53 @@ def report(at, faces, zone, name):
         print(f"   {zone[k]} {twist[k]:.0f}° at", np.round(at[faces[k]].mean(0), 3))
 
 
-def main():
-    args = sys.argv[sys.argv.index("--") + 1:]
-    if args[0] == "marks":
-        return marks()
-    if args[0] == "fit":
-        h, out = Head("female"), {}
-        with open(MARKS) as f:
-            places = json.load(f)
-        for name in STYLES:
-            p, faces = style_mesh(name)
-            tree = tree_of(np.r_[p, p * [-1, 1, 1]], faces + [[len(p) + i for i in f[::-1]] for f in faces])
-            at = warp(h.spots, np.array(list(places[name].values())))(h.at)
-            h.held |= set(h.brows)
-            at = h.lay(at, 3, range(len(at)), .25, tree)
-            lips_shut(at, h.rims["lips"])
-            lids_apart(at, h)
-            at, all_faces = patched(at, h.faces, h.rims["ear"])
-            out[name] = dict(points=at.tolist(), faces=outwards(at, all_faces), eye=h.rims["eye"])
-            report(at, all_faces, ["head"] * len(all_faces), name)
-        with open(args[1], "w") as f:
-            json.dump(out, f)
-        return
-    sex, out = args[:2]
-    at, faces, zone, more, places = head(sex)
-    report(at, faces, zone, sex)
-    data = dict(points=at.tolist(), faces=faces, zone=zone, **more)
-    if len(args) > 2:
-        with open(args[2]) as f:
-            body = json.load(f)
-        low = body["neck"]
-        if len(low) != len(more["neck"]):
-            raise SystemExit(print(f"the neck has {len(more['neck'])} points and the chest {len(low)}, as many needed") or 1)
-        low = low if body["points"][low[0]][1] < 0 else low[::-1]
-        n = len(body["points"])
-        name = {i: j for i, j in zip(more["neck"], low)}
-        gap = max(np.linalg.norm(at[i] - body["points"][j]) for i, j in name.items())
-        rest = [i for i in range(len(at)) if i not in name]
-        name |= {i: n + k for k, i in enumerate(rest)}
-        data = dict(points=body["points"] + at[rest].tolist(), faces=body["faces"] + [[name[i] for i in f] for f in faces], zone=body["zone"] + zone,
-                    below=n, **{k: [[name[i] for i in r] for r in v] if k == "lips" else [name[i] for i in v] for k, v in more.items()})
-        print(f"   on the chest: {len(low)} points, moved {gap * 1000:.1f} thousandths at most")
+def fit_job(out):
+    """The same loops, laid on the orc and on the goblin (rule P37)."""
+    h, result = Head("female"), {}
+    with open(MARKS) as f:
+        places = json.load(f)
+    for name in STYLES:
+        p, faces = style_mesh(name)
+        tree = tree_of(np.r_[p, p * [-1, 1, 1]], faces + [[len(p) + i for i in f[::-1]] for f in faces])
+        at = warp(h.spots, np.array(list(places[name].values())))(h.at)
+        h.held |= set(h.brows)
+        at = h.lay(at, 3, range(len(at)), .25, tree)
+        lips_shut(at, h.rims["lips"])
+        lids_apart(at, h)
+        at, all_faces = patched(at, h.faces, h.rims["ear"], h.plan)
+        result[name] = dict(points=at.tolist(), faces=outwards(at, all_faces), eye=h.rims["eye"])
+        report(at, all_faces, ["head"] * len(all_faces), name)
     with open(out, "w") as f:
-        json.dump(data | dict(places=places), f)
+        json.dump(result, f)
 
 
-if __name__ == "__main__":
-    main()
+@memo
+def build(sex):
+    """The head on the neck of the chest, with everything below."""
+    at, faces, zone, more, places = alone(sex)
+    body = C.build(sex)
+    low = body.ports["neck"]
+    if len(low) != len(more["neck"]):
+        sys.exit(f"the neck has {len(more['neck'])} points and the chest {len(low)}, as many needed")
+    low = low if body.points[low[0]][1] < 0 else low[::-1]
+    n = len(body.points)
+    name = {i: j for i, j in zip(more["neck"], low)}
+    rest = [i for i in range(len(at)) if i not in name]
+    name |= {i: n + k for k, i in enumerate(rest)}
+    renamed = lambda ids: [name[i] for i in ids]
+    upper, lower = (renamed(r) for r in more["lips"])
+    ports = body.ports | dict(neck=renamed(more["neck"]), eye=renamed(more["eye"]),
+                              mouth=upper + lower[::-1][1:])     # both lips end at the corner
+    lines = dict(brow=renamed(more["brow"]), lids=renamed(more["lids"]), ear=renamed(more["ear"]))
+    lines |= {"upper lip": upper, "lower lip": lower}
+    data = dict(below=n, neck=ports["neck"], places=places, lips=[upper, lower], brow=lines["brow"], eye=ports["eye"])
+    return Piece("head", sex, np.r_[body.points, at[rest]], body.faces + [renamed(f) for f in faces], body.zone + zone,
+                 body.owner + ["head"] * len(rest), ports, lines, places, data)
+
+
+def poses(piece):
+    """The neck turned and the face moved."""
+    return head_bend.poses(dict(piece.data, points=piece.points, faces=piece.faces, zone=piece.zone))
+
+
+JOBS = {"marks": marks, "fit": fit_job}

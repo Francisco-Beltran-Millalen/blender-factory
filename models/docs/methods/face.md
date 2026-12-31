@@ -1,6 +1,7 @@
 # Face and hand
 
-Status: draft. Ranges and rules: `surface/face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
+Status: draft. Scope: the earlier build (`surface/`) and the faces of characters; the pieces `head` and `hand` follow [pieces.md](pieces.md), with other ring counts.
+Ranges and rules: `surface/face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
 
 ## 1. Build order
 
@@ -104,9 +105,9 @@ name volumes → measure landmarks on the ruler → build → compare (`face_she
 
 ## 5. GNM Head: ruler and lender of expressions, not a style
 
-Used in `parts/head_bend.py`: 20 places that both heads have take each point of ours to that head, and the move of the expression comes back. The form of our faces comes from the orc and the goblin.
+Used in `pieces/head_bend.py`: 20 places that both heads have take each point of ours to that head, and the move of the expression comes back. The form of our faces comes from the orc and the goblin.
 
-Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 identity and 383 expression sliders, `mean + Σ slider × basis`. Local copy in `work/gnm/`; study file: `races/gnm_study.py`.
+Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 identity and 383 expression sliders, `mean + Σ slider × basis`. Local copy in `work/gnm/`; study file: `archive/characters/gnm_study.py`.
 
 | Ratio (240 generated heads) | Women | Men | Tiefling |
 |---|---|---|---|

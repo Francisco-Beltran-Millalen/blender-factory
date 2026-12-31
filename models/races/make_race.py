@@ -493,6 +493,8 @@ def main():
     import parts
     parts.finish(ob, made)
     path = os.path.abspath(args[1] if len(args) > 1 else os.path.join(HERE, name + ".blend"))
+    if os.path.exists(path):        # a race file may have been sculpted by hand since
+        sys.exit(f"{path} exists: give another path, or move it away yourself")
     bpy.ops.wm.save_as_mainfile(filepath=path)
     print("RACE", name, "saved", path)
 

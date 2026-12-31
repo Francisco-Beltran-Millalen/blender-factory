@@ -1,6 +1,6 @@
 # Rib cage: measures
 
-Built in `parts/chest.py`, rules P26 to P28; the strips that stay are in `[chest]` of `parts/limbs.toml`. All over the height of the body; front is -y.
+Built in `pieces/chest.py`, rules P26 to P28; the strips that stay are in `[chest]` of `pieces/limbs.toml`. All over the height of the body; front is -y.
 
 ## Measured
 

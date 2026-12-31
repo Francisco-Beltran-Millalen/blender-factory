@@ -134,9 +134,9 @@ pair("loose", made(BOX + [(3, 3, 3)], SIDES), made(BOX, SIDES), "a point in no f
 pair("pole6", fan(6), fan(5), "six edges / five", n=1)
 pair("pole6", made([(0, 0, 0), (0, 0, 1), (1, 0, 1), (1, 0, 0), (1, 0, -1), (0, 0, -1)], [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 5, 4]]),
      made(*grid((0, 1), (0, 1, 2), at=0.0)), "on the mirror: 4 edges and their image are 6 / a straight seam is 4", n=1)
-foot = __import__("json").load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "foot.json")))["C"]
+foot = __import__("json").load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pieces", "foot.json")))["C"]
 toes = made(foot["points"], foot["faces"], "foot")
-that((count("crotch", toes), count("pole6", toes)) == (8, 0), "crotch    the foot of foot.json: eight between the toes, no other pole of six")
+that((count("crotch", toes), count("pole6", toes)) == (8, 0), "crotch    the foot of pieces/foot.json: eight between the toes, no other pole of six")
 that((count("crotch", fan(6, part="foot")), count("pole6", fan(6, part="foot"))) == (0, 1), "crotch    six triangles in a foot are still an error")
 big = made(*grid([i * .5 for i in range(9)], [i * .5 for i in range(9)], at=10.0), name="b")
 pair("pole6", fan(6), [fan(6), big], "a body / an insert beside a much larger piece (eyeball, spike)", n=1)

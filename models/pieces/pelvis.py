@@ -1,23 +1,22 @@
-"""The pelvis as a piece: from the waist to the crease of the legs, with the strip that runs between them. No character is touched.
-
-    blender -b --factory-startup --python-exit-code 1 --python parts/pelvis.py -- <male|female> <out.json>
+"""The pelvis as a piece: from the waist to the crease of the legs, with the strip that runs between them, and the leg on it.
 
 [pelvis] in limbs.toml says where the lines are and what they were measured on. Nothing is added to the shape of the reference.
-Writes one half with the leg on it, straight and with the leg bent; the other half is its mirror.
+One half; the other is its mirror.
 """
-import json
 import os
 import sys
 
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import leg as legs
 from body import match, real_body, swell, tree_of
 from fit import outwards
-from limb import LIMBS, STRENGTH, lay, plan, quality, reference
+from limb import LIMBS, laid, on_body, reference
+from mesh import memo
+from piece import PIECES, Piece
+from skin import blended, harmonic
 
 FROM = .17, .55                 # rays start this far from the middle at half the height, and so much nearer further up: inside hands and arms [p]
 STILL = ("waist", "crest", "hip")               # rows that do not follow the leg
@@ -120,34 +119,14 @@ def pelvis(points, faces, sex):
     return np.array(at), quads, names, rows[0][1:-1] + edge[5:0:-1]
 
 
-def turned(at, share, hip, degrees, axis):
-    """The points after the leg has turned round the hip."""
-    m = np.array(Matrix.Rotation(np.radians(degrees), 3, axis))
-    return at + share[:, None] * ((at - hip) @ m.T + hip - at)
-
-
-def weights(at, faces, fixed):
-    """How much each point follows the leg: smooth over the mesh between the points that are fixed, near ones counting more."""
-    n = len(at)
-    pull = np.zeros((n, n))
-    for f in faces:
-        for i, j in zip(f, f[1:] + f[:1]):
-            pull[i, j] = pull[j, i] = 1 / max(np.linalg.norm(at[i] - at[j]), 1e-6)
-    system, known = np.diag(pull.sum(1)) - pull, np.zeros(n)
-    for i, v in fixed.items():
-        system[i], system[i, i], known[i] = 0, 1, v
-    return np.linalg.solve(system, known)
-
-
 def thigh(sex):
-    """The leg of 12 columns, with 16 from the reduction up: points, quads, zones, and its last ring."""
-    skin = reference("leg", sex, "realistic")
+    """The leg of 12 columns, with 16 from the reduction up: points, quads, zones, last ring, rings kept and how many are the leg's."""
+    skin = reference("leg", sex)
     made = {}
-    for level in "MH":
-        p, quads, zone, rows = plan("leg", level, sex)
-        at, quads, _ = lay("leg", p, quads, rows, skin, STRENGTH, sex)
+    for level in (PIECES["leg"]["level"], "H"):
+        at, quads, zone, rows = laid("leg", sex, level)
         made[level] = at, quads, zone, rows, [c[0] for c in LIMBS["leg"]["columns"] if level in c[1]]
-    at, quads, zone, rows, low_names = made["M"]
+    at, quads, zone, rows, low_names = made[PIECES["leg"]["level"]]
     gone = set(rows["thigh high"]) | set(rows["groin"])
     keep = [i for i in range(len(at)) if i not in gone]
     again = {i: n for n, i in enumerate(keep)}
@@ -155,6 +134,7 @@ def thigh(sex):
     faces = [[again[i] for i in f] for f, ok in zip(quads, inside) if ok]
     zone = [z for z, ok in zip(zone, inside) if ok]
     low = [again[i] for i in rows["thigh"]]
+    kept = {name: [again[i] for i in rows[name]] for name in ("ankle", "thigh")}
     points = list(at[keep])
     dense, _, _, rows, names = made["H"]
     rings = []
@@ -183,14 +163,12 @@ def thigh(sex):
     for k in range(16):
         faces.append([rings[0][k], rings[0][(k + 1) % 16], rings[1][(k + 1) % 16], rings[1][k]])
         zone.append("thigh")
-    at = np.array(points)
-    h = 1 + np.where(at[:, 2] < 0, at[:, 2] / skin.sizes[0], at[:, 2] / skin.sizes[1])
-    joints = legs.real_leg(sex)[2]
-    return legs.Line(joints).back(h, np.c_[-at[:, 1], at[:, 0]]), faces, zone, rings[1]
+    return on_body("leg", np.array(points), sex), faces, zone, rings[1], kept, len(keep)
 
 
+@memo
 def build(sex):
-    """Pelvis and leg joined, on the reference: points, quads, zones, names of the points of the pelvis, the loop where the leg begins, the points of the leg."""
+    """Pelvis and leg joined, on the reference."""
     body, body_faces = real_body(sex)
     tall = body[:, 2].max()
     body = body / tall
@@ -198,7 +176,7 @@ def build(sex):
     at, faces, names, loop = pelvis(body, body_faces, sex)
     own, wide = len(faces), len(LIMBS["pelvis"][sex]["rows"][0]["z"]) - 1
     zone = ["strip" if i >= own - wide // 2 or (i % wide in (0, wide - 1) and i < 3 * wide) else "pelvis" for i in range(own)]
-    leg, quads, leg_zone, root = thigh(sex)
+    leg, quads, leg_zone, root, rings, own_leg = thigh(sex)
     base = len(at)
     at = np.r_[at, leg / tall]
     faces += [[i + base for i in f] for f in quads]
@@ -219,41 +197,16 @@ def build(sex):
     free[:base] = 1
     free[under] = 1
     at = swell(at, faces, tree, free)
-    return at, faces, zone, names, root, base, len(leg)
+    owner = ["pelvis"] * base + ["leg"] * own_leg + ["pelvis"] * (len(at) - base - own_leg)
+    ports = dict(waist=[i for i, n in enumerate(names) if n == "waist"], **{k: [base + i for i in v] for k, v in rings.items()})
+    return Piece("pelvis", sex, at, faces, zone, owner, ports, data=dict(names=names, root=root, base=base, leg=len(leg)))
 
 
-def main():
-    sex, out = sys.argv[sys.argv.index("--") + 1:][:2]
-    at, faces, zone, names, root, base, leg = build(sex)
-    twist, aspect = quality(at, faces)
-    mine = np.isin(zone, ("pelvis", "strip", "seam", "reduction"))
-    count = {}
-    for f, m in zip(faces, mine):
-        if m:
-            for i in f:
-                count[i] = count.get(i, 0) + 1
-    near = {}
-    for f in faces:
-        for i in range(4):
-            near.setdefault(f[i], set()).update((f[i - 1], f[(i + 1) % 4]))
-    poles = [i for i in range(base) if at[i, 0] > 1e-6 and len(near[i]) != 4 and names[i] != "waist"]
-    print(f"PELVIS {sex}: {2 * mine.sum()} quads in the whole, twist {twist[mine].max():.0f}°, {(twist[mine] > 35).sum()} over 35° in the half, aspect {aspect[mine].max():.1f}, "
-          f"poles in the half: {[(names[i], len(near[i])) for i in poles]}")
-    for i in np.where(mine & (twist > 35))[0]:
-        print(f"   {zone[i]} {twist[i]:.0f}° at", np.round(at[faces[i]].mean(0), 3))
-    fixed = {i: 0. for i, n in enumerate(names) if n in STILL or abs(at[i, 0]) < 1e-6}      # the middle belongs to both legs
-    fixed |= {i: 1. for i in range(base, base + leg) if i not in root}
-    share = weights(at, faces, fixed)
+def poses(piece):
+    """Straight, the leg forward and the leg open."""
+    at, d = piece.points, piece.data
+    fixed = {i: 0. for i, n in enumerate(d["names"]) if n in STILL or abs(at[i, 0]) < 1e-6}      # the middle belongs to both legs
+    fixed |= {i: 1. for i in range(d["base"], d["base"] + d["leg"]) if i not in d["root"]}
+    share = harmonic(at, piece.faces, fixed)
     hip = np.array(LIMBS["pelvis"]["hip"])
-    poses = {"straight": at, "forward 75": turned(at, share, hip, -75, "X"), "open 35": turned(at, share, hip, -35, "Y")}
-    for name, p in poses.items():
-        t = quality(p, faces)[0]
-        folded = [(zone[i], [round(float(v), 3) for v in at[faces[i]].mean(0)]) for i in np.where(mine & (t > 90))[0]]
-        t = t[mine]
-        print(f"   {name}: {(t > 90).sum()} quads folded on themselves, worst twist {t.max():.0f}°", *folded)
-    with open(out, "w") as f:
-        json.dump(dict(poses={k: v.tolist() for k, v in poses.items()}, faces=faces, zone=zone), f)
-
-
-if __name__ == "__main__":
-    main()
+    return {"straight": at, "forward 75": blended(at, share, hip, -75, "X"), "open 35": blended(at, share, hip, -35, "Y")}

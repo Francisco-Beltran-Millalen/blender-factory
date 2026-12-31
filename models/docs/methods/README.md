@@ -4,7 +4,9 @@ Specification format. One file per domain, no history.
 
 | File | Domain |
 |---|---|
-| [parts.md](parts.md) | **Start here:** order of the parts, approval, bend test |
+| [standard.md](standard.md) | **Contract of every piece:** terms, rules, file format, how to add one |
+| [pieces.md](pieces.md) | Rules of the generic body pieces, by piece |
+| [parts.md](parts.md) | Characters: order of the parts, approval, bend test |
 | [chest.md](chest.md) | Measures of the rib cage |
 | [neck.md](neck.md) | Measures of the neck |
 | [topology.md](topology.md) | Loop reduction, poles, triangles, density |
@@ -17,11 +19,11 @@ Specification format. One file per domain, no history.
 
 | Mark | Meaning |
 |---|---|
-| `P1`, `B1`, `F1`, `R1`, `G1` | Rule id. Cite it in code and in pull requests |
+| `S1`, `P1`, `B1`, `F1`, `R1`, `G1`, `T1` | Rule id. Cite it in code and in pull requests. `animation/PLAYBOOK.md` has its own `P` and `G` ids: name the file when both could be meant |
 | **must** / **never** | Hard constraint. Breaking it makes the part invalid |
 | [p] | Proposal: our value, no source |
 | [O] | Style decision of the project |
-| Port | Ring shared by two parts: same count, same positions |
+| Port | Ring shared by two parts: same count, same positions. In a piece: an open ring that another piece is joined to ([standard.md](standard.md)) |
 | n-ring, n-pole | Closed loop of n vertices; vertex with n edges |
 | Status | `approved`, `draft`, `rejected` |
 

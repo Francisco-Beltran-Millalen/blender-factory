@@ -1,6 +1,6 @@
 # Neck and top of the shoulders: measures
 
-Built in `parts/head.py`, rules P34 to P38. Over the height of the body; front is -y.
+Built in `pieces/head.py`, rules P34 to P38. Over the height of the body; front is -y.
 
 | | Man | Woman |
 |---|---|---|

@@ -1,4 +1,4 @@
-# The arm and the leg as pieces: loops, columns and muscles. Read by parts/limb.py. Left limb.
+# The arm and the leg as pieces: loops, columns and muscles. Read by pieces/limb.py. Left limb.
 # Height: 0 at the end (ankle, wrist), 1 at the joint (knee, elbow), 2 at the root (hip, shoulder). Angle: 0 front, 90 outside, 180 back, 270 inside.
 # levels: L, M, H. Each level keeps every loop of the one below and adds its own. M is the standard (user, 2026-12-30).
 #
@@ -11,7 +11,7 @@
 # forms:   name, height, angle, half height, half angle, how far out over the radius of the limb (minus: a groove).
 #          In him they are muscles, with the grooves between them. In her, mostly the pads of fat that cover them, wide and without grooves.
 # rings:   rings that sit elsewhere: height, higher outside, higher in front, higher on the back seam
-# girth:   height, by how much the reference is made thicker to be a person of normal weight (ANSUR II, see parts.md P21)
+# girth:   height, by how much the reference is made thicker to be a person of normal weight (ANSUR II, see docs/methods/pieces.md P21)
 
 [leg]
 folds = "back"
@@ -66,6 +66,7 @@ forms = [
     ["back thigh out",     1.40, 140, 0.18, 20,  0.07],
     ["back thigh in",      1.40, 220, 0.18, 20,  0.07],
     ["back thigh groove",  1.36, 182, 0.18, 10, -0.05],
+    ["outer tendon",       1.05, 130, 0.05, 16,  0.03],     # keeps the outer back of the knee from folding at 90
     ["kneecap",            0.985,   0, 0.060, 25,  0.11],
     ["beside kneecap out", 0.97,  46, 0.05, 10, -0.05],
     ["beside kneecap in",  0.97, 314, 0.05, 10, -0.05],
@@ -174,48 +175,6 @@ forms = [
     ["ulna head",           0.10, 150, 0.035, 15, 0.08],
 ]
 
-[torso]
-# One half, as a net: 9 lines from the middle of the front (0) by the side (4) to the middle of the back (8); 16 columns in the whole.
-# Heights over the height of the body; across: share of the half width, or metres over height above the armpit ("shoulder" rings).
-# The leg takes the 8 edges of the lowest ring and 4 under the crotch: 12. The arm takes the hole between lines 3 and 5 and rings
-# "chest" to "shoulder": 2 + 3 + 2 + 3 = 10.
-across = [0.0, 0.30, 0.62, 0.90, 1.0, 0.90, 0.62, 0.30, 0.0]
-rings = [
-    ["groin",    [0.482, 0.490, 0.506, 0.528, 0.540, 0.508, 0.478, 0.470, 0.474]],     # crease of the leg in front, fold of the buttock behind
-    ["hip",      [0.518, 0.522, 0.536, 0.556, 0.564, 0.544, 0.516, 0.508, 0.510]],     # thickest place of the buttock
-    ["pelvis",   [0.556, 0.560, 0.572, 0.588, 0.594, 0.584, 0.562, 0.552, 0.548]],     # edge of the hip bone, dimples of the back
-    ["waist",    [0.602, 0.604, 0.610, 0.618, 0.620, 0.618, 0.608, 0.602, 0.600]],
-    ["ribs",     [0.648, 0.646, 0.644, 0.646, 0.648, 0.648, 0.644, 0.642, 0.642]],
-    ["under the chest", [0.692, 0.690, 0.690, 0.684, 0.672, 0.674, 0.680, 0.680, 0.680]],
-    ["chest",    [0.722, 0.722, 0.724, 0.718, 0.700, 0.708, 0.716, 0.716, 0.716]],     # nipple; floor of the armpit
-    ["chest high", [0.752, 0.752, 0.752, 0.752, 0, 0.750, 0.750, 0.750, 0.750]],
-    ["collar",   [0.780, 0.780, 0.782, 0.786, 0, 0.784, 0.782, 0.780, 0.780]],
-    ["shoulder", [0.800, 0.803, 0.808, 0.808, 0.815, 0.810, 0.812, 0.812, 0.810]],     # collar bone, point of the shoulder, shoulder blade
-    ["neck low", [0.814, 0.820, 0.830, 0.836, 0.840, 0.842, 0.842, 0.840, 0.838]],
-    ["neck",     [0.834, 0.838, 0.846, 0.852, 0.856, 0.860, 0.864, 0.866, 0.866]],
-]
-# half widths above the armpit, over the height of the body
-wide = { "chest" = [0, 0.036, 0.070, 0.095], "chest high" = [0, 0.036, 0.074, 0.106], "collar" = [0, 0.034, 0.071, 0.108], "shoulder" = [0, 0.028, 0.066, 0.104, 0.112], "neck low" = [0, 0.018, 0.036, 0.046, 0.048], "neck" = [0, 0.013, 0.025, 0.033, 0.036] }
-narrow = { male = 1.0, female = 0.90 }
-crotch = [[-0.030, 0.470], [-0.004, 0.462], [0.022, 0.463]]
-# name, side (front -1, back 1), across, height, half width, half height, how far out; all over the height of the body
-muscles = [
-    ["chest",            -1, 0.060, 0.738, 0.034, 0.020,  0.009],
-    ["breast bone",      -1, 0.000, 0.735, 0.010, 0.030, -0.005],
-    ["under the chest",  -1, 0.050, 0.695, 0.040, 0.008, -0.004],
-    ["belly line",       -1, 0.000, 0.640, 0.009, 0.050, -0.004],
-    ["belly",            -1, 0.028, 0.630, 0.016, 0.050,  0.004],
-    ["edge of the belly", -1, 0.058, 0.615, 0.010, 0.045, -0.004],
-    ["side of the belly", -1, 0.085, 0.595, 0.020, 0.018,  0.005],
-    ["groin line",       -1, 0.060, 0.545, 0.022, 0.012, -0.004],
-    ["wing of the back",  1, 0.100, 0.690, 0.025, 0.035,  0.008],
-    ["shoulder blade",    1, 0.070, 0.755, 0.022, 0.024,  0.005],
-    ["neck to shoulder",  1, 0.040, 0.822, 0.030, 0.018,  0.006],
-    ["spine",             1, 0.000, 0.660, 0.011, 0.090, -0.006],
-    ["beside the spine",  1, 0.030, 0.620, 0.014, 0.045,  0.005],
-    ["buttock",           1, 0.055, 0.505, 0.034, 0.026,  0.008],
-]
-
 [pelvis]
 # One half: 13 lines from the middle of the front (0) by the side (6) to the middle of the back (12); 24 columns in the whole. Lines 1 and 11 are
 # the borders of the strip that runs from the belly between the legs to the cleft. The leg takes the 10 edges from line 1 to line 11 and the
@@ -302,6 +261,7 @@ back = [6, 18, 30]                                  # the same, behind
 under = [706]                                       # from the breast bone under the chest muscle into the arm: height at the breast bone
 sleeve = [-60, -15, 25, 60, 100]                    # from the neck along the arm: degrees round the arm, 0 on top, front negative
 fold = [814]                                        # from the back round the armpit and up the chest to the neck: height at the spine
+arm_turn = 0                                        # columns that the arm is turned by against the ring of the trunk: one number for both sexes (S7)
 rings = [697, 729, 747, 767, 787, 805, 819]         # from the breast bone over the shoulder to the spine: height at the breast bone
 relax = 6
 # `weights`, for the pose test: the arm turns whole from `top` (on the shoulder) and `pit` (in the armpit) along the arm on, measured from the
@@ -344,7 +304,7 @@ jaw = [0.878, -0.060, 0.38]             # for the bend test: the head turns whol
 pivot = [0.0, -0.010, 0.872]            # and the neck round this point, the middle of its bones
 fine = [[20, 935, 13, 9], [0, 896, 19, 10], [4, 911, 11, 10]]
 
-# style: how much of the way from the person to that character. eye: size of the opening over that. moves: places of parts/head.py pushed
+# style: how much of the way from the person to that character. eye: size of the opening over that. moves: places of pieces/head.py pushed
 # outwards, back and up, in thousandths.
 [head.male]
 style = { orc = 0.20, goblin = 0.30 }

@@ -153,7 +153,6 @@ Each has a `.blend` beside the original, made with the extensions `autodesk_3ds_
 | Path | What |
 |---|---|
 | `anthropometry/ansur2-ratios.json` | measured proportions, `body.md` §4 |
-| `generic-leg/sheet-chatgpt-v1.png` | sheet of the generic leg |
 
 ## Pelvis, `topology/pelvis/`
 
