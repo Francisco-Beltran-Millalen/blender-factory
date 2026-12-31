@@ -33,6 +33,7 @@ ESTIRA, TALON, SUELO = .985, 54, .11           # cuánto se estira una pierna, g
 PASO_MANO, SUAVE_MANO = 10, 9                   # grados entre los giros que se prueban, y los que la mano puede girar por cuadro sin que cueste
 VUELTA = 96                                     # cuadros de un vaivén
 DESDE_EL_CODO = .8                              # parte del balanceo de la espada que sale del codo y no de la muñeca
+HOLGURA = 40                                    # grados que conserva la rodilla al apoyar un pie que flotaba
 PLANO = 12                                      # grados: un pie menos inclinado que esto se da por plano
 VAIVEN = {"poses": 8, "peso": .046, "costado": .012, "hunde": .032, "puno": .024,       # metros
           "cadera": 4.0, "pecho": 3.4, "dobla": 3.2, "punta": 12.0}                        # grados
@@ -390,8 +391,17 @@ def asentada(ob, pose):
     return p
 
 
+def doblez(ob, pie):
+    """Cuántos grados dobla la rodilla en la pose que está puesta. 0 es la pierna estirada."""
+    muslo, rodilla, tobillo = (ob.pose.bones[("Left" if pie == "pie-izq" else "Right") + h].head for h in ("UpperLeg", "LowerLeg", "Foot"))
+    return math.degrees((rodilla - muslo).angle(tobillo - rodilla))
+
+
 def apoyada(ob, pose):
-    """La misma pose con los pies en el suelo: conservan su lugar y hacia dónde apuntan; el que está casi plano queda plano. El cuerpo no se mueve."""
+    """La misma pose con los pies en el suelo: conservan su lugar y hacia dónde apuntan; el que está casi plano queda plano.
+    El cuerpo no se mueve, salvo que un pie flotara: ahí baja la cadera, para que la pierna no se estire al llegar al suelo."""
+    posar(ob, pose)
+    doblan = {pie: min(doblez(ob, pie), HOLGURA) for pie in PIES.values()}
     p = {h: v.copy() for h, v in pose.items()}
     for pie in PIES.values():
         r = reposo(ob, pie).to_quaternion()
@@ -403,11 +413,18 @@ def apoyada(ob, pose):
             p[pie][:3] += np.array(reposo(ob, pie).to_3x3().inverted() @ (antes - bola(ob, p, pie)))
         sobra = bola(ob, p, pie).z - ob.data.bones[DEDOS_PIE[pie]].head_local.z
         p[pie][:3] -= np.array(reposo(ob, pie).to_3x3().inverted() @ Vector((0, 0, sobra)))
+    for _ in range(40):
+        posar(ob, p)
+        if all(doblez(ob, pie) > d - .5 for pie, d in doblan.items()):
+            break
+        p["cadera"][:3] -= np.array(reposo(ob, "cadera").to_3x3().inverted() @ Vector((0, 0, .003)))
     return p
 
 
-def ciclo(ob, pose):
-    """El vaivén de la guardia: el peso va y vuelve entre los pies, el pecho lo sigue y la espada llega última. Empieza y termina en la guardia."""
+def ciclo(ob, pose, propio=None):
+    """El vaivén de la guardia: el peso va y vuelve entre los pies, el pecho lo sigue y la espada llega última. Empieza y termina en la guardia.
+    `propio`: lo que esta guardia cambia de VAIVEN."""
+    vaiven = {**VAIVEN, **(propio or {})}
     pies = plano(bola(ob, pose, "pie-izq") - bola(ob, pose, "pie-der"))
     largo, ancho = pies.normalized(), Vector((-pies.y, pies.x, 0)).normalized()
     adelante = largo if largo.y < 0 else -largo
@@ -417,22 +434,22 @@ def ciclo(ob, pose):
     rodillas = {r: ob.pose.bones[M.copia(r)].head.copy() for r in M.RODILLAS}
     codo_en_pecho = pecho_de(pose).inverted() @ ob.pose.bones["RightLowerArm"].head
     claves = {}
-    for i in range(VAIVEN["poses"] + 1):
-        t = i / VAIVEN["poses"]
+    for i in range(vaiven["poses"] + 1):
+        t = i / vaiven["poses"]
         # la guardia es el centro: cada parte se aparta lo mismo a los dos lados. Todas parten de ella y llegan a los extremos `atraso` de vuelta después
         onda = lambda atraso, veces=1: math.sin(2 * math.pi * veces * (t - atraso * (1 - math.cos(2 * math.pi * t)) / 2))
         baja = (1 - math.cos(4 * math.pi * t)) / 2                       # se hunde al cargar cada pie
         p = {h: v.copy() for h, v in pose.items()}
-        mueve = adelante * VAIVEN["peso"] * onda(0) + ancho * VAIVEN["costado"] * onda(0, 2) - Vector((0, 0, VAIVEN["hunde"] * baja))
+        mueve = adelante * vaiven["peso"] * onda(0) + ancho * vaiven["costado"] * onda(0, 2) - Vector((0, 0, vaiven["hunde"] * baja))
         p["cadera"][:3] += np.array(reposo(ob, "cadera").to_3x3().inverted() @ mueve)
         gira = lambda eje, grados: Quaternion(eje, math.radians(grados))
-        girar(ob, p, gira((0, 0, 1), lado * VAIVEN["cadera"] * onda(0)), gira((0, 0, 1), -lado * VAIVEN["pecho"] * onda(.05)) @ gira((1, 0, 0), VAIVEN["dobla"] * onda(.05)))
+        girar(ob, p, gira((0, 0, 1), lado * vaiven["cadera"] * onda(0)), gira((0, 0, 1), -lado * vaiven["pecho"] * onda(.05)) @ gira((1, 0, 0), vaiven["dobla"] * onda(.05)))
         base = lugar_de(ob, p, ["cadera", "pecho"]) @ reposo(ob, "pecho").inverted() @ reposo(ob, "espada")
         q = lugar_de(ob, p, ["cadera", "pecho", "espada"]).to_quaternion()
-        punta = gira((1, 0, 0), VAIVEN["punta"] * onda(.1)) @ gira((0, 1, 0), lado * VAIVEN["punta"] * .5 * onda(.05, 2))
+        punta = gira((1, 0, 0), vaiven["punta"] * onda(.1)) @ gira((0, 1, 0), lado * vaiven["punta"] * .5 * onda(.05, 2))
         medio = Quaternion().slerp(punta, DESDE_EL_CODO)               # casi todo el balanceo sale del codo; el resto, de la muñeca
         puno, codo = lugar_de(ob, p, ["cadera", "pecho", "espada"]).translation, pecho_de(p) @ codo_en_pecho
-        lleva = base.to_3x3().inverted() @ (medio @ (puno - codo) - (puno - codo) + Vector((0, 0, VAIVEN["puno"] * onda(.1))))
+        lleva = base.to_3x3().inverted() @ (medio @ (puno - codo) - (puno - codo) + Vector((0, 0, vaiven["puno"] * onda(.1))))
         p["espada"] = np.r_[p["espada"][:3] + np.array(lleva), base.to_quaternion().inverted() @ punta @ q]
         posar(ob, p)
         for r, meta in rodillas.items():                                 # la rodilla cede con la cadera, pero no se abre ni se cierra
@@ -609,8 +626,6 @@ def leer_guardias(ob, fichas):
     for n, g in fichas.items():
         with open(ruta_pose(f"guard-{n}.json")) as fh:
             guardias[n] = V.con_rodillas(ob, V.con_hombros(ob, {h: np.array(v, float) for h, v in json.load(fh).items()}))
-        if "piernas" in g:
-            guardias[n] = con(guardias[n], guardias[g["piernas"]], PIERNAS)
         guardias[n] = empunada(ob, asentada(ob, apoyada(ob, guardias[n])))
     return guardias
 
@@ -646,7 +661,7 @@ def main():
         return leidas[n]
     guardias = leer_guardias(ob, T["guardia"])
     for n, p in guardias.items():
-        hechas[f"guard-{n}-loop"] = ciclo(ob, p), None
+        hechas[f"guard-{n}-loop"] = ciclo(ob, p, T["guardia"][n].get("vaiven")), None
     delante = {"right": "izq", "high": "izq", "left": "der"}
     for a in guardias:
         for b in guardias:

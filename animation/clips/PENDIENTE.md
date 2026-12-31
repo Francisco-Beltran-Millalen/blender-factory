@@ -58,5 +58,5 @@ Como mucho dos Blender a la vez. El usuario juzga cómo se ve. Cuidar los tokens
 
 ## Clips atómicos de espada larga
 
-La guía es `clips/ATOMICOS.md`. Aprobado y en la biblioteca: `longsword-guard-right-loop` y `longsword-guard-left-loop`. Los demás están por revisar; después, pasarlos a `clips/oficial/`, decidir qué clips viejos reemplazan
+La guía es `clips/ATOMICOS.md`. Aprobado y en la biblioteca: las tres guardias (`longsword-guard-{right,left,high}-loop`) y las seis transiciones (`longsword-guard-<una>-to-<otra>`). Los demás están por revisar; después, pasarlos a `clips/oficial/`, decidir qué clips viejos reemplazan
 y llevarlos a los otros cuerpos.

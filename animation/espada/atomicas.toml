@@ -18,7 +18,7 @@
 [guardia.right]
 [guardia.left]
 [guardia.high]
-piernas = "right"       # el cuerpo de la derecha, con los brazos arriba
+vaiven = {punta = 7.0, puno = 0.012}     # con los brazos arriba, un balanceo amplio tapa la cara y se ve poco firme
 
 [golpe.slash-right]
 de = "right"

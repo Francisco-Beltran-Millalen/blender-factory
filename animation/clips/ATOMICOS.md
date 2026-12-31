@@ -64,11 +64,11 @@ python3 corrector/pistas.py espada/work/crudo/longsword-guard-<cuál>-loop.npz <
 clips/clips.py aprobar <borrador.npz> --nuevo
 ```
 
-Al leerla, los pies se apoyan solos: suben o bajan hasta el suelo y el que está casi plano queda plano. El cuerpo no se mueve, así que basta con poner los pies a ojo.
+Al leerla, los pies se apoyan solos: suben o bajan hasta el suelo y el que está casi plano queda plano. El cuerpo no se mueve, salvo que un pie flotara: ahí baja la cadera para que la pierna no se estire. Basta con poner los pies a ojo.
 
 La izquierda es el espejo de la derecha en piernas, cadera, pecho y cabeza. La espada y los codos no se espejan: la mano derecha sigue arriba.
 
-La guardia alta toma las piernas de la derecha: en ella sólo cuentan el torso, la cabeza y los brazos.
+La guardia alta tiene piernas propias: va más erguida que las otras dos, con el mismo pie delante que la derecha.
 
 ## El árbol (`godot/laboratorio/longsword_tree.gd`)
 
