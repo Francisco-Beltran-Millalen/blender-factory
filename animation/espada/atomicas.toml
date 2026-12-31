@@ -4,7 +4,8 @@
 #   fuente     de dónde salen las poses: [clip o archivo de `poses/`, primera pose de carga, sale el corte, fin del corte], en cuadros de esa acción
 #   dura       cuadros de cada fase, a 60 por segundo. Con `entero` es opcional: estira o acorta cada fase
 #   apoyo      el pie que no se mueve mientras se avisa y se pega: con él se calza el golpe sobre la guardia
-#   entero     la acción ya va de guardia a guardia: se toma tal cual, más la fuerza
+#   entero     la acción ya va de guardia a guardia. Sin `fuerza` está corregida a mano y se toma tal cual, manos incluidas
+#   alivia     grados que puede doblarse una muñeca: si se pasa, la espada gira en el puño
 #   apunta     la punta mira al rival al pegar: las estocadas
 #   vuelta     grados que gira el cuerpo entero durante el golpe
 #   fuerza     lo que se le agrega a las poses, para que la potencia salga de la cadera y del abdomen:
@@ -24,8 +25,6 @@ vaiven = {punta = 7.0, puno = 0.012}     # con los brazos arriba, un balanceo am
 de = "right"
 a = "left"
 entero = "poses/slash-right"
-dura = [17, 13, 54]
-fuerza = { giro = 38, dobla = [-24, 26], baja = [9, 7], empuja = 9, zancada = 26 }
 
 [golpe.slash-left]
 de = "left"
@@ -86,11 +85,11 @@ apoyo = "izq"
 apunta = true
 fuerza = { giro = 34, dobla = [-20, 22], baja = [4, 3], empuja = 10, zancada = 28 }
 
-[golpe.spin-right]      # una vuelta entera: dos pasos girando sobre el pie que pisa, con la hoja estirada, y el final de slash-right
+[golpe.spin-right]      # una vuelta entera: dos pasos girando sobre el pie que pisa, con la hoja estirada, y un tajo al final
 de = "right"
 a = "left"
 vuelta = 360
-fuente = ["poses/slash-right", 6, 11, 24]
+fuente = ["poses/spin-right", 6, 11, 24]
 estira = 16             # la pose de la fuente que se sostiene mientras gira
 dura = [22, 26, 54]
 apoyo = "izq"

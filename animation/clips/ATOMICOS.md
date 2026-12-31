@@ -70,6 +70,11 @@ La izquierda es el espejo de la derecha en piernas, cadera, pecho y cabeza. La e
 
 La guardia alta tiene piernas propias: va más erguida que las otras dos, con el mismo pie delante que la derecha.
 
+### Un golpe corregido a mano
+
+Sus poses van en `espada/poses/<golpe>.npz` y su ficha queda en `de`, `a` y `entero`, sin `fuerza` ni `dura`: el generador sólo pone las guardias
+en los extremos y lo corta. Cada golpe tiene su archivo; otro golpe no toma poses de ahí (T11).
+
 ## El árbol (`godot/laboratorio/longsword_tree.gd`)
 
 Se arma desde `longsword_moves.json`, así que un golpe nuevo entra sin tocar código.

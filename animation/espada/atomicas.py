@@ -475,7 +475,53 @@ def entre_guardias(ob, claves, papeles, ficha, guardias):
     claves = {c: correr(ob, p, paso) for c, p in claves.items()}
     claves[0] = de
     claves[llega] = calzar(ob, guardias[ficha["a"]], claves[frena], "der" if ficha["a"] == "left" else "izq")
+    pisar_en_guardia(ob, claves, PIES["izq" if ficha["a"] == "left" else "der"], frena, llega)
     return claves
+
+
+def pisar_en_guardia(ob, claves, pie, frena, llega):
+    """El pie que vuelve en la recovery cae donde lo quiere la guardia, en vez de pisar cerca y arrastrarse hasta ella."""
+    aire = en_el_aire(ob, claves, pie, frena, llega)
+    if not aire:
+        return
+    sale, pisa = aire
+    falta = {c: plano(bola(ob, claves[llega], pie) - bola(ob, claves[c], pie)) for c in claves if pisa <= c < llega}
+    if not falta or max(v.length for v in falta.values()) < CORTO:
+        return
+    primera = falta[min(falta)]
+    for c in claves:
+        if c in falta:
+            claves[c][pie] = claves[llega][pie].copy()
+        elif sale < c < pisa:
+            claves[c][pie][:3] += np.array(reposo(ob, pie).to_3x3().inverted() @ (primera * ((c - sale) / (pisa - sale))))
+
+
+def aliviar(ob, claves, limite):
+    """Donde una muñeca se dobla más que `limite`, la espada gira sobre el puño lo justo para aflojarla. Los extremos son guardias y no cambian."""
+    ejes = [Vector(e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    for c in sorted(claves)[1:-1]:
+        posar(ob, claves[c])
+        pb = ob.pose.bones["espada"]
+        propia = pb.matrix.copy()
+
+        def cuesta(q):
+            pb.matrix = Matrix.Translation(propia.translation) @ q.to_matrix().to_4x4() @ Matrix.Translation(-propia.translation) @ propia
+            bpy.context.view_layer.update()
+            estira = max((ob.pose.bones[l + "Hand"].matrix.translation - ob.pose.bones[m].matrix.translation).length for l, m in agarre.MANOS.values())
+            return sum(max(0, agarre.doblada(ob, l) - limite) for l in ("Left", "Right")) + .12 * math.degrees(q.angle) + 2000 * max(0, estira - .004)
+        q, paso = Quaternion(), 16
+        mejor = cuesta(q)
+        if mejor < 1:
+            continue
+        while paso >= 2:
+            pruebas = [Quaternion(e, math.radians(s * paso)) @ q for e in ejes for s in (1, -1)]
+            costos = [cuesta(r) for r in pruebas]
+            if min(costos) < mejor - .05:
+                mejor, q = min(costos), pruebas[costos.index(min(costos))]
+            else:
+                paso /= 2
+        cuesta(q)
+        claves[c]["espada"] = valor(ob, "espada")
 
 
 def golpe(ob, ficha, guardias, fuentes):
@@ -686,7 +732,12 @@ def main():
         if len(claves) == 2:
             fin = max(claves)
             claves[fin // 2] = mezcla(claves[0], claves[fin], .5)
+        ficha = T["golpe"].get(n, {})
+        if "entero" in ficha and "fuerza" not in ficha:
+            continue                        # corregido a mano: las manos ya están donde van
         empunadas(ob, claves)
+        if "alivia" in ficha:
+            aliviar(ob, claves, ficha["alivia"])
     nuevas = {}
     for n, (claves, papeles) in hechas.items():
         nuevas[n] = escribir(ob, "nueva-" + n, claves, papeles=papeles, origen=PREFIJO + n)
