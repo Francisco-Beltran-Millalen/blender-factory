@@ -15,5 +15,6 @@ The Blender workshop for several games. This file is for any agent or person. Re
 - Each part keeps its own language for docs and comments. GDScript in the lab is English, typed and without comments.
 - Games receive exported files only (`export_targets.json`). Never edit a game repo from here unless asked.
 - Not in git: `animation/referencias/`, `models/work/`, `models/.venv/`, `textures/work/`, `textures/out/`, `textures/.venv/`.
+- The repo is public: no personal paths, names or emails in any file, `.blend` included. `.githooks/privado.py` refuses home folders; turn the hooks on once per clone with `git config core.hooksPath .githooks`.
 - Never push secrets, or third-party assets whose licence does not allow it.
 - Rule ids are per file (`animation/PLAYBOOK.md` and `models/docs/methods/` both have `P1`). Name the file when both could be meant.

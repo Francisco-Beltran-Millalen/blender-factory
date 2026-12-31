@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 # No deja entrar clips que no cumplan animation/clips/LEEME.md. Se activa una vez por copia: git config core.hooksPath .githooks
+python3 "$(git rev-parse --show-toplevel)/.githooks/privado.py" || exit 1
 git diff --cached --name-only | grep -qE '^animation/(personajes/.*/(export|a_mano)/|clips/|generador/categorias)' || exit 0
 exec python3 "$(git rev-parse --show-toplevel)/animation/clips/clips.py" revisar --corto
