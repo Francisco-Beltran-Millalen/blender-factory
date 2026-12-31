@@ -1,0 +1,5 @@
+sexes = ["male", "female"]
+
+[features]
+ear = "elf_long"
+hair = "long_loose"

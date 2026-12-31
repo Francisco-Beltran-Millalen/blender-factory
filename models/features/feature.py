@@ -72,15 +72,15 @@ class Feature:
 
     root: the points that meet the body, in order; for `port`, as many as the ring and in its order.
     uv: per face, one (u, v) per corner. middle: it stands on the middle line and has no twin on the right.
-    texture: a png with alpha, beside the .toml or in work/."""
+    texture: a png with alpha, beside the .toml or in work/. normals: one per point, where the shading is not that of the faces."""
 
-    def __init__(self, points, faces, zone, root=(), uv=None, middle=False, texture=None):
+    def __init__(self, points, faces, zone, root=(), uv=None, middle=False, texture=None, normals=None):
         self.points, self.faces, self.zone, self.root = np.asarray(points, float), [list(map(int, f)) for f in faces], list(zone), list(map(int, root))
-        self.uv, self.middle, self.texture = uv, middle, texture
+        self.uv, self.middle, self.texture, self.normals = uv, middle, texture, normals
 
     def file(self, kind, variant, sex):
         return dict(feature=kind, variant=variant, sex=sex, standard=1, points=self.points.tolist(), faces=self.faces, zone=self.zone, root=self.root,
-                    uv=self.uv, middle=self.middle, texture=self.texture)
+                    uv=self.uv, middle=self.middle, texture=self.texture, normals=self.normals)
 
 
 def reshaped(host, points):

@@ -49,3 +49,20 @@ Sizes are over the height of the head, crown to chin, unless said otherwise.
 | H3 | It leaves the skin square, then bends into its path; past the root its axis stays `clear` radii off the skin | V5, [eye] |
 | H4 | 6 or 7 sides; the rings go where the line bends | V6 |
 | H5 | A tusk comes out behind the lower lip, `at` of the way to the corner of the mouth. The root must be hidden by the lip | [eye] |
+
+### Hair (`hair`, a seat of cards)
+
+Hair cards: strips of polygons with a picture of locks that has holes, layered over a cap on the skull.
+
+| Id | Rule | Check |
+|---|---|---|
+| C1 | A cap cast on the skull lies under the cards and ends at the hairline of the `.toml`. No skin shows through from above | [eye] |
+| C2 | A card is 2 quads across with its middle raised; the picture runs from root (top) to tip | [eye] |
+| C3 | Layers from the inside out: under (wide, dense, low), mass, sides, top (narrower, lifted), locks at the face, strays | [eye] |
+| C4 | A variant is bands of guides: root, place where the hair leaves the skull, free length. Places in degrees, lengths over the head | V1, V2 |
+| C5 | A card leaves the body a whole row at a time; moved point by point its quads fold | V5 |
+| C6 | Hair that stands (mohawk, tail at a knot) has root and leaving at the same place | [eye] |
+| C7 | The normals are 80 % those of a smooth body inside the hair and 20 % those of the card, and go with the mesh to the game. With the normals of the faces the hair looks like a mosaic | `normals` in the file |
+| C8 | The picture is painted by `hair_strands.py`: strips from full to single hairs, dark root, band of shine, colour carried under the clear pixels | [eye] |
+
+In Godot (not tried yet): alpha scissor near 0.4, both sides drawn, alpha antialiasing with MSAA, roughness near 0.7. To test: whether the back faces keep these normals.

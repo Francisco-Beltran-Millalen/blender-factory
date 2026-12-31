@@ -1,0 +1,545 @@
+# Hair cards: a cap on the skull and layers of curved strips with a strand picture that has holes.
+# References (models/references/topology/hair/, not in git) and what was measured on them:
+#   wow_long-hair_*: stylised long hair ends about 2 head heights under the crown, in 4 to 6 big pointed locks a side, with one or two
+#     thin locks at the face; three painted values: dark root, mid tone, a band of shine in the upper third.
+#   80lv_atlas: strips side by side, root at the top, in five densities from full to single hairs. 80lv_card-profiles: flat, V or X.
+#   80lv_scalp-cap: a cap under the cards. pc_uncharted2-chloe: cards 3 to 4 quads across and about 10 along. pc_ffx-yuna: few big
+#     triangles, the strand picture does the rest. pc_udk-gow2: hundreds of small flat cards overlapped.
+#   Ours: 2 quads across (a raised middle), 4 to 11 along, 49 to 68 cards, 1,500 to 3,100 triangles with the cap.
+# A place on the skull: (side, over) in degrees from a point inside the head at the height of the ears.
+#   side: from the middle plane, + is the left of the body. over: 0 the face, 90 the top, 180 the back, 210 the nape.
+# Lengths, widths and lifts are over the height of the head (crown to chin), so a variant fits both sexes (V2).
+attach = "seat"
+cards = true
+triangles = 5000        # hero hair of a stylised character, usually 1,500 to 5,000: cap 352, cards of 16 to 44
+low = 0.66              # how far down the body is shown in the picture, so that long hair has a back behind it
+
+[cap]
+columns = 16            # across the head
+rows = 11               # from the forehead to the nape
+offset = 0.022          # how far it stands off the skin
+repeat = 4              # columns that the cap strip of the picture is stretched over
+strip = "cap"
+# side, over at the front hairline, over at the nape hairline; the last side is where the cap ends, above the ears
+hairline = [[0, 47, 214], [18, 46, 212], [32, 40, 208], [44, 37, 200], [52, 32, 182], [60, 27, 140]]
+
+[atlas]                 # the picture of the locks: strips side by side, root at the top. Drawn by hair_strands.py
+size = 1024
+seed = 11
+shine = 0.34            # how much the bright band goes to a warm light
+
+[[atlas.strip]]         # full, short fine strands: the cap
+name = "cap"
+kind = "scalp"
+wide = 22
+strands = 170
+thick = 2.0
+fray = 0.055            # length of the teeth at the hairline, over the picture
+
+[[atlas.strip]]         # dense: the lower layer and the big masses
+name = "full"
+kind = "locks"
+wide = 21
+clumps = 4
+strands = 20
+thick = 2.3
+fill = 0.78             # half width of a clump over its share of the strip
+core = 0.86             # solid painted part of a clump
+gather = 0.12           # how much the clumps close up towards the tip
+short = 0.82
+
+[[atlas.strip]]         # clumped: the body of the hair
+name = "body"
+kind = "locks"
+wide = 19
+clumps = 3
+strands = 18
+thick = 2.4
+fill = 0.68
+core = 0.8
+gather = 0.18
+short = 0.75
+
+[[atlas.strip]]         # one big pointed lock: fringes, front locks, spikes
+name = "lock"
+kind = "locks"
+wide = 16
+clumps = 2
+strands = 18
+thick = 2.5
+fill = 0.82
+core = 0.82
+gather = 0.55
+short = 0.82
+
+[[atlas.strip]]         # loose clumps, to break the surface
+name = "break"
+kind = "locks"
+wide = 12
+clumps = 3
+strands = 8
+thick = 2.0
+fill = 0.55
+core = 0.65
+gather = 0.1
+short = 0.65
+
+[[atlas.strip]]         # single hairs that leave the shape
+name = "wisp"
+kind = "locks"
+wide = 6
+clumps = 2
+strands = 5
+thick = 1.2
+fill = 0.3
+core = 0.0
+gather = 0.0
+short = 0.7
+
+[[atlas.strip]]         # shaved skin
+name = "stubble"
+kind = "stubble"
+wide = 8
+strands = 1500
+
+# A band is a row of cards. Its guides are [side, over, side, over, free]: where the root is, where the hair leaves the skull (the same
+# place: a root that stands there), and the length it hangs free after that. The cards are spread between the guides.
+# Needed: name, count, guides, width of a card, lift over the skull, gravity (how fast the free hair turns down), strip of the picture.
+# Optional, with what is used when it is left out:
+#   both = true      the same band on the other side too, not equal to it      segments          quads along a card (of the variant)
+#   roof = 0.2       the middle of a card is raised, over its width            neck = 0.8        width at the root, over `width`
+#   taper = 0.5      narrower towards the tip                                  twist = 0         turn along the card, radians
+#   under = 0.012    height of the root                                        rise = 0.35       share of the skull path to reach `lift`
+#   swell = 0        a bulge on the skull                                      stand = 0         it leaves the skull standing up
+#   flare = 0        the free hair spreads away from the neck                  bend = 0          + the tip flicks out, - it curls in
+#   sweep = 0        it goes behind the shoulders (+) or in front (-)          straight = 0      it is drawn to the middle
+#   wave = [size, length of one turn]                                          drape = 0.6       distance to the body, over `lift`
+#   skin = 0.01      nearest a point of a card gets to the body                jitter = 1        chance in the places, 0 none
+#   ragged = 0.1     chance in the free length                                 face = [x, y, z]  a standing card shows its broad side
+#                                                                              to this direction and is not pushed out of the skin
+
+# ------------------------------------------------------------------ long loose hair, parted in the middle, wavy at the ends
+[variant.long_loose]
+colour = "#7a4526"
+seed = 5
+segments = 10
+
+[[variant.long_loose.band]]     # under layer: fills the back so that nothing is seen through
+name = "back under"
+count = 8
+guides = [[2, 125, 3, 196, 1.75], [16, 112, 32, 180, 1.75], [24, 100, 54, 158, 1.55]]
+width = 0.46
+lift = 0.032
+gravity = 3.2
+strip = "full"
+taper = 0.0
+sweep = 0.3
+roof = 0.1
+ragged = 0.06
+
+[[variant.long_loose.band]]     # the mass of the back, from the crown
+name = "back"
+count = 7
+guides = [[2, 82, 4, 176, 2.0], [8, 80, 36, 162, 1.9], [14, 72, 60, 134, 1.7]]
+width = 0.44
+lift = 0.085
+swell = 0.035
+gravity = 2.6
+strip = "body"
+wave = [0.05, 1.3]
+taper = 0.15
+sweep = 0.3
+roof = 0.14
+ragged = 0.08
+
+[[variant.long_loose.band]]     # short and low on the crown: covers what the lifted layers leave open
+name = "crown"
+count = 3
+guides = [[1, 70, 16, 120, 0.25], [1, 100, 12, 150, 0.25]]
+width = 0.36
+lift = 0.06
+gravity = 2.0
+strip = "full"
+
+[[variant.long_loose.band]]     # from the parting over the side, behind the ear: the width of the shape
+name = "sides"
+count = 6
+guides = [[3, 52, 52, 64, 1.35], [3, 74, 62, 100, 1.65], [3, 98, 58, 132, 1.65]]
+width = 0.40
+lift = 0.10
+swell = 0.035
+gravity = 2.4
+strip = "full"
+flare = 0.35
+wave = [0.055, 1.2]
+taper = 0.2
+sweep = 1.1
+roof = 0.14
+
+[[variant.long_loose.band]]     # over it, from the parting: breaks the surface with locks of other lengths
+name = "top"
+count = 6
+guides = [[2, 51, 46, 58, 0.95], [3, 86, 50, 120, 1.3], [3, 116, 24, 176, 1.35]]
+width = 0.28
+lift = 0.15
+swell = 0.06
+gravity = 2.3
+strip = "lock"
+ragged = 0.3
+flare = 0.25
+bend = 0.1
+wave = [0.075, 1.0]
+sweep = 0.7
+roof = 0.14
+
+[[variant.long_loose.band]]     # the two locks that frame the face
+name = "front"
+count = 2
+guides = [[3, 52, 46, 46, 1.1], [5, 56, 57, 52, 1.45]]
+width = 0.36
+lift = 0.09
+gravity = 3.0
+strip = "lock"
+skin = 0.018
+wave = [0.07, 1.1]
+taper = 0.2
+sweep = -0.7
+roof = 0.14
+
+[[variant.long_loose.band]]
+name = "stray"
+count = 2
+guides = [[6, 80, 58, 100, 1.2], [10, 100, 30, 172, 1.8]]
+width = 0.16
+lift = 0.14
+gravity = 2.0
+strip = "break"
+ragged = 0.35
+flare = 0.3
+wave = [0.09, 0.9]
+sweep = 0.6
+
+# ------------------------------------------------------------------ bob: chin length, round, tips turned in, a fringe to one side
+[variant.bob]
+colour = "#3c2c46"
+seed = 8
+segments = 8
+
+[[variant.bob.band]]
+name = "back under"
+count = 8
+guides = [[2, 122, 3, 186, 0.35], [16, 112, 34, 172, 0.45], [26, 102, 57, 146, 0.62]]
+width = 0.46
+lift = 0.045
+gravity = 2.6
+strip = "full"
+bend = -1.3
+taper = 0.1
+roof = 0.14
+
+[[variant.bob.band]]
+name = "back"
+count = 7
+guides = [[2, 86, 4, 168, 0.5], [8, 84, 38, 154, 0.62], [14, 80, 60, 128, 0.8]]
+width = 0.46
+lift = 0.12
+swell = 0.05
+gravity = 2.2
+strip = "full"
+bend = -1.4
+taper = 0.3
+roof = 0.14
+
+[[variant.bob.band]]            # short and low on the crown: closes the whorl where the layers begin
+name = "crown"
+count = 3
+guides = [[1, 68, 14, 118, 0.15], [1, 100, 12, 148, 0.15]]
+width = 0.36
+lift = 0.1
+gravity = 2.0
+strip = "full"
+
+[[variant.bob.band]]
+name = "sides"
+count = 6
+guides = [[4, 74, 54, 76, 0.75], [4, 90, 62, 98, 0.8], [4, 112, 60, 128, 0.75]]
+width = 0.42
+lift = 0.13
+swell = 0.045
+gravity = 2.4
+strip = "full"
+bend = -1.2
+flare = 0.35
+taper = 0.3
+roof = 0.14
+
+[[variant.bob.band]]
+name = "top"
+count = 5
+guides = [[4, 78, 50, 80, 0.55], [4, 100, 50, 126, 0.55], [4, 122, 18, 172, 0.45]]
+width = 0.30
+lift = 0.16
+swell = 0.035
+gravity = 2.4
+strip = "body"
+bend = -0.9
+ragged = 0.2
+roof = 0.14
+
+[[variant.bob.band]]            # the fringe: from the left of the crown down across the forehead to the right
+name = "fringe"
+both = false
+count = 6
+guides = [[18, 84, 42, 44, 0.22], [12, 90, -4, 46, 0.2], [6, 82, -44, 45, 0.36]]
+width = 0.32
+lift = 0.09
+swell = 0.02
+gravity = 2.0
+strip = "lock"
+jitter = 0.5
+skin = 0.025
+taper = 0.35
+
+[[variant.bob.band]]
+name = "stray"
+count = 2
+guides = [[6, 80, 56, 100, 0.8], [8, 96, 30, 168, 0.65]]
+width = 0.15
+lift = 0.16
+gravity = 2.0
+strip = "break"
+ragged = 0.3
+bend = -0.6
+
+# ------------------------------------------------------------------ short, brushed up and to one side
+[variant.short_swept]
+colour = "#c99a55"
+seed = 21
+segments = 6
+
+[[variant.short_swept.band]]    # back and nape, short and close
+name = "nape"
+count = 7
+guides = [[3, 118, 4, 186, 0.12], [18, 108, 34, 180, 0.12], [30, 96, 55, 150, 0.12]]
+width = 0.32
+lift = 0.04
+gravity = 2.0
+strip = "full"
+
+[[variant.short_swept.band]]
+name = "back"
+count = 6
+guides = [[2, 82, 4, 160, 0.14], [10, 80, 34, 150, 0.14], [18, 78, 55, 122, 0.14]]
+width = 0.34
+lift = 0.075
+gravity = 1.6
+strip = "body"
+
+[[variant.short_swept.band]]    # temples, brushed back over the ears
+name = "sides"
+count = 5
+guides = [[30, 46, 56, 76, 0.14], [32, 64, 58, 105, 0.16], [26, 86, 55, 135, 0.14]]
+width = 0.26
+lift = 0.035
+gravity = 1.2
+strip = "full"
+
+[[variant.short_swept.band]]    # the quiff: up from the forehead and thrown to the right
+name = "quiff"
+both = false
+count = 10
+guides = [[30, 43, 6, 80, 0.36], [8, 48, -16, 86, 0.42], [-22, 43, -40, 82, 0.3]]
+width = 0.27
+lift = 0.11
+swell = 0.06
+gravity = 1.1
+strip = "lock"
+rise = 0.25
+jitter = 0.6
+ragged = 0.2
+neck = 0.45
+twist = 0.35
+
+[[variant.short_swept.band]]
+name = "crown"
+both = false
+count = 8
+guides = [[38, 76, 32, 128, 0.2], [6, 84, -12, 136, 0.24], [-36, 76, -38, 126, 0.2]]
+width = 0.28
+lift = 0.09
+swell = 0.035
+gravity = 1.4
+strip = "body"
+ragged = 0.3
+
+# ------------------------------------------------------------------ mohawk: shaved sides, a crest that stands and leans back
+[variant.mohawk]
+colour = "#b8341f"
+seed = 2
+segments = 6
+cap = { strip = "stubble", offset = 0.008, repeat = 1 }
+
+[[variant.mohawk.band]]         # the body of the crest, standing
+name = "crest"
+both = false
+count = 13
+guides = [[0, 47, 0, 51, 0.36], [0, 68, 0, 74, 0.66], [0, 100, 0, 108, 0.64], [0, 135, 0, 143, 0.52], [0, 175, 0, 184, 0.34]]
+width = 0.36
+lift = 0.02
+stand = 2.2
+gravity = 0.8
+strip = "lock"
+face = [1, 0, 0]
+roof = 0.25
+jitter = 0.35
+taper = 0.5
+neck = 1.0
+
+[[variant.mohawk.band]]         # its two flanks, lower and spread, so that it has thickness seen from the front
+name = "flanks"
+count = 11
+guides = [[7, 52, 14, 56, 0.22], [9, 78, 16, 84, 0.4], [8, 105, 14, 112, 0.4], [5, 140, 8, 146, 0.34], [2, 176, 3, 184, 0.22]]
+width = 0.34
+lift = 0.03
+stand = 1.7
+gravity = 1.0
+strip = "full"
+face = [1, 0.0, 0.15]
+roof = 0.3
+jitter = 0.5
+neck = 1.0
+taper = 0.4
+
+[[variant.mohawk.band]]         # short cards lying along the middle, so that the crest is not see-through from behind
+name = "spine"
+both = false
+count = 14
+guides = [[0, 56, 0, 60, 0.3], [0, 118, 0, 122, 0.34], [0, 190, 0, 194, 0.2]]
+width = 0.27
+lift = 0.06
+under = 0.02
+stand = 0.3
+gravity = 0.6
+strip = "full"
+jitter = 0.6
+neck = 1.0
+
+# ------------------------------------------------------------------ high ponytail: pulled back to a knot, a tail that falls
+[variant.ponytail]
+colour = "#35242c"
+seed = 13
+segments = 7
+cap = { offset = 0.03 }
+
+[[variant.ponytail.band]]       # from the front and sides of the hairline back to the knot
+name = "front pull"
+count = 5
+guides = [[2, 49, 0, 128, 0.04], [20, 46, 6, 130, 0.04], [36, 42, 12, 134, 0.04]]
+width = 0.26
+lift = 0.032
+swell = 0.0
+gravity = 1.0
+strip = "cap"
+rise = 0.3
+roof = 0.05
+under = 0.02
+neck = 0.55
+taper = 0.2
+skin = 0.006
+
+[[variant.ponytail.band]]
+name = "side pull"
+count = 4
+guides = [[42, 60, 12, 136, 0.04], [44, 120, 10, 142, 0.04], [30, 180, 6, 147, 0.04]]
+width = 0.26
+lift = 0.031
+gravity = 1.0
+strip = "cap"
+roof = 0.05
+under = 0.02
+neck = 0.55
+taper = 0.2
+skin = 0.006
+
+[[variant.ponytail.band]]
+name = "nape pull"
+count = 3
+guides = [[2, 210, 1, 150, 0.04], [20, 204, 6, 148, 0.04]]
+width = 0.32
+lift = 0.035
+gravity = 0.5
+strip = "cap"
+roof = 0.05
+neck = 0.6
+taper = 0.2
+
+[[variant.ponytail.band]]
+name = "streaks"
+count = 3
+guides = [[8, 50, 6, 128, 0.04], [42, 41, 12, 134, 0.04]]
+width = 0.2
+lift = 0.04
+gravity = 1.0
+strip = "break"
+roof = 0.08
+
+[[variant.ponytail.band]]       # the tail: all the cards start at the knot, rise a little and fall together
+name = "tail"
+both = false
+count = 14
+guides = [[-6, 138, -9, 134, 1.7], [0, 132, 0, 122, 2.0], [6, 138, 9, 134, 1.7]]
+width = 0.42
+lift = 0.10
+under = 0.05
+stand = 0.9
+gravity = 3.6
+strip = "body"
+roof = 0.3
+neck = 0.45
+jitter = 0.9
+ragged = 0.18
+straight = 0.5
+wave = [0.05, 1.3]
+segments = 11
+
+[[variant.ponytail.band]]
+name = "tail core"
+both = false
+count = 8
+guides = [[-4, 138, -6, 134, 1.45], [0, 136, 0, 130, 1.7], [4, 138, 6, 134, 1.45]]
+width = 0.44
+lift = 0.075
+under = 0.03
+stand = 0.5
+gravity = 3.6
+strip = "full"
+neck = 0.45
+jitter = 0.7
+straight = 0.5
+taper = 0.3
+wave = [0.04, 1.3]
+segments = 11
+
+[[variant.ponytail.band]]       # the tie: short cards wound round the knot
+name = "tie"
+count = 3
+guides = [[-2, 130, 12, 140, 0.0], [0, 150, 12, 140, 0.0]]
+width = 0.14
+lift = 0.135
+under = 0.135
+strip = "cap"
+taper = 0.0
+jitter = 0.2
+gravity = 0.0
+segments = 4
+
+[[variant.ponytail.band]]       # two loose locks before the ears
+name = "loose"
+count = 1
+guides = [[30, 52, 56, 40, 0.65]]
+width = 0.17
+lift = 0.06
+gravity = 3.2
+strip = "break"
+skin = 0.016
+bend = 0.1

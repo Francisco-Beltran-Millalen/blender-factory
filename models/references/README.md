@@ -286,3 +286,25 @@ Dota 2 renders © Valve (cdn.cloudflare.steamstatic.com/apps/dota2/videos/dota_r
 | `topology/tusk/wow-troll-male-skull-tusks.png` | Troll tusks with the mouth open: root inside the jaw, one plain bend, few sides. © Blizzard | features.md H5 |
 | `topology/tusk/wow-troll-female-model-update-1.jpg` | Female troll: short tusks at the mouth corners, same shape for every style of face. © Blizzard | features.md H5 |
 | `topology/tusk/real-warthog-head.jpg` | A crescent out to the side and up, thick base. Hans Hillewaert, CC BY-SA 4.0 | features.md H5 |
+
+## Hair cards, `topology/hair/`
+
+Third-party pictures, not in git. Wiki pictures: http://wiki.polycount.com/wiki/HairTechnique (wiki text CC BY-SA; each picture belongs to
+its author). 80.lv and Blizzard pictures: all rights with their authors, to look at only.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/hair/wow_long-hair_female_colours.jpg` | Warcraft long hair: mass down to about 2 head heights under the crown, 4 to 6 big pointed locks a side, one thin wavy lock at the face, one painted picture tinted in 8 colours. https://worldofwarcraft.blizzard.com/en-us/news/23737989 (Blizzard) | features.md C4, C8 |
+| `topology/hair/wow_long-hair_male_side.jpg` | From the side: swept back from a high front, flows behind the ear, ends in separate points; dark root, colour shift to the tip. Same page (Blizzard) | features.md C3, C4 |
+| `topology/hair/80lv_stylised_chunks_painted-values.jpg` | Stylised hair as big chunks, 3 values, dark roots to pale ends. https://80.lv/articles/stylized-character-breakdown-sculpting-in-zbrush-anisotropic-hair (Leti M. Vila) | features.md C8 |
+| `topology/hair/80lv_stylised_blockout_cap-to-braids.jpg` | Build order: skull cap, main locks, braids, detail. Same article (Leti M. Vila) | features.md C3 |
+| `topology/hair/80lv_stylised_solid-hair_uv-20k.jpg` | Stylised bust of 20.4k triangles with solid hair clumps, about 30 UV islands painted dark to light; no alpha. https://80.lv/articles/hand-painted-stylized-fantasy-cat-girl-with-grumpy-expression-in-3d/ (Pavel Drabkin) | features.md C2 |
+| `topology/hair/80lv_atlas_dense-to-sparse.jpg` | Atlas: strips side by side, root at the top, 5 densities from full to single hairs, plus a few short ones. https://80.lv/articles/designing-a-real-time-traditional-chinese-hairstyle-in-blender (Natalie Jerabek) | features.md C8 |
+| `topology/hair/80lv_card-profiles_x-v-slant.jpg` | Cross sections of cards: flat for dense, crossed or V for sparse. Same article | features.md C2 |
+| `topology/hair/80lv_scalp-cap.jpg` | A scalp cap under the cards, with a parting and a soft hairline. Same article | features.md C1 |
+| `topology/hair/80lv_cards-wire_three-views.jpg` | Realistic card hair, 46k triangles: what the upper end looks like; long cards of 2 to 3 columns. Same article | features.md V6 |
+| `topology/hair/pc_ffx-yuna-wires.jpg` | PS2 bob: few large triangles, the strand picture does the work (Square Enix) | features.md V6 |
+| `topology/hair/pc_ffx-yuna-tex.jpg` | Its atlas and alpha: full at the root, comb of points at the tip (Square Enix) | features.md C8 |
+| `topology/hair/pc_uncharted2-chloe-wires.jpg` | Wide curved cards, 3 to 4 quads across and about 10 along, laid in layers that cross; a tied tail (Rich Diamant) | features.md C3 |
+| `topology/hair/pc_udk-gow2-wire.jpg` | Short hair as many small flat cards overlapped along the jaw, from a handful of shapes (Epic Games) | features.md C4 |
+| `topology/hair/pc_varga-long.jpg` | A few large triangles as cards give a whole long mane (Paul Tosca) | features.md V6 |

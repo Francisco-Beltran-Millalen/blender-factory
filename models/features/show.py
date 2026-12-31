@@ -33,13 +33,16 @@ def whole(p, faces, middle):
     return np.r_[p, p * [-1, 1, 1]], faces + [[i + n for i in f[::-1]] for f in faces]
 
 
-def add(name, p, faces, mat, uv=None, wire=0.):
+def add(name, p, faces, mat, uv=None, wire=0., normals=None):
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(q) for q in p], [], faces)
     me.materials.append(mat)
     if uv:
         layer = me.uv_layers.new()
         layer.data.foreach_set("uv", [c for f in uv for corner in f for c in corner])
+    if normals is not None:
+        me.polygons.foreach_set("use_smooth", [True] * len(faces))
+        me.normals_split_custom_set_from_vertices([tuple(n) for n in normals])
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     if wire:
@@ -77,19 +80,24 @@ def render(rows, out):
     for r, ((host, body, parts), (a, b)) in enumerate(zip(sets, ends)):
         z -= b[2] + .008
         mid = np.array([0, (a[1] + b[1]) / 2, 0])
-        meshes = [("body", *whole(host.points, body, False), skin, None, False)]
+        meshes = [("body", *whole(host.points, body, False), skin, None, False, None)]
         for n, (d, table) in enumerate(parts):
             uv = d["uv"] and (d["uv"] if d["middle"] else d["uv"] + [f[::-1] for f in d["uv"]])
+            light = d.get("normals") and np.array(d["normals"])
+            if light is not None and not d["middle"]:
+                light = np.r_[light, light * [-1, 1, 1]]
             mat = card(f"card{r}.{n}", os.path.join(MODELS, d["texture"])) if d["texture"] else horn if table["attach"] == "seat" else own
-            meshes.append(("feature", *whole(np.array(d["points"], float).reshape(-1, 3), d["faces"], d["middle"]), mat, uv, bool(d["texture"])))
+            meshes.append(("feature", *whole(np.array(d["points"], float).reshape(-1, 3), d["faces"], d["middle"]), mat, uv, bool(d["texture"]), light))
         for c, (t, wire) in enumerate(VIEWS):
+            spin = lambda n: np.c_[n[:, 0] * np.cos(t) - n[:, 1] * np.sin(t), n[:, 0] * np.sin(t) + n[:, 1] * np.cos(t), n[:, 2]]
+
             def turn(q):
                 q = q - mid
                 return np.c_[q[:, 0] * np.cos(t) - q[:, 1] * np.sin(t) + c * wide, q[:, 0] * np.sin(t) + q[:, 1] * np.cos(t) - r * deep, q[:, 2] + z]
-            for name, p, faces, m, u, cards in meshes:
+            for name, p, faces, m, u, cards, light in meshes:
                 if not faces:
                     continue
-                ob = add(name, turn(p), faces, m if not (wire and cards) else horn, u)
+                ob = add(name, turn(p), faces, m if not (wire and cards) else horn, u, 0., None if light is None else spin(light))
                 if not cards:
                     ob.modifiers.new("cut", "TRIANGULATE").quad_method = "BEAUTY"
                 if wire:
