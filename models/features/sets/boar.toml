@@ -1,0 +1,8 @@
+sexes = ["male"]
+
+[features]
+nose = "snout"
+mouth = "brute"
+eyes = "troll"
+ear = "orc"
+tusk = "boar"

@@ -1,0 +1,151 @@
+# Beards: a sheet of short hair on the jaw, and cards or solid locks over it. The band keys and the atlas are those of hair.toml.
+# References (models/references/topology/hair/, not in git): wow_beards_braided-rings, wow_braids_topknot_crest and
+#   wow_beard_dwarf-long. A short beard is a rim of chunky points under the jaw with a moustache over its corners. A long dwarf beard
+#   reaches the belt, about 2 head heights under the chin, is wider than the face, and carries 2 to 3 thick plaits with metal or
+#   leather rings, the side ones starting at the ends of the moustache.
+# A place on the jaw: (side, over) in degrees from a point inside the jaw. over: 0 the mouth, -30 the chin, -80 the throat, 90 before the ear.
+attach = "seat"
+cards = true
+triangles = 3000        # under the hair of a head: a long beard is a hero piece, a short one far less
+low = 0.62
+centre = [0.33, 0.18]   # the point the jaw is seen from: back and up from the chin, over the height of the head
+
+[cap]
+columns = 14
+rows = 7
+offset = 0.016
+repeat = 4
+strip = "cap"
+# side, over where the beard starts at the top, over where it ends under the jaw
+hairline = [[0, -17, -68], [14, -19, -72], [26, -20, -80], [36, -4, -92], [46, 8, -108], [57, 40, -122], [63, 78, -128]]
+
+# ------------------------------------------------------------------ short full beard
+[variant.short_full]
+colour = "#6e3d22"
+seed = 31
+segments = 6
+
+[[variant.short_full.band]]     # the rim of points under the jaw, from the chin to the ear
+name = "rim"
+count = 8
+guides = [[3, -38, 3, -58, 0.3], [20, -38, 20, -62, 0.3], [34, -30, 38, -68, 0.26], [50, -6, 52, -62, 0.2], [60, 34, 62, -20, 0.14]]
+width = 0.24
+lift = 0.075
+under = 0.02
+gravity = 3.0
+strip = "chunk"
+taper = 0.0
+roof = 0.3
+jitter = 0.6
+ragged = 0.2
+flare = 0.2
+
+[[variant.short_full.band]]     # over it, the front of the chin
+name = "chin"
+count = 4
+guides = [[3, -20, 3, -40, 0.22], [18, -22, 18, -46, 0.2], [34, -10, 36, -46, 0.16]]
+width = 0.24
+lift = 0.085
+under = 0.02
+gravity = 2.6
+strip = "chunk"
+taper = 0.0
+roof = 0.3
+ragged = 0.2
+
+[[variant.short_full.band]]     # the moustache, over the corners of the mouth
+name = "moustache"
+kind = "tube"
+anchor = "under the nose"
+spine = [[0.01, -0.035, -0.005], [0.11, -0.04, -0.03], [0.2, 0.0, -0.11], [0.27, 0.05, -0.25]]
+radius = [0.035, 0.06, 0.045, 0.006]
+flat = 0.7
+sides = 6
+segments = 7
+strip = "solid"
+
+# ------------------------------------------------------------------ long plaited dwarf beard
+[variant.dwarf_braided]
+colour = "#a8531f"
+seed = 37
+segments = 9
+
+[[variant.dwarf_braided.band]]  # the bib: a broad flat tail from the chin
+name = "bib"
+kind = "bundle"
+both = false
+anchor = "under the lip"
+spine = [[0, 0.02, -0.1], [0, -0.11, -0.35], [0, -0.1, -0.75], [0, -0.07, -1.2], [0, -0.05, -1.7]]
+radius = [0.1, 0.27, 0.27, 0.19, 0.04]
+squash = [1.25, 0.5, 1]
+count = 17
+width = 0.36
+ragged = 0.3
+roof = 0.3
+neck = 0.45
+taper = 0.0
+segments = 7
+strip = "chunk"
+
+[[variant.dwarf_braided.band]]  # its solid heart
+name = "bib core"
+kind = "tube"
+both = false
+anchor = "under the lip"
+spine = [[0, 0.02, -0.1], [0, -0.1, -0.35], [0, -0.09, -0.75], [0, -0.06, -1.15], [0, -0.05, -1.45]]
+radius = [0.08, 0.24, 0.24, 0.15, 0.02]
+flat = 0.45
+sides = 8
+segments = 8
+strip = "solid"
+
+[[variant.dwarf_braided.band]]  # the cheeks
+name = "cheeks"
+count = 4
+guides = [[30, -16, 32, -52, 0.28], [46, 6, 44, -50, 0.26], [59, 45, 58, -30, 0.2]]
+width = 0.28
+lift = 0.07
+under = 0.02
+gravity = 3.0
+strip = "chunk"
+taper = 0.0
+roof = 0.3
+ragged = 0.2
+
+[[variant.dwarf_braided.band]]  # the middle plait, in front of the bib
+name = "middle plait"
+kind = "tube"
+both = false
+anchor = "under the lip"
+spine = [[0, -0.04, -0.16], [0, -0.3, -0.5], [0, -0.34, -1.0], [0, -0.3, -1.5], [0, -0.26, -1.95]]
+radius = [0.08, 0.12, 0.115, 0.095, 0.065]
+pitch = 0.22
+zigzag = 0.22
+sides = 8
+strip = "braid"
+ties = [[0.6, 0.11, 0.135], [0.93, 0.13, 0.085]]
+tassel = {count = 6, long = 0.28, radius = [0.04, 0.07, 0.02], width = 0.13, strip = "chunk", segments = 4, taper = 0.0, roof = 0.3}
+
+[[variant.dwarf_braided.band]]  # the moustache, thick, out to where the side plaits start
+name = "moustache"
+kind = "tube"
+anchor = "under the nose"
+spine = [[0.01, -0.04, -0.01], [0.14, -0.08, -0.04], [0.27, -0.05, -0.12], [0.36, -0.03, -0.3]]
+radius = [0.05, 0.095, 0.085, 0.06]
+flat = 0.75
+sides = 6
+segments = 7
+strip = "solid"
+
+[[variant.dwarf_braided.band]]  # the side plaits, from the ends of the moustache
+name = "side plaits"
+kind = "tube"
+anchor = "under the nose"
+spine = [[0.34, -0.03, -0.26], [0.44, -0.1, -0.55], [0.47, -0.14, -0.95], [0.46, -0.14, -1.3]]
+radius = [0.08, 0.085, 0.075, 0.055]
+pitch = 0.18
+zigzag = 0.22
+sides = 8
+strip = "braid"
+ties = [[0.07, 0.12, 0.1], [0.9, 0.11, 0.072]]
+tassel = {count = 5, long = 0.22, radius = [0.03, 0.05, 0.015], width = 0.1, strip = "chunk", segments = 4, taper = 0.0, roof = 0.3}

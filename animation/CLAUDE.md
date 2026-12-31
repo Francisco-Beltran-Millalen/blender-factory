@@ -12,8 +12,10 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | `retarget/` | Llevar clips a otro cuerpo; dedos, agarres y armas |
 | `simulacion/` | Solucionador con física: parkour, magia, golpes. `aprobados/` = puntos de partida |
 | `espada/` | Espada larga y heroica por poses clave |
+| `clips/` | **La puerta única a las animaciones**: estándar de nombres, árboles, envíos a juegos y `clips.py` (`clips/LEEME.md`) |
+| `corrector/` | Addon de Blender para corregir clips a mano: poses, manijas, cámara lenta, aprobar (`corrector/LEEME.md`) |
 | `combate/` | Empaquetado para el juego de combate |
-| `personajes/<cuerpo>/` | `.blend`, `personaje.json`, ajustes, `export/`, `biblioteca/` |
+| `personajes/<cuerpo>/` | `.blend`, `personaje.json`, ajustes, `export/` (los clips oficiales), `a_mano/` (correcciones aprobadas), `biblioteca/` |
 | `godot/laboratorio/` | Banco de pruebas (`ARQUITECTURA.md`) |
 | `referencias/` | Material de terceros para medir. Fuera de git; origen y licencia en su `README.md` |
 
@@ -27,6 +29,12 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | `export_targets.json` | destinos: carpeta, o `{carpeta, fuera: [patrones]}` |
 | `goblin/*.png` | hojas de referencia; los `.blend` de `models/goblin` las enlazan por ruta: no mover ni renombrar |
 | `marcha.toml`, `marcha.json` | (orca) entrada y salida de `ocho_direcciones.py` |
+
+## Clips
+
+- El clip oficial está en `personajes/<cuerpo>/export/` y en ningún otro lado. Buscar, retirar, restaurar, revisar y enviar: `clips/clips.py`. No editar esos `.glb` por otro camino ni copiar clips desde un juego.
+- Antes de crear uno: `clips/clips.py buscar`. Al terminar: `clips/clips.py revisar`, que también corre en cada commit.
+- `publicar --si`, `enviar --si` y `aprobar` cambian lo que la persona dueña ya eligió: mostrar qué cambia y preguntar.
 
 ## Contratos
 
@@ -51,6 +59,10 @@ blender -b personajes/goblin/goblin_v14.blend --python generador/locomotion.py
 blender -b personajes/goblin/goblin_v14.blend --python generador/export_godot.py
 # orca: su marcha (~30 s)
 blender -b --factory-startup personajes/orca/orca_cuerpo.blend --python generador/ocho_direcciones.py -- muestra
+# clips: buscar, qué le falta a cada árbol, revisar
+clips/clips.py buscar "slash right"; clips/clips.py arboles; clips/clips.py revisar
+# corregir a mano
+corrector/abrir.sh
 # bibliotecas para compartir
 generador/biblioteca.sh goblin|humano|orca          # SIN_VISTAS=1 retoma una corrida cortada
 # mirar y medir

@@ -1,0 +1,153 @@
+# Ears. One topology for every race: ten stations round the port `ear` of the head, and eight rings from the port over the back, the rim,
+# the groove, the ridge and the bowl. 74 quads, 148 triangles an ear. A variant is numbers only.
+#
+# Stations, the same as the points of the port: 0 back, 1 and 2 low back, 3 bottom (lobe), 4 front bottom, 5 front (tragus), 6 front top
+# (root of the rim), 7 top, 8 top back (the tip of every pointed ear), 9 upper back.
+# Sizes are over the height of the head (crown to chin) unless said otherwise (V2).
+#
+# References (models/references/topology/ear/, not in git) and what was measured:
+# - goblin/goblin.blend, Ears: tip 1.20 heads from the middle of the root, 43 back and 22 up from sideways, width 0.43 of the length.
+# - races/orc_female.blend, OrcFemaleEars: 0.66 heads, 27 back, 39 up, width 0.37. races/tiefling.blend: 0.46 heads, 41 back, 17 up.
+# - Warcraft (blood elf, night elf, troll, goblin, orc): the elf goes up and back, long and narrow; the troll is a broad leaf with a
+#   thick rim all round; the orc is short, thick, upright; the goblin is very big, out to the sides, hollow to the front.
+# - Ear of the CC0 reference head, and the coded flow of andycuccaro: rim, groove, ridge, bowl, tragus, lobe.
+# - docs/methods/face.md: ear width / length 0.48, lobe / length 0.38 to 0.40, lean 15.
+attach = "port"
+port = "ear"
+zone = "ear"
+triangles = 400          # both ears; 296 used. One ear of the goblin has 60 faces; a human ear reads from about 120 triangles
+
+[shape]
+rim =    [1.0, 0.9, 0.8, 0.7, 0.5, 0.4, 0.6, 1.0, 0.8, 1.0]   # by station 0 to 9: how strong the rolled rim is; weak on the cheek
+behind = [1.0, 1.0, 0.9, 0.7, 0.0, 0.0, 0.2, 0.8, 0.8, 1.0]   # by station: how far the back lies behind the outline (not 4, 5)
+hollow = [1.0, 0.9, 0.7, 0.4, 0.3, 0.4, 0.7, 1.0, 0.8, 1.0]   # by station: how deep groove and bowl are
+fold =   [0.9, 1.0, 0.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2]   # by station: where the inner ridge stands up out of the hollow
+keel = 1.0          # the ring behind lies this much of the depth further back: round back, and the bowl does not come through
+root_step = 0.5     # station 6: how much its back is a step up from the port, like 4 and 5, and not a back like the others
+slope = 0.82        # depth of the ridge ring where no ridge stands up, over the bowl: one straight plane from the groove down
+lip = 0.55          # how far the front of the rim stands forward, over its thickness
+stalk = 0.70        # where the ring behind lies, from the port to the back of the rim
+clear = 0.008       # nothing nearer to the skin than this, but the port
+
+[shape.share]       # by station 0 to 9: how far each ring is from the outline towards the middle line of the ear (1: on it)
+back =   0.06
+lip =    [0.24, 0.24, 0.22, 0.20, 0.18, 0.18, 0.24, 0.26, 0.22, 0.26]
+groove = [0.44, 0.44, 0.42, 0.40, 0.36, 0.36, 0.44, 0.46, 0.42, 0.46]
+ridge =  [0.60, 0.60, 0.58, 0.58, 0.54, 0.54, 0.60, 0.62, 0.58, 0.62]
+bowl =   [0.80, 0.80, 0.78, 0.76, 0.74, 0.74, 0.80, 0.80, 0.76, 0.80]
+
+# A variant:
+#   back, up     the way from the root to the tip, in degrees: back from straight sideways, then up
+#   face         where the hollow looks, in degrees from sideways to the front
+#   length       from the middle of the root to the tip
+#   outline      stations 3, 2, 1, 0, 9, 8, 7, 6: [along the ear, across to its front or top edge], over the length
+#   front        stations 4 and 5: from their point of the port, [out, back, up]
+#   bend         what the far end adds, growing with the square of the way along: [out, back, up], over the length
+#   stand, raise how far the whole outline is moved out and up from the middle of the port
+#   thick, deep  thickness of the rim, depth of the bowl
+#   reach        where the bowl ends, towards the tip (0: at station 7, 1: at the tip)
+#   belly        how far the back bulges, over the thickness
+#   ridge        how deep the inner ridge lies where it stands up, over the depth of the bowl (small: it stands out)
+#   tragus       the flap in front of the hole, moved [out, back, up]
+
+[human]             # the human ear has the flow of a real one (ear_human.py)
+quads = 75          # strips are closed until so many are left, without the band to the port
+edge = 0.0035       # length wanted for an edge
+
+# size: over the real ear, [out, back, up]. lean: degrees the back edge stands further off the head. tilt: degrees the top goes back.
+# stand: how far out of the port, heights of the body.
+[variant.human]
+size = [1.0, 1.15, 1.15]
+lean = 8
+tilt = 0
+stand = 0.0015
+
+[variant.elf_long]
+back = 42
+up = 34
+face = 55
+length = 0.95
+outline = [[0.000, -0.150], [0.085, -0.180], [0.210, -0.170], [0.420, -0.135],
+           [0.700, -0.080], [1.000, 0.000], [0.620, 0.105], [0.230, 0.145]]
+front = [[0.030, 0.0, -0.01], [0.055, 0.007, 0.0]]
+bend = [-0.03, 0.0, 0.09]
+stand = 0.040
+raise = 0.010
+thick = 0.042
+deep = 0.060
+reach = 0.62
+belly = 0.9
+ridge = 0.35
+tragus = [0.020, 0.010, 0.0]
+
+[variant.elf_short]
+back = 48
+up = 46
+face = 48
+length = 0.50
+outline = [[-0.140, -0.230], [0.050, -0.300], [0.230, -0.310], [0.450, -0.260],
+           [0.720, -0.160], [1.000, 0.000], [0.660, 0.180], [0.270, 0.260]]
+front = [[0.028, 0.0, -0.006], [0.051, 0.007, 0.0]]
+bend = [0.0, 0.0, 0.05]
+stand = 0.038
+raise = 0.004
+thick = 0.036
+deep = 0.048
+reach = 0.55
+belly = 0.5
+ridge = 0.30
+tragus = [0.020, 0.012, 0.0]
+
+[variant.goblin]
+back = 34
+up = 32
+face = 52
+length = 1.15
+outline = [[-0.020, -0.230], [0.120, -0.340], [0.310, -0.330], [0.510, -0.200],
+           [0.760, -0.075], [1.000, 0.000], [0.620, 0.170], [0.240, 0.250]]
+front = [[0.050, -0.004, -0.02], [0.070, 0.007, 0.0]]
+bend = [0.0, 0.05, -0.10]
+stand = 0.055
+raise = 0.005
+thick = 0.062
+deep = 0.085
+reach = 0.62
+belly = 0.7
+ridge = 0.40
+tragus = [0.040, 0.015, 0.0]
+
+[variant.orc]
+back = 30
+up = 50
+face = 48
+length = 0.58
+outline = [[-0.160, -0.270], [0.060, -0.400], [0.280, -0.410], [0.520, -0.330],
+           [0.810, -0.200], [1.000, 0.000], [0.740, 0.210], [0.340, 0.310]]
+front = [[0.045, 0.0, -0.01], [0.070, 0.007, 0.0]]
+bend = [0.0, 0.03, 0.03]
+stand = 0.045
+raise = 0.0
+thick = 0.075
+deep = 0.080
+reach = 0.55
+belly = 0.6
+ridge = 0.30
+tragus = [0.035, 0.012, 0.0]
+
+[variant.troll]
+back = 34
+up = 30
+face = 52
+length = 1.30
+outline = [[0.000, -0.130], [0.090, -0.215], [0.240, -0.255], [0.470, -0.230],
+           [0.730, -0.135], [1.000, 0.000], [0.630, 0.165], [0.230, 0.180]]
+front = [[0.040, 0.0, -0.012], [0.063, 0.007, 0.0]]
+bend = [0.0, -0.04, 0.12]
+stand = 0.048
+raise = 0.008
+thick = 0.060
+deep = 0.080
+reach = 0.66
+belly = 0.9
+ridge = 0.30
+tragus = [0.028, 0.012, 0.0]

@@ -11,10 +11,12 @@ Meshes only, no poses. Judge every model bare: gear hides defects [O].
 
 ## 1. Goblin → race (`races/make_race.py`)
 
-    blender -b goblin/goblin.blend --python races/make_race.py -- orc      # overwrites races/orc.blend
+    blender -b goblin/goblin.blend --python races/make_race.py -- orc work/orc.blend
     blender -b races/orc.blend --python races/check.py -- orc
     blender -b races/orc.blend --python races/sheet.py -- orc.png          # eight views
     blender -b --python races/lineup.py -- work/lineup.png                 # every race at true size
+
+`make_race.py` refuses to write over a file: `races/<race>.blend` may hold hand work.
 
 Needs MPFB data in `work/vendor/mpfb`. A race is a table in `races/races.toml`:
 
@@ -27,8 +29,8 @@ Needs MPFB data in `work/vendor/mpfb`. A race is a table in `races/races.toml`:
 | 5 | Face: 100 landmark pairs, then the surface | `face_points.json`, `human_face` |
 | 6 | Hand moves | `sculpt`, `body` |
 | 7 | Eye back in one piece; relax crossing faces to zero | `untangle` |
-| 8 | Ears, tusks, horns, tail, beard | `parts.py` |
-| 9 | Optional head graft from `base/body_v2.blend`, sewn at the neck | `head.py`, `head_graft` |
+| 8 | Ears, tusks, horns, tail, beard | `races/parts.py` |
+| 9 | Optional head graft from `base/body_v2.blend`, sewn at the neck | `races/head.py`, `head_graft` |
 | 10 | Muscle: one more quad level on the body, edges slid to the muscle lines | `muscle.py`, `muscle` |
 | 11 | `--dressed` only: gear and long hair | `gear.py`, `outfit.py`, `gear`, `cloths`, `parting` |
 
@@ -54,12 +56,13 @@ Orc and dwarf keep the goblin's vertex numbers and weights. A grafted head has n
 | Orc | low head, short skull, jaw wider than the skull, tusks, huge forearms, short legs |
 | Dwarf | barrel trunk, short legs, big head, hands and boots, bulbous nose, plaited beard |
 
-## 2. Female orc (`races/orc_female.py`)
+## 2. Female orc (`races/orc_female.blend`, sculpted by hand)
 
 Sheet: `races/references/female-orc-turnaround.png`, 1.75 units per pixel, 1421 units from floor to hair. Edge order: Markus Art's timelapse (`races/references/README.md`).
 Compare after every change: `races/orc_female_compare.py`.
+Its first build is `archive/characters/orc_female.py`: do not run it, the file has been sculpted since (R80).
 
-**Build:** torso (10 columns per half, 13 rows) → shoulder and arm (8 faces out of a hole) → legs (12) → goblin hands and feet (`goblin_ends.py`) → head → hair → clothes.
+**Build:** torso (10 columns per half, 13 rows) → shoulder and arm (8 faces out of a hole) → legs (12) → goblin hands and feet (`archive/characters/goblin_ends.py`) → head → hair → clothes.
 
 **Parts:** `Torso`, `Bust`, `Arms`, `Legs`, `Feet`, `Face`, `Mask`, `Eyes`, `Tusks`, `Ears`. Prefix `OrcFemale`.
 
@@ -123,16 +126,17 @@ Compare after every change: `races/orc_female_compare.py`.
 
 Differs from the sheet: arms 4° more open; shallower neckline and covered hips. Pending: UVs, painted texture.
 
-## 3. Tiefling (`races/tiefling_body.py`, `races/tiefling_assemble.py`)
+## 3. Tiefling (`archive/characters/tiefling_body.py`, `archive/characters/tiefling_assemble.py`)
 
 Sheet: `races/references/tiefling-turnaround.png`, 2.016 mm per pixel. Only points move; edges stay the orc's.
 
-    blender -b races/versions/orc_female_2026-12-26_base.blend --python races/tiefling_body.py -- body.blend
-    blender -b races/versions/tiefling_2026-12-26_v4.blend --python races/tiefling_assemble.py -- body.blend out.blend
+    # at commit 08e8b7f, scripts in races/
+    blender -b races/versions/orc_female_2026-12-26_base.blend --python archive/characters/tiefling_body.py -- body.blend
+    blender -b races/versions/tiefling_2026-12-26_v4.blend --python archive/characters/tiefling_assemble.py -- body.blend out.blend
     blender -b out.blend --python races/parts_check.py -- Tiefling
 
 Stages: read the sheet → match sections by height → place head points → one smooth radial map for the rest → hands and feet by size and turn → eyes.
-These commands give the head from before the hand sculpt; `races/tiefling_head_fit.py` carries the sculpt (`races/studies/`).
+These commands give the head from before the hand sculpt; `archive/characters/tiefling_head_fit.py` carries the sculpt (`races/studies/`).
 
 | Token | Value |
 |---|---|
@@ -149,7 +153,7 @@ These commands give the head from before the hand sculpt; `races/tiefling_head_f
 | R73 | V face, low and short jaw angle, tiny pointed nose, chin behind the lips |
 | R74 | Brow low at the nose, highest at 2/3, thin at the end; ear top edge almost level |
 
-Pending: horns, hair, tail, clothes, UVs, bend test.
+Pending: horns, hair, tail, clothes, UVs. Knee loops brought in and approved on 2026-12-30.
 
 ## 4. Modular cut (`races/modular.py`)
 

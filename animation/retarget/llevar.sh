@@ -23,3 +23,6 @@ exporta() {
 export -f exporta
 printf '%s\n' "magia magic" "combate sword-2h sword-shield bow" "parkour parkour" "movimiento climb jump locomotion upper-body" |
   xargs -P 4 -I{} bash -c "exporta $cuerpo {}"
+python3 retarget/marcas.py "$cuerpo"
+python3 clips/clips.py aplicar "$cuerpo"
+python3 clips/clips.py revisar "$cuerpo" --corto

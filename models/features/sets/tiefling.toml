@@ -1,0 +1,9 @@
+sexes = ["male", "female"]
+
+[features]
+mouth = "fine"
+eyes = "elf"
+ear = "elf_short"
+horn = "demon_back"
+tail = "demon"
+hair = "ponytail"

@@ -8,7 +8,7 @@ The models, animations and images of this repository (`.blend`, `.glb`, `.fbx`, 
 | Part | Source | License |
 |---|---|---|
 | Body shapes behind `models/base/` and `models/races/` | MakeHuman / MPFB2 assets | CC0 |
-| Head topology, `models/research/prototypes/head_topology.json` | Blender Studio Human Base Meshes | CC0 |
+| Head topology, `models/surface/head_topology.json` | Blender Studio Human Base Meshes | CC0 |
 | Clips ending in `-ual`, `roll`, parts of the parkour, `ref_*` actions | Quaternius, Universal Animation Library | CC0 |
 | `animation/generador/datos/marcha_reznick.json` | Reznick et al. 2021, Figshare | CC0 |
 | `models/references/anthropometry/` | ANSUR II, U.S. Army | public data |

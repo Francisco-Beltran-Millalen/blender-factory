@@ -1,6 +1,6 @@
-"""Lleva los clips de `heroica.py` a la biblioteca `heroic` del bárbaro (o los de `sora.py` a la `sora` del goblin) de combat-godot, con las fases en `_markers.json`.
+"""Publica los clips de `heroica.py` en `personajes/humano/export/` (o los de `sora.py` en la del goblin), con las fases en `_markers.json`.
 
-    python3 espada/empaquetar_heroica.py [sora | hacha_doble | hacha_una_mano | arco]        (antes: espada/serie_heroica.py)
+    python3 espada/empaquetar_heroica.py [sora | hacha_doble | hacha_una_mano | arco] [--si]        (antes: espada/serie_heroica.py)
 """
 import glob
 import json
@@ -16,11 +16,14 @@ sys.path.insert(0, AQUI)
 import clips_nuevos as nuevos  # noqa: E402
 import empaquetar as E  # noqa: E402
 
-JUEGOS = {"heroica": ("barbarian", "heroic"), "sora": ("goblin", "sora"), "hacha_doble": ("barbarian", "greataxe"), "hacha_una_mano": ("barbarian", "axe"), "arco": ("barbarian", "bow")}      # módulo de fichas: (cuerpo, biblioteca)
-MODULO = sys.argv[1] if len(sys.argv) > 1 else "heroica"
-CUERPO, BIBLIOTECA = JUEGOS[MODULO]
+DESTINOS = {      # módulo de fichas: (cuerpo del taller, cuerpo del juego que presta el esqueleto, fuente, prefijo)
+    "heroica": ("humano", "barbarian", "humano_heroic", "heroic"), "sora": ("goblin", "goblin", "goblin_heroic", "heroic"),
+    "hacha_doble": ("humano", "barbarian", "humano_greataxe", "greataxe"), "hacha_una_mano": ("humano", "barbarian", "humano_axe", "axe"),
+    "arco": ("humano", "barbarian", "humano_longbow", "longbow"),
+}
+MODULO = next((x for x in sys.argv[1:] if x != "--si"), "heroica")
+PERSONAJE, CUERPO, FUENTE, PREFIJO = DESTINOS[MODULO]
 RESUELTOS = os.path.join(AQUI, "work", MODULO)
-CARPETA = os.path.join(os.path.dirname(E.CARPETA), CUERPO)
 
 
 def fichas():
@@ -66,9 +69,7 @@ def main():
             for h in sorted({k.split("|")[0] for k in p} & set(nodo), key=nodo.get):
                 quieto = np.repeat([base.j["nodes"][nodo[h]].get("translation", [0, 0, 0])], largo, 0)
                 anims[n][nodo[h]] = (p.get(h + "|translation", quieto), p[h + "|rotation"], p.get(h + "|scale", np.ones((largo, 3), np.float32)))
-    E.escribir(os.path.join(CARPETA, "%s_%s.glb" % (CUERPO, BIBLIOTECA)), base, anims, compacto=True)
-    with open(os.path.join(CARPETA, "%s_%s_markers.json" % (CUERPO, BIBLIOTECA)), "w", encoding="utf-8") as fh:
-        json.dump({"fps": E.FPS, "clips": marcas}, fh, separators=(",", ":"))
+    E.publicar(PERSONAJE, FUENTE, PREFIJO, base, anims, marcas)
     for n, p in clips.items():
         print("%-16s %.2f s, avanza %+.2f m, hoja x%.2f" % (n, len(p["Hips|translation"]) / E.FPS, p["Root|translation"][-1, 2], p["Weapon|scale"].max()),
               {k: v for k, v in marcas.get(n, {}).items() if k in ("release", "recover")})

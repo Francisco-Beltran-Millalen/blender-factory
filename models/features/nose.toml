@@ -1,0 +1,84 @@
+# Noses: the landmarks of the nose move, no face is added. The same numbers for man and woman. References
+# (models/references/topology/nose/): Warcraft orc, troll, goblin and dwarf; Dota 2 Troll Warlord and Alchemist; the orc and
+# goblin of this repo (pieces/head.json). Measured, in head heights (crown to chin), roughly where read off a picture: neutral
+# head 0.15 to 0.17 wide, tip 0.05 ahead of the base; Warcraft orc male 0.28 wide and nearly flat; goblin 0.24 wide, 0.22 long,
+# hooked; troll 0.35 to 0.4 wide, 0.34 long, the tip below the base; orc of this repo 0.13 wide, goblin of this repo 0.22 wide and
+# 0.12 ahead.
+#
+# [variant.<name>.move]: landmark of pieces/head.py, or "front of the wing", "above the wing", "below the wing" (nose.py) = [out,
+# back, up] in head heights. Negative back is forward.
+attach = "shape"
+triangles = 0
+
+[variant.human_strong]      # straight high bridge, a firm tip
+[variant.human_strong.move]
+"front of the wing" = [0.016, -0.016, -0.003]
+"above the wing" = [0.006, -0.006, 0.0]
+"root of the nose" = [0.0, -0.012, 0.0]
+"side of the root" = [0.006, -0.01, 0.0]
+"bridge" = [0.0, -0.045, 0.004]
+"side of the bridge" = [0.012, -0.03, 0.0]
+"tip of the nose" = [0.0, -0.04, -0.012]
+"under the tip" = [0.0, -0.03, -0.012]
+"side of the tip" = [0.014, -0.028, -0.008]
+"wing of the nose" = [0.016, -0.008, 0.0]
+"under the nose" = [0.0, -0.006, -0.004]
+
+[variant.goblin]            # long and hooked, the tip droops past the base
+[variant.goblin.move]
+"front of the wing" = [0.04, -0.072, -0.026]
+"above the wing" = [0.02, -0.014, 0.0]
+"below the wing" = [0.012, -0.006, 0.0]
+"root of the nose" = [0.0, -0.015, 0.0]
+"side of the root" = [0.008, -0.015, 0.0]
+"bridge" = [0.0, -0.12, 0.018]
+"side of the bridge" = [0.014, -0.075, 0.004]
+"tip of the nose" = [0.0, -0.17, -0.11]
+"under the tip" = [0.0, -0.11, -0.058]
+"side of the tip" = [0.036, -0.14, -0.07]
+"wing of the nose" = [0.042, -0.028, 0.0]
+"under the nose" = [0.0, -0.018, -0.008]
+
+[variant.orc]               # short, broad and flat, wide wings
+[variant.orc.move]
+"front of the wing" = [0.078, -0.024, 0.02]
+"above the wing" = [0.052, -0.014, 0.012]
+"below the wing" = [0.034, -0.01, 0.006]
+"root of the nose" = [0.0, 0.016, -0.006]
+"side of the root" = [0.026, 0.0, 0.0]
+"bridge" = [0.0, 0.006, 0.0]
+"side of the bridge" = [0.045, -0.012, 0.0]
+"tip of the nose" = [0.0, 0.012, 0.03]
+"under the tip" = [0.0, 0.004, 0.016]
+"side of the tip" = [0.065, -0.012, 0.018]
+"wing of the nose" = [0.08, -0.028, 0.018]
+"under the nose" = [0.0, -0.004, 0.006]
+
+[variant.troll]             # very long and big, hangs over the mouth
+[variant.troll.move]
+"front of the wing" = [0.1, -0.11, -0.06]
+"above the wing" = [0.045, -0.02, -0.008]
+"below the wing" = [0.025, -0.014, -0.006]
+"root of the nose" = [0.0, -0.03, 0.0]
+"side of the root" = [0.02, -0.028, 0.0]
+"bridge" = [0.0, -0.115, -0.02]
+"side of the bridge" = [0.055, -0.08, -0.02]
+"tip of the nose" = [0.0, -0.19, -0.126]
+"under the tip" = [0.0, -0.135, -0.116]
+"side of the tip" = [0.095, -0.155, -0.098]
+"wing of the nose" = [0.095, -0.065, -0.04]
+"under the nose" = [0.0, -0.045, -0.035]
+
+[variant.snout]             # a pig: short bridge, upturned flat end, nostrils to the front
+[variant.snout.move]
+"front of the wing" = [0.062, -0.11, 0.024]
+"above the wing" = [0.035, -0.02, 0.006]
+"below the wing" = [0.028, -0.02, 0.0]
+"root of the nose" = [0.0, 0.008, 0.0]
+"bridge" = [0.0, -0.004, 0.012]
+"side of the bridge" = [0.028, -0.012, 0.008]
+"tip of the nose" = [0.0, -0.065, 0.056]
+"under the tip" = [0.0, -0.09, 0.028]
+"side of the tip" = [0.06, -0.092, 0.038]
+"wing of the nose" = [0.062, -0.12, 0.012]
+"under the nose" = [0.0, -0.11, 0.0]

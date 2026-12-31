@@ -1,0 +1,64 @@
+# Every character of the workshop: its file, what belongs to each part, and its hinges. One entry per character; nothing else says which file is good.
+# by       objects = each part is some objects; groups = one mesh, each face belongs to the bone that weighs most; bones = nothing marked, the nearest bone
+# hinges   left side (+X), metres: the three points of the limb. From the weights or from animation/personajes/*/esqueleto.toml
+# accept   an error that stays, by part, and why. It has to be the text that `parts.py check` prints
+
+[goblin]
+file   = "goblin/goblin.blend"
+by     = "groups"
+skin   = "Goblin"
+extra  = { features = ["Ears", "Tusks"] }
+accept = { hand = ["2 pairs of faces cross"] }      # between two fingers; already in the base approved on 2026-12-24
+hinges = { arm = [[0.140, 0.065, 1.035], [0.202, 0.078, 0.826], [0.276, 0.073, 0.608]], leg = [[0.080, 0.030, 0.660], [0.100, 0.023, 0.405], [0.112, 0.014, 0.114]] }
+
+[orc_female]
+file   = "races/orc_female.blend"
+by     = "objects"
+prefix = "OrcFemale"
+torso  = ["Torso", "Bust"]
+arm    = ["Arms"]                 # the hands are in this object too
+leg    = ["Legs"]
+foot   = ["Feet"]
+head   = ["Face", "Mask"]
+extra  = { features = ["Eyes", "Ears", "Tusks"], hair = ["Hair"], gear = ["Armbands", "Belt", "BeltStuds", "Bodice", "BodiceFur", "BodiceKnot", "BootFur", "BootLaces", "Boots", "BootStuds", "BracerFur", "BracerLaces", "Bracers", "Buckle", "CrossedStraps", "Earrings", "LoinclothBack", "LoinclothFront", "Pouch", "PouchStud", "Sash", "SmallBelts", "SmallBuckles", "StrapEnds"] }
+hinges = { arm = [[0.205, 0.038, 1.500], [0.284, 0.030, 1.235], [0.353, -0.018, 1.005]], leg = [[0.115, 0.000, 0.935], [0.166, -0.030, 0.620], [0.214, 0.045, 0.110]] }
+
+[tiefling]
+file   = "races/tiefling.blend"
+by     = "objects"
+prefix = "Tiefling"
+torso  = ["Torso", "Bust"]
+arm    = ["Arms"]
+leg    = ["Legs"]
+foot   = ["Feet"]
+head   = ["Face", "Mask"]
+extra  = { features = ["Eyes", "Ears"] }
+hinges = { arm = [[0.150, 0.025, 1.350], [0.180, 0.010, 1.150], [0.250, -0.007, 0.955]], leg = [[0.090, -0.005, 0.915], [0.134, -0.014, 0.583], [0.178, 0.036, 0.080]] }
+
+[orc]
+file   = "races/orc.blend"
+by     = "groups"
+skin   = "Orc"
+extra  = { features = ["Ears", "Tusks"] }
+hinges = { arm = [[0.420, -0.010, 1.800], [0.662, -0.031, 1.473], [1.062, 0.028, 0.978]], leg = [[0.200, -0.020, 1.020], [0.282, 0.006, 0.706], [0.440, -0.039, 0.241]] }
+
+[dwarf]
+file   = "races/dwarf.blend"
+by     = "groups"
+skin   = "Dwarf"
+extra  = { features = ["Ears", "Brows"], hair = ["Beard", "BeardRings"] }
+hinges = { arm = [[0.270, -0.010, 1.010], [0.414, -0.026, 0.822], [0.633, 0.045, 0.549]], leg = [[0.120, -0.010, 0.590], [0.178, 0.008, 0.415], [0.260, -0.044, 0.189]] }
+
+[hobgoblin]
+file   = "races/hobgoblin.blend"
+by     = "groups"
+skin   = "Hobgoblin"
+extra  = { features = ["Ears", "Tusks"] }
+hinges = { arm = [[0.200, 0.000, 1.460], [0.347, -0.022, 1.201], [0.517, -0.012, 0.875]], leg = [[0.110, -0.020, 0.890], [0.157, -0.010, 0.534], [0.200, -0.003, 0.140]] }
+
+[lizard]
+file   = "races/lizard.blend"
+by     = "bones"
+skin   = "Lizard"
+bones  = { torso = [[0.0, 0.0, 0.820], [0.0, 0.0, 1.370]], arm = [[0.165, 0.052, 1.250], [0.335, 0.112, 1.015], [0.465, 0.046, 0.825]], hand = [[0.465, 0.046, 0.825], [0.540, 0.015, 0.700], [0.450, -0.060, 0.700]], leg = [[0.100, 0.000, 0.800], [0.172, -0.042, 0.522], [0.262, 0.072, 0.120]], foot = [[0.262, 0.072, 0.080], [0.275, -0.045, 0.030], [0.295, -0.145, 0.020]], head = [[0.0, 0.0, 1.475], [0.0, 0.0, 1.730]], features = [[0.0, 0.10, 0.860], [0.0, 0.23, 0.660], [0.0, 0.34, 0.465], [0.0, 0.46, 0.270], [0.0, 0.62, 0.150], [0.0, 0.77, 0.165]] }
+hinges = { arm = [[0.165, 0.052, 1.250], [0.335, 0.112, 1.015], [0.465, 0.046, 0.825]], leg = [[0.100, 0.000, 0.800], [0.172, -0.042, 0.522], [0.262, 0.072, 0.120]] }

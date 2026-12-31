@@ -1,0 +1,86 @@
+# Mouths, with their jaw: the lips and the landmarks of chin and jaw move, no face is added. The same numbers for man and woman.
+# References (models/references/topology/mouth/, nose/, eyes/): Warcraft orc, goblin and troll; Dota 2 Ogre Magi, Alchemist, Axe
+# and Drow Ranger; the orc and goblin of this repo (pieces/head.json). Measured, in head heights (crown to chin), roughly where
+# read off a picture: neutral mouth 0.29 to 0.31 wide, chin 0.05 behind the lower lip; Warcraft orc male mouth about 0.55 wide,
+# jaw about 0.6, lower lip ahead of the upper one; goblin mouth about 0.55 wide and thin, chin small; orc of this repo 0.34 wide,
+# goblin of this repo 0.36.
+#
+# wide: width of the mouth over that of the head; corner: up at the corner; forward: both lips; upper_lip, lower_lip: [forward,
+# fuller] of the border of the lip; jaw: landmark of pieces/head.py = [out, back, up]. Lengths in head heights.
+attach = "shape"
+triangles = 0
+
+[variant.orc]               # wide, heavy lower lip, the jaw out ahead: room for tusks
+wide = 1.45
+corner = -0.008
+forward = 0.02
+upper_lip = [0.0, 0.004]
+lower_lip = [0.055, 0.02]
+[variant.orc.jaw]
+"under the lip" = [0.0, -0.085, -0.006]
+"chin" = [0.0, -0.11, -0.012]
+"low chin" = [0.0, -0.095, -0.016]
+"side of the chin" = [0.03, -0.095, -0.01]
+"front of the jaw" = [0.045, -0.068, -0.012]
+"jaw" = [0.05, -0.034, -0.004]
+"corner of the jaw" = [0.045, -0.004, 0.0]
+"cheek" = [0.012, -0.012, 0.0]
+
+[variant.goblin]            # very wide and thin, a small pointed chin
+wide = 1.6
+corner = 0.028
+forward = 0.004
+upper_lip = [-0.002, -0.006]
+lower_lip = [-0.002, -0.006]
+[variant.goblin.jaw]
+"under the lip" = [0.0, -0.006, 0.0]
+"chin" = [0.0, -0.03, -0.036]
+"low chin" = [0.0, -0.02, -0.03]
+"side of the chin" = [-0.006, -0.02, -0.018]
+"front of the jaw" = [-0.018, 0.002, 0.008]
+"jaw" = [-0.012, 0.0, 0.01]
+
+[variant.troll]             # a long jaw, down and forward
+wide = 1.2
+corner = -0.008
+forward = 0.035
+upper_lip = [0.0, 0.0]
+lower_lip = [0.025, 0.012]
+[variant.troll.jaw]
+"under the lip" = [0.0, -0.075, -0.03]
+"chin" = [0.0, -0.15, -0.1]
+"low chin" = [0.0, -0.11, -0.058]
+"side of the chin" = [-0.004, -0.12, -0.068]
+"front of the jaw" = [-0.004, -0.07, -0.032]
+"jaw" = [0.0, -0.03, -0.012]
+"cheek" = [0.004, -0.012, 0.0]
+
+[variant.brute]             # a huge square jaw
+wide = 1.35
+corner = -0.014
+forward = 0.012
+upper_lip = [0.0, 0.0]
+lower_lip = [0.02, 0.012]
+[variant.brute.jaw]
+"under the lip" = [0.0, -0.03, -0.006]
+"chin" = [0.0, -0.055, -0.042]
+"low chin" = [0.0, -0.045, -0.042]
+"side of the chin" = [0.065, -0.058, -0.044]
+"front of the jaw" = [0.095, -0.042, -0.044]
+"jaw" = [0.085, -0.014, -0.028]
+"corner of the jaw" = [0.065, 0.0, -0.014]
+"cheek" = [0.055, -0.008, 0.0]
+"cheekbone" = [0.022, 0.0, 0.0]
+
+[variant.fine]              # narrow and delicate
+wide = 0.82
+corner = 0.006
+forward = -0.004
+upper_lip = [0.008, 0.008]
+lower_lip = [0.006, 0.006]
+[variant.fine.jaw]
+"chin" = [0.0, 0.004, 0.004]
+"side of the chin" = [-0.014, 0.004, 0.008]
+"front of the jaw" = [-0.028, 0.008, 0.018]
+"jaw" = [-0.032, 0.004, 0.018]
+"corner of the jaw" = [-0.025, 0.0, 0.012]

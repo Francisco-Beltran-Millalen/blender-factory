@@ -1,0 +1,343 @@
+# The arm and the leg as pieces: loops, columns and muscles. Read by pieces/limb.py. Left limb.
+# Height: 0 at the end (ankle, wrist), 1 at the joint (knee, elbow), 2 at the root (hip, shoulder). Angle: 0 front, 90 outside, 180 back, 270 inside.
+# levels: L, M, H. Each level keeps every loop of the one below and adds its own. M is the standard (user, 2026-12-30).
+#
+# rings:   name, height, higher outside than inside, higher in front than behind, higher on the back seam than beside it, levels
+#          "joint" -1, 0, 1 instead of a height: the three rings of the joint, in radii
+# columns: name, levels, angles at `at`. A column runs along the crest or the groove it is named after.
+#
+# The loops are the same for man and woman, so that clothes, weights and textures fit both. What each sex has of its own is in
+# [leg.male], [leg.female], [arm.male], [arm.female]:
+# forms:   name, height, angle, half height, half angle, how far out over the radius of the limb (minus: a groove).
+#          In him they are muscles, with the grooves between them. In her, mostly the pads of fat that cover them, wide and without grooves.
+# rings:   rings that sit elsewhere: height, higher outside, higher in front, higher on the back seam
+# girth:   height, by how much the reference is made thicker to be a person of normal weight (ANSUR II, see docs/methods/pieces.md P21)
+
+[leg]
+folds = "back"
+cap = "kneecap"
+zones = [["calf", "ankle", "knee low"], ["knee", "knee low", "knee high"], ["thigh", "knee high", "groin"]]
+rings = [
+    ["ankle",      0.13, 0.00, 0.00, 0.00, "LMH"],
+    ["shin",       0.33, 0.02, 0.00, 0.00, "MH"],
+    ["tendon",     0.43, 0.04, 0.00, 0.02, "H"],
+    ["belly end",  0.54, 0.05, 0.00, 0.05, "LMH"],
+    ["belly low",  0.64, 0.05, 0.00, 0.02, "H"],
+    ["belly",      0.74, 0.04, 0.00, 0.00, "LMH"],
+    ["below knee", 0.86, 0.01, 0.00, 0.00, "MH"],
+    ["knee low",  "joint", -1, 0, 0, "LMH"],
+    ["knee",      "joint",  0, 0, 0, "LMH"],
+    ["knee high", "joint",  1, 0, 0, "LMH"],
+    ["drop",       1.22, 0.05, 0.00, 0.00, "MH"],
+    ["thigh low",  1.34, 0.05, 0.00, 0.00, "LH"],
+    ["thigh",      1.46, 0.05, 0.00, 0.00, "MH"],
+    ["thigh high", 1.59, 0.07, 0.00, 0.00, "LMH"],
+    ["groin",      1.74, 0.13, 0.02, 0.00, "LMH"],
+]
+at = [0.1, 0.5, 0.74, 0.9, 1.0, 1.1, 1.25, 1.5, 1.8]
+columns = [
+    ["front",       "LMH", [  0, 352, 352, 358,   0,   0,   2,   6,  12]],     # shin bone, kneecap, straight muscle of the thigh
+    ["front out",   "MH",  [ 28,  22,  22,  28,  31,  31,  30,  34,  40]],     # edge of the shin muscle, of the kneecap, of the outer thigh
+    ["shin muscle", "H",   [ 45,  42,  42,  46,  48,  48,  46,  50,  56]],
+    ["outer",       "LMH", [ 62,  64,  64,  66,  66,  66,  64,  68,  74]],     # crest of the outer thigh
+    ["side",        "LMH", [ 95,  96,  96,  98,  98,  98,  98, 102, 108]],     # line of the thin bone; band down the thigh
+    ["belly out",   "H",   [112, 115, 116, 115, 113, 113, 114, 118, 123]],
+    ["calf out",    "LMH", [128, 134, 136, 132, 128, 128, 130, 134, 138]],     # outer belly of the calf; outer tendon of the knee
+    ["back out",    "MH",  [155, 163, 164, 158, 155, 155, 156, 160, 164]],
+    ["back",        "LMH", [180, 184, 184, 182, 180, 180, 180, 184, 188]],     # groove between the bellies, above and below the knee
+    ["back in",     "MH",  [205, 208, 208, 204, 205, 205, 206, 208, 212]],
+    ["calf in",     "LMH", [232, 236, 236, 230, 230, 230, 230, 234, 238]],     # inner belly of the calf; inner tendons
+    ["belly in",    "H",   [248, 254, 253, 247, 246, 246, 247, 250, 254]],
+    ["inner",       "LMH", [264, 272, 270, 264, 262, 262, 264, 266, 270]],     # edge of the shin bone; inner thigh
+    ["drop",        "LMH", [298, 304, 304, 296, 294, 294, 300, 300, 306]],     # flat of the shin bone; crest of the drop
+    ["groove in", "H", [315, 318, 318, 313, 312, 312, 317, 318, 324]],
+    ["front in",    "MH",  [332, 332, 332, 330, 329, 329, 334, 336, 342]],     # edge of the kneecap; groove beside the straight muscle
+]
+
+[leg.male]
+forms = [
+    ["straight muscle",    1.52,   6, 0.21, 17,  0.10],
+    ["outer thigh",        1.42,  66, 0.20, 23,  0.13],
+    ["drop",               1.21, 304, 0.10, 22, 0.17],
+    ["groove out",         1.38,  34, 0.17,  8, -0.06],
+    ["groove in",          1.38, 334, 0.15,  8, -0.07],
+    ["above kneecap",      1.13,   0, 0.035, 22, -0.04],
+    ["groove of the drop", 1.42, 285, 0.16, 11, -0.05],
+    ["back thigh out",     1.40, 140, 0.18, 20,  0.07],
+    ["back thigh in",      1.40, 220, 0.18, 20,  0.07],
+    ["back thigh groove",  1.36, 182, 0.18, 10, -0.05],
+    ["outer tendon",       1.05, 130, 0.05, 16,  0.03],     # keeps the outer back of the knee from folding at 90
+    ["kneecap",            0.985,   0, 0.060, 25,  0.11],
+    ["beside kneecap out", 0.97,  46, 0.05, 10, -0.05],
+    ["beside kneecap in",  0.97, 314, 0.05, 10, -0.05],
+    ["below kneecap",      0.88,   0, 0.03, 14,  0.05],
+    ["calf in",            0.72, 232, 0.12, 28,  0.28],
+    ["calf out",           0.79, 134, 0.11, 26,  0.24],
+    ["calf groove",        0.70, 184, 0.13, 11, -0.08],
+    ["shin muscle",        0.74,  30, 0.15, 18,  0.08],
+    ["flat of the shin",   0.62, 318, 0.20, 18, -0.07],
+    ["under the bellies",  0.42, 184, 0.09, 50, -0.06],
+    ["beside the tendon out", 0.26, 143, 0.10, 14, -0.07],
+    ["beside the tendon in",  0.26, 222, 0.10, 14, -0.07],
+]
+
+[leg.female]
+rings = { "belly end" = [0.54, 0.03, 0.00, 0.04], "belly" = [0.74, 0.025, 0.00, 0.00], "drop" = [1.23, 0.02, 0.00, 0.00], "thigh" = [1.46, 0.03, 0.00, 0.00] }
+girth = [[0.05, 1.05], [0.15, 1.07], [0.68, 1.04], [0.95, 1.05], [1.13, 1.08], [1.45, 1.08], [1.60, 1.05], [1.72, 1.00]]
+forms = [
+    ["pad of the outer thigh", 1.58, 100, 0.17, 30,  0.07],     # from the point of the hip to the middle of the thigh
+    ["pad of the inner thigh", 1.56, 262, 0.15, 28,  0.05],
+    ["front of the thigh",     1.44,   4, 0.24, 36,  0.05],     # one round front: the three muscles do not show
+    ["back of the thigh",      1.42, 182, 0.20, 46,  0.04],
+    ["above kneecap",          1.13,   0, 0.040, 26, -0.03],
+    ["pad inside the knee",    1.05, 286, 0.070, 24,  0.05],
+    ["kneecap",                0.985,  0, 0.055, 28,  0.07],
+    ["pad below the kneecap",  0.89,   0, 0.035, 20,  0.04],
+    ["pad behind the knee",    0.98, 182, 0.070, 24,  0.05],
+    ["calf in",                0.71, 228, 0.14, 34,  0.15],
+    ["calf out",               0.76, 138, 0.13, 32,  0.13],
+    ["flat of the shin",       0.62, 318, 0.20, 18, -0.03],
+    ["under the bellies",      0.42, 184, 0.10, 50, -0.05],
+    ["beside the tendon out",  0.24, 143, 0.10, 14, -0.05],
+    ["beside the tendon in",   0.24, 222, 0.10, 14, -0.05],
+]
+
+[arm]
+folds = "front"
+cap = "elbow tip"
+zones = [["forearm", "wrist", "elbow low"], ["elbow", "elbow low", "elbow high"], ["upper arm", "elbow high", "shoulder"]]
+rings = [
+    ["wrist",        0.05, 0.00, 0.00, 0.00, "LMH"],
+    ["above wrist",  0.17, 0.00, 0.00, 0.00, "MH"],
+    ["forearm low",  0.36, 0.02, 0.02, 0.00, "LMH"],
+    ["forearm mid",  0.56, 0.03, 0.03, 0.00, "MH"],
+    ["forearm",      0.76, 0.03, 0.04, 0.00, "LMH"],
+    ["elbow low",   "joint", -1, 0, 0, "LMH"],
+    ["elbow",       "joint",  0, 0, 0, "LMH"],
+    ["elbow high",  "joint",  1, 0, 0, "LMH"],
+    ["biceps low",   1.24, 0.03, -0.02, 0.00, "MH"],
+    ["biceps",       1.38, 0.08, -0.02, 0.00, "LMH"],
+    ["biceps high",  1.51, 0.15, -0.02, 0.00, "MH"],
+    ["shoulder",     1.68, 0.08, 0.00, 0.00, "LMH"],
+]
+at = [0.0, 0.5, 0.8, 1.0, 1.2, 1.5, 1.8]
+columns = [
+    ["front",        "LMH", [  0,   0,   0,   0,   0,   0,   0]],              # crest of the biceps, crease of the elbow, thumb side of the wrist
+    ["biceps out",   "H",   [ 24,  24,  24,  24,  24,  26,  28]],
+    ["thumb muscle", "LMH", [ 46,  46,  46,  48,  50,  54,  56]],              # crest of the muscle to the thumb; groove beside the biceps
+    ["outside",      "LMH", [ 88,  88,  90,  92,  92,  90,  90]],              # outer point of the elbow; tip of the shoulder muscle
+    ["triceps out",  "LMH", [128, 126, 126, 126, 128, 130, 130]],
+    ["tip out",      "MH",  [155, 154, 153, 153, 154, 156, 156]],
+    ["back",         "LMH", [180, 180, 180, 180, 180, 180, 180]],              # line of the ulna, tip of the elbow, tendon of the triceps
+    ["tip in",       "MH",  [205, 206, 207, 207, 206, 204, 204]],
+    ["triceps in",   "LMH", [232, 234, 234, 234, 232, 230, 230]],
+    ["inside",       "LMH", [272, 272, 270, 268, 270, 272, 272]],              # inner point of the elbow
+    ["fist muscle",  "LMH", [314, 312, 308, 310, 312, 310, 310]],              # bellies that close the hand; groove beside the biceps
+    ["biceps in",    "H",   [337, 336, 335, 335, 336, 336, 336]],
+]
+
+[arm.male]
+forms = [
+    ["shoulder muscle",  1.78,  90, 0.17, 34,  0.08],
+    ["biceps",           1.44,   0, 0.13, 27,  0.14],
+    ["groove out",       1.42,  56, 0.15, 10, -0.06],
+    ["groove in",        1.42, 308, 0.16, 11, -0.06],
+    ["triceps out",      1.54, 132, 0.14, 22,  0.10],
+    ["triceps in",       1.46, 230, 0.14, 22,  0.07],
+    ["triceps tendon",   1.30, 180, 0.13, 13, -0.06],
+    ["elbow tip",        1.00, 180, 0.055, 22,  0.13],
+    ["beside the tip out", 1.00, 148, 0.05, 10, -0.05],
+    ["beside the tip in",  1.00, 212, 0.05, 10, -0.05],
+    ["inner point",      1.03, 268, 0.045, 14, 0.09],
+    ["outer point",      1.03,  92, 0.045, 14, 0.04],
+    ["crease",           1.00,   0, 0.05, 25, -0.06],
+    ["thumb muscle",     0.84,  44, 0.13, 25,  0.18],
+    ["fist muscle",      0.75, 296, 0.14, 28,  0.17],
+    ["back of the forearm", 0.74, 126, 0.15, 24, 0.07],
+    ["ulna line",        0.60, 180, 0.22, 10, -0.03],
+    ["ulna head",        0.10, 150, 0.04, 16,  0.10],
+]
+
+[arm.female]
+rings = { "biceps" = [1.38, 0.04, -0.02, 0.00], "biceps high" = [1.51, 0.08, -0.02, 0.00] }
+girth = [[0.05, 1.00], [0.30, 1.04], [0.76, 1.07], [1.00, 1.02], [1.20, 1.05], [1.45, 1.07], [1.68, 1.02], [1.80, 1.00]]
+forms = [
+    ["shoulder muscle",     1.76,  90, 0.16, 36,  0.03],
+    ["back of the arm",     1.50, 186, 0.17, 38,  0.07],        # the pad over the triceps: the arm is fuller behind than in front
+    ["biceps",              1.44,   0, 0.15, 34,  0.04],
+    ["elbow tip",           1.00, 180, 0.050, 22, 0.09],
+    ["beside the tip out",  1.00, 146, 0.05, 11, -0.03],
+    ["beside the tip in",   1.00, 214, 0.05, 11, -0.03],
+    ["inner point",         1.03, 268, 0.045, 14, 0.06],
+    ["crease",              1.00,   0, 0.05, 25, -0.04],
+    ["thumb muscle",        0.82,  44, 0.15, 30,  0.08],
+    ["fist muscle",         0.74, 296, 0.16, 32,  0.07],
+    ["ulna head",           0.10, 150, 0.035, 15, 0.08],
+]
+
+[pelvis]
+# One half: 13 lines from the middle of the front (0) by the side (6) to the middle of the back (12); 24 columns in the whole. Lines 1 and 11 are
+# the borders of the strip that runs from the belly between the legs to the cleft. The leg takes the 10 edges from line 1 to line 11 and the
+# 6 of the strip: 16, which two reductions of 3 to 1, outside and inside the thigh, bring down to the 12 of the leg.
+# Rows meet at the side as round a pivot and open towards the middle, front and back (polycount-Quasar-buttock-pivot.jpg).
+# strip: arc from the middle to line 1 and from line 11 to the middle; 0: all the lines evenly spread. z: over the height of the body.
+floor = 0.009           # half the width of the strip under the body: from there out the inner side of the thigh begins
+hip = [0.049, -0.012, 0.525]        # centre of the head of the thigh bone
+
+# Man and woman have their own rows, tilted as in a4s-tilt-female-male.jpg (about 15 degrees in him, 29 in her, read off the picture);
+# here 12 and 24, so that the waist keeps its height on the reference bodies.
+[pelvis.male]           # level; fold of the buttock short and flat, over lines 9 to 11
+rows = [
+    { name = "crease", strip = [0.019, 0.013], z = [0.483, 0.487, 0.502, 0.520, 0.535, 0.545, 0.547, 0.532, 0.503, 0.474, 0.460, 0.464, 0.476] },
+    { name = "seat low", strip = [0.020, 0.015], z = [0.503, 0.505, 0.516, 0.532, 0.547, 0.556, 0.558, 0.548, 0.524, 0.501, 0.485, 0.483, 0.488] },
+    { name = "seat", strip = [0.021, 0.017], z = [0.523, 0.525, 0.534, 0.548, 0.560, 0.568, 0.570, 0.562, 0.544, 0.525, 0.510, 0.507, 0.508] },
+    { name = "hip low", strip = [0.021, 0.019], z = [0.544, 0.545, 0.552, 0.563, 0.573, 0.580, 0.582, 0.576, 0.564, 0.550, 0.538, 0.534, 0.534] },
+    { name = "hip", strip = [0, 0], z = [0.564, 0.565, 0.570, 0.579, 0.587, 0.592, 0.594, 0.591, 0.584, 0.575, 0.567, 0.563, 0.562] },
+    { name = "crest", strip = [0, 0], z = [0.585, 0.586, 0.589, 0.595, 0.601, 0.605, 0.607, 0.607, 0.605, 0.601, 0.597, 0.594, 0.593] },
+    { name = "waist", strip = [0, 0], z = [0.605, 0.605, 0.607, 0.610, 0.614, 0.618, 0.621, 0.624, 0.626, 0.627, 0.627, 0.627, 0.627] },
+]
+
+[pelvis.female]         # tilted: back of the waist 0.044 higher than its front; fold long, curved and lower, over lines 8 to 11
+rows = [
+    { name = "crease", strip = [0.019, 0.013], z = [0.483, 0.487, 0.498, 0.515, 0.531, 0.541, 0.541, 0.519, 0.485, 0.464, 0.458, 0.466, 0.472] },
+    { name = "seat low", strip = [0.020, 0.015], z = [0.503, 0.505, 0.515, 0.530, 0.544, 0.552, 0.551, 0.536, 0.511, 0.493, 0.484, 0.483, 0.488] },
+    { name = "seat", strip = [0.021, 0.017], z = [0.523, 0.525, 0.533, 0.546, 0.558, 0.564, 0.564, 0.554, 0.536, 0.520, 0.510, 0.508, 0.509] },
+    { name = "hip low", strip = [0.021, 0.019], z = [0.543, 0.544, 0.551, 0.562, 0.572, 0.578, 0.580, 0.575, 0.563, 0.551, 0.542, 0.538, 0.538] },
+    { name = "hip", strip = [0, 0], z = [0.563, 0.564, 0.570, 0.579, 0.587, 0.594, 0.598, 0.598, 0.592, 0.584, 0.577, 0.573, 0.572] },
+    { name = "crest", strip = [0, 0], z = [0.583, 0.584, 0.588, 0.596, 0.604, 0.611, 0.617, 0.620, 0.620, 0.617, 0.613, 0.610, 0.609] },
+    { name = "waist", strip = [0, 0], z = [0.605, 0.605, 0.609, 0.615, 0.622, 0.630, 0.637, 0.643, 0.647, 0.649, 0.649, 0.649, 0.649] },
+]
+
+[belly]
+# From the waist to the lower edge of the ribs, on the 13 lines of the pelvis. The last row runs nearly level, a little under the fold of
+# the chest: when it followed the arch of the ribs, one row was crushed under the chest muscle and the flank had four rows beside tall quads
+# of the chest. The rows are as far apart as those of the chest above. Line 0 lies between the two straight muscles, line 3 on their outer edge.
+spine = [0.0, 0.0, 0.640]           # middle of the lower back, for the bend test
+
+# forms: name, side (front -1, back 1), across, height, half width, half height, how far out; all over the height of the body
+[belly.male]            # nearly straight flanks; straight muscles with an edge, muscle over the hip bone, two columns beside the spine
+rows = [
+    { name = "navel",      strip = [0, 0], z = [0.624, 0.624, 0.625, 0.627, 0.630, 0.633, 0.635, 0.638, 0.640, 0.641, 0.642, 0.642, 0.642] },
+    { name = "belly",      strip = [0, 0], z = [0.643, 0.643, 0.643, 0.643, 0.645, 0.648, 0.650, 0.652, 0.654, 0.655, 0.657, 0.657, 0.657] },
+    { name = "belly high", strip = [0, 0], z = [0.662, 0.661, 0.660, 0.660, 0.661, 0.663, 0.665, 0.666, 0.668, 0.670, 0.671, 0.672, 0.672] },
+    { name = "rib edge",   strip = [0, 0], z = [0.681, 0.680, 0.678, 0.677, 0.677, 0.678, 0.679, 0.680, 0.682, 0.684, 0.686, 0.687, 0.687] },
+]
+forms = [
+    ["line of the belly",   -1, 0.000, 0.668, 0.009, 0.034, -0.0055],   # a furrow above the navel; below it the two muscles touch
+    ["straight muscle",     -1, 0.027, 0.660, 0.013, 0.045,  0.0045],
+    ["lower belly",         -1, 0.000, 0.580, 0.030, 0.014,  0.0020],
+    ["edge of the belly",   -1, 0.056, 0.650, 0.008, 0.035, -0.0050],
+    ["over the hip bone",   -1, 0.082, 0.618, 0.016, 0.012,  0.0060],   # the muscle of the flank ends in a roll on the hip bone
+    ["under the hip bone",  -1, 0.066, 0.588, 0.016, 0.010, -0.0040],   # the line from the hip bone down to the groin
+    ["flank behind",         1, 0.078, 0.618, 0.018, 0.012,  0.0045],
+    ["columns of the back",  1, 0.030, 0.655, 0.012, 0.040,  0.0045],
+    ["line of the spine",    1, 0.000, 0.650, 0.008, 0.040, -0.0060],
+]
+
+[belly.female]          # hourglass: narrowest at the side in the first row; round lower belly, hollow back, no edges of muscle
+rows = [
+    { name = "navel",      strip = [0, 0], z = [0.623, 0.623, 0.626, 0.631, 0.636, 0.643, 0.649, 0.654, 0.658, 0.660, 0.660, 0.661, 0.661] },
+    { name = "belly",      strip = [0, 0], z = [0.641, 0.641, 0.643, 0.646, 0.651, 0.656, 0.661, 0.665, 0.668, 0.671, 0.672, 0.673, 0.673] },
+    { name = "belly high", strip = [0, 0], z = [0.660, 0.659, 0.659, 0.661, 0.665, 0.669, 0.673, 0.676, 0.679, 0.682, 0.683, 0.685, 0.685] },
+    { name = "rib edge",   strip = [0, 0], z = [0.678, 0.677, 0.676, 0.677, 0.679, 0.682, 0.685, 0.687, 0.690, 0.693, 0.695, 0.697, 0.697] },
+]
+forms = [
+    ["lower belly",         -1, 0.000, 0.585, 0.034, 0.018,  0.0045],   # round and soft under the navel
+    ["line of the belly",   -1, 0.000, 0.668, 0.009, 0.028, -0.0035],
+    ["edge of the belly",   -1, 0.048, 0.660, 0.010, 0.028, -0.0030],
+    ["under the hip bone",  -1, 0.070, 0.585, 0.018, 0.012, -0.0025],
+    ["columns of the back",  1, 0.026, 0.660, 0.011, 0.035,  0.0030],
+    ["line of the spine",    1, 0.000, 0.650, 0.009, 0.045, -0.0050],
+]
+
+[chest]
+# Rib cage and shoulders, from the edge of the ribs to the base of the neck. The flow is that of the reference mesh: rows are rings round the
+# neck that pass over the shoulder, columns run from the neck down the trunk and out along the arm, as in a raglan sleeve.
+# A strip of quads of the reference is kept or closed as a whole, so the flow stays while the count falls. The numbers say which strips stay:
+# the ones that pass nearest to that place on the woman. Heights and places in thousandths of the height of the body.
+flank = [-18, -4, 9, 24]                            # from the belly, through the armpit, along the inside of the arm: depth at the belly
+front = [5, 24, 43, 62, 73]                         # from the belly to the neck, in front: distance from the middle
+back = [6, 18, 30]                                  # the same, behind
+under = [706]                                       # from the breast bone under the chest muscle into the arm: height at the breast bone
+sleeve = [-60, -15, 25, 60, 100]                    # from the neck along the arm: degrees round the arm, 0 on top, front negative
+fold = [814]                                        # from the back round the armpit and up the chest to the neck: height at the spine
+arm_turn = 0                                        # columns that the arm is turned by against the ring of the trunk: one number for both sexes (S7)
+rings = [697, 729, 747, 767, 787, 805, 819]         # from the breast bone over the shoulder to the spine: height at the breast bone
+relax = 6
+# `weights`, for the pose test: the arm turns whole from `top` (on the shoulder) and `pit` (in the armpit) along the arm on, measured from the
+# joint; the skin gives down to `give` rows of the belly; the shoulder slides `forward` degrees when the arm points ahead
+
+[chest.male]
+weights = { top = 0.085, pit = 0.135, give = 3, forward = 10 }
+forms = [
+    ["chest muscle",         -1, 0.055, 0.738, 0.030, 0.020,  0.0060],
+    ["breast bone",          -1, 0.000, 0.745, 0.009, 0.035, -0.0060],
+    ["under the chest",      -1, 0.055, 0.695, 0.035, 0.006, -0.0020],
+    ["under the collar",     -1, 0.075, 0.806, 0.020, 0.009, -0.0040],
+    ["wing of the back",      1, 0.095, 0.715, 0.018, 0.030,  0.0050],
+    ["shoulder blade",        1, 0.075, 0.775, 0.018, 0.022,  0.0050],
+    ["beside the blade",      1, 0.042, 0.775, 0.009, 0.025, -0.0030],
+    ["line of the spine",     1, 0.000, 0.745, 0.008, 0.050, -0.0060],
+]
+
+[chest.female]
+weights = { top = 0.100, pit = 0.135, give = 3, forward = 0 }
+# quads: which quads of the flow the ring goes round, by their middle: from, to across; from, to up.
+# outline: middle across and up, half width and half height, and the inner ring over it.
+breast = { quads = [0.015, 0.070, 0.700, 0.763], outline = [0.048, 0.728, 0.034, 0.034, 0.68] }
+forms = [
+    ["under the collar",     -1, 0.066, 0.806, 0.018, 0.009, -0.0025],
+    ["shoulder blade",        1, 0.066, 0.775, 0.016, 0.022,  0.0025],
+    ["line of the spine",     1, 0.000, 0.745, 0.009, 0.050, -0.0040],
+]
+
+[head]
+# Neck and head. Strips of quads of the reference mesh are closed one by one until `quads` are left in the half, the least needed first: the
+# need is the length of its edges over the length wanted at that place. `fine`: where the features are, seen from the front (middle across
+# and up, reach across and up).
+quads = 255
+feature = 0.0053
+face = 0.0155
+skull = 0.019
+neck = 0.015
+jaw = [0.878, -0.060, 0.38]             # for the bend test: the head turns whole over this line (height, at this depth, slope towards the back)
+pivot = [0.0, -0.010, 0.872]            # and the neck round this point, the middle of its bones
+fine = [[20, 935, 13, 9], [0, 896, 19, 10], [4, 911, 11, 10]]
+
+# style: how much of the way from the person to that character. eye: size of the opening over that. moves: places of pieces/head.py pushed
+# outwards, back and up, in thousandths.
+[head.male]
+style = { orc = 0.20, goblin = 0.30 }
+eye = 1.12
+moves = [
+    ["eye above",            0.0,  0.0, -0.8],
+    ["brow inside",          0.0, -2.0, -0.5],
+    ["brow",                 0.0, -2.0,  0.0],
+    ["brow outside",         1.0, -1.0,  1.0],
+    ["cheekbone",            2.0,  0.0,  0.0],
+    ["corner of the jaw",    3.0,  0.0, -2.0],
+    ["jaw",                  2.5, -1.0, -1.0],
+    ["front of the jaw",     2.5, -2.0, -1.0],
+]
+
+[head.female]
+style = { orc = 0.40, goblin = 0.05 }
+eye = 1.22
+moves = [
+    ["eye above",            0.0,  0.0, -0.6],
+    ["brow inside",          0.0,  0.0,  1.0],
+    ["brow",                 0.0,  0.0,  1.5],
+    ["brow outside",         0.0,  0.0,  1.5],
+    ["cheekbone",            1.0,  0.0,  1.0],
+    ["corner of the jaw",   -2.0,  0.0,  1.0],
+    ["jaw",                 -1.5,  0.0,  0.5],
+]
+
+[hand]
+# Hand: strips of quads of the reference hand are closed until about `quads` are left in the left hand. finger, palm: length wanted for an edge there.
+# tube: sides of a finger. joints: where the two last joints of a finger are, from its tip over the length from tip to knuckle.
+quads = 280
+finger = 0.0050
+palm = 0.0100
+tube = 6
+joints = [0.24, 0.53]

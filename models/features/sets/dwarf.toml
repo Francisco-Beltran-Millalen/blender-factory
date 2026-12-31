@@ -1,0 +1,8 @@
+sexes = ["male"]
+colour = "#a8531f"
+
+[features]
+nose = "human_strong"
+ear = "human"
+hair = "braid_back"
+beard = "dwarf_braided"

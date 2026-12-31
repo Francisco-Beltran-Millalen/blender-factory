@@ -39,7 +39,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 
 | Part | What | Language | Start here |
 |---|---|---|---|
-| `models/` | Low-poly body parts built by scripts, step by checked step (leg, pelvis, torso, arm) | English | `models/README.md`, then `models/docs/methods/README.md` |
+| `models/` | A library of body pieces with game topology, for man and woman, and the characters made with it | English | `models/AGENTS.md` |
 | `animation/` | Character animation: generator, control rig, Universal Animation Library retargeting, export to Godot, and the Godot movement lab | Spanish | `animation/CLAUDE.md`, then `animation/PLAYBOOK.md` |
 | `textures/` | Stylised PBR textures by recipe: UVs, maps, smart materials, hand paint, export | English | `textures/README.md`, then `textures/docs/method.md` |
 
@@ -49,7 +49,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 
 - Blender 5.x on `PATH` (`blender`).
 - Godot 4.7 on `PATH` (`godot`) for the movement lab.
-- Python 3 with `models/requirements.txt` (`python3 -m venv models/.venv`).
+- Python 3 with numpy.
 - `animation/referencias/` holds third-party references; it is not in git (see
   `animation/referencias/README.md` for where each one comes from).
 

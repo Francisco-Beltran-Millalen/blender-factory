@@ -1,0 +1,82 @@
+# Qué clips pide cada árbol de animación, para que un `AnimationTree` sirva igual con cualquier cuerpo.
+#
+# `cuerpos`: los que ya lo cumplen, y `revisar` no deja que dejen de cumplirlo. Lo que le falta a los demás: `clips.py arboles`.
+# `mezcla = true`: los puntos suenan a la vez, así que son ciclos, duran lo mismo y pisan en la misma fase (regla M12 del PLAYBOOK).
+# {dir}: forward, forward-left, left, back-left, back, back-right, right, forward-right. {lado}: left, right.
+
+[[arbol]]
+nombre = "walk-8"
+nodo = "BlendSpace2D"
+mezcla = true
+clips = ["walk-{dir}-loop"]
+cuerpos = ["orca"]
+
+[[arbol]]
+nombre = "jog-8"
+nodo = "BlendSpace2D"
+mezcla = true
+clips = ["jog-{dir}-loop"]
+cuerpos = ["orca"]
+
+[[arbol]]
+nombre = "run-8"
+nodo = "BlendSpace2D"
+mezcla = true
+clips = ["run-{dir}-loop"]
+cuerpos = ["orca"]
+
+[[arbol]]
+nombre = "jump-8"
+nodo = "StateMachine"
+clips = ["jump-{dir}", "jump-up"]
+cuerpos = ["orca"]
+
+[[arbol]]
+nombre = "gait-transitions"
+nodo = "StateMachine"
+clips = ["idle-loop", "walk-start", "walk-stop", "walk-turn", "jog-start", "jog-stop", "jog-turn", "jog-pivot", "run-start", "run-stop", "run-turn", "run-pivot"]
+cuerpos = ["goblin", "humano"]
+
+[[arbol]]
+nombre = "climb"
+nodo = "BlendSpace2D"
+clips = ["climb-idle-loop", "climb-up-loop", "climb-down-loop", "climb-left-loop", "climb-right-loop"]
+cuerpos = ["goblin", "humano"]
+
+[[arbol]]
+nombre = "reactions"
+nodo = "StateMachine"
+clips = ["hit-front", "hit-back", "hit-{lado}", "stagger-back", "getup-front", "getup-back"]
+cuerpos = ["goblin", "humano"]
+
+[[arbol]]
+nombre = "2h-aim"
+nodo = "BlendSpace2D"
+clips = ["2h-stance-center-loop", "2h-stance-up-loop", "2h-stance-down-loop", "2h-stance-{lado}-loop", "2h-stance-up-{lado}-loop", "2h-stance-down-{lado}-loop"]
+cuerpos = ["goblin", "humano"]
+
+[[arbol]]
+nombre = "2h-attacks"
+nodo = "StateMachine"
+clips = ["2h-guard-loop", "2h-swing-{lado}", "2h-swing-up", "2h-thrust", "2h-swing-{lado}-hold-loop", "2h-swing-up-hold-loop", "2h-thrust-hold-loop",
+         "2h-swing-{lado}-bounce", "2h-swing-up-bounce", "2h-thrust-bounce"]
+cuerpos = ["goblin", "humano"]
+
+[[arbol]]
+nombre = "longsword-guard-step"
+nodo = "StateMachine"
+clips = ["longsword-guard-loop", "longsword-guard-step-{dir}"]
+cuerpos = ["humano"]
+
+[[arbol]]
+nombre = "longsword-guard-step-lead-right"
+nodo = "StateMachine"
+clips = ["longsword-guard-lead-right-loop", "longsword-guard-step-{dir}-lead-right"]
+cuerpos = ["humano"]
+
+[[arbol]]
+nombre = "longsword-attacks"
+nodo = "StateMachine"
+clips = ["longsword-guard-loop", "longsword-slash-{lado}", "longsword-slash-down", "longsword-rise-{lado}", "longsword-thrust-{lado}", "longsword-parry", "longsword-bounce",
+         "longsword-block-{lado}", "longsword-block-{lado}-hold-loop", "longsword-block-{lado}-hit"]
+cuerpos = ["humano"]

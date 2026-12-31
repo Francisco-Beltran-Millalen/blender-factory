@@ -1,0 +1,76 @@
+{
+ "goblin": {
+  "arm": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "4233a5e45089ce43"
+  },
+  "features": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "8300daf2f153f1ad"
+  },
+  "foot": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "4fdf9f014af6f593"
+  },
+  "hand": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "6b3f5621f7f355ea"
+  },
+  "head": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "1d0525441d03cd45"
+  },
+  "leg": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "4da0c39d0e40fda6"
+  },
+  "torso": {
+   "date": "2026-12-30",
+   "note": "base approved whole on 2026-12-24 (docs/methods/races.md)",
+   "stamp": "38c57a0389cff83d"
+  }
+ },
+ "orc_female": {
+  "arm": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "2a0051329226672f"
+  },
+  "features": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "cbbdfafebd9e8788"
+  },
+  "foot": {
+   "date": "2026-12-30",
+   "note": "new loops, 282 triangles, approved by the user 2026-12-30",
+   "stamp": "85b46af1cde9b34c"
+  },
+  "hair": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "c390dde255ac18ee"
+  },
+  "head": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "2b3d170cfdf63718"
+  },
+  "leg": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "d1a918c8b5ebc27d"
+  },
+  "torso": {
+   "date": "2026-12-30",
+   "note": "body and face called ready on 2026-12-26 (docs/methods/races.md); clothes not judged",
+   "stamp": "31b793aca53d8dee"
+  }
+ }
+}

@@ -9,8 +9,9 @@ cd "$(dirname "$0")/.."
 A_LA_VEZ="${A_LA_VEZ:-2}"
 export CUERPO="${1:-goblin}"
 destino=personajes/$CUERPO/biblioteca
-python3 generador/traer_del_juego.py
 [ "$CUERPO" != orca ] || blender -b --factory-startup --python-exit-code 1 --python generador/exportar_marcha.py -- orca | grep EXPORTADO
+python3 clips/clips.py aplicar "$CUERPO"          # lo corregido a mano y lo retirado, encima de lo generado
+python3 clips/clips.py revisar "$CUERPO" --corto
 export BIBLIOTECA="$PWD/simulacion/work/biblioteca_nueva_$CUERPO" OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
 registro=simulacion/work/biblioteca_log_$CUERPO
 vistas=$destino

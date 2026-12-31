@@ -1,0 +1,10 @@
+sexes = ["male", "female"]
+
+[features]
+nose = "troll"
+mouth = "troll"
+eyes = "troll"
+ear = "troll"
+tusk = "troll"
+hair = "mohawk"
+claw = "claw3"

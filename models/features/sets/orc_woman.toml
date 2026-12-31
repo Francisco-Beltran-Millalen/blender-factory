@@ -1,0 +1,10 @@
+sexes = ["female"]
+colour = "#342a33"
+
+[features]
+nose = "orc"
+mouth = "orc"
+eyes = "orc"
+ear = "orc"
+tusk = "orc_female"
+hair = "braid_back"

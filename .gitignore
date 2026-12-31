@@ -5,3 +5,6 @@ work/
 
 # third-party art: never in git
 models/references/warcraft_rumble_alliance_huntress/
+models/references/topology/
+models/references/anatomy/
+models/references/meshes/

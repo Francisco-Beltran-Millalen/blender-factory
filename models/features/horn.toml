@@ -1,0 +1,101 @@
+# Horns: tubes that come out of the skull, each side the mirror of the other.
+# References (models/references/topology/horn/): Doom, Terrorblade and Magnus of Dota 2; Warcraft satyr and tauren; bighorn ram
+# (head and skull) and greater kudu. Measured, in head heights (crown to chin): root diameter 0.25 to 0.35, length 1 to 2,
+# a ram curls about 330 degrees beside the head. The old tiefling of this repo: root 0.24, length 1.0, 6 sides, one side curl.
+#
+# Sizes are head heights. Directions are [out, back, up]. `at` is a landmark, or [degrees round from the front, degrees up].
+# length, radius (at the root), sink (length under the skin), tip (radius of the last ring over `radius`),
+# taper [a, b]: radius goes as (1 - t^a)^b, so a > 1 stays thick longer and b > 1 thins early; curl > 1 bends more near the tip;
+# sides, rings; oval [front-back, thickness]; roll, twist (degrees); crest (one sharp edge); collar (swelling where it comes out);
+# ridges [segments, step] in place of rings; broken (uneven end); clear: the axis stays this many radii off the skin;
+# bend: in how many radii the horn turns from square-to-the-skin into its path.
+attach = "seat"
+triangles = 750         # both horns; the head piece has about 1700, horns are the largest accessory of the head
+low = 0.83              # lowest height of the body that the picture shows
+
+[variant.ram]           # full curl round the ear
+at = [50, 48]
+path = [[0.45, 0.8, 0.6], [0.25, 1, 0.0], [0.05, 0.75, -0.75], [0.0, 0.1, -1], [0.05, -0.7, -0.7], [0.35, -1, 0.15], [1, -0.45, 0.55]]
+bend = 3.0
+length = 3.1
+radius = 0.23
+sink = 0.1
+taper = [1.7, 1.0]
+sides = 7
+rings = 18
+oval = [1.1, 0.85]
+crest = 0.12
+collar = 0.1
+tip = 0.14
+curl = 1.15
+
+[variant.bull]          # out, then forward and up (tauren)
+at = [72, 45]
+path = [[1, 0.1, 0.05], [1, -0.2, 0.3], [0.5, -0.55, 0.8]]
+length = 1.1
+radius = 0.19
+sink = 0.1
+taper = [1.4, 1.0]
+sides = 7
+rings = 8
+collar = 0.12
+
+[variant.demon_back]    # sweeps back along the skull, tip lifted (tiefling)
+at = [32, 50]
+bend = 2.6
+path = [[0.45, 0.5, 0.75], [0.35, 1, 0.1], [0.25, 1, -0.45], [0.2, 1, -0.05], [0.3, 0.8, 0.65]]
+length = 1.6
+radius = 0.165
+sink = 0.1
+taper = [1.3, 1.0]
+sides = 6
+rings = 10
+oval = [0.85, 1.1]
+crest = 0.15
+
+[variant.demon_up]      # S curve: out, in, out again (Doom)
+at = [32, 52]
+path = [[0.85, -0.2, 0.55], [0.55, 0.1, 1], [-0.15, 0.25, 1], [-0.1, -0.05, 1], [0.45, -0.3, 0.9]]
+length = 1.5
+radius = 0.19
+sink = 0.1
+taper = [1.0, 1.4]
+sides = 7
+rings = 11
+crest = 0.1
+
+[variant.antelope]      # long, ridged, twisting (kudu, satyr)
+at = [40, 58]
+path = [[0.35, 0.15, 1], [0.8, 0.6, 0.55], [0.3, 0.9, 0.65], [0.05, 0.45, 1], [0.6, 0.15, 0.9]]
+length = 1.9
+radius = 0.175
+sink = 0.1
+taper = [1.25, 1.0]
+sides = 6
+ridges = [8, 0.09]
+rings = 14
+
+[variant.stub]          # broken off
+at = [35, 55]
+path = [[0.45, -0.3, 1], [0.35, 0.3, 1]]
+length = 0.34
+radius = 0.16
+sink = 0.1
+taper = [2.0, 1.0]
+tip = 0.7
+broken = 0.55
+sides = 7
+rings = 5
+collar = 0.12
+
+[variant.centre]        # one horn in the middle of the forehead
+at = "forehead"
+middle = true
+path = [[0, -1, 0.55], [0, -0.55, 1], [0, 0.15, 1]]
+length = 0.75
+radius = 0.17
+sink = 0.08
+taper = [1.1, 1.0]
+sides = 6
+rings = 7
+oval = [1.0, 0.95]

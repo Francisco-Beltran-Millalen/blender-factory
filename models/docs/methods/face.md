@@ -1,6 +1,7 @@
 # Face and hand
 
-Status: draft. Ranges and rules: `face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
+Status: draft. Scope: the earlier build (`surface/`) and the faces of characters; the pieces `head` and `hand` follow [pieces.md](pieces.md), with other ring counts.
+Ranges and rules: `surface/face.toml`. Connections: Blender Studio head, CC0 (`head_topology.json`); positions are ours.
 
 ## 1. Build order
 
@@ -94,17 +95,19 @@ Not made: teeth, mouth bag, beard. The mouth is closed.
 
 name volumes → measure landmarks on the ruler → build → compare (`face_sheet.py`) → check (`face_rules.py`) → a defect that only the eye finds becomes a rule.
 
-    python3 research/prototypes/make.py            # build, rules, mesh, silhouettes, pictures: 45 s
-    python3 research/prototypes/make.py orc ids    # close-ups with vertex numbers
-    python3 research/prototypes/make.py --accept   # approved: new baseline
+    python3 surface/make.py            # build, rules, mesh, silhouettes, pictures: 45 s
+    python3 surface/make.py orc ids    # close-ups with vertex numbers
+    python3 surface/make.py --accept   # approved: new baseline
 
 - **Surface fit** (`surface_fit.py`; Hoppe, *Mesh Optimization*, 1993): moves vertices ≤ 7 mm so that faces, not vertices, lie on the skin. Hand-placed parts are locked. Only skin seen from outside counts.
 - Silhouette similarity between races warns, it does not fail.
 - No automatic remeshers: races must share one topology.
 
-## 5. GNM Head: optional ruler (not adopted)
+## 5. GNM Head: ruler and lender of expressions, not a style
 
-Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 identity and 383 expression sliders, `mean + Σ slider × basis`. Local copy in `work/gnm/`; study file: `races/gnm_study.py`.
+Used in `pieces/head_bend.py`: 20 places that both heads have take each point of ours to that head, and the move of the expression comes back. The form of our faces comes from the orc and the goblin.
+
+Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 identity and 383 expression sliders, `mean + Σ slider × basis`. Local copy in `work/gnm/`; study file: `archive/characters/gnm_study.py`.
 
 | Ratio (240 generated heads) | Women | Men | Tiefling |
 |---|---|---|---|
@@ -117,7 +120,7 @@ Statistical head from 3D scans (https://github.com/google/GNM, Apache 2.0): 253 
 | eyes to mouth / eyes to chin | 0.62 | 0.61 | 0.65 |
 
 Reading: style lives in the widths; heights stay human. These ratios do not separate women from men.
-Never use it to replace the ranges of `face.toml`. The importer's optional skin texture is CC BY-NC-SA: not for a game.
+Never use it to replace the ranges of `surface/face.toml`. The importer's optional skin texture is CC BY-NC-SA: not for a game.
 
 ## Sources
 
