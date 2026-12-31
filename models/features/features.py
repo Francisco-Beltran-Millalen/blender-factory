@@ -7,7 +7,7 @@
     python3 features/features.py show  <kind> [variant] [--out png] [--sex male|female]   one row per variant, on the head
     python3 features/features.py check | show set [name]             several features on one head: features/sets/<name>.toml
 
-Plain python3: it starts Blender itself, and builds the head once with pieces/pieces.py when it is missing (--fresh: again).
+Plain python3: it starts Blender itself, and builds the head or the body with pieces/pieces.py when it is missing or older than the pieces (--fresh: again).
 """
 import argparse
 import importlib
@@ -26,8 +26,18 @@ SEXES = ("male", "female")
 NEEDED = ("attach", "triangles", "variant")
 
 
-def host_path(sex):
-    return os.path.join(MODELS, "work", "pieces", f"head_{sex}.json")
+def host_of(kind):
+    """What carries a kind: its `host`, the head unless it says `body`."""
+    return KINDS[kind].get("host", "head")
+
+
+def host_path(sex, host="head"):
+    return os.path.join(MODELS, "work", "pieces", f"{host}_{sex}.json")
+
+
+def set_host(name):
+    """A set is built on the body when one of its features needs it; the body has the head in it."""
+    return "body" if any(host_of(k) == "body" for k in SETS[name]["features"]) else "head"
 
 
 # ---------------------------------------------------------------- inside Blender
@@ -38,8 +48,12 @@ def tree_of(p, faces):
 
 
 def crossings(p, faces):
-    tree = tree_of(p, faces)
-    return sum(x < y and not set(faces[x]) & set(faces[y]) for x, y in tree.overlap(tree))
+    """Pairs of faces that go through each other, with the quads cut on the diagonal that is worse: an engine may take either."""
+    worst = 0
+    for cut in (faces, [f[1:] + f[:1] for f in faces]):
+        tree = tree_of(p, cut)
+        worst = max(worst, sum(x < y and not set(faces[x]) & set(faces[y]) for x, y in tree.overlap(tree)))
+    return worst
 
 
 def shape_defects(f, again, host):
@@ -76,11 +90,13 @@ def clashes(made):
 
 def set_built(name, sex, out):
     """The features of a set, the shapes first, each on the head that the one before left. Gives the defects."""
-    host, made, bad = Host(host_path(sex)), [], []
+    host, made, bad = Host(host_path(sex, set_host(name))), [], []
     for kind, variant in sorted(SETS[name]["features"].items(), key=lambda x: KINDS[x[0]]["attach"] != "shape"):
         module, numbers = importlib.import_module(kind), KINDS[kind]["variant"][variant]
+        if "colour" in numbers:                 # hair and beard of one race have one colour
+            numbers = numbers | {"colour": SETS[name].get("colour", numbers["colour"])}
         f = module.build(numbers, host)
-        bad += [f"{kind} {variant}: {b}" for b in defects(kind, f, module.build(numbers, host), host)]
+        bad += [f"{kind} {variant}: {b}" for b in defects(kind, f, module.build(numbers, host), host, numbers)]
         made.append((kind, f))
         with open(os.path.join(out, f"{name}_{sex}_{len(made)}.json"), "w") as fh:
             json.dump(f.file(kind, variant, sex), fh)
@@ -89,8 +105,8 @@ def set_built(name, sex, out):
     return bad + clashes(made), len(made)
 
 
-def defects(kind, f, again, host):
-    """V2 to V7 for one variant on one body."""
+def defects(kind, f, again, host, numbers=None):
+    """V2 to V7 for one variant on one body; a module may add its own rules with `rules(feature, variant, host)`."""
     import numpy as np
     from mesh import borders, edges_of, quality
     table, bad = KINDS[kind], []
@@ -110,6 +126,7 @@ def defects(kind, f, again, host):
     quads = [q for q in faces if len(q) == 4]
     twist = quality(p, quads)[0] if quads else np.zeros(1)
     bad += [f"V5 quad folded {twist[k]:.0f}° at {p[quads[k]].mean(0).round(3)}" for k in np.where(twist > 90)[0]][:4]
+    bad += getattr(importlib.import_module(kind), "rules", lambda *a: [])(f, numbers, host)
     triangles = sum(len(q) - 2 for q in faces) * (1 if f.middle else 2)
     if triangles > table["triangles"]:
         bad.append(f"V6 {triangles} triangles, budget {table['triangles']}")
@@ -118,7 +135,13 @@ def defects(kind, f, again, host):
         if len(f.root) != len(ring) or np.abs(p[f.root] - ring).max() > 1e-6:
             bad.append(f"V3 the root is not the ring {table['port']} of the body")
         sides = {(q[i - 1], q[i]) for q in faces for i in range(len(q))}
-        if any((x, y) not in sides for x, y in zip(f.root, f.root[1:] + f.root[:1])):
+        along = list(zip(f.root, f.root[1:] + f.root[:1]))
+        # the feature runs along each side of the port the other way than the face of the body that stays beside it, or it is inside out
+        ids, gone = (host.lines | host.ports)[table["port"]], host.replaced(table)
+        stays = {(q[i - 1], q[i]) for k, q in enumerate(host.faces) if k not in gone for i in range(len(q))}
+        ends = zip(ids, ids[1:] + ids[:1])
+        wrong = any(((y, x) if (a, b) in stays else (x, y)) not in sides for (x, y), (a, b) in zip(along, ends))
+        if wrong:
             bad.append("V5 the faces go round the port the wrong way")
         if crossings(p, faces):
             bad.append(f"V5 {crossings(p, faces)} pairs of faces go through each other")
@@ -151,11 +174,11 @@ def worker(order):
     if "sets" in o:
         return None
     for sex in o["sexes"]:
-        host = Host(host_path(sex))
+        hosts = {name: Host(host_path(sex, name)) for name in {host_of(k) for k, _ in o["what"]}}
         for kind, variant in o["what"]:
-            module, table = importlib.import_module(kind), KINDS[kind]
+            module, table, host = importlib.import_module(kind), KINDS[kind], hosts[host_of(kind)]
             f = module.build(table["variant"][variant], host)
-            bad = defects(kind, f, module.build(table["variant"][variant], host), host) if o["check"] else []
+            bad = defects(kind, f, module.build(table["variant"][variant], host), host, table["variant"][variant]) if o["check"] else []
             with open(os.path.join(o["out"], f"{kind}_{variant}_{sex}.json"), "w") as fh:
                 json.dump(f.file(kind, variant, sex), fh)
             n = sum(len(q) - 2 for q in f.faces) * (1 if f.middle else 2)
@@ -177,9 +200,14 @@ def blender(order):
     return [json.loads(x[8:]) for x in r.stdout.splitlines() if x.startswith("FEATURE ")]
 
 
-def heads(fresh):
-    if fresh or not all(os.path.exists(host_path(s)) for s in SEXES):
-        subprocess.run([sys.executable, os.path.join(MODELS, "pieces", "pieces.py"), "build", "head"], check=True, stdout=subprocess.DEVNULL)
+def heads(fresh, hosts=("head",)):
+    """Builds the hosts that are missing, or older than the library of pieces."""
+    folder = os.path.join(MODELS, "pieces")
+    changed = max(os.path.getmtime(os.path.join(folder, f)) for f in os.listdir(folder) if f.endswith((".py", ".toml", ".json")))
+    for host in sorted(set(hosts)):
+        if fresh or any(not os.path.exists(p) or os.path.getmtime(p) < changed for p in (host_path(s, host) for s in SEXES)):
+            piece = "all" if host == "body" else host
+            subprocess.run([sys.executable, os.path.join(folder, "pieces.py"), "build", piece], check=True, stdout=subprocess.DEVNULL)
 
 
 def chosen(a):
@@ -194,8 +222,9 @@ def chosen(a):
 
 def made(a, out, check, sexes=SEXES):
     os.makedirs(out, exist_ok=True)
-    heads(a.fresh)
-    return blender(dict(what=chosen(a), sexes=sexes, out=out, check=check))
+    what = chosen(a)
+    heads(a.fresh, [host_of(k) for k, _ in what])
+    return blender(dict(what=what, sexes=sexes, out=out, check=check))
 
 
 def cmd_list(a):
@@ -211,7 +240,7 @@ def cmd_build(a):
 
 def sets_made(a, out):
     names = [n for n in SETS if a.variant in (None, n)] or sys.exit(f"no set {a.variant}: {', '.join(SETS)}")
-    heads(a.fresh)
+    heads(a.fresh, [set_host(n) for n in names])
     return blender(dict(sets=[(n, s) for n in names for s in SETS[n]["sexes"] if getattr(a, "sex", None) in (None, s)], out=out))
 
 
@@ -235,14 +264,14 @@ def cmd_show(a):
         with tempfile.TemporaryDirectory() as folder:
             found = sets_made(a, folder)
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            blender(dict(render=[(host_path(s), *(os.path.join(folder, f"{name}_{s}_{k + 1}.json") for k in range(n))) for name, s, n, _ in found], png=out))
+            blender(dict(render=[(host_path(s, set_host(name)), *(os.path.join(folder, f"{name}_{s}_{k + 1}.json") for k in range(n))) for name, s, n, _ in found], png=out))
         return print(out)
     with tempfile.TemporaryDirectory() as folder:
         found = made(a, folder, False, (a.sex,) if a.sex else SEXES)
-        rows = [(host_path(s), os.path.join(folder, f"{k}_{v}_{s}.json")) for k, v, s, *_ in found]
+        rows = [(host_path(s, host_of(k)), os.path.join(folder, f"{k}_{v}_{s}.json")) for k, v, s, *_ in found]
         if not a.sex:                       # every variant once, man and woman by turns
             names = list(dict.fromkeys((k, v) for k, v, *_ in found))
-            rows = [(host_path(SEXES[n % 2]), os.path.join(folder, f"{k}_{v}_{SEXES[n % 2]}.json")) for n, (k, v) in enumerate(names)]
+            rows = [(host_path(SEXES[n % 2], host_of(k)), os.path.join(folder, f"{k}_{v}_{SEXES[n % 2]}.json")) for n, (k, v) in enumerate(names)]
         os.makedirs(os.path.dirname(out), exist_ok=True)
         blender(dict(render=rows, png=out))
     print(out)

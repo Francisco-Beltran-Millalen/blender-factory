@@ -5,7 +5,7 @@ Specification format. One file per domain, no history.
 | File | Domain |
 |---|---|
 | [standard.md](standard.md) | **Contract of every piece:** terms, rules, file format, how to add one |
-| [features.md](features.md) | Ears, horns, tusks, faces, hair and the other variants that make a race |
+| [features.md](features.md) | Ears, horns, tusks, faces, hair, tails, feet and the other variants that make a race |
 | [pieces.md](pieces.md) | Rules of the generic body pieces, by piece |
 | [parts.md](parts.md) | Characters: order of the parts, approval, bend test |
 | [chest.md](chest.md) | Measures of the rib cage |

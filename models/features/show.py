@@ -1,4 +1,7 @@
-"""Pictures of variants on the head: wire at three quarters, then flat from the front, three quarters, the side and the back. One row each."""
+"""Pictures of variants on the head: wire at three quarters, then flat from the front, three quarters, the side and the back. One row each.
+
+A kind may choose in its .toml: `low` and `high`, the heights of the body that are shown; `views`, a list of [degrees, wire]; `hide`, pieces
+of the body that are not drawn; `flesh`, a seat drawn as skin; `dark`, zones of the feature drawn dark (hoof, claw)."""
 import json
 import os
 
@@ -56,6 +59,7 @@ def render(rows, out):
         bpy.data.objects.remove(ob)
     skin, own, ink = material("skin", (.60, .50, .42)), material("own", (.62, .47, .36)), material("ink", (.01, .01, .01))
     horn, ball, iris = material("horn", (.55, .50, .40), .5), material("eye", (.75, .74, .7), .4), material("iris", (.05, .04, .03), .3)
+    shade = material("dark", (.16, .12, .10), .45)
     sets = []
     for host_file, *files in rows:
         host, parts = Host(host_file), []
@@ -67,16 +71,24 @@ def render(rows, out):
                 host = host.moved(d["points"])
             else:
                 parts.append((d, table))
-        gone = {t["zone"] for _, t in parts if t["attach"] == "port"}
+        gone = set().union(*(host.replaced(t) for _, t in parts if t["attach"] == "port"))
         low = min([t.get("low", LOW) for _, t in parts] or [LOW])
-        sets.append((host, [f for f, z in zip(host.faces, host.zone) if z not in gone and host.points[f][:, 2].min() > low], parts))
+        high = max([t.get("high", 9.) for _, t in parts] or [9.])
+        hidden = [set(t.get("hide", ())) for _, t in parts]           # a piece is hidden when every feature shown hides it
+        hide = set.intersection(*hidden) if hidden else set()
+        body = [f for k, f in enumerate(host.faces) if k not in gone and host.owner[k] not in hide
+                and host.points[f][:, 2].min() > low and host.points[f][:, 2].max() < high]
+        sets.append((host, body, parts))
+    tables = [t for _, _, parts in sets for _, t in parts]         # own views only when every feature shown has them
+    views = [(np.radians(d), w) for d, w in tables[0]["views"]] if tables and all("views" in t for t in tables) else VIEWS
     ends = []
     for host, body, parts in sets:
         q = np.r_[host.points[sorted({i for f in body for i in f})], *(np.array(d["points"]).reshape(-1, 3) for d, _ in parts)]
         ends.append((q.min(0), q.max(0)))
     half = max(max(abs(a[0]), abs(b[0]), (b[1] - a[1]) / 2) for a, b in ends)
+    tall = max(b[2] - a[2] for a, b in ends)
     wide, z = 2.25 * half, 0.
-    deep = 6 * half + .5
+    deep = 6 * half + .5 + tall
     for r, ((host, body, parts), (a, b)) in enumerate(zip(sets, ends)):
         z -= b[2] + .008
         mid = np.array([0, (a[1] + b[1]) / 2, 0])
@@ -86,9 +98,14 @@ def render(rows, out):
             light = d.get("normals") and np.array(d["normals"])
             if light is not None and not d["middle"]:
                 light = np.r_[light, light * [-1, 1, 1]]
-            mat = card(f"card{r}.{n}", os.path.join(MODELS, d["texture"])) if d["texture"] else horn if table["attach"] == "seat" else own
-            meshes.append(("feature", *whole(np.array(d["points"], float).reshape(-1, 3), d["faces"], d["middle"]), mat, uv, bool(d["texture"]), light))
-        for c, (t, wire) in enumerate(VIEWS):
+            mat = card(f"card{r}.{n}", os.path.join(MODELS, d["texture"])) if d["texture"] else horn if table["attach"] == "seat" and not table.get("flesh") else own
+            p, faces = whole(np.array(d["points"], float).reshape(-1, 3), d["faces"], d["middle"])
+            zones = d["zone"] * (1 if d["middle"] else 2)
+            for tone, m in ((False, mat), (True, shade)):
+                chosen = [k for k, z in enumerate(zones) if (z in table.get("dark", ())) == tone]
+                if chosen:
+                    meshes.append(("feature", p, [faces[k] for k in chosen], m, uv and [uv[k] for k in chosen], bool(d["texture"]), light))
+        for c, (t, wire) in enumerate(views):
             spin = lambda n: np.c_[n[:, 0] * np.cos(t) - n[:, 1] * np.sin(t), n[:, 0] * np.sin(t) + n[:, 1] * np.cos(t), n[:, 2]]
 
             def turn(q):
@@ -104,7 +121,8 @@ def render(rows, out):
                     add("wire", turn(p), faces, ink, None, .0007 if name == "body" else .0009)
             e = host.ring("eye")
             size = np.ptp(e[:, 0])
-            for side in (1, -1):
+            seen = body and min(host.points[f][:, 2].min() for f in body) < e[:, 2].mean() < max(host.points[f][:, 2].max() for f in body)
+            for side in (1, -1) if seen else ():
                 for back, radius, m in ((size * .80, size * .80, ball), (size * .29, size * .336, iris)):
                     bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=turn(((e.mean(0) + [0, back, 0]) * [side, 1, 1])[None])[0])
                     bpy.context.object.data.materials.append(m)
@@ -121,13 +139,13 @@ def render(rows, out):
     scene.render.engine, scene.cycles.device = "CYCLES", "CPU"
     scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.transparent_max_bounces = SAMPLES, False, 24
     scene.view_settings.view_transform = "Standard"
-    across = len(VIEWS) * wide
+    across = len(views) * wide
     scene.render.resolution_x, scene.render.resolution_y = WIDTH, int(WIDTH * -z / across)
     camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     scene.collection.objects.link(camera)
     scene.camera = camera
     camera.data.type, camera.data.ortho_scale, camera.data.clip_end = "ORTHO", max(across, -z), 1000
-    camera.location = ((len(VIEWS) - 1) * wide / 2, -len(rows) * deep - 5, z / 2)
+    camera.location = ((len(views) - 1) * wide / 2, -len(rows) * deep - 5, z / 2)
     camera.rotation_euler = (np.pi / 2, 0, 0)
     scene.render.filepath = out
     bpy.ops.render.render(write_still=True)

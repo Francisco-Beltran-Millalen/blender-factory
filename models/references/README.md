@@ -343,3 +343,46 @@ Third-party pictures: to look at only. Sketchfab thumbnail from sketchfab.com/3d
 | `topology/eyes/Dota2_drow_ranger.png` | Long narrow eyes under straight slanted brows. dota_react/heroes/renders/drow_ranger.png | features.md A6, A7 |
 | `topology/eyes/Dota2_enchantress.png` | Large eyes, light brow, high above them. dota_react/heroes/renders/enchantress.png | features.md A6, A7 |
 | `topology/eyes/Topology_old_man_head_son30031996.jpg` | Heavy brow as a row of faces of its own over a ringed eye. son30031996, CC BY, id 504b5a560bce4add8dd0c46966e62660 | features.md A6 |
+
+## Tails, `topology/tail/`
+
+Third-party pictures: to look at only. Sketchfab thumbnails from sketchfab.com/3d-models/none-<id>; Warcraft pictures from warcraft.wiki.gg (art © Blizzard); photos from Wikimedia Commons and Flickr under the licence named.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/tail/Warcraft_draenei_female_tail.jpg` | Short and thick: 0.30 of the height, root 0.055 across, tapers in a line to a point, leaves 45 degrees down and then hangs. File:Model updates - draenei female 1.jpg | features.md T3, T4 |
+| `topology/tail/Komodo_dragon_walking_side.jpg` | A lizard tail: as long as snout to hips, root as thick as the body at the hips, half as thick at a third. Danadi Sutjianto, CC BY-SA 4.0, File:KomodoDragon JayWalking.jpg | features.md T3, T4 |
+| `topology/tail/Spade_tail_EDplus.jpg` | The spade: a flat head with two barbs that point back, on a thin shaft. "Devils Tail" by EDplus, Sketchfab Standard licence, id d2f6e6b712454485858e1a86e88833a1 | features.md T4 |
+| `topology/tail/Rat_tail_specimen_Nufkin.jpg` | Long, very thin, ringed all the way, thins evenly. Nufkin, CC BY-SA 2.0, flickr.com/photos/37996591129@N01/113810223 | features.md T4 |
+| `topology/tail/Lowpoly_puma_NHMLA.jpg` | A cat tail at low polygon count: even rings along a thin tube, the curve carried by few loops. NHMLA, CC BY-NC-SA, id 127d1e97f983440e8f9c15d19e5b868e | features.md T2 |
+
+## Feet of races, `topology/foot_fantasy/`
+
+Third-party pictures: to look at only. Warcraft pictures from warcraft.wiki.gg (art © Blizzard); Dota 2 render from the Steam CDN (© Valve).
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/foot_fantasy/Warcraft_draenei_male_hooves.jpg` | Hoof 1.4 times as wide as the shank, height 0.65 of its width, a notch in front up to two thirds. File:Model updates - draenei male 1.jpg | features.md F3, F4 |
+| `topology/foot_fantasy/Warcraft_satyr_hooves.jpg` | Two separate wedges, about 15 degrees apart. Art by Ariel Fain, © Blizzard, File:Satyr legion model showcase.jpg | features.md F3 |
+| `topology/foot_fantasy/Warcraft_tauren_Stonehoof.jpg` | A heavy block half as high as wide under a skirt of hair a little wider than the hoof. File:WR Stonehoof Tauren showcase by Bryan Bedford.jpg | features.md F4 |
+| `topology/foot_fantasy/Roe_deer_cloven_hoof.jpg` | A real cloven hoof: two pointed claws with a narrow cleft that opens to the tip. Joachim Bäcker, public domain, File:Capreolus capreolus cloven hoof.jpg | features.md F3 |
+| `topology/foot_fantasy/Warcraft_worgen_paws.jpg` | Paw twice as wide as the shank, toes 0.35 to 0.4 of the foot, a claw half a toe long. File:Model updates - worgen male 2.jpg | features.md F4 |
+| `topology/foot_fantasy/Warcraft_vulpera_paws.jpg` | Four short round toes, a paw a third longer than wide. File:Vulpera (playable).jpg | features.md F4 |
+| `topology/foot_fantasy/Dota2_doom_bringer.png` | Big feet and claws as a silhouette at game distance, a spur behind. cdn.cloudflare.steamstatic.com, dota_react/heroes/renders/doom_bringer.png | features.md F4 |
+| `topology/foot_fantasy/Lizardman_three_toes_bumstrum.jpg` | Three long toes 25 to 30 degrees apart, each a tube with its claw. bumstrum, CC BY, id a710eb3eaeab4200a2ff83abc9b0c4db | features.md F4 |
+
+## Ponytails, plaits, crests and beards, `topology/hair/`
+
+Third-party pictures: to look at only.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/hair/wow_troll_ponytail-tie.png` | Ponytail: hair combed flat to a high knot, a wrapped leather tie, a tail of big pointed locks, long loose locks at the face. https://news.blizzard.com/en-us/world-of-warcraft/24038517 (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_troll_crest-solid.png` | A troll crest is one solid mass with a jagged, backward edge, as wide as a third of the head; no sky through it. Same page (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_braids_topknot_crest.png` | Plaits as thick solid ropes with metal rings, a topknot, a crest with bare sides, chunky beards. https://news.blizzard.com/en-us/world-of-warcraft/24104276/ (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_beards_braided-rings.png` | Dwarf beards reach the belt: a broad bib, 2 to 3 plaits, rings at both ends, a tuft under the last one; side plaits start at the moustache. Same page (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_beard_dwarf-long.jpg` | The same from a game model: moustache into two plaits, a crossed plait in the middle down to the thighs. https://www.wowhead.com/news/warlords-of-draenor-modelviewer-images-and-video-of-new-character-models-234778 (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_topknot_back.jpg` | Topknots and long tails from behind: the hair goes into the knot with no ridge at the hairline. https://worldofwarcraft.blizzard.com/en-us/news/23737989 (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_braids_back.jpg` | One thick plait down the back with a tie at each end. Same page (Blizzard) | features.md C9, C10 |
+| `topology/hair/wow_dreads_back.jpg` | Matted hair from behind: many ropes, separate pointed ends, beads. Same page (Blizzard) | features.md C9, C10 |
+| `topology/hair/80lv_dreads_cards.jpg` | Realistic dreads: each rope reads by itself, thick at the top, thin ragged tip. https://80.lv/articles/creating-long-dreadlocks-in-maya-marmoset-toolbag (Guellor Maweja) | features.md C9, C10 |

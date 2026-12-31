@@ -81,4 +81,4 @@ def build(variant, host):
     zone = [name for name in ("stalk", "back", "rim", "rim", "groove", "ridge", "bowl") for _ in range(n)]
     faces += [[(len(rings) - 1) * n + i for i in q] for q in CAP]
     zone += ["bowl"] * len(CAP)
-    return Feature(points, faces, zone, range(10))
+    return Feature(points, [f[::-1] for f in faces], zone, range(10))        # out: against the faces of the head round the port

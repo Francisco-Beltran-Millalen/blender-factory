@@ -83,7 +83,7 @@ def joined(variant):
     sides = {(f[i - 1], f[i]) for f in faces for i in range(len(f))}
     if any((f[i - 1], f[i]) in sides for f in new for i in range(4)):
         faces = [f[::-1] for f in faces]
-    return faces + new, len(new)
+    return [f[::-1] for f in faces + new], len(new)              # out: against the faces of the head round the port
 
 
 def build(variant, host):

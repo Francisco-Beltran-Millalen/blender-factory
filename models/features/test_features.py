@@ -13,7 +13,7 @@ import features
 from feature import KINDS, SETS
 
 kinds = sys.argv[1:] or [*KINDS, "set"]
-features.heads(False)
+features.heads(False, ("head", "body"))
 bad = 0
 with tempfile.TemporaryDirectory() as folder:
     if "set" in kinds:

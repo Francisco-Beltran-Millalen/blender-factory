@@ -76,7 +76,7 @@ raise = 0.010
 thick = 0.042
 deep = 0.060
 reach = 0.62
-belly = 0.6
+belly = 0.9
 ridge = 0.35
 tragus = [0.020, 0.010, 0.0]
 
@@ -148,6 +148,6 @@ raise = 0.008
 thick = 0.060
 deep = 0.080
 reach = 0.66
-belly = 0.6
+belly = 0.9
 ridge = 0.30
 tragus = [0.028, 0.012, 0.0]

@@ -1,7 +1,7 @@
 # models/
 
 Low-poly fantasy bodies and characters, built in Blender by scripts and by hand. No poses or animation here.
-Three things live here: **pieces** (`pieces/`, generic body regions), **features** (`features/`, the variants that make a race: ears, horns, tusks...) and **characters** (`goblin/`, `races/`, checked by `parts/`).
+Three things live here: **pieces** (`pieces/`, generic body regions), **features** (`features/`, the variants that make a race: ears, horns, faces, hair, tails, feet) and **characters** (`goblin/`, `races/`, checked by `parts/`).
 Run every command from `models/`. Blender 5.x must be on `PATH`.
 
 ## Commands

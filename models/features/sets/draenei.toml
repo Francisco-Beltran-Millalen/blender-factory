@@ -1,0 +1,8 @@
+sexes = ["male", "female"]
+
+[features]
+eyes = "elf"
+ear = "elf_short"
+horn = "demon_back"
+tail = "draenei"
+hoof = "slim"

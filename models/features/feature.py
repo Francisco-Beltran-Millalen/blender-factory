@@ -10,6 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.path.dirname(HERE)
 sys.path.append(os.path.join(MODELS, "pieces"))
+from piece import face_pieces
 KINDS = {}
 for _path in sorted(glob.glob(os.path.join(HERE, "*.toml"))):
     with open(_path, "rb") as fh:
@@ -30,7 +31,13 @@ class Host:
             d = json.load(f)
         self.sex, self.points, self.faces, self.zone = d["sex"], np.array(d["points"], float), d["faces"], d["zone"]
         self.ports, self.lines, self.landmarks = d["ports"], d["lines"], {k: np.array(v) for k, v in d["landmarks"].items()}
+        self.owner = face_pieces(d)        # per face, the piece it belongs to
         self._tree = None
+
+    def replaced(self, table):
+        """The faces whose place a port feature takes: those of the zone `zone`, or of the piece `replaces` of the body."""
+        zone, piece = table.get("zone"), table.get("replaces")
+        return {k for k in range(len(self.faces)) if self.zone[k] == zone or self.owner[k] == piece}
 
     def moved(self, points):
         """The same body after a `shape`: its landmarks go with the skin round them."""
@@ -72,15 +79,18 @@ class Feature:
 
     root: the points that meet the body, in order; for `port`, as many as the ring and in its order.
     uv: per face, one (u, v) per corner. middle: it stands on the middle line and has no twin on the right.
-    texture: a png with alpha, beside the .toml or in work/. normals: one per point, where the shading is not that of the faces."""
+    texture: a png with alpha, beside the .toml or in work/. normals: one per point, where the shading is not that of the faces.
+    line (set after, not an argument): points of the centre line from root to tip, for the bones of a rig."""
 
     def __init__(self, points, faces, zone, root=(), uv=None, middle=False, texture=None, normals=None):
         self.points, self.faces, self.zone, self.root = np.asarray(points, float), [list(map(int, f)) for f in faces], list(zone), list(map(int, root))
         self.uv, self.middle, self.texture, self.normals = uv, middle, texture, normals
+        self.line = None
 
     def file(self, kind, variant, sex):
+        line = {} if self.line is None else {"line": np.asarray(self.line).tolist()}
         return dict(feature=kind, variant=variant, sex=sex, standard=1, points=self.points.tolist(), faces=self.faces, zone=self.zone, root=self.root,
-                    uv=self.uv, middle=self.middle, texture=self.texture, normals=self.normals)
+                    uv=self.uv, middle=self.middle, texture=self.texture, normals=self.normals) | line
 
 
 def reshaped(host, points):

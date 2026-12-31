@@ -1,0 +1,52 @@
+# Clawed feet, in place of the foot, on the ring of the ankle.
+# References (models/references/topology/foot_fantasy/): Warcraft worgen and vulpera; Dota 2 Doom (spur); a lizardman with three toes.
+# Measured: worgen: paw twice as wide as the shank, toes 0.35 to 0.4 of the foot, a claw half a toe long; lizardman: three long toes,
+# 25 to 30 degrees apart; vulpera: four short round toes, the paw a third longer than wide.
+#
+# Sizes: `a`, the width of the ankle ring (about 0.038 of the body), for x (to the outside) and f (ahead); `H`, its height, for z
+# (0 the floor, 1 the ring).
+# rows: rings down the foot [z of the front point, f of it, z of the back point, f of it, half width, (jag down H, jag out a)]; a jag
+# moves every other point; size: of the foot across and ahead, and of its toes; box < 1 makes the section squarer.
+# toe = one per toe, inner first [splay in degrees to the outside, length (a), width, height], the last two scale the profile;
+# profile: rings [along the toe over its length, half width (a), half height (a), bottom over the floor (a)]; claw_from: first ring of
+# the claw; tip: the point of the claw, over the length; web: how far back the walls between toes go (a).
+# spur: a claw on the heel, between rows `at` and `at` + 1; length (a), drop (H), width of its base over the opening.
+attach = "port"
+port = "ankle"
+host = "body"
+replaces = "foot"
+triangles = 700         # both feet; the foot it replaces has 564
+low = -0.005            # heights of the body that the picture shows
+high = 0.22
+dark = ["claw", "tip"]
+views = [[-45, true], [0, false], [-45, false], [-90, false], [180, false]]
+
+[variant.claw3]         # three thick toes in front and a spur on the heel (demon, raptor, lizard)
+rows = [
+    [0.76, 0.62, 0.72, -0.75, 0.60],
+    [0.58, 0.95, 0.26, -0.98, 0.72],
+    [0.46, 1.28, 0.00, -0.45, 0.94],
+    [0.38, 1.75, 0.00, 1.40, 1.20],
+]
+toe = [[-30, 1.45, 0.94, 1.00], [2, 1.80, 1.02, 1.10], [34, 1.35, 0.88, 0.94]]
+profile = [[0.40, 0.42, 0.37, 0.0], [0.82, 0.29, 0.26, 0.0], [1.04, 0.19, 0.20, 0.08]]
+claw_from = 2
+tip = 1.55
+web = 0.22
+spur = { at = 1, length = 1.10, drop = 0.36, width = 0.5 }
+size = 1.14
+
+[variant.paw]           # broad, four toes (worgen, vulpera, beast)
+rows = [
+    [0.78, 0.60, 0.74, -0.72, 0.62],
+    [0.62, 0.92, 0.28, -0.92, 0.82],
+    [0.52, 1.28, 0.00, -0.55, 1.14],
+    [0.44, 1.68, 0.00, 1.35, 1.44],
+]
+box = 0.7
+toe = [[-28, 0.95, 0.82, 0.95], [-9, 1.20, 0.86, 1.05], [10, 1.20, 0.86, 1.05], [29, 0.95, 0.80, 0.95]]
+profile = [[0.48, 0.38, 0.41, 0.0], [0.86, 0.30, 0.31, 0.0], [1.02, 0.14, 0.17, 0.18]]
+claw_from = 2
+tip = 1.34
+web = 0.18
+size = 1.14
