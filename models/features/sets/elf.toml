@@ -1,5 +1,7 @@
 sexes = ["male", "female"]
 
 [features]
+mouth = "fine"
+eyes = "elf"
 ear = "elf_long"
 hair = "long_loose"

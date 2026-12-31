@@ -105,7 +105,7 @@ def render(rows, out):
             e = host.ring("eye")
             size = np.ptp(e[:, 0])
             for side in (1, -1):
-                for back, radius, m in ((size * .60, size * .60, ball), (size * .29, size * .336, iris)):
+                for back, radius, m in ((size * .80, size * .80, ball), (size * .29, size * .336, iris)):
                     bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=turn(((e.mean(0) + [0, back, 0]) * [side, 1, 1])[None])[0])
                     bpy.context.object.data.materials.append(m)
                     bpy.ops.object.shade_smooth()

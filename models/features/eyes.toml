@@ -1,0 +1,60 @@
+# Eyes with their brow: the opening, the lids and the brow line move, no face is added. The same numbers for man and woman.
+# References (models/references/topology/eyes/, nose/, mouth/): Warcraft orc, goblin, troll and blood elf; Dota 2 Troll Warlord,
+# Enchantress and Drow Ranger; the orc and goblin of this repo (pieces/head.json). Measured, in head heights (crown to chin),
+# roughly where read off a picture: neutral opening 0.17 wide, 0.06 high, outer corner up 7 to 10 degrees; Warcraft orc about 0.10
+# to 0.14 wide, far under the brow; goblin 0.17 to 0.2, strongly slanted; blood elf about 0.2, long, outer corner up; troll about
+# 0.14 and close. Brows never rise to the middle.
+#
+# wide, tall: the opening over that of the head; tilt: degrees more, outer corner up; deep: back into the skull; apart, high: the
+# whole eye out and up; brow_forward, brow_down: the brow line; frown: its inner end lower still; lift: its outer end higher (both
+# never below 0). Lengths in head heights.
+attach = "shape"
+triangles = 0
+
+[variant.orc]               # small and deep under a heavy brow
+wide = 0.8
+tall = 0.72
+tilt = 3
+deep = 0.035
+apart = 0.008
+high = -0.004
+brow_forward = 0.045
+brow_down = 0.016
+frown = 0.02
+lift = 0.012
+
+[variant.goblin]            # large and slanted
+wide = 1.4
+tall = 1.55
+tilt = 12
+deep = -0.006
+apart = 0.022
+high = 0.0
+brow_forward = 0.022
+brow_down = -0.012
+frown = 0.012
+lift = 0.03
+
+[variant.elf]               # large and long, the outer corner raised, a light brow
+wide = 1.36
+tall = 1.1
+tilt = 11
+deep = 0.0
+apart = 0.014
+high = 0.0
+brow_forward = -0.004
+brow_down = -0.03
+frown = 0.0
+lift = 0.038
+
+[variant.troll]             # small, close and deep
+wide = 0.72
+tall = 0.7
+tilt = 2
+deep = 0.042
+apart = -0.02
+high = -0.004
+brow_forward = 0.03
+brow_down = 0.024
+frown = 0.004
+lift = 0.0

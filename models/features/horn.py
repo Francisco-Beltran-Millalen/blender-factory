@@ -4,6 +4,7 @@ from mathutils import Vector
 
 from feature import Feature, frames, smooth_step, swept
 
+NEAR = .06                      # head heights: further from the skin nothing is pushed
 STEPS = 240                     # points of the fine line that the rings are picked from
 
 
@@ -43,7 +44,9 @@ def off_skin(line, s, sink, radii, host, clear, middle):
     near = [host.skin(p) for p in line]
     ahead = np.gradient(line, axis=0)
     ahead /= np.linalg.norm(ahead, axis=1, keepdims=True)
-    push = np.array([n * max(0., clear * r - h) for (_, n, h), r in zip(near, radii)])
+    # a far point may lie behind the plane of the nearest face, a long nose for one, and still be out of the skin
+    touch = NEAR * head(host)[0]
+    push = np.array([n * max(0., clear * r - h) * (np.linalg.norm(p - q) < max(touch, clear * r)) for p, (q, n, h), r in zip(line, near, radii)])
     push -= (push * ahead).sum(1)[:, None] * ahead          # sideways only, or the line doubles back on itself
     size = np.linalg.norm(push, axis=1)
     window = STEPS // 10

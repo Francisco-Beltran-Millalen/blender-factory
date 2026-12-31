@@ -1,5 +1,8 @@
 sexes = ["male", "female"]
 
 [features]
+nose = "goblin"
+mouth = "goblin"
+eyes = "goblin"
 ear = "goblin"
 tusk = "goblin"

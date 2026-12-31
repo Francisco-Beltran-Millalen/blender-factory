@@ -308,3 +308,38 @@ its author). 80.lv and Blizzard pictures: all rights with their authors, to look
 | `topology/hair/pc_uncharted2-chloe-wires.jpg` | Wide curved cards, 3 to 4 quads across and about 10 along, laid in layers that cross; a tied tail (Rich Diamant) | features.md C3 |
 | `topology/hair/pc_udk-gow2-wire.jpg` | Short hair as many small flat cards overlapped along the jaw, from a handful of shapes (Epic Games) | features.md C4 |
 | `topology/hair/pc_varga-long.jpg` | A few large triangles as cards give a whole long mane (Paul Tosca) | features.md V6 |
+
+## Noses, `topology/nose/`
+
+Third-party pictures: to look at only. Warcraft pictures from warcraft.wiki.gg (art © Blizzard), File:Model updates - <race> <sex> <n>.jpg; Dota 2 renders from the Steam CDN (© Valve).
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/nose/Warcraft_goblin_male_heads.jpg` | Goblin: long, hooked, a bulb at the tip, wider at the wings than a person's. File:Model updates - goblin male 1.jpg | features.md A3 |
+| `topology/nose/Warcraft_troll_male_heads.jpg` | Troll: very long and broad, hangs over the upper lip, the side view is the race. File:Model updates - troll male 1.jpg | features.md A3 |
+| `topology/nose/Warcraft_dwarf_male.jpg` | A big human nose: strong bridge, round heavy tip. File:Model updates - dwarf male 1.jpg | features.md A3 |
+| `topology/nose/Dota2_troll_warlord.png` | Hooked nose of few planes under a heavy brow. dota_react/heroes/renders/troll_warlord.png | features.md A3 |
+| `topology/nose/Dota2_alchemist.png` | Short, broad, flat nose over a wide jaw, the wings as two big planes. dota_react/heroes/renders/alchemist.png | features.md A3 |
+
+## Mouths, `topology/mouth/`
+
+Third-party pictures: to look at only. Sketchfab thumbnail from sketchfab.com/3d-models/none-<id>; Warcraft pictures from warcraft.wiki.gg (art © Blizzard); Dota 2 render from the Steam CDN (© Valve).
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/mouth/Warcraft_orc_male.jpg` | Orc: mouth over half the head wide, lower jaw ahead and as wide as the face, tusks from the corners of the lower lip. File:Model updates - orc male 1.jpg | features.md A5 |
+| `topology/mouth/Warcraft_orc_male_open_mouth.jpg` | The same from three quarters: the thick lower lip is a shelf of its own. File:Model updates - orc male 3.jpg | features.md A5 |
+| `topology/mouth/Warcraft_orc_female.jpg` | A milder orc jaw on a woman: the same signs, smaller. File:Model updates - orc female 1.jpg | features.md A5 |
+| `topology/mouth/Dota2_ogre_magi.png` | Huge jaw of a few big planes, readable far away. dota_react/heroes/renders/ogre_magi.png | features.md A5 |
+| `topology/mouth/Topology_stylized_male_head_1ooooJ0Y.jpg` | Rings round the mouth, the loop from nose to chin that lets the mouth widen. 1ooooJ0Y, CC BY, id da1a8157821d4be2a956d427d437c1e1 | features.md A4 |
+
+## Eyes, `topology/eyes/`
+
+Third-party pictures: to look at only. Sketchfab thumbnail from sketchfab.com/3d-models/none-<id>; Warcraft pictures from warcraft.wiki.gg (art © Blizzard); Dota 2 renders from the Steam CDN (© Valve).
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/eyes/Warcraft_blood_elf_female.jpg` | Elf: long almond eye, outer corner raised, thin brow that runs out and up. File:Model updates - blood elf female 1.jpg | features.md A6, A7 |
+| `topology/eyes/Dota2_drow_ranger.png` | Long narrow eyes under straight slanted brows. dota_react/heroes/renders/drow_ranger.png | features.md A6, A7 |
+| `topology/eyes/Dota2_enchantress.png` | Large eyes, light brow, high above them. dota_react/heroes/renders/enchantress.png | features.md A6, A7 |
+| `topology/eyes/Topology_old_man_head_son30031996.jpg` | Heavy brow as a row of faces of its own over a ringed eye. son30031996, CC BY, id 504b5a560bce4add8dd0c46966e62660 | features.md A6 |

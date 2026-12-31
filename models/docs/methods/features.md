@@ -9,7 +9,7 @@ Command: `python3 features/features.py list | build | check | show <kind> [varia
 |---|---|---|
 | `port` | Its root ring takes the place of the faces of a zone of the body and is welded to the ring round them: same number of points, same places | ear, hand, foot |
 | `seat` | A mesh of its own whose root goes under the skin. Not welded: it may be swapped, and it moves with one bone or a few | horn, tusk, tail, hair |
-| `shape` | No new faces: the landmarks of the piece move, and the skin follows | nose, mouth, eyes |
+| `shape` | No new faces: points of the head move, and the skin follows | nose, mouth, eyes |
 
 ## 2. Rules
 
@@ -49,6 +49,18 @@ Sizes are over the height of the head, crown to chin, unless said otherwise.
 | H3 | It leaves the skin square, then bends into its path; past the root its axis stays `clear` radii off the skin | V5, [eye] |
 | H4 | 6 or 7 sides; the rings go where the line bends | V6 |
 | H5 | A tusk comes out behind the lower lip, `at` of the way to the corner of the mouth. The root must be hidden by the lip | [eye] |
+
+### Nose, mouth, eyes (`nose`, `mouth`, `eyes`, shapes)
+
+| Id | Rule | Check |
+|---|---|---|
+| A1 | A shape is handles on points of the head; the rest follows over the edges of the mesh, not through space, so it lands the same after another shape | `shape.py` |
+| A2 | Noses move by landmarks and the points round the wing; the rim of the nostril widens with the wing | `nose.py`, V5 |
+| A3 | The race of a nose reads from the side: goblin long and hooked, troll long, broad and hanging, orc short and flat, snout with a flat end | [eye] |
+| A4 | The width of a mouth is a stretch that never passes itself; both lips move alike, so it stays shut | `mouth.py`, V5 |
+| A5 | The race of a mouth is in the jaw: orc wide with a heavy lower lip ahead, goblin wide and thin with a small chin, troll long, brute square, fine narrow | [eye] |
+| A6 | The opening of the eye and its lids move as one affine map, so lids never cross | `eyes.py`, V5 |
+| A7 | Brows never rise towards the middle: `frown` and `lift` are never negative. A brow that does looks sad | `eyes.py` |
 
 ### Hair (`hair`, a seat of cards)
 

@@ -1,5 +1,8 @@
-sexes = ["male"]
+sexes = ["male", "female"]
 
 [features]
+nose = "troll"
+mouth = "troll"
+eyes = "troll"
 ear = "troll"
 tusk = "troll"

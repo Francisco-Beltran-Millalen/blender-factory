@@ -1,0 +1,8 @@
+sexes = ["female"]
+
+[features]
+nose = "orc"
+mouth = "orc"
+eyes = "orc"
+ear = "orc"
+tusk = "orc_female"
