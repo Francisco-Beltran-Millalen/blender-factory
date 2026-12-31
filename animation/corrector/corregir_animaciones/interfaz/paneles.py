@@ -6,9 +6,9 @@ from ..motor import curvas as K
 from ..motor import manijas as M
 from ..motor import poses as P
 from . import atajos
-from .estado import elegidas, en_curso, mia
+from .estado import clip_de, elegidas, en_curso, mia, versiones
 
-PAREJAS = (("cabeza", "cuello"), ("pecho", "cadera"), ("codo-izq", "codo-der"), ("muneca-izq", "palma-der"), ("pie-izq", "pie-der"),
+PAREJAS = (("cabeza", "cuello"), ("pecho", "cadera"), ("hombro-izq", "hombro-der"), ("codo-izq", "codo-der"), ("muneca-izq", "palma-der"), ("rodilla-izq", "rodilla-der"), ("pie-izq", "pie-der"),
            ("espada", "mano-der"), ("espada-punta", "espada-puno"), ("espada-filo",))
 ICONO_DE_PAPEL = {"NADA": "KEYFRAME", "CORTE": "TRIA_RIGHT", "FIN": "TRIA_LEFT"}
 FLECHA = dict(zip((f[:3] for f in atajos.FLECHAS), ("TRIA_LEFT", "TRIA_RIGHT", "TRIA_UP", "TRIA_DOWN", "ADD", "REMOVE")))
@@ -39,26 +39,30 @@ class GOLPES_PT_animacion(Seccion, bpy.types.Panel):
         if ob is None:
             aviso(l, "Abre el archivo con corrector/abrir.sh")
             return
-        c = l.column(align=True)
-        c.prop(ajustes, "clip", text="", icon="VIEWZOOM")
-        f = c.row(align=True)
-        f.operator("golpes.ver", text="Ver original", icon="HIDE_OFF").accion = ajustes.clip
-        f.operator("golpes.corregir", text="Corregir", icon="ADD")
-        c.prop(ajustes, "cuantas")
+        clip = clip_de(accion)
+        l.prop(ajustes, "clip", text="", icon="VIEWZOOM")
         if any(mia(a) for a in bpy.data.actions):
             l.menu("GOLPES_MT_mias", icon="ACTION")
-        if accion:
-            self.en_pantalla(l.box().column(align=True), accion)
+        c = l.box().column(align=True)
+        c.label(text=clip or "Elige una animación arriba", icon="ACTION")
+        for a in versiones(clip):
+            nombre = a.name.removeprefix(clip).strip("-") or "original"
+            b = c.operator("golpes.ver", text=nombre.capitalize(), icon="HIDE_OFF" if a == accion else "BLANK1", depress=a == accion)
+            b.accion = a.name
+        if accion and not mia(accion):
+            c.label(text="El original no se edita")
+        if accion and len(P.fases(accion)) > 1:
+            self.acciones(l, ajustes, accion)
+        c = l.column(align=True)
+        c.operator("golpes.corregir", text="Nueva corrección desde el original", icon="ADD")
+        c.prop(ajustes, "cuantas")
 
-    def en_pantalla(self, c, accion):
-        c.label(text=accion.name, icon="ACTION")
-        if mia(accion):
-            c.operator("golpes.ver", text="Comparar con el original", icon="ARROW_LEFTRIGHT").accion = accion["origen"]
-            return
-        c.label(text="Original: no se edita")
-        for a in bpy.data.actions:
-            if mia(a) and a.get("origen") == accion.name:
-                c.operator("golpes.ver", text=f"Volver a {a.name}", icon="ARROW_LEFTRIGHT").accion = a.name
+    def acciones(self, l, ajustes, accion):
+        c = l.column(align=True)
+        c.label(text="Acción: cada una es un clip aparte")
+        for fase, (a, b) in P.fases(accion).items():
+            nombre = ajustes.bl_rna.properties["fase"].enum_items[fase].name
+            c.prop_enum(ajustes, "fase", fase, text=f"{nombre}   {(b - a) / M.FPS:.2f} s")
 
 
 class GOLPES_PT_cuerpo(DeCorreccion, bpy.types.Panel):
@@ -107,6 +111,12 @@ class GOLPES_PT_lista(DeCorreccion, bpy.types.Panel):
 
 
 class GOLPES_UL_poses(bpy.types.UIList):
+    def filter_items(self, contexto, accion, campo):
+        """Sólo las poses de la acción elegida."""
+        poses = getattr(accion, campo)
+        desde, hasta = P.fases(accion).get(contexto.scene.golpes.fase, (0, K.largo(accion)))
+        return [self.bitflag_filter_item if desde <= p.cuadro <= hasta else 0 for p in poses], []
+
     def draw_item(self, contexto, l, accion, pose, icono, activo, campo, indice):
         aqui = pose.cuadro == contexto.scene.frame_current
         f = l.row(align=True)

@@ -1,6 +1,6 @@
 # Corregir animaciones a mano
 
-El panel **Corregir** convierte un clip en unas 10 poses que se corrigen con quince manijas. Lo aprobado pasa a ser el clip oficial (`clips/LEEME.md`).
+El panel **Corregir** convierte un clip en unas 10 poses que se corrigen con diecinueve manijas. Lo aprobado pasa a ser el clip oficial (`clips/LEEME.md`).
 
 Hoy abre `personajes/humano/humano_longsword.blend`: el cuerpo humano, su espada y sus 117 clips de espada larga.
 
@@ -18,19 +18,23 @@ Abajo a la derecha de la vista 3D, junto al panel. **Un clic elige la parte**; `
 
 - Está visto de espaldas, como en el juego: su derecha es la derecha de la pantalla.
 - Cada parte tiene el color de su manija. Al pasar el mouse dice su nombre y su atajo.
-- El brazo elige el codo y la pierna elige el pie. La espada tiene cuatro partes: hoja, *Punta*, *Filo* (el anillo) y *Puño* (el pomo). La *Muñeca* es la banda junto a la mano derecha.
+- La punta del hombro elige el hombro, el brazo elige el codo, la rótula elige la rodilla y el resto de la pierna elige el pie. La espada tiene cuatro partes: hoja, *Punta*, *Filo* (el anillo) y *Puño* (el pomo). La *Muñeca* es la banda junto a la mano derecha.
 - En *Cuerpo* se esconde o se cambia de tamaño. Si no aparece, mira que estén puestos los *Gizmos* de la vista 3D.
 
 ## Corregir
 
-1. **Elige el golpe** y pulsa *Corregir*. Hace una copia; el original no cambia. *Poses*: menos es más fácil, más se parece más al original.
+1. **Elige el golpe** en el buscador: aparece en pantalla. Debajo está su nombre y sus versiones: *Original*, *Mano*, *Mano-2*… Un clic muestra
+   cada una y la marcada es la que ves. *Ir a una corrección mía* salta a las que ya hiciste, de cualquier golpe.
+   *Nueva corrección desde el original* hace una copia; el original no cambia. *Poses*: menos es más fácil, más se parece más al original.
+   *Acción* separa el golpe en los clips que recibe el juego: *Telegraph* (avisa), *Strike* (pega) y *Recovery* (vuelve a la guardia). Al elegir
+   una, la lista, la línea de tiempo y la cámara lenta muestran sólo ésa. La pose que comparten dos acciones es una sola: si la cambias, siguen calzando.
 2. **Elige una pose** de la lista: un clic te lleva a ella, doble clic le cambia el nombre. Trabaja siempre parado en una pose, no entre dos.
 3. **Elige una parte en el dibujo:** `G` mueve, `R` gira. Se guarda sola en la pose. `Ctrl+Z` deshace.
 4. **Cambia el ritmo** con los segundos de cada pose. Con *Correr también las siguientes*, el resto se desplaza igual.
 5. **Detalles pequeños, sin el mouse** (abajo).
-6. *Recorrido de la punta* dibuja el arco. *Revisar* avisa si una mano no llega o un pie se hunde.
+6. *Recorrido de la punta* dibuja el arco. *Revisar* avisa si una mano no llega, si no rodea el mango o si un pie se hunde.
 7. **Mirar en el duelo** abre el visor de duelo-godot en cámara lenta: 0 es el golpe actual, 1 el tuyo a tu ritmo, 2 el tuyo con el ritmo del juego. Es un borrador: el clip oficial no cambia.
-8. **Aprobar** reemplaza el clip oficial, con su nombre de siempre. Para volver atrás: `clips/clips.py restaurar humano <clip>`.
+8. **Aprobar** reemplaza el clip oficial, con su nombre de siempre, y guarda sus tres acciones por separado en `clips/oficial/`. Para volver atrás: `clips/clips.py restaurar humano <clip>`.
 9. Guarda el archivo con `Ctrl+S`: ni *Mirar* ni *Aprobar* lo guardan.
 
 | Manija | Arrastra |
@@ -44,6 +48,8 @@ Abajo a la derecha de la vista 3D, junto al panel. **Un clic elige la parte**; `
 | Muñeca | La espada, que gira en la muñeca derecha. El brazo queda quieto. Sólo `R` |
 | Mano izquierda, mano derecha | Sólo esa mano: gira o se corre por el puño. La espada queda quieta |
 | Codos | Hacia dónde apunta cada codo. Las manos no se mueven. Sólo `G` |
+| Hombros | La clavícula: sube, baja, adelanta o atrasa el hombro. La mano no se mueve. Sólo `G` |
+| Rodillas | Hacia dónde apunta cada rodilla. El pie no se mueve. Sólo `G` |
 | Cuello | Se dobla o gira y se lleva la cabeza. Sólo `R` |
 | Cabeza | Sólo la cabeza. Sólo `R` |
 | Pies | Cada pierna |
@@ -56,14 +62,14 @@ Con el puntero sobre la vista 3D:
 |---|---|
 | `Alt` + `1`…`0` | Elige una manija; el número sale en el dibujo y en *Lista de partes y atajos* |
 | `Alt` + `Mayús` + `1` `2` `3` `4` | Punta, Puño, Filo y Muñeca |
-| `Alt` + `Mayús` + `5` | Cuello |
+| `Alt` + `Mayús` + `5` `6` `7` `8` `9` | Cuello, hombro izquierdo, hombro derecho, rodilla izquierda y rodilla derecha |
 | `Alt` + `V` | Cámara lenta: empieza y para |
 | `↑` `↓` | Pasa a la pose siguiente o anterior |
 | `Alt` + flechas | Mueve 1 cm, según se ve en pantalla |
 | `Ctrl` + flechas | Gira 3°: `←` `→` en el plano de la pantalla, `↑` `↓` hacia adentro o afuera |
 | con `Re Pág` / `Av Pág` | Mueve lejos o cerca; gira sobre la vertical |
 | con `Mayús` además | La quinta parte: 2 mm, 0,6° |
-| `Alt` + `M` | Vuelve la mano elegida al arma (o las dos), sin perder su giro |
+| `Alt` + `M` | La mano elegida (o las dos) vuelve a empuñar: la palma toca el mango y los dedos lo rodean |
 
 Las teclas se cambian en *Preferencias > Mapa de teclas*, buscando «golpes». El tamaño del paso se cambia en el panel. Los mismos ajustes están como botones. Entre dos poses, un ajuste crea una pose nueva ahí.
 
@@ -138,6 +144,7 @@ El addon tiene dos mitades. `interfaz/` llama a `motor/`; nunca al revés.
 | `curvas.py`: leer y escribir curvas | `paneles.py`: la pestaña, una sección por paso |
 | `poses.py`: cambiar y revisar una corrección | `botones_*.py`: clip, poses y manijas |
 | `convertir.py`: de clip a pocas poses | `atajos.py`: el teclado |
+| `agarre.py`: las manos en el mango y los dedos cerrados | |
 | `suavizar.py`, `camara_lenta.py`, `envio.py` | `propiedades.py`: lo que se guarda en el `.blend` |
 | `al_dia.py`: actualiza archivos viejos | `estado.py`: qué hay en pantalla |
 

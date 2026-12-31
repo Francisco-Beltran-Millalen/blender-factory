@@ -7,6 +7,7 @@ Especificación. La hace cumplir `clips.py revisar`, que corre antes de cada com
 | Qué | Dónde | Quién lo escribe |
 |---|---|---|
 | **El clip oficial y sus marcas** | `personajes/<cuerpo>/export/` | sólo los generadores y `clips.py` |
+| Una acción por clip, sin cuerpo: golpes en tres piezas y guardias enteras | `clips/oficial/<set>.glb` | `clips.py`, desde el clip oficial del humano |
 | Correcciones a mano aprobadas | `personajes/<cuerpo>/a_mano/` | `clips.py aprobar`; `original/` guarda a qué volver |
 | Clips retirados y su motivo | `personajes/<cuerpo>/a_mano/retirados.json` | `clips.py retirar` |
 | Nombres y marcas permitidos | `clips/estandar.toml` | a mano |
@@ -29,6 +30,9 @@ Especificación. La hace cumplir `clips.py revisar`, que corre antes de cada com
 | C8 | Los clips de una mezcla son ciclos, duran lo mismo y pisan en la misma fase (M12 del PLAYBOOK) |
 | C9 | Un cuerpo no pierde un clip que usa uno de sus árboles |
 | C10 | Un generador no pisa clips que ya están sin `--si` |
+| C11 | Un clip por acción: un golpe aprobado son `-telegraph`, `-strike` y `-recovery`. Cada uno empieza en el último cuadro del anterior, y el árbol del juego decide cuál sigue |
+
+Cómo se hacen los clips de una sola acción y el árbol que los une: `clips/ATOMICOS.md`.
 
 C7, la fase de C8 y la marca de corte de C6 salen como «afinar» y no detienen nada. Lo demás es error.
 
@@ -45,6 +49,8 @@ clips/clips.py enviar duelo-longsword                    # muestra qué cambiar�
 ```
 
 - **Crear:** el generador o la ficha escribe el clip y lo pasa por `clips.py publicar`. Si no hay nombre o categoría para él, primero se agregan.
+- **Agregar uno solo, ya aprobado:** `python3 corrector/pistas.py <crudo.npz> <borrador.npz>` y `clips/clips.py aprobar <borrador.npz> --nuevo`. Lo pone en
+  `export/`, y también en `clips/oficial/` si es un golpe o una guardia. `restaurar` lo saca.
 - **Modificar a mano:** `corrector/abrir.sh`, corregir y *Aprobar* (`corrector/LEEME.md`).
 - **Árbol nuevo:** una entrada en `arboles.toml`, con los cuerpos que ya lo cumplen.
 

@@ -111,6 +111,16 @@ def pasos():
     yield
     que(elegidas(ob) == ["pie-izq"], "con otro tamaño también")
     captura("grande")
+    escena.golpes.fase = "STRIKE"
+    yield
+    captura("strike")
+    tecla("V", alt=True)
+    yield
+    yield
+    desde, hasta = P.fases(accion)["STRIKE"]
+    que(C.andando() and desde <= escena.frame_current <= hasta, "la cámara lenta repite sólo la acción elegida")
+    C.parar()
+    escena.golpes.fase = "GOLPE"
     escena.golpes.tamano = 300
     P.mostrar(ob, bpy.data.actions[accion["origen"]])
     yield

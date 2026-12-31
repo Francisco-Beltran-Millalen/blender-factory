@@ -31,22 +31,87 @@ def propias(ob, G):
             fuera[nombre].append(base.inverted() @ meta)
     for nombre in ("muneca-izq", "palma-der", "cuello", *M.DE_LA_ESPADA):
         fuera[nombre] = [Matrix() for _ in range(n)]
-    for nombre in M.CODOS:
-        fuera[nombre] = [codo_propio(ob, nombre, mundo["pecho"][k], [G[h][k] for h in M.brazo_de(nombre)]) for k in range(n)]
+    for nombre in M.DOBLECES:
+        fuera[nombre] = [codo_propio(ob, nombre, mundo[M.cuelga(nombre)][k], [G[h][k] for h in M.brazo_de(nombre)]) for k in range(n)]
     for h in G:
         padre = huesos[h].parent
         reposo = huesos[h].matrix_local
         relativo = padre.matrix_local.inverted() @ reposo if padre else reposo
         fuera[h] = [(((G[padre.name][k] @ relativo) if padre else relativo).inverted() @ G[h][k]) if h != "Root" else Matrix() for k in range(n)]
+    for nombre, lado in M.HOMBROS.items():
+        fuera[nombre] = [hombro_propio(ob, nombre, b) for b in fuera[lado + "Shoulder"]]
     fuera[M.ARMA] = fuera["Weapon"]
     fuera[M.RUMBO] = [(huesos["Root"].matrix_local.inverted() @ m).to_quaternion().to_matrix().to_4x4() for m in G["Root"]]
     return fuera
 
 
-def codo_propio(ob, nombre, pecho, brazo):
+def codo_propio(ob, nombre, padre, brazo):
     huesos = ob.data.bones
-    base = pecho @ huesos["pecho"].matrix_local.inverted() @ huesos[nombre].matrix_local
+    base = padre @ huesos[M.cuelga(nombre)].matrix_local.inverted() @ huesos[nombre].matrix_local
     return Matrix.Translation(base.inverted() @ M.lugar_del_codo(nombre, *brazo))
+
+
+def hombro_propio(ob, nombre, clavicula):
+    """La manija, donde nace el brazo con esa pose propia de la clavícula. Las dos cuelgan del pecho."""
+    huesos, lado = ob.data.bones, M.HOMBROS[nombre]
+    reposo = huesos[lado + "Shoulder"].matrix_local
+    return Matrix.Translation(huesos[nombre].matrix_local.inverted() @ reposo @ clavicula @ reposo.inverted() @ huesos[lado + "UpperArm"].head_local)
+
+
+def con_hombros(ob, claves):
+    """Le agrega las manijas de los hombros a poses guardadas antes de que existieran. `claves`: {hueso: lugar y giro}, de una pose o de varias."""
+    for nombre, lado in M.HOMBROS.items():
+        if nombre not in claves:
+            v = np.atleast_2d(claves[lado + "Shoulder"])
+            nuevas = K.numeros([hombro_propio(ob, nombre, Matrix(m)) for m in K.matrices(v)])
+            claves[nombre] = nuevas if np.ndim(claves[lado + "Shoulder"]) == 2 else nuevas[0]
+    return claves
+
+
+def apuntar(ob, nombre, meta):
+    """Gira la manija de un codo o una rodilla, en la pose que está en pantalla, hasta que la articulación queda en `meta`."""
+    pb, (raiz, medio, punta) = ob.pose.bones[nombre], (ob.pose.bones[h] for h in M.brazo_de(nombre))
+    for _ in range(6):
+        eje = (punta.head - raiz.head).normalized()
+        plano = lambda p: (p - raiz.head) - eje * (p - raiz.head).dot(eje)
+        a, b = plano(medio.head), plano(meta)
+        if min(a.length, b.length) < .003 or (a - b).length < 1e-4:
+            break
+        giro = Matrix.Rotation(np.arctan2(eje.dot(a.cross(b)), a.dot(b)), 3, eje)
+        m = pb.matrix.copy()
+        m.translation = raiz.head + giro @ (m.translation - raiz.head)
+        pb.matrix = m
+        bpy.context.view_layer.update()
+
+
+def con_rodillas(ob, claves):
+    """Lo mismo que `con_hombros`, con las rodillas. Mira cada pose puesta en el cuerpo: dónde queda la rodilla depende de la cadera y del pie."""
+    if all(r in claves for r in M.RODILLAS):
+        return claves
+    una = np.ndim(claves["cadera"]) == 1
+    v = {h: np.atleast_2d(x) for h, x in claves.items()}
+    nuevas = {r: np.tile([0, 0, 0, 1.0, 0, 0, 0], (len(v["cadera"]), 1)) for r in M.RODILLAS}
+    ata = {r: next(c for c in ob.pose.bones[M.copia(r)].constraints if c.type == "IK") for r in M.RODILLAS}
+    M.activar(ob, True)
+    if ob.animation_data:
+        ob.animation_data.action = None
+    for k in range(len(v["cadera"])):
+        for h, x in v.items():
+            ob.pose.bones[h].location, ob.pose.bones[h].rotation_quaternion = x[k][:3], x[k][3:]
+        for r in ata.values():
+            r.pole_target = None
+        bpy.context.view_layer.update()
+        metas = {r: ob.pose.bones[M.copia(r)].head.copy() for r in ata}
+        lugar = {r: codo_propio(ob, r, ob.pose.bones[M.cuelga(r)].matrix, [ob.pose.bones[h].matrix for h in M.brazo_de(r)]).translation for r in ata}
+        for r, c in ata.items():
+            c.pole_target, c.pole_subtarget = ob, r
+            ob.pose.bones[r].location = lugar[r]
+        bpy.context.view_layer.update()
+        for r in ata:
+            apuntar(ob, r, metas[r])
+            nuevas[r][k][:3] = ob.pose.bones[r].location
+    claves.update({r: x[0] if una else x for r, x in nuevas.items()})
+    return claves
 
 
 def lugares(ob, v):

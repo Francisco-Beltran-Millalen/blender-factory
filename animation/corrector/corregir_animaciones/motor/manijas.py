@@ -22,9 +22,13 @@ VISIBLES = {
     "espada-filo": ("Weapon", "espada", "Filo", "THEME02"),
     "pie-izq": ("LeftFoot", None, "Pie izquierdo", "THEME04"),
     "pie-der": ("RightFoot", None, "Pie derecho", "THEME06"),
+    "rodilla-izq": ("LeftLowerLeg", "cadera", "Rodilla izquierda", "THEME04"),
+    "rodilla-der": ("RightLowerLeg", "cadera", "Rodilla derecha", "THEME06"),
     "muneca-izq": ("LeftHand", "mano-izq", "Mano izquierda", "THEME04"),
     "palma-der": ("RightHand", "mano-der", "Mano derecha", "THEME06"),
     "mano-der": ("RightHand", "espada", "Muñeca", "THEME02"),
+    "hombro-izq": ("LeftShoulder", "Chest", "Hombro izquierdo", "THEME04"),
+    "hombro-der": ("RightShoulder", "Chest", "Hombro derecho", "THEME06"),
     "codo-izq": ("LeftLowerArm", "pecho", "Codo izquierdo", "THEME04"),
     "codo-der": ("RightLowerArm", "pecho", "Codo derecho", "THEME06"),
 }
@@ -39,18 +43,26 @@ AYUDA = {
     "espada-filo": "La hoja gira sobre sí misma. R gira",
     "pie-izq": "Arrastra la pierna. G mueve, R gira",
     "pie-der": "Arrastra la pierna. G mueve, R gira",
+    "rodilla-izq": "Hacia dónde apunta la rodilla; el pie no se mueve. G mueve",
+    "rodilla-der": "Hacia dónde apunta la rodilla; el pie no se mueve. G mueve",
     "muneca-izq": "Sólo esa mano; la espada queda quieta. G mueve, R gira",
     "palma-der": "Sólo esa mano; la espada queda quieta. G mueve, R gira",
     "mano-der": "La espada gira en la muñeca derecha; el brazo queda quieto. R gira",
+    "hombro-izq": "Sube, baja, adelanta o atrasa el hombro; la mano no se mueve. G mueve",
+    "hombro-der": "Sube, baja, adelanta o atrasa el hombro; la mano no se mueve. G mueve",
     "codo-izq": "Hacia dónde apunta el codo; la mano no se mueve. G mueve",
     "codo-der": "Hacia dónde apunta el codo; la mano no se mueve. G mueve",
 }
 # codo: (lado, hacia dónde dobla el codo alrededor del brazo, medido en los clips; siempre es el mismo)
 CODOS = {"codo-izq": ("Left", math.radians(-175)), "codo-der": ("Right", math.radians(-5))}
-SALIENTE = .15         # metros: cuánto se separa la manija del codo
+RODILLAS = {"rodilla-izq": ("Left", math.radians(-90)), "rodilla-der": ("Right", math.radians(-90))}
+DOBLECES = {**CODOS, **RODILLAS}
+HOMBROS = {"hombro-izq": "Left", "hombro-der": "Right"}         # la clavícula apunta a su manija, que está donde nace el brazo
+SALIENTE = .15         # metros: cuánto se separa la manija del codo o de la rodilla
 # Las manos se mueven y giran donde agarran el puño: la espada queda quieta. La muñeca derecha, en cambio, se lleva la espada.
 PALMA = Vector((.01, .093, -.047))     # metros, desde la muñeca hasta el puño de la espada: la media de los 117 clips
 PALMA_DER = Vector((0, .088, -.047))
+SOLO_MUEVEN = (*DOBLECES, *HOMBROS)
 SOLO_GIRAN = ("pecho", "cabeza", "cuello", "mano-der", "espada-filo")
 # Retoques sobre `espada`, en cero mientras no se tocan. Con la punta el puño queda quieto, y al revés; el filo gira sobre la hoja.
 DE_LA_ESPADA = ("espada-punta", "espada-puno", "espada-filo")
@@ -100,8 +112,8 @@ def activar(ob, manda):
 
 
 def lugar_del_codo(nombre, brazo, antebrazo, mano):
-    """Dónde va la manija del codo para que el brazo quede como está. Recibe las matrices de sus tres huesos."""
-    lado, giro = CODOS[nombre]
+    """Dónde va la manija del codo o de la rodilla para que el brazo o la pierna quede como está. Recibe las matrices de sus tres huesos."""
+    _, giro = DOBLECES[nombre]
     eje = (mano.translation - brazo.translation).normalized()
     m = brazo.to_3x3()
     hacia = m.col[0] * math.cos(giro) + m.col[2] * math.sin(giro)
@@ -109,4 +121,4 @@ def lugar_del_codo(nombre, brazo, antebrazo, mano):
 
 
 def brazo_de(nombre):
-    return [CODOS[nombre][0] + h for h in ("UpperArm", "LowerArm", "Hand")]
+    return [DOBLECES[nombre][0] + h for h in (("UpperArm", "LowerArm", "Hand") if nombre in CODOS else ("UpperLeg", "LowerLeg", "Foot"))]

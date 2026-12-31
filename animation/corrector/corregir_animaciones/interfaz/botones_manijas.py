@@ -73,13 +73,13 @@ class GOLPES_OT_empujar(DeCorreccion):
 
 class GOLPES_OT_volver(DeCorreccion):
     bl_idname, bl_label = "golpes.volver", "Volver la mano al arma"
-    bl_description = "Lleva la palma al puño de la espada, en esta pose, y conserva el giro de la mano. La mano elegida, o las dos"
+    bl_description = "Vuelve a empuñar la espada en esta pose: la palma toca el mango y los dedos lo rodean. La mano elegida, o las dos"
 
     def execute(self, contexto):
         ob, accion = en_curso()
         for m in [m for m in elegidas(ob) if m in P.MANOS] or P.MANOS:
-            falta, cruzada = P.volver_al_puno(ob, accion, contexto.scene.frame_current, m)
-            self.report({"INFO"}, f"{M.VISIBLES[m][2]}: volvió {falta * 100:.1f} cm. Queda cruzada {cruzada:.0f}° sobre el puño")
+            corrio, giro = P.volver_al_puno(ob, accion, contexto.scene.frame_current, m)
+            self.report({"INFO"}, f"{M.VISIBLES[m][2]}: se corrió {corrio * 100:.1f} cm y giró {giro:.0f}°")
         return {"FINISHED"}
 
 

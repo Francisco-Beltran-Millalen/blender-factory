@@ -3,7 +3,7 @@ import bpy
 
 NUMEROS = ("ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "ZERO")
 CON_ALT = ("cadera", "pecho", "espada", "cabeza", "muneca-izq", "palma-der", "codo-izq", "codo-der", "pie-izq", "pie-der")
-CON_ALT_MAYUS = ("espada-punta", "espada-puno", "espada-filo", "mano-der", "cuello")
+CON_ALT_MAYUS = ("espada-punta", "espada-puno", "espada-filo", "mano-der", "cuello", "hombro-izq", "hombro-der", "rodilla-izq", "rodilla-der")
 FLECHAS = (("LEFT_ARROW", "X", -1), ("RIGHT_ARROW", "X", 1), ("UP_ARROW", "Y", 1), ("DOWN_ARROW", "Y", -1), ("PAGE_UP", "Z", 1), ("PAGE_DOWN", "Z", -1))
 _teclas = []
 

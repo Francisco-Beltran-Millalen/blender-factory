@@ -57,6 +57,14 @@ def clavar(bolsa, hueso, v, cuadros):
         fc.update()
 
 
+def constante(accion, hueso, q):
+    """El hueso queda con este giro en todo el clip."""
+    for fc in [fc for fc in curvas(accion) if fc.data_path == f'pose.bones["{hueso}"].rotation_quaternion']:
+        for k in fc.keyframe_points:
+            k.co.y = q[fc.array_index]
+        fc.update()
+
+
 def calcar(bolsa, de, a):
     """Las mismas curvas, clave por clave, en otro hueso."""
     for fc in [fc for fc in bolsa.fcurves if fc.data_path.startswith(f'pose.bones["{de}"].')]:

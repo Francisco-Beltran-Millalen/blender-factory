@@ -5,6 +5,7 @@ import bpy
 
 from . import curvas as K
 from . import manijas as M
+from . import poses as P
 
 PAUSA = .5                 # segundos quieto antes de repetir
 REFRESCO = 1 / 60
@@ -16,20 +17,20 @@ def andando():
 
 
 def tramo(accion, cuadro, cerca):
-    """Los cuadros que se repiten: todo, o de la pose anterior a la siguiente."""
-    fin = K.largo(accion)
+    """Los cuadros que se repiten: la fase elegida, o de la pose anterior a la siguiente."""
+    inicio, fin = P.fases(accion).get(bpy.context.scene.golpes.fase, (0, K.largo(accion)))
     if not cerca or not len(accion.golpe_poses):
-        return 0, fin
+        return inicio, fin
     poses = sorted(p.cuadro for p in accion.golpe_poses)
     antes, despues = [c for c in poses if c < cuadro], [c for c in poses if c > cuadro]
-    return (antes[-1] if antes else 0), (despues[0] if despues else fin)
+    return max(antes[-1] if antes else 0, inicio), min(despues[0] if despues else fin, fin)
 
 
 def empezar(ob, accion):
     escena = bpy.context.scene
     desde, hasta = tramo(accion, escena.frame_current, escena.golpes.cerca)
     capa = ob.data.collections["Manijas"]
-    _marcha.update(accion=accion.name, desde=desde, hasta=hasta, ahora=float(desde if escena.golpes.cerca else escena.frame_current % hasta),
+    _marcha.update(accion=accion.name, desde=desde, hasta=hasta, ahora=float(desde if escena.golpes.cerca else desde + (escena.frame_current - desde) % (hasta - desde)),
                    quieto=0.0, reloj=time.perf_counter(), vuelve=escena.frame_current, manijas=capa.is_visible)
     if escena.golpes.esconde:
         capa.is_visible = False

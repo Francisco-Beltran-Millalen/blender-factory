@@ -23,15 +23,15 @@ static func problem(assets: String) -> String:
 
 
 static func build(assets: String) -> Node3D:
-	var body := _open(assets.path_join(BODY))
+	var body := open(assets.path_join(BODY))
 	var player := player_of(body)
-	_tidy(player.get_animation_library(&""))
+	tidy(player.get_animation_library(&""))
 	for title: String in LIBRARIES:
-		var source := _open(assets.path_join(LIBRARIES[title]))
+		var source := open(assets.path_join(LIBRARIES[title]))
 		var library := player_of(source).get_animation_library(&"")
-		_tidy(library)
+		tidy(library)
 		if title == SWORD_LIBRARY:
-			_mount_sword(skeleton_of(body), skeleton_of(source), _open(assets.path_join(SWORD)))
+			mount_sword(skeleton_of(body), skeleton_of(source), open(assets.path_join(SWORD)))
 		player.add_animation_library(StringName(title), library)
 		source.free()
 	return body
@@ -57,7 +57,7 @@ static func recover_seconds(assets: String) -> Dictionary[StringName, float]:
 	return found
 
 
-static func _open(path: String) -> Node3D:
+static func open(path: String) -> Node3D:
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
 	if document.append_from_file(path, state) != OK:
@@ -65,7 +65,7 @@ static func _open(path: String) -> Node3D:
 	return document.generate_scene(state, FPS) as Node3D
 
 
-static func _tidy(library: AnimationLibrary) -> void:
+static func tidy(library: AnimationLibrary) -> void:
 	for title: StringName in library.get_animation_list():
 		if not String(title).ends_with(LOOP_SUFFIX):
 			continue
@@ -73,7 +73,7 @@ static func _tidy(library: AnimationLibrary) -> void:
 		library.rename_animation(title, StringName(String(title).trim_suffix(LOOP_SUFFIX)))
 
 
-static func _mount_sword(skeleton: Skeleton3D, source: Skeleton3D, sword: Node3D) -> void:
+static func mount_sword(skeleton: Skeleton3D, source: Skeleton3D, sword: Node3D) -> void:
 	var grip := skeleton.add_bone(GRIP_BONE)
 	skeleton.set_bone_parent(grip, skeleton.find_bone(HAND_BONE))
 	skeleton.set_bone_rest(grip, source.get_bone_rest(source.find_bone(GRIP_BONE)))

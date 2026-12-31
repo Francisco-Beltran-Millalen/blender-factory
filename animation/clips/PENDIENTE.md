@@ -53,3 +53,10 @@ cumplir con código. Importa más el método que cada resultado.
 
 **Cuidados.** No escribir en los repositorios de los juegos. Probar en copias: `humano_longsword.blend` es del usuario y puede estar abierto.
 Como mucho dos Blender a la vez. El usuario juzga cómo se ve. Cuidar los tokens: una pieza de punta a punta antes de pasar todas.
+
+---
+
+## Clips atómicos de espada larga
+
+La guía es `clips/ATOMICOS.md`. Aprobado y en la biblioteca: `longsword-guard-right-loop` y `longsword-guard-left-loop`. Los demás están por revisar; después, pasarlos a `clips/oficial/`, decidir qué clips viejos reemplazan
+y llevarlos a los otros cuerpos.

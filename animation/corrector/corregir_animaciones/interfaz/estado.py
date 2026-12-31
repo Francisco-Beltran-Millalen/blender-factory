@@ -15,6 +15,17 @@ def mia(accion):
     return accion is not None and len(accion.golpe_poses) > 0
 
 
+def clip_de(accion):
+    """El clip del juego al que pertenece: él mismo, o aquel del que salió la corrección."""
+    return accion.get("origen", accion.name) if accion else ""
+
+
+def versiones(clip):
+    """El original y sus correcciones, en el orden en que se hicieron."""
+    mias = [a for a in bpy.data.actions if mia(a) and a.get("origen") == clip and a.name != clip]
+    return [a for a in [bpy.data.actions.get(clip)] if a] + sorted(mias, key=lambda a: (len(a.name), a.name))
+
+
 def en_poses(contexto, ob):
     """Modo pose, con la clave automática puesta: mover una manija ya guarda."""
     if contexto.view_layer.objects.active is not ob or ob.mode != "POSE":

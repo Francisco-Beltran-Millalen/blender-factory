@@ -1,12 +1,15 @@
-"""Un golpe son tres piezas que se usan por separado: `telegraph` (avisa), `strike` (pega) y `recovery` (vuelve a una postura).
+"""Un golpe son tres piezas que se usan por separado: `telegraph` (avisa), `strike` (pega) y `recovery` (vuelve a una postura). Una guardia es
+una sola acción y va entera.
 
-    python3 clips/piezas.py <cuerpo> <clip> <set>        corta un golpe y lo guarda en `clips/oficial/<set>.glb`
+    python3 clips/piezas.py <cuerpo> <clip>        corta un golpe, o toma entera una guardia, y lo guarda en `clips/oficial/<set>.glb`
+
+`clips.py aprobar` lo hace solo, y todo lo que cambia un clip ya cortado vuelve a cortarlo.
 
 Las piezas van sobre un esqueleto neutro: sólo los huesos humanoides y `Weapon`. Las ayudas de cada cuerpo (hombros, falda, orejas) no son
 movimiento: las pone cada cuerpo al recibir la pieza (`retarget/pieza.py`). Cada pieza parte con `Root` en el origen, y el último cuadro de
 una es el primero de la siguiente.
 """
-import json
+import glob
 import os
 import re
 import sys
@@ -16,10 +19,12 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from archivo_glb import FPS, Archivo  # noqa: E402
-from clips import Cuerpo, corto, escribir_json, leer_json  # noqa: E402
+from clips import PERSONAJES, Cuerpo, clasificar, corto, escribir_json, iguales, leer_json, set_de, toml  # noqa: E402
 
-OFICIAL = os.environ.get("OFICIAL", os.path.join(AQUI, "oficial"))
+OFICIAL = os.path.join(PERSONAJES, "oficial") if "PERSONAJES" in os.environ else os.path.join(AQUI, "oficial")      # las pruebas no tocan la oficial
+FUENTE = "humano"          # el cuerpo del que salen las piezas
 FASES = ("telegraph", "strike", "recovery")
+ENTEROS = {"guard"}        # grupos de `categorias.toml` cuyos clips ya son una sola acción
 DEL_CUERPO = re.compile(r"Fix|Half|Skirt|Tabard|Ear|Tail")
 
 
@@ -66,31 +71,106 @@ def apoyos(tramos, a, b):
     return r
 
 
-def cortar(clip, pistas, marcas):
+def cortar(clip, pistas, marcas, ayudas=False):
+    """`ayudas`: con los huesos de ayuda de ese cuerpo, para verlo puesto."""
     n = len(pistas["Hips|translation"])
     bordes = [0, marcas["release"], marcas["recover"], n - 1]
     fuera = {}
     for fase, a, b in zip(FASES, bordes, bordes[1:]):
-        p = al_origen({k: v[a:b + 1] for k, v in pistas.items() if not DEL_CUERPO.search(k)})
+        p = al_origen({k: v[a:b + 1] for k, v in pistas.items() if ayudas or not DEL_CUERPO.search(k)})
         fuera[f"{corto(clip)}-{fase}"] = p, {k: apoyos(marcas.get(k, []), a, b) for k in ("foot-l", "foot-r")}
     return fuera
 
 
-def main():
-    cuerpo, clip, cual = sys.argv[1:]
-    f = Cuerpo(cuerpo).exigir(clip)
+def partes(clip, pistas, marcas):
+    """Lo que se guarda de un clip: sus tres piezas, o él mismo si es una sola acción."""
+    n = len(pistas["Hips|translation"])
+    if se_corta(marcas, n):
+        return cortar(clip, pistas, marcas)
+    return {clip: (al_origen({k: v for k, v in pistas.items() if not DEL_CUERPO.search(k)}), {k: marcas.get(k, []) for k in ("foot-l", "foot-r")})}
+
+
+def se_guarda(c, clip, f):
+    return se_corta(f.marcas.get(corto(clip), {}), f.glb.cuadros(clip)) or clasificar(c.nombre, clip)[1] in ENTEROS
+
+
+def ruta_de(clip):
+    return os.path.join(OFICIAL, set_de(clip, toml("estandar.toml")) + ".glb")
+
+
+def se_corta(marcas, cuadros):
+    return 0 < marcas.get("release", 0) < marcas.get("recover", 0) < cuadros - 1
+
+
+def guardar(c, clip):
+    """Corta el clip oficial y deja sus tres piezas al día. Devuelve los nombres de las que cambiaron."""
+    f, ruta = c.exigir(clip), ruta_de(clip)
+    marcas = f.marcas.get(corto(clip), {})
+    if not se_guarda(c, clip, f):
+        sys.exit(f"{clip}: faltan las marcas release y recover, o no dejan lugar a las tres piezas")
+    piezas = partes(clip, f.glb.leer(clip), marcas)
     os.makedirs(OFICIAL, exist_ok=True)
-    ruta = os.path.join(OFICIAL, cual + ".glb")
     if not os.path.exists(ruta):
         neutro(f.ruta, ruta)
-    g = Archivo(ruta)
-    tabla = leer_json(ruta[:-4] + "_markers.json", {"fps": FPS, "clips": {}})
-    for nombre, (p, m) in cortar(clip, f.glb.leer(clip), f.marcas[corto(clip)]).items():
+    g, tabla, cambian = Archivo(ruta), leer_json(ruta[:-4] + "_markers.json", {"fps": FPS, "clips": {}}), []
+    for nombre, (p, m) in piezas.items():
+        if nombre in g.clips() and iguales(g.leer(nombre), p) and tabla["clips"].get(corto(nombre)) == m:
+            continue
         g.poner(nombre, p)
-        tabla["clips"][nombre] = m
-        print(f"{nombre}: {(len(p['Hips|translation']) - 1) / FPS:.2f} s, avanza {p['Root|translation'][-1, 2]:+.2f} m, apoya {m}")
+        tabla["clips"][corto(nombre)] = m
+        cambian.append(nombre)
+    if cambian:
+        g.guardar()
+        escribir_json(ruta[:-4] + "_markers.json", tabla, separators=(",", ":"))
+    return cambian
+
+
+def quitar(clip):
+    ruta = ruta_de(clip)
+    if not os.path.exists(ruta):
+        return
+    g, tabla = Archivo(ruta), leer_json(ruta[:-4] + "_markers.json")
+    for nombre in [n for n in g.clips() if n == clip or n in {f"{corto(clip)}-{x}" for x in FASES}]:
+        g.quitar(nombre)
+        tabla["clips"].pop(corto(nombre), None)
     g.guardar()
     escribir_json(ruta[:-4] + "_markers.json", tabla, separators=(",", ":"))
+
+
+def guardados():
+    """Los clips que ya están en la biblioteca, en piezas o enteros."""
+    nombres = {n for r in glob.glob(os.path.join(OFICIAL, "*.glb")) for n in Archivo(r).clips()}
+    return sorted({n.rsplit("-", 1)[0] if n.endswith(FASES) else n for n in nombres})
+
+
+def al_dia(c):
+    """Vuelve a cortar lo ya cortado, por si cambió su golpe."""
+    return [n for clip in guardados() for n in guardar(c, clip)] if c.nombre == FUENTE else []
+
+
+def revisar(c):
+    """Las piezas dicen lo mismo que su golpe, y cada una empieza donde termina la anterior."""
+    if c.nombre != FUENTE:
+        return []
+    mal = []
+    for clip in guardados():
+        f, g = c.donde(clip), Archivo(ruta_de(clip))
+        marcas = f.marcas.get(corto(clip), {}) if f else {}
+        if not f or not se_guarda(c, clip, f):
+            mal.append(f"{clip}: tiene piezas, pero ya no hay de dónde cortarlas")
+            continue
+        for nombre, (p, _) in partes(clip, f.glb.leer(clip), marcas).items():
+            if nombre not in g.clips() or not iguales(g.leer(nombre), p):
+                mal.append(f"{nombre}: no es lo que dice {clip}. Corre: python3 clips/piezas.py {c.nombre} {clip}")
+    return mal
+
+
+def main():
+    cuerpo, clip = sys.argv[1:]
+    if cuerpo != FUENTE:
+        sys.exit(f"Las piezas salen de {FUENTE}")
+    c = Cuerpo(cuerpo)
+    print(clip + ":", ", ".join(guardar(c, clip)) or "al día")
 
 
 if __name__ == "__main__":

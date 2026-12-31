@@ -1,0 +1,98 @@
+# Una acción por clip. Cada golpe sale de una guardia y llega a una guardia; `clips/piezas.py` lo corta en telegraph, strike y recovery.
+#
+#   de, a      guardias. Derecha y alta llevan el pie izquierdo delante; izquierda, el derecho
+#   fuente     de dónde salen las poses: [clip o archivo de `poses/`, primera pose de carga, sale el corte, fin del corte], en cuadros de esa acción
+#   dura       cuadros de cada fase, a 60 por segundo. Con `entero` es opcional: estira o acorta cada fase
+#   apoyo      el pie que no se mueve mientras se avisa y se pega: con él se calza el golpe sobre la guardia
+#   entero     la acción ya va de guardia a guardia: se toma tal cual, más la fuerza
+#   apunta     la punta mira al rival al pegar: las estocadas
+#   vuelta     grados que gira el cuerpo entero durante el golpe
+#   fuerza     lo que se le agrega a las poses, para que la potencia salga de la cadera y del abdomen:
+#     giro       grados que la cadera se enrosca hacia atrás al cargar, y que pasa de largo al pegar
+#     dobla      [al cargar, al pegar] grados del torso: negativo se arquea hacia atrás, positivo se encoge
+#     baja       [al cargar, al pegar] centímetros que baja la cadera; negativo, sube
+#     empuja     centímetros que la cadera se adelanta al pegar
+#     zancada    centímetros que se alarga el paso
+
+# Las guardias son poses propias: `poses/guard-<cuál>.json`
+[guardia.right]
+[guardia.left]
+[guardia.high]
+piernas = "right"       # el cuerpo de la derecha, con los brazos arriba
+
+[golpe.slash-right]
+de = "right"
+a = "left"
+entero = "poses/slash-right"
+dura = [17, 13, 54]
+fuerza = { giro = 38, dobla = [-24, 26], baja = [9, 7], empuja = 9, zancada = 26 }
+
+[golpe.slash-left]
+de = "left"
+a = "right"
+fuente = ["poses/slash-left", 11, 14, 25]
+dura = [19, 11, 50]
+apoyo = "der"
+fuerza = { giro = 38, dobla = [-24, 26], baja = [9, 7], empuja = 9, zancada = 26 }
+
+[golpe.slash-down]
+de = "high"
+a = "left"
+fuente = ["longsword-slash-down", 20, 28, 38]
+dura = [21, 10, 52]
+apoyo = "izq"
+fuerza = { giro = 0, dobla = [-34, 30], baja = [-6, 9], empuja = 9, zancada = 28 }
+
+[golpe.slash-up]        # el tajo de arriba al revés: de agachado a estirado
+de = "left"
+a = "left"
+fuente = ["longsword-slash-down", 41, 36, 27]
+dura = [20, 10, 48]
+apoyo = "der"
+pies = "guardia"
+fuerza = { giro = 0, dobla = [20, -36], baja = [4, -7], empuja = 14, zancada = 0 }
+
+[golpe.rise-right]
+de = "right"
+a = "left"
+fuente = ["longsword-rise-right", 24, 30, 45]
+dura = [21, 12, 50]
+apoyo = "izq"
+fuerza = { giro = 38, dobla = [26, -32], baja = [10, -7], empuja = 10, zancada = 20 }
+
+[golpe.rise-left]
+de = "left"
+a = "right"
+fuente = ["longsword-rise-left", 26, 32, 47]
+dura = [21, 12, 50]
+apoyo = "der"
+fuerza = { giro = 38, dobla = [26, -32], baja = [10, -7], empuja = 10, zancada = 20 }
+
+[golpe.thrust-right]
+de = "right"
+a = "right"
+fuente = ["longsword-thrust-right", 20, 26, 36]
+dura = [19, 9, 46]
+apoyo = "der"
+apunta = true
+fuerza = { giro = 34, dobla = [-20, 22], baja = [4, 3], empuja = 10, zancada = 28 }
+
+[golpe.thrust-left]
+de = "left"
+a = "left"
+fuente = ["longsword-thrust-left", 34, 40, 48]
+dura = [19, 8, 46]
+apoyo = "izq"
+apunta = true
+fuerza = { giro = 34, dobla = [-20, 22], baja = [4, 3], empuja = 10, zancada = 28 }
+
+[golpe.spin-right]      # una vuelta entera: dos pasos girando sobre el pie que pisa, con la hoja estirada, y el final de slash-right
+de = "right"
+a = "left"
+vuelta = 360
+fuente = ["poses/slash-right", 6, 11, 24]
+estira = 16             # la pose de la fuente que se sostiene mientras gira
+dura = [22, 26, 54]
+apoyo = "izq"
+avanza = 75             # centímetros de cada paso
+fuerza = { giro = 36, dobla = [-14, 18], baja = [12, 4], empuja = 8, zancada = 0 }

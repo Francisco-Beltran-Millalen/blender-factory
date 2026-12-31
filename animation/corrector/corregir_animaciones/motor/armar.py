@@ -30,27 +30,29 @@ def construir(ob, union_arma):
         pb.rotation_mode = "QUATERNION"
     atar(ob)
     vestir(ob, hoja)
-    poner_codos(ob)
+    poner_dobleces(ob, M.CODOS)
     poner_munecas(ob)
     poner_retoques(ob)
     poner_manos(ob)
     poner_cuello(ob)
+    poner_hombros(ob)
+    poner_dobleces(ob, M.RODILLAS)
 
 
-def poner_codos(ob):
-    """Agrega las manijas de los codos y las ata al brazo. Sirve también para un archivo que se armó sin ellas."""
+def poner_dobleces(ob, nombres):
+    """Agrega las manijas de los codos o de las rodillas y las ata al brazo o a la pierna. Sirve también para un archivo que se armó sin ellas."""
     bpy.context.view_layer.objects.active = ob
     antes = ob.mode
     bpy.ops.object.mode_set(mode="EDIT")
     eb = ob.data.edit_bones
-    for nombre in M.CODOS:
+    for nombre in nombres:
         n = eb.new(nombre)
         n.head = M.lugar_del_codo(nombre, *(eb[h].matrix for h in M.brazo_de(nombre)))
         n.tail = n.head + Vector((0, 0, .05))
         n.parent, n.use_deform = eb[M.cuelga(nombre)], False
     bpy.ops.object.mode_set(mode="OBJECT")
     p, lados = bola(.035)
-    for nombre, (_, giro) in M.CODOS.items():
+    for nombre, (_, giro) in nombres.items():
         capas = ob.data.collections
         for capa in list(ob.data.bones[nombre].collections):
             capa.unassign(ob.data.bones[nombre])
@@ -184,6 +186,32 @@ def poner_cuello(ob):
     r = ob.pose.bones["cuello-a"].constraints.new("COPY_ROTATION")
     r.name, r.target, r.subtarget, r.mix_mode = "gira con el cuello", ob, "cuello", "BEFORE"
     r.target_space = r.owner_space = "POSE"
+    bpy.ops.object.mode_set(mode=antes)
+
+
+def poner_hombros(ob):
+    """Agrega las manijas de los hombros, y el relleno del hombro sigue al brazo como en el juego. Sirve también para un archivo que se armó sin ellas."""
+    bpy.context.view_layer.objects.active = ob
+    antes = ob.mode
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = ob.data.edit_bones
+    for nombre, lado in M.HOMBROS.items():
+        n = eb.new(nombre)
+        n.head = eb[lado + "UpperArm"].head
+        n.tail = n.head + Vector((0, 0, .05))
+        n.parent, n.use_deform = eb[M.cuelga(nombre)], False
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for nombre, lado in M.HOMBROS.items():
+        hueso = ob.data.bones[nombre]
+        for c in list(hueso.collections):
+            c.unassign(hueso)
+        ob.data.collections["Manijas"].assign(hueso)
+        dibujar(ob, nombre, *bola(.055))
+        pb = ob.pose.bones[nombre]
+        pb.rotation_mode, pb.lock_rotation, pb.lock_rotation_w = "QUATERNION", (True, True, True), True
+        seguir(ob, lado + "Shoulder", "DAMPED_TRACK", nombre, track_axis="TRACK_Y")
+        for de, cuanto in (("Root", 1), (lado + "UpperArm", .5)):              # `Root` no gira: primero suelta el giro del clip, después toma la mitad del brazo
+            seguir(ob, lado + "ShoulderHalf", "COPY_ROTATION", de, influence=cuanto, target_space="LOCAL", owner_space="LOCAL")
     bpy.ops.object.mode_set(mode=antes)
 
 

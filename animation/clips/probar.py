@@ -66,22 +66,58 @@ def main():
         que(corre("aprobar", borrador)[0] == 0 and distintos(antes, foto()) == [CLIP], "aprobar cambia ese clip y ningún otro")
         corregido = foto()
         que(Archivo(glb).cuadros(CLIP) == 60, "y queda con el largo nuevo")
+        oficial = os.path.join(copia, "oficial", "longsword.glb")
+        partes = [CLIP + "-" + x for x in ("telegraph", "strike", "recovery")]
+
+        def tres():
+            g = Archivo(oficial)
+            return [g.leer(n) for n in partes]
+        que([len(p["Root|translation"]) for p in tres()] == [21, 11, 30], "aprobar un golpe deja tres clips: telegraph, strike y recovery")
+        entero, a = foto()[0][CLIP], 0
+        peor = 0.0
+        for p in tres():
+            n = len(p["Root|translation"])
+            peor = max(peor, *(np.abs(v + (entero[k][a] if k == "Root|translation" else 0) - entero[k][a:a + n]).max() for k, v in p.items()))
+            a += n - 1
+        que(peor < 1e-5 and a == 59, "y seguidos son el golpe entero")
         que("al día" in corre("aplicar", "humano")[1], "aplicar dos veces no hace nada")
         g = Archivo(glb)
         g.poner(CLIP, antes[0][CLIP])
         g.guardar()
         with open(marcas, "w", encoding="utf-8") as fh:
             json.dump({"fps": 60, "clips": antes[1]}, fh)
-        que(corre("revisar", "humano")[0] == 1, "si el generador pisa una corrección, revisar falla")
+        sale = corre("revisar", "humano")
+        que(sale[0] == 1, "si el generador pisa una corrección, revisar falla")
+        que(partes[1] + ": no es lo que dice" in sale[1], "y avisa que sus piezas quedaron viejas")
         corre("aplicar", "humano")
         que(not distintos(corregido, foto()), "y aplicar la repone")
         corre("restaurar", "humano", CLIP)
         que(not distintos(antes, foto()), "restaurar devuelve el clip generado, idéntico")
+        m = antes[1][CLIP]
+        que([len(p["Root|translation"]) for p in tres()][:2] == [m["release"] + 1, m["recover"] - m["release"] + 1] and corre("revisar", "humano")[0] == 0,
+            "y sus piezas vuelven con él")
         que(corre("retirar", "humano", CLIP, "prueba")[0] == 1, "no deja retirar un clip que usa un árbol")
         corre("retirar", "humano", "longsword-thrust-low", "prueba")
         que("longsword-thrust-low" not in foto()[0] and corre("revisar", "humano")[0] == 0, "retirar saca el clip y sus marcas")
         corre("restaurar", "humano", "longsword-thrust-low")
         que(not distintos(antes, foto()), "restaurar lo devuelve")
+        nuevo, quieta = "longsword-guard-tail-loop", {k: np.repeat(v[:1], 40, 0) for k, v in pistas.items()}
+        guardia = os.path.join(copia, "guardia.npz")
+
+        def escribir_guardia(clip):
+            np.savez(guardia, datos=json.dumps(dict(clip=clip, origen=clip, cuerpo="humano", marcas={"foot-l": [[0, .65]], "foot-r": [[0, .65]]})), **quieta)
+        escribir_guardia(nuevo)
+        que(corre("aprobar", guardia)[0] == 1 and not distintos(antes, foto()), "un clip que no existe no entra sin --nuevo")
+        que(corre("aprobar", guardia, "--nuevo")[0] == 0 and distintos(antes, foto()) == [nuevo.removesuffix("-loop"), nuevo], "con --nuevo entra, y no cambia ningún otro")
+        que(Archivo(oficial).cuadros(nuevo) == 40 and corre("revisar", "humano")[0] == 0, "una guardia queda entera en la biblioteca sin cuerpo")
+        que(nuevo.removesuffix("-loop") in json.load(open(oficial[:-4] + "_markers.json", encoding="utf-8"))["clips"], "con sus marcas")
+        que(corre("aprobar", guardia, "--nuevo")[0] == 0, "y se puede aprobar otra vez")
+        corre("restaurar", "humano", nuevo)
+        que(not distintos(antes, foto()) and nuevo not in Archivo(oficial).clips() and corre("revisar", "humano")[0] == 0, "restaurar lo saca de los dos lados")
+        escribir_guardia("longsword-guard-derecha-loop")
+        que(corre("aprobar", guardia, "--nuevo")[0] == 1 and not distintos(antes, foto()), "con un nombre fuera del estándar no entra")
+        escribir_guardia(CLIP)
+        que(corre("aprobar", guardia, "--nuevo")[0] == 1, "--nuevo no pisa un clip que ya existe")
         g = Archivo(glb)
         g.poner(CLIP, pistas)
         g.renombrar(lambda n: n.removeprefix("longsword-"))

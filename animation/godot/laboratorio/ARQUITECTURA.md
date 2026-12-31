@@ -8,6 +8,8 @@ está en ese repo y su plan en
 
 - Abrir: `godot --editor --path godot` y F5 (escena `laboratorio/lab.tscn`).
   El visor de clips es `laboratorio/clip_viewer.tscn`.
+- `longsword_lab.tscn` prueba los clips atómicos de espada larga en un árbol con
+  root motion (`clips/ATOMICOS.md`): `longsword_fighter.gd`, `longsword_tree.gd`.
 - `barbarian_viewer.tscn` es el mismo visor con el bárbaro y la espada larga
   (`espada/ver.sh`). Lee los `.glb` de combat-godot al abrirse, sin copiarlos
   ni importarlos; F5 recarga después de empaquetar. Los pasos encadenados y

@@ -9,7 +9,7 @@ from ..motor import envio
 from ..motor import manijas as M
 from ..motor import poses as P
 from ..motor import suavizar as U
-from .estado import Boton, DeCorreccion, en_curso, en_poses, mia, olvidar_avisos
+from .estado import Boton, DeCorreccion, clip_de, en_curso, en_poses, mia, olvidar_avisos
 
 
 class GOLPES_OT_corregir(Boton):
@@ -23,7 +23,7 @@ class GOLPES_OT_corregir(Boton):
             self.report({"ERROR"}, "Elige un golpe del juego")
             return {"CANCELLED"}
         ob = M.rig()
-        accion = V.corregir(ob, original, envio.marcas().get(original["clip"].removesuffix("-loop"), {}), ajustes.cuantas)
+        accion = V.corregir(ob, original, envio.marcas_de(original), ajustes.cuantas)
         olvidar_avisos(contexto)
         en_poses(contexto, ob)
         self.report({"INFO"}, f"Listo: {accion.name}")
@@ -36,13 +36,15 @@ class GOLPES_OT_ver(Boton):
     accion: StringProperty()
 
     def execute(self, contexto):
-        P.mostrar(M.rig(), bpy.data.actions[self.accion])
+        accion = bpy.data.actions[self.accion]
+        P.mostrar(M.rig(), accion)
+        contexto.scene.golpes.clip = clip_de(accion)
         olvidar_avisos(contexto)
         return {"FINISHED"}
 
 
 class GOLPES_MT_mias(bpy.types.Menu):
-    bl_label = "Mis correcciones"
+    bl_label = "Ir a una corrección mía"
 
     def draw(self, contexto):
         for a in bpy.data.actions:

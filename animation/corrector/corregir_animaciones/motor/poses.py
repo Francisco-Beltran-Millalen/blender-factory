@@ -3,13 +3,13 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
+from . import agarre as A
 from . import curvas as K
 from . import manijas as M
 
 SUFIJO = "-mano"
-DESLIZA = (.02, .05)   # metros que la mano izquierda puede correrse por el puño: hacia el pomo y hacia la otra mano
 PALANCA = .3          # metros: dónde se mira el giro del pecho
-MANOS = {"muneca-izq": ("mano-izq", M.AGARRE, M.PALMA), "palma-der": ("mano-der", M.AGARRE_DER, M.PALMA_DER)}
+MANOS = A.MANOS
 
 
 def muestrear(ob, huesos, cuadros):
@@ -51,6 +51,24 @@ def abierto(accion):
     return es_ciclo(accion.name) and any(abs(fc.evaluate(0) - fc.evaluate(fin)) > .002 for fc in K.curvas(accion) if fc.data_path.split('"')[1] in M.VISIBLES)
 
 
+def fases(accion):
+    """{fase: (desde, hasta)}. Cada fase es un clip aparte en el juego; aquí se ven sobre la misma curva para que la unión no se rompa."""
+    fin = K.largo(accion)
+    papel = {p.papel: p.cuadro for p in accion.golpe_poses} if len(accion.golpe_poses) else {}
+    a, b = papel.get("CORTE"), papel.get("FIN")
+    todo = {"GOLPE": (0, fin)}
+    return todo | {"TELEGRAPH": (0, a), "STRIKE": (a, b), "RECOVERY": (b, fin)} if a and b and a < b < fin else todo
+
+
+def acotar(accion):
+    """La línea de tiempo muestra sólo la fase elegida."""
+    escena = bpy.context.scene
+    desde, hasta = fases(accion).get(escena.golpes.fase, (0, K.largo(accion)))
+    escena.frame_start, escena.frame_end = desde, hasta
+    if not desde <= escena.frame_current <= hasta:
+        escena.frame_set(min(max(escena.frame_current, desde), hasta))
+
+
 def mostrar(ob, accion):
     """Pone un clip en pantalla: una corrección con sus manijas, o un original como viene del juego."""
     es_mia = len(accion.golpe_poses) > 0
@@ -59,8 +77,8 @@ def mostrar(ob, accion):
         pb.matrix_basis = Matrix()
     K.asignar(ob, accion)
     escena = bpy.context.scene
-    escena.frame_start, escena.frame_end = 0, K.largo(accion)
-    escena.frame_set(min(escena.frame_current, escena.frame_end))
+    escena.frame_set(min(escena.frame_current, K.largo(accion)))
+    acotar(accion)
 
 
 def mover(accion, indice, cuadro, arrastra):
@@ -106,7 +124,7 @@ def empujar(ob, accion, cuadro, giro, paso, sentido=1):
     no = []
     for nombre in [m for m in M.VISIBLES if ob.pose.bones[m].select]:
         pb = ob.pose.bones[nombre]
-        if (giro is not None and nombre in M.CODOS) or (giro is None and nombre in M.SOLO_GIRAN):
+        if (giro is not None and nombre in M.SOLO_MUEVEN) or (giro is None and nombre in M.SOLO_GIRAN):
             no.append(nombre)
             continue
         base = pb.matrix.to_quaternion() @ pb.matrix_basis.to_quaternion().inverted()
@@ -215,21 +233,14 @@ def borrar(accion, desde, hasta):
 
 
 def volver_al_puno(ob, accion, cuadro, mano="muneca-izq"):
-    """La palma vuelve al puño de la espada sin perder el giro de la mano. Devuelve (metros que volvió, grados que queda cruzada)."""
-    clip, agarre, centro = MANOS[mano]
-    arma, antes, ahora = (ob.pose.bones[h].matrix.copy() for h in ("Weapon", clip, agarre))
-    a_lo_largo = (arma.inverted() @ antes @ centro).y
-    palma = antes.inverted() @ arma @ Vector((0, a_lo_largo, 0))           # el punto de la mano que tocaba el puño
-    y = (arma.inverted() @ ahora @ palma).y                                # si la corriste por el puño, se queda donde la dejaste
-    y = min(max(y, a_lo_largo - DESLIZA[0]), a_lo_largo + DESLIZA[1])
-    falta = arma @ Vector((0, y, 0)) - ahora @ palma
-    pb = ob.pose.bones[mano]
-    pb.location += (pb.matrix.to_quaternion() @ pb.matrix_basis.to_quaternion().inverted()).inverted() @ falta
-    eje = arma.to_3x3().col[1]
-    cruzada = (antes.to_3x3().inverted() @ eje).angle(ahora.to_3x3().inverted() @ eje)
+    """La mano vuelve a empuñar la espada, con los dedos cerrados sobre el mango. Devuelve (metros que se movió, grados que giró)."""
+    corrio = A.empunar(ob, mano)
+    nuevos = {h: ob.pose.bones[h].rotation_quaternion.copy() for h in A.dedos_de(ob, mano)}
+    for h, q in nuevos.items():
+        K.constante(accion, h, q)                  # los dedos no se animan: el agarre es uno en todo el clip
     agregar(ob, accion, cuadro)
     bpy.context.scene.frame_set(cuadro)
-    return falta.length, np.degrees(cruzada)
+    return corrio
 
 
 def ordenar(accion):
@@ -248,6 +259,17 @@ def quitar(accion, indice):
     accion.golpe_poses.remove(indice)
 
 
+def sueltas(ob, manija, titulo, n):
+    """Avisa el peor cuadro en que la mano no rodea el mango. Se mide contra la espada: que la mano siga a su manija no basta."""
+    escena, antes, peor = bpy.context.scene, bpy.context.scene.frame_current, (0, 0, 0, 0)
+    for c in range(0, n, 3):
+        escena.frame_set(c)
+        lejos, cruzada, _ = A.medir(ob, manija)
+        peor = max(peor, (max(lejos / A.FUERA, cruzada / A.CRUZADA), c, lejos, cruzada))
+    escena.frame_set(antes)
+    return [(peor[1], f"{titulo} no agarra el mango: a {peor[2] * 100:.0f} cm, cruzada {peor[3]:.0f}°")] if peor[0] > 1 else []
+
+
 def revisar(ob, accion):
     """Lo que se ve mal sin mirar cuadro a cuadro: (gravedad, texto)."""
     n = K.largo(accion) + 1
@@ -259,6 +281,8 @@ def revisar(ob, accion):
         d = lejos(hueso, meta)
         if d.max() > .015:
             fuera.append((int(d.argmax()), f"{titulo}: faltan {d.max() * 100:.0f} cm"))
+    for manija, titulo in (("palma-der", "La mano derecha"), ("muneca-izq", "La mano izquierda")):
+        fuera += sueltas(ob, manija, titulo, n)
     for lado, titulo in (("Left", "izquierdo"), ("Right", "derecho")):
         alto = np.array([m.translation.z for m in G[lado + "Toes"]]) - ob.data.bones[lado + "Toes"].head_local.z
         if alto.min() < -.03:

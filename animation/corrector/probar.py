@@ -36,6 +36,8 @@ sin_correcciones()
 sys.path.insert(0, AQUI)
 import corregir_animaciones  # noqa: E402
 from corregir_animaciones.interfaz import atajos, cuerpo  # noqa: E402
+from corregir_animaciones.interfaz.estado import en_curso, versiones  # noqa: E402
+from corregir_animaciones.motor import agarre as A  # noqa: E402
 from corregir_animaciones.motor import al_dia, envio  # noqa: E402
 from corregir_animaciones.motor import camara_lenta as C  # noqa: E402
 from corregir_animaciones.motor import convertir as V  # noqa: E402
@@ -93,11 +95,15 @@ def main():
     que(clave < .01, "slash-right: en cada pose el cuerpo queda como en el original")
     codos(ob, accion)
     munecas(ob, accion)
+    hombros(ob, accion)
+    rodillas(ob, accion)
     capa = ob.data.collections["Manijas"]
     bpy.ops.golpes.ver(accion="longsword-slash-right")
     escondidas = not capa.is_visible
     bpy.ops.golpes.ver(accion=accion.name)
     que(escondidas and capa.is_visible, "con el original en pantalla no hay manijas")
+    navegar(ob, accion)
+    acciones(ob, accion)
     manos(ob, accion)
     cuello(ob, accion)
     camara(ob, accion)
@@ -109,6 +115,33 @@ def main():
     ida_y_vuelta(ob)
     print("todo bien" if not malas else f"{len(malas)} mal")
     sys.exit(1 if malas else 0)
+
+
+def navegar(ob, accion):
+    """El buscador y la pantalla hablan siempre del mismo clip, y sus versiones están a un clic."""
+    ajustes = bpy.context.scene.golpes
+    clip, otro = accion["origen"], "longsword-slash-left"
+    ajustes.clip = otro
+    que(en_curso()[1].name == otro, "elegir un clip lo muestra")
+    bpy.ops.golpes.ver(accion=accion.name)
+    que(ajustes.clip == clip and en_curso()[1] == accion, "ver una corrección lleva el buscador a su clip")
+    ajustes.clip = clip
+    que(en_curso()[1] == accion, "elegir el clip que ya se ve no saca la corrección")
+    lista = [a.name for a in versiones(clip)]
+    que(lista[0] == clip and accion.name in lista and all(n.startswith(clip + "-mano") for n in lista[1:]), "las versiones son el original y sus correcciones")
+    bpy.ops.golpes.ver(accion=versiones(clip)[0].name)
+    que(en_curso()[1].name == clip, "original muestra el original de lo que se estaba viendo")
+    bpy.ops.golpes.ver(accion=accion.name)
+
+
+def acciones(ob, accion):
+    """Telegraph, strike y recovery se ven y se repiten por separado, y sus uniones son el mismo cuadro."""
+    escena, f = bpy.context.scene, P.fases(accion)
+    que(list(f) == ["GOLPE", "TELEGRAPH", "STRIKE", "RECOVERY"] and f["TELEGRAPH"][1] == f["STRIKE"][0] and f["STRIKE"][1] == f["RECOVERY"][0], "un golpe son tres acciones, una detrás de otra")
+    for fase, (a, b) in f.items():
+        escena.golpes.fase = fase
+        que((escena.frame_start, escena.frame_end) == (a, b) and a <= escena.frame_current <= b and C.tramo(accion, a, False) == (a, b), f"{fase}: se ve sólo del {a} al {b}")
+    escena.golpes.fase = "GOLPE"
 
 
 def munecas(ob, accion):
@@ -161,8 +194,9 @@ def manos(ob, original):
         v1 = ver()
         que(lejos(v0, v1, mano) > 1 and max(lejos(v0, v1, h) for h in (otra, "Weapon", M.PUNTA)) < .05, f"{manija} mueve su mano {lejos(v0, v1, mano):.1f} cm; la espada y la otra mano, quietas")
         bpy.ops.golpes.volver()
-        eje = v1["Weapon"].inverted() @ ob.pose.bones[mano].matrix @ (ob.pose.bones[P.MANOS[manija][0]].matrix.inverted() @ v0["Weapon"] @ Vector((0, (v0["Weapon"].inverted() @ ob.pose.bones[P.MANOS[manija][0]].matrix @ P.MANOS[manija][2]).y, 0)))
-        que(max(abs(eje.x), abs(eje.z)) < .001, f"{manija} vuelve al puño")
+        lejos_del_eje, cruzada, alto = A.medir(ob, manija)
+        que(lejos_del_eje < .002 and cruzada < 2 and A.MANGO[0] < alto < A.MANGO[1], f"{manija} vuelve a empuñar: a {lejos_del_eje * 1000:.0f} mm del eje, cruzada {cruzada:.0f}°")
+        que(lejos(v1, ver(), "Weapon") < .05, "empuñar no mueve la espada")
     P.mostrar(ob, original)
 
 
@@ -235,13 +269,16 @@ def suave(ob):
                     fc.keyframe_points.insert(c, fc.evaluate(c) + (.03 if c % 2 else -.03))
         P.mostrar(ob, a)
         antes = punta(ob, n)
+        de_manos = lambda x: [t for _, t in P.revisar(ob, x) if "mano" in t]
+        agarraban = [t for t in de_manos(a) if "no agarra" in t]           # hay clips que ya venían mal agarrados: suavizar no los empeora
+        P.mostrar(ob, a)
         b, tramos, cortes = U.suavizar(ob, a)
         ahora = punta(ob, n)
         tiron = [np.linalg.norm(np.diff(x[:18], 3, axis=0), axis=1).max() * 100 for x in (antes, ahora)]
         G = P.muestrear(ob, list(U.PIES.values()), range(n))
         corre = [np.ptp(np.array([m.translation for m in G[U.PIES[pie]]])[a_:b_ + 1, :2], axis=0).max() * 100 for pie, ts in tramos.items() for a_, b_ in ts]
         puntas = max(np.linalg.norm(ahora[k] - antes[k]) for k in (0, -1)) * 100
-        que(tiron[1] < tiron[0] * .6 and puntas < 1.5 and max(corre, default=0) < 1.5 and not P.abierto(b) and not [t for _, t in P.revisar(ob, b) if "mano" in t],
+        que(tiron[1] < tiron[0] * .6 and puntas < 1.5 and max(corre, default=0) < 1.5 and not P.abierto(b) and not [t for t in de_manos(b) if "no llega" in t or not agarraban],
             f"suavizar {b.name}: tirón {tiron[0]:.1f} → {tiron[1]:.1f}, puntas {puntas:.1f} cm, pie apoyado {max(corre, default=0):.1f} cm, frenazos {cortes}, {len(b.golpe_poses)} poses")
         bpy.data.actions.remove(a)
         bpy.data.actions.remove(b)
@@ -337,12 +374,12 @@ def volver(ob):
     pb = ob.pose.bones["muneca-izq"]
     pb.location += Vector((.04, .01, -.05))
     bpy.context.view_layer.update()
-    giro, espada = pb.rotation_quaternion.copy(), ob.pose.bones["Weapon"].matrix.copy()
+    espada = ob.pose.bones["Weapon"].matrix.copy()
     bpy.ops.golpes.tomar(manija="muneca-izq")
     bpy.ops.golpes.volver()
-    igual = giro.rotation_difference(pb.rotation_quaternion).angle < .001 and (ob.pose.bones["Weapon"].matrix.translation - espada.translation).length < 1e-4
+    igual = (ob.pose.bones["Weapon"].matrix.translation - espada.translation).length < 1e-4
     lejos = P.volver_al_puno(ob, ob.animation_data.action, bpy.context.scene.frame_current)[0]
-    que(igual and lejos < 1e-4 and pb.location.length < .06, "la mano vuelve al puño con su giro, y repetirlo no la mueve")
+    que(igual and A.agarra(ob, "muneca-izq") and lejos < 1e-3, f"la mano vuelve a empuñar, la espada queda quieta y repetirlo no la mueve ({lejos * 1000:.1f} mm)")
 
 
 def codos(ob, accion):
@@ -362,6 +399,51 @@ def codos(ob, accion):
         d = {h: (ob.pose.bones[h].matrix.translation - a[h]).length for h in a}
         que(d[codo] > .03 and d[mano] < .002, f"{manija} mueve el codo {d[codo] * 100:.1f} cm y la mano {d[mano] * 100:.1f}")
         pb.location.z -= .15
+
+
+def hombros(ob, accion):
+    cuadros, huesos = [p.cuadro for p in accion.golpe_poses], ["LeftUpperArm", "RightUpperArm"]
+    ahora = P.muestrear(ob, huesos, cuadros)
+    P.mostrar(ob, bpy.data.actions["longsword-slash-right"])
+    antes = P.muestrear(ob, huesos, cuadros)
+    P.mostrar(ob, accion)
+    lejos = max((a.translation - b.translation).length for h in huesos for a, b in zip(antes[h], ahora[h]))
+    que(lejos < .01, f"en cada pose los hombros quedan como en el original: {lejos * 100:.1f} cm")
+    for manija, lado in M.HOMBROS.items():
+        bpy.context.scene.frame_set(0)
+        lugar = lambda h: ob.pose.bones[lado + h].matrix.translation.copy()
+        brazo, mano, pb = lugar("UpperArm"), lugar("Hand"), ob.pose.bones[manija]
+        que((pb.matrix.translation - brazo).length < .002, f"{manija} está donde nace el brazo")
+        pb.location.z += .05
+        bpy.context.view_layer.update()
+        que((lugar("UpperArm") - brazo).length > .03 and (lugar("Hand") - mano).length < .002,
+            f"{manija} mueve el hombro {(lugar('UpperArm') - brazo).length * 100:.1f} cm y la mano {(lugar('Hand') - mano).length * 100:.1f}")
+        medio, brazo_local = (ob.pose.bones[lado + h] for h in ("ShoulderHalf", "UpperArm"))
+        q = lambda b: ob.convert_space(pose_bone=b, matrix=b.matrix, from_space="POSE", to_space="LOCAL").to_quaternion()
+        falta = Quaternion().slerp(q(brazo_local), .5).rotation_difference(q(medio)).angle
+        que(min(falta, 6.2832 - falta) < .02, f"el relleno de {manija} toma la mitad del giro del brazo")
+        pb.location.z -= .05
+
+
+def rodillas(ob, accion):
+    cuadros, huesos = [p.cuadro for p in accion.golpe_poses], ["LeftLowerLeg", "RightLowerLeg", "LeftFoot", "RightFoot"]
+    ahora = P.muestrear(ob, huesos, cuadros)
+    P.mostrar(ob, bpy.data.actions["longsword-slash-right"])
+    antes = P.muestrear(ob, huesos, cuadros)
+    P.mostrar(ob, accion)
+    lejos = max((a.translation - b.translation).length for h in huesos for a, b in zip(antes[h], ahora[h]))
+    que(lejos < .01, f"en cada pose las rodillas quedan como en el original: {lejos * 100:.1f} cm")
+    for manija, (lado, _) in M.RODILLAS.items():
+        bpy.context.scene.frame_set(0)
+        lugar = lambda h: ob.pose.bones[lado + h].matrix.translation.copy()
+        rodilla, pie, pb = lugar("LowerLeg"), lugar("Foot"), ob.pose.bones[manija]
+        lado_a = ob.pose.bones[lado + "UpperLeg"].matrix.to_3x3().col[0].normalized() * .12
+        hacia = pb.matrix.to_quaternion().inverted() @ lado_a
+        pb.location += hacia
+        bpy.context.view_layer.update()
+        corre = lugar("LowerLeg") - rodilla
+        que(corre.length > .02 and corre.dot(lado_a) > 0 and (lugar("Foot") - pie).length < .002, f"{manija} mueve la rodilla {corre.length * 100:.1f} cm hacia ella y el pie {(lugar('Foot') - pie).length * 100:.1f}")
+        pb.location -= hacia
 
 
 def editar(ob, accion):

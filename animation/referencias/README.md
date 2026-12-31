@@ -49,3 +49,9 @@ descargar, y sólo entonces pasan a la tabla de arriba.
   sólo para mirar y medir, no para derivar animaciones del juego.
 - **Mixamo**: gratis de usar en juegos, pero no es abierta y no se puede
   redistribuir; no va en un repositorio.
+
+## Láminas (`poses_espada_larga/`)
+
+| Qué | Origen | Licencia | Para qué |
+|---|---|---|---|
+| Joachim Meyer, *Kunst des Fechtens*, 1570: láminas A a O de espada larga | [Wiktenauer](https://wiktenauer.com/wiki/Joachim_Meyer), `Meyer_1570_Sword_*.png`, bajadas el 30-dic-2026 y achicadas a 1400 px | Obra de 1570, en dominio público; no se confirmó la licencia de los escaneos | Poses clave: base ancha y baja, guardias alta y de hombro, final de cada tajo |

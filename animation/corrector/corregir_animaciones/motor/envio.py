@@ -27,6 +27,17 @@ def marcas():
         return json.load(fh)["clips"]
 
 
+def marcas_de(original):
+    """Las del clip que trae el `.blend`. Si ya hay una corrección aprobada, `export/` tiene las de ésa y no las suyas."""
+    clip = original.get("clip", original.name)
+    ruta = os.path.join(PERSONAJES, cuerpo()[0], "a_mano", "original", clip + ".npz")
+    if os.path.exists(ruta):
+        with np.load(ruta) as z:
+            if len(z["Hips|translation"]) == K.largo(original) + 1:
+                return json.loads(str(z["datos"]))["marcas"] or {}
+    return marcas().get(clip.removesuffix("-loop"), {})
+
+
 def correr(*orden):
     """Devuelve el error, o una cadena vacía."""
     r = subprocess.run(["python3", *orden], capture_output=True, text=True, cwd=TALLER)
@@ -37,8 +48,8 @@ def ruta_borrador(accion):
     return os.path.join(TRABAJO, "borradores", accion.name + ".npz")
 
 
-def borrador(ob, accion):
-    """Cuánto se mueve cada hueso desde su reposo, en los ejes de glTF: no depende de cómo Blender orienta los huesos."""
+def crudo(ob, accion, como=None, carpeta=None):
+    """El borrador en crudo. `como`: el clip del que toma el esqueleto, si éste todavía no existe en la biblioteca. Cuánto se mueve cada hueso desde su reposo, en los ejes de glTF: no depende de cómo Blender orienta los huesos."""
     huesos, n = [*M.del_juego(ob), M.RUMBO], K.largo(accion) + 1
     P.mostrar(ob, accion)
     G = P.muestrear(ob, huesos, range(n))
@@ -50,11 +61,15 @@ def borrador(ob, accion):
     papel = {p.papel: p.cuadro for p in accion.golpe_poses}
     original = bpy.data.actions.get(accion["origen"])
     origen = original.get("clip", accion["origen"]) if original else accion["origen"]
-    datos = dict(clip=accion.name, origen=origen, cuerpo=cuerpo()[0], corte=papel.get("CORTE"), recupera=papel.get("FIN"))
-    crudo = os.path.join(TRABAJO, "crudo", accion.name + ".npz")
-    os.makedirs(os.path.dirname(crudo), exist_ok=True)
-    np.savez_compressed(crudo, datos=json.dumps(datos), **fuera)
-    return correr(os.path.join(CORRECTOR, "pistas.py"), crudo, ruta_borrador(accion))
+    datos = dict(clip=accion.name, origen=origen, cuerpo=cuerpo()[0], corte=papel.get("CORTE"), recupera=papel.get("FIN"), como=como)
+    ruta = os.path.join(carpeta or os.path.join(TRABAJO, "crudo"), accion.name + ".npz")
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    np.savez_compressed(ruta, datos=json.dumps(datos), **fuera)
+    return ruta
+
+
+def borrador(ob, accion):
+    return correr(os.path.join(CORRECTOR, "pistas.py"), crudo(ob, accion), ruta_borrador(accion))
 
 
 def aprobar(accion):

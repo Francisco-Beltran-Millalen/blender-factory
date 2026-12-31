@@ -42,7 +42,7 @@ acciones = ["guard", "shoot"]
 partes = []
 
 [set.longsword]
-acciones = ["guard", "carry", "stance", "step", "slash", "thrust", "rise", "block", "parry", "bounce", "counter"]
+acciones = ["guard", "carry", "stance", "step", "slash", "thrust", "rise", "spin", "block", "parry", "bounce", "counter"]
 partes = ["forward", "back", "left", "right", "up", "down", "high", "low", "over", "advance", "retreat", "pass", "gather", "cross", "triangle", "switch", "shift",
           "turn", "step", "lower", "hit", "lunge", "slash", "rise", "thrust", "to", "fool", "long", "ox", "plow", "roof", "tail"]
 

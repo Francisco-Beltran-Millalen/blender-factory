@@ -34,8 +34,10 @@ def al_otro_lado(formas):
     return [[(-x, y) for x, y in reversed(f)] for f in formas]
 
 
-PIERNA = [capsula((.068, .425), (.088, .265), .050, .036), capsula((.090, .200), (.092, .088), .035, .021), blando([(.066, .058), (.116, .058), (.150, .002), (.060, .002)])]
-BRAZO = [capsula((.168, .728), (.212, .610), .036, .029), capsula((.224, .555), (.262, .478), .027, .020)]
+RODILLA = [ovalo((.089, .233), .037, .021)]
+PIERNA = [capsula((.068, .425), (.085, .302), .050, .038), capsula((.090, .172), (.092, .088), .035, .021), blando([(.066, .058), (.116, .058), (.150, .002), (.060, .002)])]
+HOMBRO = [ovalo((.174, .755), .032, .023)]
+BRAZO = [capsula((.178, .690), (.212, .610), .034, .029), capsula((.224, .555), (.262, .478), .027, .020)]
 MANO = [ovalo((.318, .420), .034, .030)]
 X = .318           # por dónde pasa la espada, derecha hacia arriba en la mano derecha
 
@@ -45,9 +47,11 @@ PARTES = {
     "cuello": [blando([(-.034, .834), (.034, .834), (.056, .794), (-.056, .794)], 2)],
     "pecho": [blando(simetrico([(.066, .784), (.136, .764), (.124, .650), (.088, .566)]))],
     "cadera": [blando(simetrico([(.090, .554), (.120, .486), (.066, .474), (.014, .424)]))],
+    "hombro-der": HOMBRO, "hombro-izq": al_otro_lado(HOMBRO),
     "codo-der": BRAZO, "codo-izq": al_otro_lado(BRAZO),
     "palma-der": MANO, "muneca-izq": al_otro_lado([ovalo((.292, .425), .030, .034)]),
     "mano-der": [capsula((.272, .452), (.284, .436), .021, .021)],
+    "rodilla-der": RODILLA, "rodilla-izq": al_otro_lado(RODILLA),
     "pie-der": PIERNA, "pie-izq": al_otro_lado(PIERNA),
     "espada-puno": [capsula((X, .372), (X, .342), .012, .017)],
     "espada": [blando([(X - .058, .478), (X + .058, .478), (X + .058, .460), (X - .058, .460)], 1),

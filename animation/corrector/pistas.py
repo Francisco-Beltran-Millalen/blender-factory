@@ -32,8 +32,9 @@ def cuaternion(r):
 
 
 def liso(v, n=15):
+    """El primer valor y el último quedan iguales: `Root` empieza y termina debajo de la cadera, y dos clips seguidos no saltan."""
     nucleo = np.hanning(n)
-    return np.convolve(np.pad(v, n // 2, "edge"), nucleo / nucleo.sum(), "valid")
+    return np.convolve(np.pad(v, n // 2, "reflect", reflect_type="odd"), nucleo / nucleo.sum(), "valid")
 
 
 def reposos(g):
@@ -141,16 +142,17 @@ def armar(crudo):
     with np.load(crudo) as z:
         datos, D = json.loads(str(z["datos"])), {k: z[k] for k in z.files if k != "datos"}
     rumbo = D.pop("rumbo", None)
-    f = Cuerpo(datos["cuerpo"]).exigir(datos["origen"])
+    como = datos.get("como") or datos["origen"]           # un clip nuevo toma el esqueleto de otro, no sus marcas
+    f = Cuerpo(datos["cuerpo"]).exigir(como)
     union = reposos(f.glb)
     p = pistas(f.glb, union, D)
     largo = len(p["Hips|translation"])
-    marcas = marcar(datos, D, union, f.marcas.get(corto(datos["origen"]), {}), largo == f.glb.cuadros(datos["origen"]))
+    marcas = marcar(datos, D, union, {} if datos.get("como") else f.marcas.get(corto(como), {}), largo == f.glb.cuadros(como))
     recorrido(p)
     if rumbo is not None:
         girar(p, rumbo)
     p.update(correctivos(datos["cuerpo"], p))
-    suyas = set(f.glb.leer(datos["origen"]))
+    suyas = set(f.glb.leer(como))
     return {k: datos[k] for k in ("clip", "origen", "cuerpo")} | {"marcas": marcas}, {k: np.asarray(v, np.float32) for k, v in p.items() if k in suyas}
 
 

@@ -72,7 +72,7 @@ class GOLPES_OT_borrar(DeCorreccion):
             self.report({"WARNING"}, f"Ahí está «{clave}», y el juego la necesita")
             return {"CANCELLED"}
         P.borrar(accion, desde, hasta)
-        escena.frame_end = K.largo(accion)
+        P.acotar(accion)
         escena.frame_set(0 if self.parte == "ANTES" else aqui)
         olvidar_avisos(contexto)
         self.report({"INFO"}, f"{hasta - desde} cuadros menos. El golpe dura {K.largo(accion) / M.FPS:.2f} s")

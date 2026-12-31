@@ -6,6 +6,7 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import corregir_animaciones  # noqa: E402
+from corregir_animaciones.interfaz.estado import clip_de, en_curso  # noqa: E402
 from corregir_animaciones.motor import al_dia, manijas  # noqa: E402
 
 
@@ -21,6 +22,9 @@ def ordenar_vista():
             r.view_perspective, r.view_location, r.view_distance = "PERSP", (0, -.5, .95), 4.2
             r.view_rotation = (.62, .40, .37, .57)
     bpy.ops.golpes.tomar(manija="espada")
+    accion = en_curso()[1]
+    if accion:
+        bpy.context.scene.golpes.clip = clip_de(accion)      # el buscador dice lo que se ve
     return None
 
 

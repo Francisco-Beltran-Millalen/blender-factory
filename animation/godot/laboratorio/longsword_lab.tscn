@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://laboratorio/longsword_lab.gd" id="1_lab"]
+[ext_resource type="Script" path="res://laboratorio/longsword_fighter.gd" id="2_fighter"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.42, 0.44, 0.47, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.85, 0.9, 1)
+ambient_light_energy = 0.35
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(60, 60)
+
+[sub_resource type="Shader" id="grid"]
+code = "shader_type spatial;
+varying vec3 world;
+void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec2 cell = step(0.98, fract(world.xz * 2.0));
+	ALBEDO = mix(vec3(0.16, 0.17, 0.19), vec3(0.32), max(cell.x, cell.y));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="floor"]
+shader = SubResource("grid")
+
+[node name="LongswordLab" type="Node3D" node_paths=PackedStringArray("fighter", "camera", "label")]
+script = ExtResource("1_lab")
+fighter = NodePath("Fighter")
+camera = NodePath("Camera3D")
+label = NodePath("Label")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, -0.35, 0.48, 0, 0.81, 0.59, -0.6, -0.47, 0.65, 0, 5, 0)
+light_energy = 0.55
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("plane")
+material_override = SubResource("floor")
+
+[node name="Fighter" type="CharacterBody3D" parent="."]
+script = ExtResource("2_fighter")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 45.0
+current = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 12.0

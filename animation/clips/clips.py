@@ -5,8 +5,8 @@
     clips/clips.py ver <cuerpo> <clip>
     clips/clips.py arboles [cuerpo]                    qué le falta a cada cuerpo para cada árbol
     clips/clips.py revisar [cuerpo ...]                sale con error si algo no cumple el estándar
-    clips/clips.py aprobar <borrador.npz>              una corrección a mano pasa a ser el clip
-    clips/clips.py restaurar <cuerpo> <clip>           vuelve al clip generado
+    clips/clips.py aprobar <borrador.npz> [--nuevo]    una corrección a mano pasa a ser el clip; con --nuevo entra uno que no existía
+    clips/clips.py restaurar <cuerpo> <clip>           vuelve al clip generado; si entró con --nuevo, lo saca
     clips/clips.py retirar <cuerpo> <clip> <motivo>    lo saca, y no vuelve aunque el generador lo escriba
     clips/clips.py aplicar [cuerpo ...]                repone lo corregido y lo retirado después de generar
     clips/clips.py publicar <cuerpo> <fuente> <glb> [--si]    entrada de un generador; sin --si no pisa clips que ya están
@@ -201,11 +201,34 @@ def exigir_sano(c):
         sys.exit("No se guardó nada. " + c.nombre + ":\n  " + "\n  ".join(errores))
 
 
+def cortar_de_nuevo(c, nuevo=None):
+    """Lo que hay en `clips/oficial/` sigue a su clip: los golpes, en tres piezas; las guardias, enteras. `nuevo`: uno que todavía no está."""
+    import piezas
+    f = c.donde(nuevo) if nuevo and c.nombre == piezas.FUENTE else None
+    va = f and piezas.se_guarda(c, nuevo, f)
+    hechas = piezas.guardar(c, nuevo) if va else []
+    hechas += piezas.al_dia(c)
+    if hechas:
+        print("Piezas:", ", ".join(hechas))
+
+
+def fuente_para(c, clip):
+    """El `.glb` donde va un clip nuevo: el que ya tiene los de su set."""
+    estandar = toml("estandar.toml")
+    cuantos = {f.nombre: sum(set_de(x, estandar) == set_de(clip, estandar) for x in f.glb.clips()) for f in c.fuentes}
+    f = max(c.fuentes, key=lambda f: cuantos[f.nombre])
+    if not cuantos[f.nombre]:
+        sys.exit(f"{c.nombre} no tiene clips del set de {clip}")
+    return f
+
+
 def cmd_aprobar(a):
     datos, pistas = leer_npz(a.borrador)
     c, clip = Cuerpo(datos["cuerpo"]), datos["origen"]
-    f = c.exigir(clip)
-    faltan = set(f.glb.leer(clip)) - set(pistas)
+    if a.nuevo and c.donde(clip) and not os.path.exists(c.ruta_mano(clip)):
+        sys.exit(f"{clip} ya existe: apruébalo sin --nuevo")
+    f = c.donde(clip) or fuente_para(c, clip) if a.nuevo else c.exigir(clip)
+    faltan = set(f.glb.leer(clip if clip in f.glb.clips() else f.glb.clips()[0])) - set(pistas)
     if faltan:
         sys.exit(f"El borrador no trae {len(faltan)} pistas de {clip}: {sorted(faltan)[:4]}")
     import hashlib
@@ -223,13 +246,32 @@ def cmd_aprobar(a):
     for x in c.fuentes:
         x.guardar()
     print(f"{clip} ({c.nombre}): ahora es {datos['clip']}. Volver atrás: clips/clips.py restaurar {c.nombre} {clip}")
+    cortar_de_nuevo(c, clip)
+
+
+def sacar_nuevo(c, clip):
+    """Entró con `aprobar --nuevo`: no hay un clip generado al que volver."""
+    import piezas
+    usan = [x["nombre"] for x in toml("arboles.toml")["arbol"] if c.nombre in x["cuerpos"] and clip in pedidos(x)]
+    if usan:
+        sys.exit(f"Lo usa el árbol {', '.join(usan)}: sácalo antes de clips/arboles.toml")
+    f = c.exigir(clip)
+    f.glb.quitar(clip)
+    f.poner_marcas(clip, None)
+    f.guardar()
+    os.remove(c.ruta_mano(clip))
+    if c.nombre == piezas.FUENTE:
+        piezas.quitar(clip)
+    print(f"{clip} ({c.nombre}): fuera; no había uno generado")
 
 
 def cmd_restaurar(a):
     c = Cuerpo(a.cuerpo)
     original = c.ruta_mano(a.clip, True)
     if not os.path.exists(original):
-        sys.exit(f"{a.clip} no está corregido ni retirado en {a.cuerpo}")
+        if not os.path.exists(c.ruta_mano(a.clip)):
+            sys.exit(f"{a.clip} no está corregido ni retirado en {a.cuerpo}")
+        return sacar_nuevo(c, a.clip)
     datos, pistas = leer_npz(original)
     f = next(f for f in c.fuentes if f.nombre == datos["fuente"])
     f.glb.poner(a.clip, pistas)
@@ -242,6 +284,7 @@ def cmd_restaurar(a):
         if os.path.exists(ruta):
             os.remove(ruta)
     print(f"{a.clip} ({c.nombre}): otra vez el generado")
+    cortar_de_nuevo(c)
 
 
 def cmd_retirar(a):
@@ -264,7 +307,9 @@ def cmd_retirar(a):
 
 def cmd_aplicar(a):
     for nombre in a.cuerpos or cuerpos():
-        print(nombre + ":", ", ".join(aplicar(Cuerpo(nombre))) or "al día")
+        c = Cuerpo(nombre)
+        print(nombre + ":", ", ".join(aplicar(c)) or "al día")
+        cortar_de_nuevo(c)
 
 
 def cmd_publicar(a):
@@ -296,6 +341,7 @@ def cmd_publicar(a):
         with contextlib.suppress(FileNotFoundError):
             os.remove(paso)
     print(f"{a.fuente}: {len(nueva.glb.clips())} clips en {os.path.relpath(destino, TALLER)}")
+    cortar_de_nuevo(Cuerpo(a.cuerpo))
 
 
 # --- Buscar ---
@@ -457,10 +503,12 @@ def revisar(c):
 
 
 def cmd_revisar(a):
+    import piezas
     mal, usados, estandar = 0, set(), toml("estandar.toml")
     for nombre in a.cuerpos or cuerpos():
         c = Cuerpo(nombre)
         errores, avisos = revisar(c)
+        errores += piezas.revisar(c)
         usados |= {clip for _, clip in c.todos()}
         mal += len(errores)
         print(f"{nombre}: {len(c.todos())} clips, {len(errores)} errores, {len(avisos)} por afinar")
@@ -543,7 +591,7 @@ def main():
     orden("ver", cmd_ver, uno, clip)
     orden("arboles", cmd_arboles, (("cuerpo",), {"nargs": "?"}))
     orden("revisar", cmd_revisar, varios, (("--corto",), {"action": "store_true"}))
-    orden("aprobar", cmd_aprobar, (("borrador",), {}))
+    orden("aprobar", cmd_aprobar, (("borrador",), {}), (("--nuevo",), {"action": "store_true"}))
     orden("restaurar", cmd_restaurar, uno, clip)
     orden("retirar", cmd_retirar, uno, clip, (("motivo",), {}))
     orden("aplicar", cmd_aplicar, varios)
