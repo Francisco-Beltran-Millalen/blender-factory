@@ -5,7 +5,7 @@
     python3 pieces/pieces.py build <piece|all> [male|female|both] [--out folder]   writes work/pieces/<piece>_<sex>.json; all: the body too
     python3 pieces/pieces.py check <piece|all>                             the rules, one line each, with the place of every defect
     python3 pieces/pieces.py show  <piece|body> [--out png]                both sexes from four sides, wire, flat and smooth
-    python3 pieces/pieces.py job <module> <name> [...]                   long jobs: foot fit, hand fit, head marks and fit, limb study
+    python3 pieces/pieces.py job <module> <name> [...]                   long jobs: foot fit, head marks and fit, limb study
 
 Plain python3: it starts Blender itself. No file of a character is opened, but by `job head marks` and `job head fit`, which only read.
 """

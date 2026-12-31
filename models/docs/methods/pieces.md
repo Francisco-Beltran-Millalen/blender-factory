@@ -7,10 +7,10 @@ Characters and their approvals: [parts.md](parts.md). Commands from `models/`.
     python3 pieces/pieces.py build <piece|all> [male|female|both]
     python3 pieces/pieces.py check <piece|all>
     python3 pieces/pieces.py show <piece|body>
-    python3 pieces/pieces.py job <module> <name> [...]     # foot fit, hand fit, head marks, head fit, limb study
+    python3 pieces/pieces.py job <module> <name> [...]     # foot fit, head marks, head fit, limb study
 
 `pieces.toml` has one entry per piece: its module, ports, budget of quads and test poses. `build` writes `work/pieces/<piece>_<sex>.json`.
-`body` is every piece that can be joined, without the hand. Shared code: `pieces.py`, `piece.py`, `rules.py`, `mesh.py`, `skin.py`, `body.py` (the reference bodies), `view.py`, `whole.py`.
+`body` is every piece in one mesh. Shared code: `pieces.py`, `piece.py`, `rules.py`, `mesh.py`, `skin.py`, `body.py` (the reference bodies), `view.py`, `whole.py`.
 
 **Read §1 and the section of your piece.** Nothing else is needed.
 
@@ -18,7 +18,7 @@ Characters and their approvals: [parts.md](parts.md). Commands from `models/`.
 |---|---|---|---|---|---|
 | 1 | all | P12, P13, P15, P20, P30, P31, P32 | `fit.py` | | |
 | 2 | `leg`, `arm` | P21 | `limb.py`, `leg.py`, `arm.py` | `limbs.toml` `[leg]`, `[arm]` | §2 |
-| 3 | `foot`, `hand` | P14, P22, P29 | `foot.py`, `hand.py`, `leg_foot.py` | `foot.json`, `hand.json` | §4 |
+| 3 | `foot`, `hand` | P14, P22, P29, P39 to P41 | `foot.py`, `leg_foot.py`, `hand.py`, `flow.py` | `foot.json`, `limbs.toml` `[hand]` | §4 |
 | 5 | `pelvis` | P17, P18, P19 | `pelvis.py` | `limbs.toml` `[pelvis]` | |
 | 6 | `belly` | P23, P24, P25 | `belly.py` | `limbs.toml` `[belly]` | |
 | 7 | `chest` | P26, P27, P28, P33 | `chest.py`, `chest_pose.py`, `chest_bend.py` | `limbs.toml` `[chest]` | [chest.md](chest.md) |
@@ -29,7 +29,7 @@ Characters and their approvals: [parts.md](parts.md). Commands from `models/`.
 | Id | Rule | Check |
 |---|---|---|
 | P12 | A part is not another character's part stretched. It gets a plan of loops from a professional mesh and is fitted to a real one | `pieces/fit.py`, eye |
-| P13 | Polygon count: fit the same plan at rising counts and stop where the error stops falling (§4, table of levels) | `pieces.py job foot fit <out.json>`, `job hand fit <out.json>` |
+| P13 | Polygon count: fit the same plan at rising counts and stop where the error stops falling (§4, table of levels) | `pieces.py job foot fit <out.json>` |
 | P15 | A part is a piece: a plan of loops with no character in it, right once and then moved to any body. Columns run along the crest of a muscle or the groove between two; muscles are data with one strength for all. Standard density: 12 columns in the leg, 10 in the arm; a denser level keeps every loop of the lighter one. Moving the loops of a finished character was tried and rejected (2026-12-30) | `pieces/limbs.toml`, `pieces/limb.py`, eye |
 | P20 | Man and woman: the same loops, their own forms. In him the forms are muscles with grooves between them; in her they are the pads of fat over them, wide and without grooves: outer thigh, inner thigh, inside, below and behind the knee, back of the arm. The woman is never the man with weaker muscles | `[leg.male]`, `[leg.female]`, `[arm.male]`, `[arm.female]` in `pieces/limbs.toml`; `references/anatomy/` |
 | P30 | To lower the count of a good mesh, close whole strips of quads; the flow and the poles stay. Never draw a new grid over the shape | `pieces/chest.py`, `closed()` |
@@ -65,8 +65,11 @@ Pieces, 2026-12-30: leg 128, 280 and 472 triangles at three densities, arm 112, 
 | Id | Rule | Check |
 |---|---|---|
 | P14 | Foot: the leg's ring of 12 splits at the instep, 3 edges to the forefoot, 9 to the heel; the forefoot is a ring of 12 whose 5 top edges are the toes; one 5-edge pole on each side, and poles of 6 only between the toes (topology.md T10) | `pieces/foot.py`, eye |
-| P22 | Foot and hand: one piece for both. Over its own length her foot differs by 4 % or less (heel wider, ankle bone lower), her hand is 4 to 5 % narrower with the same palm | `pieces/foot.py`, `pieces/hand.py` with `female`; ANSUR II |
+| P22 | Foot: one piece for both sexes. Over its own length her foot differs by 4 % or less (heel wider, ankle bone lower) | `pieces/foot.py` with `female`; ANSUR II |
 | P29 | Leg and foot join ring on ring, 12 on 12, without an extra band; ankle 40 down and 20 up without folds | `pieces.py check foot` (S10), `pieces/leg_foot.py` |
+| P39 | Test of the hand: fist, half closed, wrist 60 down and 50 up: no quad folded. The four knuckles turn as one hinge, so the skin between two fingers goes with both | `pieces.py check hand` (S10) |
+| P40 | The hand keeps the flow of the reference hand (P30) with fingers of six sides or more, and has the shape of each sex. Loops of our own between the fingers folded (`archive/hand-plan/`) | `flow()` in `pieces/hand.py`, `reduced()` in `pieces/flow.py` |
+| P41 | A pole of six left by closing strips goes by turning one edge beside it; between two fingers it stays, as a turn there leaves slivers on the knuckles. Edges on a shared border count for both pieces | `relieved()` in `pieces/flow.py` |
 
 `parts/foot_attach.py` puts the foot on a character (§4).
 

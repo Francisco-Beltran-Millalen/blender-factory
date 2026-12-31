@@ -89,8 +89,8 @@ pair("S3", rules.form(good), rules.form(changed(good, zone=good["zone"][:-1])), 
 pair("S4", rules.space(good), rules.space(moved(good, 0, (-.1, 0, 0))), "left half / a point right of the middle")
 pair("S4", rules.space(good), rules.space(moved(good, 0, (1e-6, 0, 0))), "on the middle or well off it / off by a hair")
 pair("S4", rules.space(good), rules.space(moved(good, 0, (.1, 0, 1.4))), "floor to crown / over the crown")
-own = changed(good, piece="hand", points=[[5 * x for x in q] for q in p])
-pair("S4", rules.space(own), rules.space(changed(good, piece="hand")), "its own length is 1 / the length of the body")
+own = changed(good, piece="foot", points=[[5 * x for x in q] for q in p])
+pair("S4", rules.space(own), rules.space(changed(good, piece="foot")), "its own length is 1 / the length of the body")
 
 pair("S5", rules.surface(good), rules.surface(changed(good, faces=good["faces"][:-1] + [good["faces"][-1][:3]])), "quads / a triangle")
 extra = changed(good, points=p + [[.3, 0, .1], [.3, 0, .2]], faces=good["faces"] + [[1, 12, 13, 5]], zone=good["zone"] + ["calf"])

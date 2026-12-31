@@ -21,8 +21,8 @@ Checked by `python3 pieces/pieces.py check`. A rule without a check is marked [e
 | S1 | One entry per piece in `pieces/pieces.toml`: what makes it, what it is joined to, its ports, its budget of quads and its tests. Nothing else lists the pieces | `check` |
 | S2 | One command for all: `python3 pieces/pieces.py list / build / check / show`. Never a script that has to be known by heart. Rare jobs of one piece: `job <module> <name>` | `check` |
 | S3 | One file format, section 3, for every piece | `check` |
-| S4 | Space: heights of the body (1 = floor to crown), front is -y, up is +z, the left half (+x). Points on the middle line have x = 0 exactly. A piece that is fitted apart (`space = "own"` in `pieces.toml`: foot, hand) has its own length as 1 and is put on the body where its port goes | `check` |
-| S5 | Only quads. No edge with more than two faces, no loose point, no two faces on the same points, normals out. No pole of more than five, except the zones in `poles_of_six` of `pieces.toml` (between two toes, P14) | `check` |
+| S4 | Space: heights of the body (1 = floor to crown), front is -y, up is +z, the left half (+x). Points on the middle line have x = 0 exactly. A piece that is fitted apart (`space = "own"` in `pieces.toml`: foot) has its own length as 1 and is put on the body where its port goes | `check` |
+| S5 | Only quads. No edge with more than two faces, no loose point, no two faces on the same points, normals out. No pole of more than five, except the zones in `poles_of_six` of `pieces.toml` (between two toes or fingers, P14 and P41) | `check` |
 | S6 | Every open edge belongs to a port or lies on the middle line | `check` |
 | S7 | Both sexes have the same faces and zones, counting only the piece itself and not what is below it. The one difference allowed is a zone declared `own` (the breast, P27) | `check` |
 | S8 | The same input gives the same output, to 1e-6. No clock, no random number without a seed | `check` |

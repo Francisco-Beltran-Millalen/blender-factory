@@ -21,6 +21,7 @@ import head_bend
 from body import real_body, tree_of
 from chest import Mesh
 from fit import outwards
+from flow import reduced
 from limb import LIMBS
 from mesh import around, borders, edges_of, key, memo, quality, warp
 from piece import Piece
@@ -67,35 +68,6 @@ def joined(faces, wall, point):
     return [faces[k] for k in sorted(got)]
 
 
-def strips(faces):
-    """The edges of every strip of quads."""
-    of, seen, out = edges_of(faces), set(), []
-
-    def go(e, k, first):
-        way = []
-        while len(faces[k]) == 4:
-            e2 = key(*[i for i in faces[k] if i not in e])
-            if e2 == first:
-                return way, True
-            way.append(e2)
-            on = [n for n in of[e2] if n != k]
-            if not on:
-                break
-            e, k = e2, on[0]
-        return way, False
-    for e in of:
-        if e not in seen:
-            way, ring = go(e, of[e][0], e)
-            if not ring and len(of[e]) == 2:
-                way = go(e, of[e][1], e)[0][::-1] + [e] + way
-            else:
-                way = [e] + way
-            way = list(dict.fromkeys(way))
-            seen |= set(way)
-            out.append(way)
-    return out
-
-
 def surface(p, faces):
     """The outer skin of the head: without mouth, inside of the eye and ear. Gives the faces, the edges at the neck that the chest
     keeps, all of those, and an edge of the strips that must stay: the lids and the lip, for every volume has a ring that draws it."""
@@ -133,72 +105,9 @@ def flow(d):
     p, all_faces = real_body("female")
     p = p / p[:, 2].max()
     faces, kept, neck, guard = surface(p, all_faces)
-    middle = lambda i: abs(p[i][0]) < .0008
-    whole = lambda fs: len({i for f in fs for i in f}) - len(edges_of(fs)) + len(fs)
-    kind = whole(faces)
-    at = {i: p[i].copy() for f in faces for i in f}
-    groups = {i: [i] for i in at}
-
-    def close(strip):
-        parent = {}
-
-        def root(i):
-            while parent.get(i, i) != i:
-                i = parent[i]
-            return i
-        for a, b in strip:
-            a, b = root(a), root(b)
-            if a != b:
-                a, b = (b, a) if middle(b) and not middle(a) else (a, b)
-                parent[b] = a
-        new = []
-        for f in faces:
-            q = [root(i) for i in f]
-            q = [i for n, i in enumerate(q) if i != q[n - 1]]
-            if len(q) > 2:
-                if len(set(q)) < len(q):
-                    return None
-                new.append(q)
-        near, of = around(new), edges_of(new)
-        rim = {i for e, k in of.items() if len(k) == 1 for i in e}
-        one = {}
-        for i in at:
-            one.setdefault(root(i), []).append(i)
-        if (max(map(len, of.values())) > 2 or whole(new) != kind or len({tuple(sorted(f)) for f in new}) < len(new)
-                or any(len(n) < 3 for i, n in near.items() if i not in rim) or max(map(len, near.values())) > 6
-                or any(middle(i) and np.ptp([at[j][0] for j in g]) > .02 for i, g in one.items())):
-            return None
-        for loop in borders(new):
-            x = np.mean([at[i][0] for i in loop])
-            if len(loop) < (10 if .014 < x < .028 else 8):
-                return None
-        return new, one, root
-
-    base = {key(a, b) for a, b in edges_of(faces) if key(a, b) in neck}
-    while len(faces) > d["quads"] or base - kept:
-        cost = []
-        for s in strips(faces):
-            if not (kept | guard) & set(s):
-                far = np.array([np.linalg.norm(at[a] - at[b]) / wanted((at[a] + at[b]) / 2, d) for a, b in s])
-                # the columns that the chest closed go first
-                cost.append((np.sqrt((far ** 2).mean()) + .175 * far.max() - 99 * bool(base & set(s)), s))
-        for _, s in sorted(cost, key=lambda c: c[0]):
-            done = close(s)
-            if done:
-                break
-        else:
-            sys.exit(f"no strip of the head can be closed any more: {len(faces)} quads")
-        faces, one, root = done
-        kept, base, guard = ({key(root(a), root(b)) for a, b in e if root(a) != root(b)} for e in (kept, base, guard))
-        for r, g in one.items():
-            groups[r] = [j for i in g for j in groups[i]]
-            line = [j for j in groups[r] if middle(j)]
-            at[r] = p[line].mean(0) if line else p[groups[r]].mean(0)
-            for i in g:
-                if i != r:
-                    del at[i], groups[i]
-    ids = {i: n for n, i in enumerate(sorted(at))}
-    return [[ids[i] for i in f] for f in faces], [groups[i] for i in sorted(at)]
+    base = {e for e in edges_of(faces) if e in neck}              # the columns that the chest closed go first
+    return reduced(p, faces, d["quads"], lambda c: wanted(c, d), lambda c: 10 if .014 < c[0] < .028 else 8,
+                   lambda i: abs(p[i][0]) < .0008, kept, guard, base)
 
 
 def look(tree, kind, a, b):

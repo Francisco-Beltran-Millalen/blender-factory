@@ -1,4 +1,4 @@
-"""Fits a plan of loops to a real surface, by least squares. Used by foot.py, hand.py and the pieces that follow them. Rules P12 and P13.
+"""Fits a plan of loops to a real surface, by least squares. Used by foot.py and the pieces that follow them. Rules P12 and P13.
 
 Points are numpy arrays (n, 3); faces are lists of point indices, quads and triangles. Runs inside Blender.
 """

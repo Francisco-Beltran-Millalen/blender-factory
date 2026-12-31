@@ -75,16 +75,13 @@ tests = ["turn 60", "other turn 60", "nod 40", "look up 40", "tilt 30",         
          "happy", "wide smile", "surprise", "disgust", "snarl", "corners down", "squint", "kiss"]
 
 [piece.hand]
-module = "hand"
+module = "hand"                                     # on the body, at the wrist of the arm
 joined = ["arm"]
+poles_of_six = ["index", "middle", "ring", "little"]                        # topology.md T10: four, between the fingers
 ports = { wrist = 10 }
-quads = 400
+quads = 552
 sexes = ["male", "female"]
-tests = []
-no_poses = "the finger joints have no weights yet and the hand is not on the arm"
-space = "own"
-show = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]           # fingers up, the back of the hand to the front
-level = "C"
+tests = ["fist", "half closed", "wrist down 60", "wrist up 50"]             # pieces.md P39
 
 # Third-party files (S12). `optional`: without them the piece is built, and only the tests that need them are not run.
 [vendor.hbm]
