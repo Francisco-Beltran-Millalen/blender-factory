@@ -1,7 +1,7 @@
 # models/
 
 Low-poly fantasy bodies and characters, built in Blender by scripts and by hand. No poses or animation here.
-Two things live here: **pieces** (`pieces/`, generic body regions) and **characters** (`goblin/`, `races/`, checked by `parts/`).
+Three things live here: **pieces** (`pieces/`, generic body regions), **features** (`features/`, the variants that make a race: ears, horns, tusks...) and **characters** (`goblin/`, `races/`, checked by `parts/`).
 Run every command from `models/`. Blender 5.x must be on `PATH`.
 
 ## Commands
@@ -12,6 +12,8 @@ Run every command from `models/`. Blender 5.x must be on `PATH`.
 | `python3 pieces/pieces.py build <piece\|all> [male\|female\|both]` | writes `work/pieces/<piece>_<sex>.json` |
 | `python3 pieces/pieces.py check <piece\|all>` | tests them against [the standard](docs/methods/standard.md) |
 | `python3 pieces/pieces.py show <piece\|body>` | writes `work/pieces/<piece>.png`: both sexes, four sides, wire, flat, smooth |
+| `python3 features/features.py list` | what features and sets exist (`features/<kind>.toml`, `features/sets/`) |
+| `python3 features/features.py check \| show <kind\|set> [variant]` | tests them against [their rules](docs/methods/features.md); writes `work/features/<kind>.png` |
 | `python3 parts/parts.py status [character]` | what is approved in a character, what comes next |
 
 ## Read for your task
@@ -19,7 +21,8 @@ Run every command from `models/`. Blender 5.x must be on `PATH`.
 | Task | Read | Check with |
 |---|---|---|
 | Change a piece | `docs/methods/standard.md`, then `docs/methods/pieces.md`: §1 and your piece | `python3 pieces/pieces.py check <piece>` |
-| New piece, or new form of a feature (ear, nose, hand, tail...) | `docs/methods/standard.md` §2 to §4, `docs/methods/topology.md` | `python3 pieces/pieces.py check all` |
+| New variant or kind of feature (ear, horn, tusk, nose...) | `docs/methods/features.md` | `python3 features/test_features.py` |
+| New piece | `docs/methods/standard.md` §2 to §4, `docs/methods/topology.md` | `python3 pieces/pieces.py check all` |
 | Loops, poles, triangles | `docs/methods/topology.md` | the check of the piece or character |
 | Work on a part of a character | `docs/methods/parts.md` | `python3 parts/parts.py check <character>` |
 | Races, female orc, tiefling, modular cut | `docs/methods/races.md` | `blender -b races/<race>.blend --python races/check.py -- <race>` |

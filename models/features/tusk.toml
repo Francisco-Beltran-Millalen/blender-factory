@@ -1,0 +1,83 @@
+# Tusks: out of the lower lip and up, each side the mirror of the other; the same for man and woman.
+# References (models/references/topology/tusk/): Warcraft orc and troll (male and female), a warthog. Measured, in head heights
+# (crown to chin): orc male height 0.3 to 0.35 and root diameter 0.12; orc female and goblin of this repo height 0.11 to 0.12 and
+# root diameter 0.05; troll length about 1, out, forward and then up.
+#
+# Sizes are head heights, directions [out, back, up].
+# at: part of the way from the middle to the corner of the mouth where the tusk comes out; drop: how far below the lower lip;
+# deep: how far behind its skin, so that the lip hides the base; sink: length buried in the jaw behind that place;
+# length: what is seen. The other keys are those of horn.toml.
+attach = "seat"
+triangles = 300         # both tusks; the troll, the longest, needs 9 rings of 6
+low = 0.84
+
+[variant.orc_male]
+at = 0.75
+drop = 0.01
+deep = 0.075
+sink = 0.14
+path = [[0.25, -0.6, 0.8], [0.45, -0.35, 1], [0.15, 0.0, 1]]
+length = 0.27
+radius = 0.07
+taper = [1.5, 1.0]
+tip = 0.12
+sides = 6
+rings = 6
+clear = 1.1
+
+[variant.orc_female]
+at = 0.72
+drop = 0.0
+deep = 0.035
+sink = 0.1
+path = [[0.12, -0.55, 0.85], [0.2, -0.25, 1], [0.05, 0.05, 1]]
+length = 0.17
+radius = 0.045
+taper = [1.5, 1.0]
+tip = 0.14
+sides = 5
+rings = 5
+clear = 1.0
+
+[variant.goblin]
+at = 0.95
+drop = 0.0
+deep = 0.04
+sink = 0.1
+path = [[0.45, -0.5, 0.75], [0.45, -0.25, 1], [0.15, 0.05, 1]]
+length = 0.17
+radius = 0.046
+taper = [1.4, 1.0]
+tip = 0.12
+sides = 5
+rings = 5
+clear = 1.0
+
+[variant.troll]         # long and thick: out and forward, then up and in
+at = 0.95
+drop = 0.02
+deep = 0.07
+sink = 0.16
+path = [[0.5, -1, 0.15], [0.65, -0.9, 0.45], [0.35, -0.45, 1], [-0.2, -0.15, 1]]
+length = 0.95
+radius = 0.105
+taper = [1.5, 1.0]
+tip = 0.1
+sides = 6
+rings = 9
+oval = [1.0, 0.85]
+clear = 0.4
+
+[variant.boar]          # a short crescent out to the side and up
+at = 0.95
+drop = 0.01
+deep = 0.06
+sink = 0.14
+path = [[0.7, -0.75, 0.3], [1, -0.45, 0.65], [0.55, -0.1, 1], [-0.15, 0.1, 1]]
+length = 0.5
+radius = 0.072
+taper = [1.4, 1.0]
+tip = 0.1
+sides = 6
+rings = 8
+clear = 0.5

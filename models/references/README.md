@@ -240,3 +240,49 @@ For the next piece, `../docs/methods/neck.md`.
 | `anatomy/gray1210-neck-slanting-muscle-side.png` | https://commons.wikimedia.org/wiki/File:Gray1210.png | Slanting muscle and edge of the trapezius |
 | `anatomy/gray409-trapezius-back.png` | https://commons.wikimedia.org/wiki/File:Gray409.png | Outline of the trapezius |
 | `anatomy/a4s-collarbone-relief-by-muscle.png`, `a4s-collarbone-angle-female.png` | https://anatomy4sculptors.com/blog/shoulder-bony-landmarks/ | How much the collar bone shows, and its angle |
+
+## Ears, `topology/ear/`
+
+Third-party pictures: to look at only. Sketchfab thumbnails from sketchfab.com/3d-models/none-<id>; Warcraft pictures from warcraft.wiki.gg (art © Blizzard); Dota 2 render from the Steam CDN (© Valve).
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/ear/Flow_human_ear_coded_andycuccaro.jpg` | The flow of an ear by colour, dense and low: rim, groove, ridge, bowl, tragus, lobe. andycuccaro, CC BY, id 2f7bdb1d9dd245d59044fa8aac464671 | features.md E2 |
+| `topology/ear/Count_ladder_31_to_1532_tris_polyone.jpg` | One ear at 31, 117, 382 and 1,532 triangles: at 117 the rim and the bowl already read. polyone, CC BY, id ce8b558ea69f495d9d4d7cd6d2636943 | features.md E2 |
+| `topology/ear/LOD_human_ear_grigoriyarx.jpg` | The same human ear flat shaded, smooth and dense: which planes carry the form. grigoriyarx, CC BY, id be6ea066c26f41b7bdd90c7f92fdb0d0 | features.md E2 |
+| `topology/ear/Stylised_goblin_ears_ForevereQ.jpg` | Thick rim, one deep bowl, small forms only at the base, the far half a clean blade. ForevereQ, no licence given, id ddc79678cd164c758c67bc3024680db9 | features.md E3, E4 |
+| `topology/ear/Warcraft_blood_elf_male_head.jpg` | Elf: up and back, narrow, about as long as the head is tall, rim along both edges. File:Model updates - blood elf male.jpg | features.md E4 |
+| `topology/ear/Warcraft_night_elf_female.jpg` | Very long elf, almost straight, far out to the sides. File:Model updates - night elf female 5.jpg | features.md E4 |
+| `topology/ear/Warcraft_troll_male_heads.jpg` | Troll: broad leaf, widest at a third to a half, thick raised rim all round, deep hollow. File:Model updates - troll male 1.jpg | features.md E3, E4 |
+| `topology/ear/Warcraft_goblin_male_heads.jpg` | Goblin: very big, wide at the base, out and up, top edge nearly straight, lower edge full then hollow. File:Model updates - goblin male 1.jpg | features.md E4 |
+| `topology/ear/Warcraft_orc_male.jpg` | Orc: short, thick, upright, broad lobe, deep bowl. File:Model updates - orc male 1.jpg | features.md E4 |
+| `topology/ear/Dota2_troll_warlord.png` | Dota 2 pointed ear: a short thick blade, few planes, read by its outline. dota_react/heroes/renders/troll_warlord.png | features.md E4 |
+
+## Horns, `topology/horn/`
+
+Dota 2 renders © Valve (cdn.cloudflare.steamstatic.com/apps/dota2/videos/dota_react/heroes/renders/<hero>.png), Warcraft pictures
+© Blizzard (warcraft.wiki.gg/images/<file name on the wiki>), photos from Wikimedia Commons with their licence in the row.
+"Head" = head height, crown to chin. Measures are by eye on the picture.
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/horn/dota2-doom_bringer-render.png` | Demon horns: bulb at the root about 0.35 head wide, concave taper, S curve out, up, tips flaring; 1.3 to 1.5 heads long. © Valve | features.md H1 to H4 |
+| `topology/horn/dota2-terrorblade-render.png` | Long upright horns from the forehead, 1.5 to 2 heads, thick low third, slight S. © Valve | features.md H1 to H4 |
+| `topology/horn/dota2-magnataur-render.png` | One horn on the middle line: very thick, curves up and back, few planes; mammoth tusks curve down and out. © Valve | features.md H1 to H4 |
+| `topology/horn/wow-satyr-legion-model-showcase.jpg` | Long ridged horns: segments that step, roots close on the forehead, V from the front, tips bent out. Art Ariel Fain, © Blizzard | features.md H1 to H4 |
+| `topology/horn/wow-tauren-male-model-update-4.jpg` | Bull horns: from the side of the skull, out, forward and up; root about 0.3 head thick, dark sharp tip. © Blizzard | features.md H1 to H4 |
+| `topology/horn/real-bighorn-ram-head.jpg` | Ram curl in side view: about 330 degrees round a centre beside the ear, root very thick, fine cross ridges. Emőke Dénes, CC BY-SA 4.0 | features.md H1 to H4 |
+| `topology/horn/real-bighorn-skull.jpg` | The same from above and front: the curl widens outward, the tip turns out. CanyonlandsNPS, public domain | features.md H1 to H4 |
+| `topology/horn/real-kudu-male-head.jpg` | Open spiral of two and a half turns, oval section, ridge along one side. Hans Hillewaert, CC BY-SA 4.0 | features.md H1 to H4 |
+
+## Tusks, `topology/tusk/`
+
+| File | Teaches | Rule |
+|---|---|---|
+| `topology/tusk/wow-orc-male-model-update-1.jpg` | Lower jaw tusks, thick, just inside the mouth corner, up and a little out, to the height of the nostrils. © Blizzard | features.md H5 |
+| `topology/tusk/wow-orc-male-model-update-2.jpg` | The same at game distance: they read as two pale wedges. © Blizzard | features.md H5 |
+| `topology/tusk/wow-orc-female-model-update-1.jpg` | Small tusks from the lower lip, up to the upper lip. © Blizzard | features.md H5 |
+| `topology/tusk/wow-troll-male-model-update-1.jpg` | Troll tusk styles: thick at the root, out and forward then up and in, about one head long. © Blizzard | features.md H5 |
+| `topology/tusk/wow-troll-male-skull-tusks.png` | Troll tusks with the mouth open: root inside the jaw, one plain bend, few sides. © Blizzard | features.md H5 |
+| `topology/tusk/wow-troll-female-model-update-1.jpg` | Female troll: short tusks at the mouth corners, same shape for every style of face. © Blizzard | features.md H5 |
+| `topology/tusk/real-warthog-head.jpg` | A crescent out to the side and up, thick base. Hans Hillewaert, CC BY-SA 4.0 | features.md H5 |

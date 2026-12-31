@@ -22,6 +22,7 @@ Git cannot merge two versions of a `.blend`, so:
 6. Run the checks of the part you touched:
 
        (cd models && python3 pieces/pieces.py check all)
+       (cd models && python3 features/test_features.py)
        (cd models && python3 parts/parts.py check orc)
        blender -b models/races/orc.blend --python models/races/check.py -- orc
        python3 animation/generador/revisar_cuerpo.py <file.glb>

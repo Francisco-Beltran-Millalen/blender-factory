@@ -1,0 +1,5 @@
+sexes = ["male"]
+
+[features]
+ear = "troll"
+tusk = "troll"

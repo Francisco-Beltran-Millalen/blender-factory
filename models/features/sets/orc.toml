@@ -1,0 +1,5 @@
+sexes = ["male"]
+
+[features]
+ear = "orc"
+tusk = "orc_male"

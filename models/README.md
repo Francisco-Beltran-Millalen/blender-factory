@@ -7,6 +7,7 @@ An AI agent or a new contributor starts at [AGENTS.md](AGENTS.md).
 |---|---|
 | What pieces exist | `python3 pieces/pieces.py list` |
 | Contract of a piece | [docs/methods/standard.md](docs/methods/standard.md) |
+| Features that make a race | `python3 features/features.py list`, [docs/methods/features.md](docs/methods/features.md) |
 | Rules of each piece | [docs/methods/pieces.md](docs/methods/pieces.md) |
 | What is approved in a character and what comes next | `python3 parts/parts.py status` |
 | How a character is made, part by part | [docs/methods/parts.md](docs/methods/parts.md) |
@@ -31,6 +32,7 @@ An AI agent or a new contributor starts at [AGENTS.md](AGENTS.md).
 
 | Path | What |
 |---|---|
+| `features/` | Variants that make a race, on those pieces: one `.toml` of numbers and one module per kind; `sets/` puts several on one head. |
 | `pieces/` | The library of generic body pieces: `pieces.toml` (one entry per piece), `pieces.py` (the command), their code and numbers. |
 | `parts/` | Checks and approvals of finished characters: `characters.toml`, `parts.toml`, `approved.json`, the bend and topology tests. |
 | `races/`, `goblin/` | The characters and the scripts that make them. `versions/` holds earlier sculpts. |

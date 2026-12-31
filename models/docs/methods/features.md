@@ -1,0 +1,51 @@
+# Features
+
+Parts that come in variants and make a race: ears, horns, tusks, tails, hair, noses, mouths, eyes, hands, feet. They go on the pieces of [standard.md](standard.md).
+Command: `python3 features/features.py list | build | check | show <kind> [variant]`. Several on one head: `check set` and `show set [name]`, from `features/sets/<name>.toml` (`sexes`, and one variant per kind under `[features]`). Checked rules are run by `check`; [eye] is judged in the picture of `show`.
+
+## 1. The three ways to attach
+
+| `attach` | How | For |
+|---|---|---|
+| `port` | Its root ring takes the place of the faces of a zone of the body and is welded to the ring round them: same number of points, same places | ear, hand, foot |
+| `seat` | A mesh of its own whose root goes under the skin. Not welded: it may be swapped, and it moves with one bone or a few | horn, tusk, tail, hair |
+| `shape` | No new faces: the landmarks of the piece move, and the skin follows | nose, mouth, eyes |
+
+## 2. Rules
+
+| Id | Rule | Check |
+|---|---|---|
+| V1 | One file per kind, `features/<kind>.toml`: how it attaches, its budget and its variants. One module per kind, `features/<kind>.py`, with `build(variant, host)`. A variant is numbers in the `.toml`, never code of its own | `check` |
+| V2 | A variant fits both sexes with no edit: sizes are over the head or the ring it sits on, never metres | `check` |
+| V3 | `port`: the root ring is the ring of the body, point on point. `seat`: every point of the open edge of the root lies under the skin | `check` |
+| V4 | Quads. Triangles only in the zone `tip` | `check` |
+| V5 | No edge with more than two faces, no loose point, no quad folded over 90 degrees, normals out. Cards of hair (`cards = true`) may have open edges | `check` |
+| V6 | The number of triangles of the whole feature, both sides, is under `triangles` of its kind | `check` |
+| V7 | The same input gives the same output | `check` |
+| V10 | `shape`: same points and faces as the head, only moved (`reshaped(host, points)`). Nothing moves from the throat down, the middle line stays on the middle, no new fold or crossing | `check` |
+| V11 | In a set the shapes go first and the rest is built on the head they leave (`Host.moved`). No feature goes through another; cards of hair may | `check set` |
+| V8 | The form is read as a silhouette first: big, simple, slightly too large; thick where it begins, few planes, one clear bend. In the line of Warcraft and Dota 2 | [eye] |
+| V9 | Every kind names its references, with what was measured on them, in the comment at the top of its `.toml` | [eye] |
+
+## 3. Per kind
+
+Sizes are over the height of the head, crown to chin, unless said otherwise.
+
+### Ears (`ear`, port of 10)
+
+| Id | Rule | Check |
+|---|---|---|
+| E1 | Pointed ears share one topology: the ten points of the port are stations; rings stalk, back edge, rim, lip, groove, ridge, bowl; a cap of four quads | V3, V5 |
+| E2 | The human ear is a real one with strips closed (pieces.md P30); a band of quads takes its 14 sides down to the 10 of the port. Drawn from numbers it did not read as an ear | `features/ear_human.py` |
+| E3 | A thick rim all round but on the cheek, one hollow that catches shadow, small forms only near the root | [eye] |
+| E4 | The race is in the outline: elf narrow, up and back; troll a broad leaf; goblin very big, wide at the base; orc short, thick, upright | [eye] |
+
+### Horns and tusks (`horn`, `tusk`, seats)
+
+| Id | Rule | Check |
+|---|---|---|
+| H1 | A tube that follows a list of directions [out, back, up]. The root is a landmark, or two angles seen from inside the skull | `horn.py` |
+| H2 | Root 0.3 to 0.45 of the head, thick for long and thin fast at the end; never a plain cone | [eye] |
+| H3 | It leaves the skin square, then bends into its path; past the root its axis stays `clear` radii off the skin | V5, [eye] |
+| H4 | 6 or 7 sides; the rings go where the line bends | V6 |
+| H5 | A tusk comes out behind the lower lip, `at` of the way to the corner of the mouth. The root must be hidden by the lip | [eye] |

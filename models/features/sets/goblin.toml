@@ -1,0 +1,5 @@
+sexes = ["male", "female"]
+
+[features]
+ear = "goblin"
+tusk = "goblin"
