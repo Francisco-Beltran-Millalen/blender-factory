@@ -25,6 +25,7 @@ from flow import reduced
 from limb import LIMBS
 from mesh import around, borders, edges_of, key, memo, quality, warp
 from piece import Piece
+from skin import harmonic
 
 MARKS = os.path.join(HERE, "head.json")
 LIPS = (8004, 8005)                 # edge of the reference mesh on the middle line, just inside the line where the lips meet
@@ -53,6 +54,8 @@ PLACES = {
     "side of the neck": ("S", -12, 870, 130, 188), "side of the skull": ("S", -14, 972, 364, 437)}
 EYE = [n for n in PLACES if n.startswith("eye ")]
 BROW = ("brow inside", "brow", "brow outside")
+JAW = ("chin", "front of the jaw", "jaw", "corner of the jaw")      # and from there up to the lobe of the ear
+AXIS = -.010                        # depth of the middle of the neck
 
 
 def joined(faces, wall, point):
@@ -163,6 +166,7 @@ class Head:
         # the places, by the point of the reference that is there: it has the same number on man and woman
         spots = np.array([look(tree, *v[:3]) for v in PLACES.values()])
         points = [int(np.argmin(np.linalg.norm(ref - s, axis=1) + (ref[:, 0] < -.001))) for s in spots]
+        self.ref_spots = ref[points]
         self.spots = skin[points] * np.where(spots[:, :1] < 1e-4, [[0, 1, 1]], [[1, 1, 1]])
         line = [[i for i in g if abs(ref[i][0]) < .0008] or g for g in groups]
         at = np.array([skin[g].mean(0) for g in line])
@@ -186,7 +190,7 @@ class Head:
         skull = (size[:, 2] > .95) | (size[:, 1] > -.035) | (size[:, 2] < .865)
         at = self.lay(at, 4, range(len(at)), .35)
         at = self.lay(at, 20, np.where(skull)[0], .35)
-        self.at = self.brow(at)
+        self.at = self.jaw(self.brow(at))
 
     def onto(self, tree, p, i):
         return np.array(tree.find_nearest(Vector(p))[0]) * ([0, 1, 1] if self.middle[i] else [1, 1, 1])
@@ -204,18 +208,14 @@ class Head:
                 at[i] = self.onto(tree or self.tree, (1 - share) * old[i] + share * old[beside].mean(0), i)
         return at
 
-    def brow(self, at):
-        """A line of edges lies on the edge of the brow; what is round it makes room."""
-        eye = set(self.rims["eye"])
-        self.lids = {j for i in eye for j in self.near[i]} - eye
-        line = on_line(self.spots[[list(PLACES).index(n) for n in BROW]], 25)
+    def path(self, at, line, first, last, shut):
+        """The way over the edges from one point to another that stays nearest to a line, not over the points of `shut`."""
         off = np.array([np.linalg.norm(line - q, axis=1).min() for q in at])
-        first, last = (min(set(range(len(at))) - eye - self.lids, key=lambda i: np.linalg.norm(at[i] - q)) for q in (line[0], line[-1]))
         far, back, todo = {first: 0}, {}, {first}
         while todo:
             i = min(todo, key=far.get)
             todo.remove(i)
-            for j in self.near[i] - eye - self.lids:
+            for j in self.near[i] - shut:
                 step = far[i] + np.linalg.norm(at[i] - at[j]) + 4 * off[j]
                 if step < far.get(j, 9):
                     far[j], back[j] = step, i
@@ -223,13 +223,97 @@ class Head:
         way = [last]
         while way[-1] != first:
             way.append(back[way[-1]])
-        self.brows = way[::-1]
-        for i, q in zip(self.brows, on_line(line, len(way))):
-            at[i] = self.onto(self.tree, q, i)
-        beside = {j for i in self.brows for j in self.near[i]} - self.lids
-        held, self.held = self.held, self.held | set(self.brows)
-        at = self.lay(at, 6, beside | {k for j in beside for k in self.near[j]} - self.lids, .4)
+        return way[::-1]
+
+    def drawn(self, at, way, places, shut, rings=2, times=6):
+        """The points of a way laid on their places; what is round it makes room."""
+        for i, q in zip(way, places):
+            if i not in self.held:
+                at[i] = self.onto(self.tree, q, i)
+        round_it = set(way)
+        for _ in range(rings):
+            round_it |= {j for i in round_it for j in self.near[i]} - shut
+        held, self.held = self.held, self.held | set(way)
+        at = self.lay(at, times, round_it, .4)
         self.held = held
+        return at
+
+    def brow(self, at):
+        """A line of edges lies on the edge of the brow."""
+        eye = set(self.rims["eye"])
+        self.lids = {j for i in eye for j in self.near[i]} - eye
+        shut = eye | self.lids
+        line = on_line(self.spots[[list(PLACES).index(n) for n in BROW]], 25)
+        first, last = (min(set(range(len(at))) - shut, key=lambda i: np.linalg.norm(at[i] - q)) for q in (line[0], line[-1]))
+        self.brows = self.path(at, line, first, last, shut)
+        return self.drawn(at, self.brows, on_line(line, len(self.brows)), self.lids)
+
+    def straight(self, a, b):
+        """The point after a and b on their loop of edges: across a point of four edges, none where the loop ends."""
+        if self.middle[b] or len(self.near[b]) != 4:
+            return None
+        sides = {i for f in self.faces if a in f and b in f for i in f}
+        return next(iter(self.near[b] - sides), None)
+
+    def jaw(self, at):
+        """A loop of edges lies on the edge of the jaw: from the chin straight along its row, one turn at the corner of the jaw, and
+        straight up to the lobe of the ear. A line that turns more often cuts across the rows and leaves points like stars."""
+        lobe = min(self.rims["ear"], key=lambda i: self.plan[i][2])
+        names = [list(PLACES).index(n) for n in JAW]
+        plan, line = np.r_[self.ref_spots[names], self.plan[[lobe]]], np.r_[self.spots[names], at[[lobe]]]
+        shut = set(self.brows) | self.lids | set(self.rims["neck"]) | set(self.rims["lips"])
+        ways = []
+        for first in np.where(self.middle & (self.plan[:, 1] < -.07) & (self.plan[:, 2] < .884))[0]:
+            for second in self.near[first]:
+                row = [int(first), second]
+                while not self.middle[second] and row[-1] is not None and row[-1] not in shut:
+                    if len(row) > 3:
+                        ways += [w for up in self.near[row[-1]] - set(row) for w in self.climbs(row, up, lobe, shut)]
+                    row.append(self.straight(*row[-2:]))
+        if not ways:
+            sys.exit("no loop goes from the chin to the ear with one turn")
+        # the one that has to move least; on the reference of the flow, so that man and woman get the same (S7)
+        self.jaws = min(ways, key=lambda w: np.linalg.norm(self.plan[w] - on_line(plan, len(w)), axis=1).max())
+        mouth = set(np.where((self.plan[:, 1] < -.07) & (self.plan[:, 2] > .882))[0]) - set(self.jaws)
+        return self.drawn(at, self.jaws, on_line(line, len(self.jaws)), shut | mouth, 4, 25)
+
+    def climbs(self, row, up, lobe, shut):
+        """The ways that leave a row at its last point and go straight up to the lobe; the last step may leave from a pole."""
+        way = row + [up]
+        while way[-1] is not None and way[-1] not in shut and len(way) < 20:
+            if lobe in self.near[way[-1]]:
+                return [way + [lobe]]
+            nearly = sorted(self.near[way[-1]] & self.near[lobe] - set(way))
+            if len(self.near[way[-1]]) != 4 and nearly:
+                return [way + [i, lobe] for i in nearly]
+            way.append(self.straight(*way[-2:]))
+        return []
+
+    def tucked(self, at, d):
+        """The neck goes in under the jaw and behind it: whole on the first row under the line, nothing at the chest and on the skull."""
+        jaw, rim = set(self.jaws), set(self.rims["neck"])
+        under, todo = set(rim), list(rim)
+        jaw |= set(self.rims["ear"])                              # the ear is made for that ring: it stays
+        ceiling = at[self.jaws[-1]][2] + .006                     # behind the ear the neck ends a little over the lobe
+        while todo:
+            for j in self.near[todo.pop()] - jaw - under:
+                if at[j][2] < ceiling:
+                    under.add(j)
+                    todo.append(j)
+        chin = {i for i in under if at[i][1] < at[self.jaws[0]][1] + .022}          # the underside of the chin stays
+        row = {j for i in self.jaws[:-1] for j in self.near[i]} & under - rim - chin
+        still = {i: 0. for i in range(len(at)) if i not in under or i in rim | chin}
+        share = harmonic(at, self.faces, still | {i: 1. for i in row})
+        climb = [i for i in self.jaws[1:-1] if at[i][1] > self.styled_places["corner of the jaw"][1] - .008]
+        hollow = {j for i in climb for j in self.near[i]} & row      # between the corner of the jaw and the lobe: the deepest place
+        way = (at - [0, AXIS, 0]) * [1, 1, 0]
+        way /= np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None]
+        at = at - way * [1, .5, 0] * (share * d["tuck"] / 1000)[:, None]
+        for _ in range(4):                                       # the row that went in leaves facets: evened out, the edge of the jaw stays
+            old = at.copy()
+            for i in under - rim - chin - hollow:
+                beside = [j for j in self.near[i] if self.middle[j] or not self.middle[i]]
+                at[i] = .6 * old[i] + .4 * old[beside].mean(0)
         return at
 
     def styled(self, d):
@@ -250,7 +334,7 @@ class Head:
         for name, *move in d["moves"]:
             b[names.index(name)] += np.array(move) / 1000
         self.styled_places = dict(zip(names, b.tolist()))
-        at = warp(a, b)(self.at)
+        at = self.tucked(warp(a, b)(self.at), d)
         at[self.middle, 0] = 0
         return at
 
@@ -295,7 +379,7 @@ def alone(sex):
     zone += ["ear"] * (len(faces) - count)
     ring = set(h.rims["eye"])
     zone = ["lids" if set(f) & ring else "lips" if set(f) & {i for r in lips for i in r} else "neck" if max(f) < len(h.plan) and h.plan[f][:, 2].mean() < .862 else z for f, z in zip(faces, zone)]
-    lines = dict(neck=h.rims["neck"], eye=h.rims["eye"], ear=h.rims["ear"], lids=sorted(h.lids), brow=h.brows, lips=lips)
+    lines = dict(neck=h.rims["neck"], eye=h.rims["eye"], ear=h.rims["ear"], lids=sorted(h.lids), brow=h.brows, jaw=h.jaws, lips=lips)
     return at, outwards(at, faces), zone, lines, h.styled_places
 
 
@@ -361,6 +445,7 @@ def build(sex):
     ports = body.ports | dict(neck=renamed(more["neck"]), eye=renamed(more["eye"]),
                               mouth=upper + lower[::-1][1:])     # both lips end at the corner
     lines = dict(brow=renamed(more["brow"]), lids=renamed(more["lids"]), ear=renamed(more["ear"]))
+    lines["jaw"] = renamed(more["jaw"])
     lines |= {"upper lip": upper, "lower lip": lower}
     data = dict(below=n, neck=ports["neck"], places=places, lips=[upper, lower], brow=lines["brow"], eye=ports["eye"])
     return Piece("head", sex, np.r_[body.points, at[rest]], body.faces + [renamed(f) for f in faces], body.zone + zone,

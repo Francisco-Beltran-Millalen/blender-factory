@@ -69,7 +69,7 @@ Place with canons, judge with measurements: "three equal thirds" is false in 9 o
 
 ### Chin and neck
 - Rows: hollow → foremost point → lower front → underside → jaw line → plane under the jaw → throat ring.
-- The jaw line always climbs, hard edge. The plane under the jaw is almost level; spare loops end there.
+- The jaw line always climbs, hard edge, up to the lobe of the ear (pieces.md P42). The plane under the jaw is almost level; spare loops end there.
 - Throat ring lowest at the throat, climbs to the nape. Neck: 2 more rings, leaning forward.
 - Take the 3 front throat vertices from the outer skin: inner rays stop in the mouth.
 

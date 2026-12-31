@@ -305,10 +305,11 @@ pivot = [0.0, -0.010, 0.872]            # and the neck round this point, the mid
 fine = [[20, 935, 13, 9], [0, 896, 19, 10], [4, 911, 11, 10]]
 
 # style: how much of the way from the person to that character. eye: size of the opening over that. moves: places of pieces/head.py pushed
-# outwards, back and up, in thousandths.
+# outwards, back and up, in thousandths. tuck: how far the neck goes in right under the edge of the jaw, in thousandths.
 [head.male]
 style = { orc = 0.20, goblin = 0.30 }
 eye = 1.12
+tuck = 7.5
 moves = [
     ["eye above",            0.0,  0.0, -0.8],
     ["brow inside",          0.0, -2.0, -0.5],
@@ -323,6 +324,7 @@ moves = [
 [head.female]
 style = { orc = 0.40, goblin = 0.05 }
 eye = 1.22
+tuck = 9.0
 moves = [
     ["eye above",            0.0,  0.0, -0.6],
     ["brow inside",          0.0,  0.0,  1.0],

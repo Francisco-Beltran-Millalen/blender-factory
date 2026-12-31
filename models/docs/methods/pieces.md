@@ -22,7 +22,7 @@ Characters and their approvals: [parts.md](parts.md). Commands from `models/`.
 | 5 | `pelvis` | P17, P18, P19 | `pelvis.py` | `limbs.toml` `[pelvis]` | |
 | 6 | `belly` | P23, P24, P25 | `belly.py` | `limbs.toml` `[belly]` | |
 | 7 | `chest` | P26, P27, P28, P33 | `chest.py`, `chest_pose.py`, `chest_bend.py` | `limbs.toml` `[chest]` | [chest.md](chest.md) |
-| 8 | `head` (neck included) | P34 to P38 | `head.py`, `head_bend.py` | `limbs.toml` `[head]`, `head.json` | [neck.md](neck.md), [face.md](face.md) |
+| 8 | `head` (neck included) | P34 to P38, P42 | `head.py`, `head_bend.py` | `limbs.toml` `[head]`, `head.json` | [neck.md](neck.md), [face.md](face.md) |
 
 ## 1. All pieces
 
@@ -119,6 +119,7 @@ The whole body is joined by `pieces/whole.py`. A first draft of the torso in one
 |---|---|---|
 | P34 | Closing strips on the head: each edge has a wanted length by place (features, face, skull, neck) and the least needed strip goes first. The first ring round the eye, the lip and the columns of the chest are never closed. The opening of the eye keeps 10 points | `flow()` in `pieces/head.py` |
 | P35 | A line of edges lies on the edge of the brow, from the middle outwards; what is round it makes room. Brow points moved one by one cross and fold | `brow()` |
+| P42 | One loop of edges lies on the edge of the jaw: from the chin along its row, one turn at the corner of the jaw, up to the lobe. A line that turns more often cuts the rows and leaves points like stars. The neck goes in under it and behind it (`tuck`): from the jaw to the neck at least 0.04 of the height of the head, or the head reads as one tube with the neck (orc 0.046, goblin 0.11, a real woman 0.022) | `jaw()`, `tucked()`; line `jaw` (S7) |
 | P36 | Style is a move between the same places on two heads: 50 places on a person, on the orc and on the goblin; the share is a number per sex. The loops do not change | `[head.<sex>]`, `pieces/head.json` |
 | P37 | The same loops, laid on the orc and on the goblin, must still read as orc and goblin | `pieces.py job head fit <out.json>`, eye |
 | P38 | Test of the head on its chest: 60 of turn, 40 of nod and of look up, 30 of tilt, and eight expressions lent by GNM: no quad folded | `pieces.py check head` (S10), `pieces/head_bend.py` |
