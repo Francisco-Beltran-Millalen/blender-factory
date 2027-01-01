@@ -79,14 +79,56 @@ PUNTA = "punta"
 AGARRE, AGARRE_DER = "agarre-izq", "agarre-der"      # a donde va cada mano, después de girar en su palma
 ARMA = "arma"              # dónde está la espada en la mano derecha según el clip: así la mano se mueve sin llevársela
 RUMBO = "rumbo"            # hacia dónde mira `Root` en los clips que giran. No mueve nada aquí: se usa al llevarlo al juego
-AYUDAS = ("punta", "espada-eje", AGARRE, AGARRE_DER, ARMA, RUMBO)
+MIRA = "mira"              # en un cuerpo que avanza, la vista sigue a este punto
+AYUDAS = ("punta", "espada-eje", AGARRE, AGARRE_DER, ARMA, RUMBO, MIRA)
 LARGO_HOJA = .97
 DE_GLTF = Matrix.Rotation(math.pi / 2, 4, "X")       # ejes de glTF (+Y arriba) a los de Blender (+Z arriba)
 
 
+# Un cuerpo sin espada: cada mano cuelga del pecho y se mueve sola
+MANOS_LIBRES = {"mano-der": ("RightHand", "pecho"), "mano-izq": ("LeftHand", "pecho")}
+AYUDA_LIBRE = {"pecho": "Arrastra los brazos. R gira", "muneca-izq": "Lleva la mano; el brazo la sigue. G mueve, R gira",
+               "palma-der": "Lleva la mano; el brazo la sigue. G mueve, R gira"}
+_CON_ARMA = dict(VISIBLES), dict(OCULTAS), dict(AYUDA), dict(DOBLECES)
+_puesto = {}
+
+
+def con_arma(ob=None):
+    ob = ob or rig()
+    return ob is not None and "Weapon" in ob.data.bones
+
+
+def usar(ob):
+    """Deja las manijas que tiene este cuerpo. `ob["giros"]`: hacia dónde doblan sus codos y rodillas, si no es como en el humano."""
+    como = con_arma(ob), tuple(sorted(dict(ob.get("giros", {})).items()))
+    if _puesto.get("como") == como:
+        return
+    _puesto["como"] = como
+    for d, base in zip((VISIBLES, OCULTAS, AYUDA, DOBLECES), _CON_ARMA):
+        d.clear()
+        d.update(base)
+    if not como[0]:
+        for nombre in ("espada", *DE_LA_ESPADA, "mano-der"):
+            del VISIBLES[nombre], AYUDA[nombre]
+        OCULTAS.update(MANOS_LIBRES)
+        AYUDA.update(AYUDA_LIBRE)
+    for nombre, giro in como[1]:
+        DOBLECES[nombre] = (DOBLECES[nombre][0], giro)
+    for d in (CODOS, RODILLAS):
+        d.update({n: DOBLECES[n] for n in d})
+
+
 def rig():
     """El esqueleto que tiene manijas, se llame como se llame."""
-    return next((o for o in bpy.data.objects if o.type == "ARMATURE" and "cadera" in o.data.bones), None)
+    ob = next((o for o in bpy.data.objects if o.type == "ARMATURE" and "cadera" in o.data.bones), None)
+    if ob:
+        usar(ob)
+    return ob
+
+
+def armazon():
+    """Las manijas que copian un hueso tal cual, cada una después de aquella de la que cuelga."""
+    return [n for n in dict.fromkeys((*PRIMERAS, "mano-der", *OCULTAS)) if n in VISIBLES or n in OCULTAS]
 
 
 def copia(nombre):
@@ -98,6 +140,8 @@ def cuelga(nombre):
 
 
 def del_juego(ob):
+    if "huesos" in ob:              # los que se animan; a los demás los mueven sus propias restricciones
+        return list(ob["huesos"])
     return [b.name for b in ob.data.bones if b.name not in VISIBLES and b.name not in OCULTAS and b.name not in AYUDAS]
 
 
@@ -117,7 +161,13 @@ def lugar_del_codo(nombre, brazo, antebrazo, mano):
     eje = (mano.translation - brazo.translation).normalized()
     m = brazo.to_3x3()
     hacia = m.col[0] * math.cos(giro) + m.col[2] * math.sin(giro)
-    return antebrazo.translation + (hacia - eje * hacia.dot(eje)).normalized() * SALIENTE
+    hacia = (hacia - eje * hacia.dot(eje)).normalized()
+    codo = antebrazo.translation.copy()
+    if not con_arma():                   # aquí el muslo rueda sin la rodilla: la manija va en el plano del muslo, que es el que mira Blender
+        fuera = codo - brazo.translation
+        fuera -= eje * fuera.dot(eje)
+        codo += hacia * fuera.length - fuera
+    return codo + hacia * SALIENTE
 
 
 def brazo_de(nombre):

@@ -1,6 +1,7 @@
 """Las curvas de una acción: leerlas, escribirlas y partirlas. No sabe de poses ni de manijas."""
 import numpy as np
 from bpy_extras import anim_utils
+from mathutils import Vector
 
 
 def asignar(ob, accion):
@@ -55,6 +56,61 @@ def clavar(bolsa, hueso, v, cuadros):
         for k in fc.keyframe_points:
             k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
         fc.update()
+
+
+def densa(accion, valores):
+    """Agrega una clave por cuadro, unidas con rectas. `valores`: {hueso: lugar y giro}."""
+    bolsa = anim_utils.action_ensure_channelbag_for_slot(accion, accion.slots[0])
+    for hueso, v in valores.items():
+        clavar(bolsa, hueso, v, range(len(v)))
+    for fc in bolsa.fcurves:
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
+
+
+def tangentes(accion, densas, cortes=()):
+    """Las asas de cada clave siguen la curva de `densas`: con pocas poses se conserva la forma."""
+    for fc in curvas(accion):
+        hueso = fc.data_path.split('"')[1]
+        i = fc.array_index + (0 if fc.data_path.endswith("location") else 3)
+        v = densas[hueso][:, i]
+        d = np.gradient(v)
+        ks = fc.keyframe_points
+        for j, k in enumerate(ks):
+            x, y = k.co
+            antes = (x - ks[j - 1].co.x) / 3 if j else 1
+            despues = (ks[j + 1].co.x - x) / 3 if j + 1 < len(ks) else 1
+            c = round(x)
+            llega, sale = (v[c] - v[c - 1], v[c + 1] - v[c]) if c in cortes else (d[c], d[c])
+            k.handle_left_type = k.handle_right_type = "FREE" if c in cortes else "ALIGNED"
+            k.handle_left, k.handle_right = (x - antes, y - antes * llega), (x + despues, y + despues * sale)
+
+
+def poner(fc, cuadro, v, con_asas=False):
+    """Una clave en `cuadro`. `con_asas`: conserva la inclinación que la curva traía ahí; si no, la clave se suaviza sola."""
+    if con_asas:
+        k = next((k for k in fc.keyframe_points if round(k.co.x) == cuadro), None) or intercalar(fc, cuadro)
+        k.co_ui.y = v
+    else:
+        k = fc.keyframe_points.insert(cuadro, v)
+        k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
+    fc.update()
+
+
+def intercalar(fc, cuadro):
+    """Una clave entre dos, sin que la curva cambie."""
+    claves = fc.keyframe_points
+    i = next(i for i, k in enumerate(claves) if round(k.co.x) > cuadro)
+    a, b = claves[i - 1], claves[i]
+    soltar(a)
+    soltar(b)
+    asa_a, izq, medio, der, asa_b = partir([Vector(v) for v in (a.co, a.handle_right, b.handle_left, b.co)], cuadro)
+    claves.insert(cuadro, medio.y, options={"FAST"})
+    a, k, b = claves[i - 1], claves[i], claves[i + 1]
+    k.interpolation = "BEZIER"
+    soltar(k)
+    a.handle_right, k.handle_left, k.handle_right, b.handle_left = asa_a, izq, der, asa_b
+    return k
 
 
 def constante(accion, hueso, q):

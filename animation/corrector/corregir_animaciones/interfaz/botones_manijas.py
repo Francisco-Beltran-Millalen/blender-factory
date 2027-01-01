@@ -7,7 +7,7 @@ from mathutils import Quaternion, Vector
 from ..motor import manijas as M
 from ..motor import poses as P
 from . import atajos
-from .estado import Boton, DeCorreccion, elegidas, en_curso, en_poses, mia
+from .estado import Boton, DeCorreccion, DeEspada, elegidas, en_curso, en_poses, mia
 
 FINO = .2             # con Mayús, el paso se achica a esto
 
@@ -30,6 +30,8 @@ class GOLPES_OT_tomar(Boton):
 
     def execute(self, contexto):
         ob = M.rig()
+        if self.manija not in M.VISIBLES:        # un atajo de la espada, en un cuerpo que no la tiene
+            return {"CANCELLED"}
         en_poses(contexto, ob)
         if self.manija == "espada" and mia(en_curso()[1]):
             P.asentar(ob, en_curso()[1], contexto.scene.frame_current)
@@ -71,7 +73,7 @@ class GOLPES_OT_empujar(DeCorreccion):
         return {"FINISHED"}
 
 
-class GOLPES_OT_volver(DeCorreccion):
+class GOLPES_OT_volver(DeEspada):
     bl_idname, bl_label = "golpes.volver", "Volver la mano al arma"
     bl_description = "Vuelve a empuñar la espada en esta pose: la palma toca el mango y los dedos lo rodean. La mano elegida, o las dos"
 

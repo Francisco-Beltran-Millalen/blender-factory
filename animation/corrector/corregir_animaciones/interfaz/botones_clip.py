@@ -9,7 +9,8 @@ from ..motor import envio
 from ..motor import manijas as M
 from ..motor import poses as P
 from ..motor import suavizar as U
-from .estado import Boton, DeCorreccion, clip_de, en_curso, en_poses, mia, olvidar_avisos
+from ..motor import suavizar_libre as L
+from .estado import Boton, DeCorreccion, DeEspada, clip_de, en_curso, en_poses, mia, olvidar_avisos
 
 
 class GOLPES_OT_corregir(Boton):
@@ -43,6 +44,15 @@ class GOLPES_OT_ver(Boton):
         return {"FINISHED"}
 
 
+class GOLPES_MT_clips(bpy.types.Menu):
+    bl_label = "Todas las animaciones"
+
+    def draw(self, contexto):
+        for a in bpy.data.actions:
+            if a.get("clip"):
+                self.layout.operator("golpes.ver", text=a.name).accion = a.name
+
+
 class GOLPES_MT_mias(bpy.types.Menu):
     bl_label = "Ir a una corrección mía"
 
@@ -73,6 +83,14 @@ class GOLPES_OT_suavizar(DeCorreccion):
         if K.largo(accion) < 8:
             self.report({"WARNING"}, "Es muy corta para suavizarla")
             return {"CANCELLED"}
+        if not M.con_arma(ob):
+            original = bpy.data.actions.get(accion["origen"])
+            if original is None or K.largo(original) != K.largo(accion):
+                self.report({"WARNING"}, "Para suavizar, la corrección tiene que durar lo mismo que el original")
+                return {"CANCELLED"}
+            nueva, _ = L.suavizar(ob, accion, original, contexto.scene.golpes.fuerza)
+            self.report({"INFO"}, f"En pantalla: {nueva.name}. La anterior no cambió")
+            return {"FINISHED"}
         nueva, _, cortes = U.suavizar(ob, accion, contexto.scene.golpes.fuerza)
         frena = f" Frena en seco en el {', '.join(map(str, cortes))}." if cortes else ""
         self.report({"INFO"}, f"En pantalla: {nueva.name}.{frena} La anterior sigue en «Mis correcciones»")
@@ -98,7 +116,7 @@ class GOLPES_OT_reproducir(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class GOLPES_OT_recorrido(DeCorreccion):
+class GOLPES_OT_recorrido(DeEspada):
     bl_idname, bl_label = "golpes.recorrido", "Recorrido de la punta"
     bl_description = "Dibuja por dónde pasa la punta de la espada. Repetir para actualizarlo"
 
@@ -120,7 +138,7 @@ class GOLPES_OT_recorrido(DeCorreccion):
 
 class GOLPES_OT_revisar(DeCorreccion):
     bl_idname, bl_label = "golpes.revisar", "Revisar"
-    bl_description = "Busca manos que no llegan a la espada y pies que se hunden"
+    bl_description = "Busca manos y piernas que no llegan y pies que se hunden"
 
     def execute(self, contexto):
         ajustes = contexto.scene.golpes
@@ -153,7 +171,7 @@ class GOLPES_OT_probar(DeCorreccion):
         return {"FINISHED"}
 
 
-class GOLPES_OT_aprobar(DeCorreccion):
+class GOLPES_OT_aprobar(DeEspada):
     bl_idname, bl_label = "golpes.aprobar", "Aprobar: que sea el clip"
     bl_description = "Esta corrección reemplaza al clip en la biblioteca, con el nombre de siempre. Se puede volver atrás con clips.py restaurar"
 
@@ -171,4 +189,22 @@ class GOLPES_OT_aprobar(DeCorreccion):
         return {"FINISHED"}
 
 
-CLASES = (GOLPES_OT_corregir, GOLPES_OT_ver, GOLPES_MT_mias, GOLPES_OT_limpiar, GOLPES_OT_suavizar, GOLPES_OT_reproducir, GOLPES_OT_recorrido, GOLPES_OT_revisar, GOLPES_OT_probar, GOLPES_OT_aprobar)
+class GOLPES_OT_al_taller(DeCorreccion):
+    bl_idname, bl_label = "golpes.al_taller", "Llevar al taller de Godot"
+    bl_description = "Esta corrección pasa a ser la de su clip, y el laboratorio de movimiento la recibe. Tarda cerca de medio minuto"
+
+    @classmethod
+    def poll(cls, contexto):
+        return mia(en_curso()[1]) and "generador" in contexto.scene
+
+    def execute(self, contexto):
+        accion = en_curso()[1]
+        error = envio.al_taller(accion)
+        if error:
+            self.report({"ERROR"}, error)
+            return {"CANCELLED"}
+        self.report({"INFO"}, f"El taller recibió {accion.name}. Si el editor de Godot está abierto, vuelve a él para que lo importe. Guarda aquí con Ctrl+S")
+        return {"FINISHED"}
+
+
+CLASES = (GOLPES_OT_al_taller, GOLPES_OT_corregir, GOLPES_OT_ver, GOLPES_MT_clips, GOLPES_MT_mias, GOLPES_OT_limpiar, GOLPES_OT_suavizar, GOLPES_OT_reproducir, GOLPES_OT_recorrido, GOLPES_OT_revisar, GOLPES_OT_probar, GOLPES_OT_aprobar)

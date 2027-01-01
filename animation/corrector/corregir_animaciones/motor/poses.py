@@ -1,7 +1,7 @@
 """Una corrección son pocas poses que se mueven en el tiempo como un bloque: mostrarla, cambiarla y revisarla."""
 import bpy
 import numpy as np
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Matrix, Quaternion
 
 from . import agarre as A
 from . import curvas as K
@@ -37,18 +37,27 @@ def nombre_libre(clip):
     return nombre
 
 
+def viaja(accion):
+    """Si el cuerpo avanza por el suelo: sus manijas se mueven en el mundo, y así un pie apoyado queda quieto de verdad."""
+    return "avance" in accion
+
+
+def avance(accion, fc):
+    """En un ciclo que avanza, la última pose es la primera corrida todo el camino: cuánto le toca a esta curva."""
+    hueso = fc.data_path.split('"')[1]
+    return accion["avance"][hueso][fc.array_index] if viaja(accion) and fc.data_path.endswith("location") and hueso in accion["avance"] else 0
+
+
 def cerrar(accion, desde, hasta):
     """En un ciclo, la primera pose y la última son la misma: copia una en la otra."""
     for fc in K.curvas(accion):
-        k = fc.keyframe_points.insert(hasta, fc.evaluate(desde))
-        k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
-        fc.update()
+        K.poner(fc, hasta, fc.evaluate(desde) + avance(accion, fc) * (1 if hasta > desde else -1), viaja(accion))
 
 
 def abierto(accion):
     """Si es un ciclo cuyo final ya no llega al principio: daría un salto en cada vuelta."""
     fin = K.largo(accion)
-    return es_ciclo(accion.name) and any(abs(fc.evaluate(0) - fc.evaluate(fin)) > .002 for fc in K.curvas(accion) if fc.data_path.split('"')[1] in M.VISIBLES)
+    return es_ciclo(accion.name) and any(abs(fc.evaluate(0) + avance(accion, fc) - fc.evaluate(fin)) > .002 for fc in K.curvas(accion) if fc.data_path.split('"')[1] in M.VISIBLES)
 
 
 def fases(accion):
@@ -108,9 +117,7 @@ def agregar(ob, accion, cuadro):
             campo = pb.location if fc.data_path.endswith("location") else pb.rotation_quaternion
             valores[[v[0] for v in valores].index(fc)] = (fc, campo[fc.array_index])
     for fc, v in valores:
-        k = fc.keyframe_points.insert(cuadro, v)
-        k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
-        fc.update()
+        K.poner(fc, cuadro, v, viaja(accion))
     if all(p.cuadro != cuadro for p in accion.golpe_poses):
         p = accion.golpe_poses.add()
         p.name, p.cuadro = "Pose nueva", cuadro
@@ -172,7 +179,7 @@ def copia_limpia(accion):
     for fc in K.curvas(nueva):
         for i in reversed([i for i, k in enumerate(fc.keyframe_points) if round(k.co.x) not in en_lista]):
             fc.keyframe_points.remove(fc.keyframe_points[i], fast=True)
-        for k in fc.keyframe_points:
+        for k in fc.keyframe_points if not viaja(nueva) else ():
             k.interpolation, k.handle_left_type, k.handle_right_type = "BEZIER", "AUTO_CLAMPED", "AUTO_CLAMPED"
         fc.update()
     return nueva
@@ -184,16 +191,8 @@ def fijar(accion, cuadro):
         claves = fc.keyframe_points
         i = next(i for i, k in enumerate(claves) if round(k.co.x) >= cuadro)
         K.soltar(claves[i])
-        if round(claves[i].co.x) == cuadro:
-            continue
-        a, b = claves[i - 1], claves[i]
-        K.soltar(a)
-        asa_a, izq, medio, der, asa_b = K.partir([Vector(v) for v in (a.co, a.handle_right, b.handle_left, b.co)], cuadro)
-        claves.insert(cuadro, medio.y, options={"FAST"})
-        a, k, b = claves[i - 1], claves[i], claves[i + 1]
-        k.interpolation = "BEZIER"
-        K.soltar(k)
-        a.handle_right, k.handle_left, k.handle_right, b.handle_left = asa_a, izq, der, asa_b
+        if round(claves[i].co.x) != cuadro:
+            K.intercalar(fc, cuadro)
     if all(p.cuadro != cuadro for p in accion.golpe_poses):
         p = accion.golpe_poses.add()
         p.name, p.cuadro = "Pose nueva", cuadro
@@ -275,13 +274,13 @@ def revisar(ob, accion):
     n = K.largo(accion) + 1
     G = muestrear(ob, ["RightHand", M.AGARRE_DER, "LeftHand", M.AGARRE, "LeftFoot", "pie-izq", "RightFoot", "pie-der", "LeftToes", "RightToes"], range(n))
     lejos = lambda a, b: np.array([(x.translation - y.translation).length for x, y in zip(G[a], G[b])])
-    fuera = []
-    for hueso, meta, titulo in (("RightHand", M.AGARRE_DER, "La mano derecha no llega a la espada"), ("LeftHand", M.AGARRE, "La mano izquierda no llega a la espada"),
+    fuera, meta_ = [], "la espada" if M.con_arma(ob) else "su manija"
+    for hueso, meta, titulo in (("RightHand", M.AGARRE_DER, f"La mano derecha no llega a {meta_}"), ("LeftHand", M.AGARRE, f"La mano izquierda no llega a {meta_}"),
                                 ("LeftFoot", "pie-izq", "La pierna izquierda no llega al pie"), ("RightFoot", "pie-der", "La pierna derecha no llega al pie")):
         d = lejos(hueso, meta)
         if d.max() > .015:
             fuera.append((int(d.argmax()), f"{titulo}: faltan {d.max() * 100:.0f} cm"))
-    for manija, titulo in (("palma-der", "La mano derecha"), ("muneca-izq", "La mano izquierda")):
+    for manija, titulo in (("palma-der", "La mano derecha"), ("muneca-izq", "La mano izquierda")) if M.con_arma(ob) else ():
         fuera += sueltas(ob, manija, titulo, n)
     for lado, titulo in (("Left", "izquierdo"), ("Right", "derecho")):
         alto = np.array([m.translation.z for m in G[lado + "Toes"]]) - ob.data.bones[lado + "Toes"].head_local.z

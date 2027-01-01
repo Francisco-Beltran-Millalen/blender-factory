@@ -12,6 +12,8 @@ from . import poses as P
 
 def poner_al_dia(ob):
     """Agrega las manijas que le falten a un archivo armado con un addon anterior. El movimiento queda igual."""
+    if not M.con_arma(ob):            # los cuerpos sin espada nacieron con todas
+        return False
     cambios = [poner_dobleces_al_dia(ob, M.CODOS), poner_en_cero(ob, M.AGARRE, A.poner_munecas, ["muneca-izq"]), poner_en_cero(ob, M.EJE, A.poner_retoques, M.DE_LA_ESPADA),
                poner_en_cero(ob, M.RUMBO, A.poner_manos, ["palma-der", M.RUMBO]), poner_en_cero(ob, "cuello", A.poner_cuello, ["cuello"]),
                poner_hombros_al_dia(ob), poner_dobleces_al_dia(ob, M.RODILLAS)]

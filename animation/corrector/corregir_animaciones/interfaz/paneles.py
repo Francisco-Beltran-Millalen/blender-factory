@@ -10,6 +10,7 @@ from .estado import clip_de, elegidas, en_curso, mia, versiones
 
 PAREJAS = (("cabeza", "cuello"), ("pecho", "cadera"), ("hombro-izq", "hombro-der"), ("codo-izq", "codo-der"), ("muneca-izq", "palma-der"), ("rodilla-izq", "rodilla-der"), ("pie-izq", "pie-der"),
            ("espada", "mano-der"), ("espada-punta", "espada-puno"), ("espada-filo",))
+MENU = 40           # hasta tantos clips caben en un menú; con más, sólo el buscador
 ICONO_DE_PAPEL = {"NADA": "KEYFRAME", "CORTE": "TRIA_RIGHT", "FIN": "TRIA_LEFT"}
 FLECHA = dict(zip((f[:3] for f in atajos.FLECHAS), ("TRIA_LEFT", "TRIA_RIGHT", "TRIA_UP", "TRIA_DOWN", "ADD", "REMOVE")))
 
@@ -41,12 +42,17 @@ class GOLPES_PT_animacion(Seccion, bpy.types.Panel):
             return
         clip = clip_de(accion)
         l.prop(ajustes, "clip", text="", icon="VIEWZOOM")
+        if sum(1 for a in bpy.data.actions if a.get("clip")) <= MENU:
+            l.menu("GOLPES_MT_clips", icon="PRESET")
         if any(mia(a) for a in bpy.data.actions):
             l.menu("GOLPES_MT_mias", icon="ACTION")
         c = l.box().column(align=True)
         c.label(text=clip or "Elige una animación arriba", icon="ACTION")
+        elegida = bpy.data.actions[clip].get("elegida") if clip in bpy.data.actions else None
         for a in versiones(clip):
-            nombre = a.name.removeprefix(clip).strip("-") or "original"
+            nombre = a.name.removesuffix("-loop").removeprefix(clip.removesuffix("-loop")).strip("-") or "original"
+            if a.name == elegida:
+                nombre += " · en el taller"
             b = c.operator("golpes.ver", text=nombre.capitalize(), icon="HIDE_OFF" if a == accion else "BLANK1", depress=a == accion)
             b.accion = a.name
         if accion and not mia(accion):
@@ -87,7 +93,8 @@ class GOLPES_PT_cuerpo(DeCorreccion, bpy.types.Panel):
         f = l.row(align=True)
         f.prop(ajustes, "paso")
         f.prop(ajustes, "grados")
-        l.operator("golpes.volver", icon="SNAP_ON")
+        if M.con_arma(ob):
+            l.operator("golpes.volver", icon="SNAP_ON")
         f = l.row(align=True)
         f.prop(ajustes, "dibujo", text="Dibujo", toggle=True, icon="ARMATURE_DATA")
         t = f.row(align=True)
@@ -103,7 +110,7 @@ class GOLPES_PT_lista(DeCorreccion, bpy.types.Panel):
         c, huesos = self.layout.column(align=True), M.rig().pose.bones
         for pareja in PAREJAS:
             f = c.row(align=True)
-            for m in pareja:
+            for m in [m for m in pareja if m in M.VISIBLES]:
                 f.operator("golpes.tomar", text=f"{M.VISIBLES[m][2]}  {atajos.de(m).removeprefix('Alt ')}", depress=huesos[m].select).manija = m
         c = self.layout.column(align=True)
         for texto in ("Alt + número elige. Mayús afina las flechas", "+ y -: Re Pág y Av Pág", "Flechas arriba y abajo: otra pose"):
@@ -193,16 +200,23 @@ class GOLPES_PT_terminar(DeCorreccion, bpy.types.Panel):
 
     def draw(self, contexto):
         l, ajustes = self.layout, contexto.scene.golpes
+        arma = M.con_arma()
         f = l.row(align=True)
         f.operator("golpes.suavizar", icon="MOD_SMOOTH")
         f.prop(ajustes, "fuerza")
         c = l.column(align=True)
-        c.operator("golpes.recorrido", icon="CURVE_BEZCURVE")
+        if arma:
+            c.operator("golpes.recorrido", icon="CURVE_BEZCURVE")
         c.operator("golpes.revisar", icon="CHECKMARK")
         if ajustes.revisado and not ajustes.avisos:
             c.label(text="Todo llega y nada se hunde")
         for a in ajustes.avisos:
             c.operator("golpes.ir", text=a.name, icon="ERROR").cuadro = a.cuadro
+        if not arma:
+            f = l.row()
+            f.scale_y = 1.3
+            f.operator("golpes.al_taller", icon="PLAY")
+            return
         f = l.row()
         f.scale_y = 1.3
         f.operator("golpes.probar", icon="PLAY")

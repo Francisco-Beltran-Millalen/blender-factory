@@ -58,6 +58,13 @@ class Boton(bpy.types.Operator):
         return M.rig() is not None
 
 
+class DeEspada(Boton):
+    """Lo que sólo tiene sentido con una espada en las manos."""
+    @classmethod
+    def poll(cls, contexto):
+        return mia(en_curso()[1]) and M.con_arma()
+
+
 class DeCorreccion(Boton):
     @classmethod
     def poll(cls, contexto):

@@ -139,24 +139,6 @@ def a_propias(ob, mundo, densas, n):
             m[h] = [base[k] @ Matrix(K.matrices(densas[h][k:k + 1])[0]) for k in range(n)]
 
 
-def con_tangentes(accion, densas, cortes):
-    """Las asas de cada clave siguen la curva suavizada: con pocas poses se conserva la forma."""
-    for fc in K.curvas(accion):
-        hueso = fc.data_path.split('"')[1]
-        i = fc.array_index + (0 if fc.data_path.endswith("location") else 3)
-        v = densas[hueso][:, i]
-        d = np.gradient(v)
-        ks = fc.keyframe_points
-        for j, k in enumerate(ks):
-            x, y = k.co
-            antes = (x - ks[j - 1].co.x) / 3 if j else 1
-            despues = (ks[j + 1].co.x - x) / 3 if j + 1 < len(ks) else 1
-            c = round(x)
-            llega, sale = (v[c] - v[c - 1], v[c + 1] - v[c]) if c in cortes else (d[c], d[c])
-            k.handle_left_type = k.handle_right_type = "FREE" if c in cortes else "ALIGNED"
-            k.handle_left, k.handle_right = (x - antes, y - antes * llega), (x + despues, y + despues * sale)
-
-
 def acercar(ob, accion, n):
     """Cuánto hay que correr la espada, en el cuerpo, para que las dos manos lleguen."""
     G = P.muestrear(ob, ["RightHand", M.AGARRE_DER, "LeftHand", M.AGARRE], range(n))
@@ -205,7 +187,7 @@ def suavizar(ob, accion, fuerza=FUERZA, cuantas=14):
         if all(abs(borde - c) > 1 for c in [0, n - 1, *fijos]):
             fijos.append(borde)
     cuadros = V.elegir(ob, nueva, nueva.slots[0], densas, n, fijos, max(cuantas, len(fijos) + 6))
-    con_tangentes(nueva, densas, cortes)
+    K.tangentes(nueva, densas, cortes)
     nombrar(nueva, cuadros, papel, cortes)
     P.mostrar(ob, nueva)
     return nueva, tramos, cortes

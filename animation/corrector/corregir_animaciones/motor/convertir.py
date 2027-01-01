@@ -1,4 +1,6 @@
 """Un clip del juego, con una clave por cuadro, pasa a manijas con pocas poses."""
+import json
+
 import bpy
 import numpy as np
 from mathutils import Matrix
@@ -9,7 +11,14 @@ from . import poses as P
 
 SEPARA = 2             # cuadros, como mínimo, entre dos poses
 PRINCIPALES = ("cadera", "pecho", "espada", "pie-izq", "pie-der")
+PRINCIPALES_LIBRE = ("cadera", "pecho", "mano-izq", "mano-der", "pie-izq", "pie-der")
+QUE_AVANZAN = ("cadera", "pie-izq", "pie-der", M.RUMBO)       # las que no cuelgan de otra
+PARTE_DOBLADA = np.radians(30)     # con la pierna casi recta, el IK puede doblar la rodilla al revés: se le da un comienzo ya doblado
 PESO = {"punta": .5, "pie-izq": 1.5, "pie-der": 1.5}      # la punta barre metros: medio de ella pesa como uno del cuerpo
+
+
+def principales(ob):
+    return PRINCIPALES if M.con_arma(ob) else PRINCIPALES_LIBRE
 
 
 def propias(ob, G):
@@ -17,7 +26,7 @@ def propias(ob, G):
     huesos, n = ob.data.bones, len(G["Hips"])
     mundo = {h: list(v) for h, v in G.items()}
     fuera = {}
-    for nombre in [*M.PRIMERAS, "mano-der", *M.OCULTAS]:
+    for nombre in M.armazon():
         padre = M.cuelga(nombre)
         reposo = huesos[nombre].matrix_local
         relativo = huesos[padre].matrix_local.inverted() @ reposo if padre else reposo
@@ -25,11 +34,14 @@ def propias(ob, G):
         for k in range(n):
             base = (mundo[padre][k] @ relativo) if padre else relativo
             meta = G[M.copia(nombre)][k].copy()
+            if nombre == "cabeza" and not M.con_arma(ob):      # sólo gira: guardar su lugar haría creer que el ciclo salta
+                meta = meta.to_quaternion().to_matrix().to_4x4()
+                meta.translation = base.translation
             if nombre == "pecho":
                 meta = Matrix.Translation(base.translation) @ meta.to_quaternion().to_matrix().to_4x4()
             mundo[nombre].append(meta)
             fuera[nombre].append(base.inverted() @ meta)
-    for nombre in ("muneca-izq", "palma-der", "cuello", *M.DE_LA_ESPADA):
+    for nombre in ("muneca-izq", "palma-der", "cuello", *(M.DE_LA_ESPADA if M.con_arma(ob) else ())):
         fuera[nombre] = [Matrix() for _ in range(n)]
     for nombre in M.DOBLECES:
         fuera[nombre] = [codo_propio(ob, nombre, mundo[M.cuelga(nombre)][k], [G[h][k] for h in M.brazo_de(nombre)]) for k in range(n)]
@@ -38,10 +50,35 @@ def propias(ob, G):
         reposo = huesos[h].matrix_local
         relativo = padre.matrix_local.inverted() @ reposo if padre else reposo
         fuera[h] = [(((G[padre.name][k] @ relativo) if padre else relativo).inverted() @ G[h][k]) if h != "Root" else Matrix() for k in range(n)]
+    for lado, _ in M.RODILLAS.values():
+        fuera[lado + "LowerLeg"] = ya_doblada(fuera[lado + "LowerLeg"])
     for nombre, lado in M.HOMBROS.items():
         fuera[nombre] = [hombro_propio(ob, nombre, b) for b in fuera[lado + "Shoulder"]]
-    fuera[M.ARMA] = fuera["Weapon"]
-    fuera[M.RUMBO] = [(huesos["Root"].matrix_local.inverted() @ m).to_quaternion().to_matrix().to_4x4() for m in G["Root"]]
+    fuera[M.RUMBO] = [huesos["Root"].matrix_local.inverted() @ m for m in G["Root"]]
+    if M.con_arma(ob):
+        fuera[M.ARMA] = fuera["Weapon"]
+        fuera[M.RUMBO] = [m.to_quaternion().to_matrix().to_4x4() for m in fuera[M.RUMBO]]
+    return fuera
+
+
+def ya_doblada(propias):
+    """La misma canilla, con la rodilla doblada al menos `PARTE_DOBLADA` hacia donde dobla en este clip. No se ve: la pierna la resuelve el IK."""
+    giros = []
+    for m in propias:
+        q = m.to_quaternion()
+        eje, angulo = (q if q.w >= 0 else -q).to_axis_angle()
+        giros.append(np.array(eje) * angulo)
+    dobladas = [v for v in giros if np.linalg.norm(v) > PARTE_DOBLADA]
+    if not dobladas:
+        return propias
+    hacia = np.sum(dobladas, axis=0)
+    hacia = hacia / np.linalg.norm(hacia)
+    fuera = []
+    for m, v in zip(propias, giros):
+        v = v + hacia * max(0, PARTE_DOBLADA - v @ hacia)
+        n = Matrix.Rotation(np.linalg.norm(v), 4, v / np.linalg.norm(v))
+        n.translation = m.translation
+        fuera.append(n)
     return fuera
 
 
@@ -117,21 +154,26 @@ def con_rodillas(ob, claves):
 def lugares(ob, v):
     """Dónde quedan de verdad la punta, el puño, la cadera, el pecho y los pies, encadenando las manijas."""
     huesos, mundo, fuera = ob.data.bones, {}, {}
-    for nombre in ("cadera", "pecho", "espada", "pie-izq", "pie-der"):
+    for nombre in principales(ob):
         padre = M.cuelga(nombre)
         reposo = np.array(huesos[nombre].matrix_local)
         relativo = np.linalg.inv(np.array(huesos[padre].matrix_local)) @ reposo if padre else reposo
         mundo[nombre] = (mundo[padre] @ relativo if padre else relativo) @ K.matrices(v[nombre])
         fuera[nombre] = mundo[nombre][:, :3, 3]
-    punta = np.linalg.inv(np.array(huesos["espada"].matrix_local)) @ np.array(huesos[M.PUNTA].matrix_local)
-    fuera["punta"] = (mundo["espada"] @ punta)[:, :3, 3]
+    if "espada" not in mundo:
+        for nombre, dedos in (("pie-izq", "LeftToes"), ("pie-der", "RightToes")):          # un pie resbala por la punta aunque el tobillo esté bien
+            punta = huesos[nombre].matrix_local.inverted() @ huesos[dedos].head_local
+            fuera[nombre + "-punta"] = (mundo[nombre] @ np.array([*punta, 1]))[:, :3]
+    else:
+        punta = np.linalg.inv(np.array(huesos["espada"].matrix_local)) @ np.array(huesos[M.PUNTA].matrix_local)
+        fuera["punta"] = (mundo["espada"] @ punta)[:, :3, 3]
     fuera["frente"] = (mundo["pecho"] @ np.array([P.PALANCA, 0, P.PALANCA, 1]))[:, :3]
     return fuera
 
 
 def desvio(ob, accion, densas, n):
     """Cuánto se aparta del original, en metros, lo peor de cada cuadro."""
-    leidas = {h: np.zeros((n, 7)) for h in PRINCIPALES}
+    leidas = {h: np.zeros((n, 7)) for h in principales(ob)}
     for fc in K.curvas(accion):
         hueso = fc.data_path.split('"')[1]
         if hueso in leidas:
@@ -143,23 +185,28 @@ def desvio(ob, accion, densas, n):
 def elegir(ob, accion, ranura, densas, n, fijos, cuantas):
     """Poses en los cuadros `fijos` y, de a una, donde el movimiento más se aparta del original."""
     cuadros = sorted({0, n - 1, *(c for c in fijos if 0 < c < n - 1)})
+    separa = 1 if P.viaja(accion) else SEPARA          # un paso cambia en dos cuadros: el pie rueda, planta y suelta
     while True:
         K.escribir(accion, ranura, densas, cuadros)
+        if P.viaja(accion):
+            K.tangentes(accion, densas)
         if len(cuadros) >= cuantas:
             return cuadros
         peor = desvio(ob, accion, densas, n)
         for c in cuadros:
-            peor[max(0, c - SEPARA):c + SEPARA + 1] = 0
+            peor[max(0, c - separa):c + separa + 1] = 0
         if peor.max() < .005:
             return cuadros
         cuadros = sorted([*cuadros, int(peor.argmax())])
 
 
-def nombrar(cuadros, corte, recupera):
-    """Cómo se llama cada pose según la fase en que cae."""
+def nombrar(cuadros, corte, recupera, propios=None):
+    """Cómo se llama cada pose según la fase en que cae. `propios`: {cuadro: nombre}, si el clip los trae."""
     fuera, cuenta = [], {}
     for i, c in enumerate(cuadros):
-        if i == 0:
+        if propios is not None:
+            titulo = propios.get(c, "Pose")
+        elif i == 0:
             titulo = "Guardia"
         elif i == len(cuadros) - 1:
             titulo = "Otra vez en guardia"
@@ -176,6 +223,44 @@ def nombrar(cuadros, corte, recupera):
     return fuera
 
 
+def camino(ob, densas):
+    """Lo que avanza el cuerpo de la primera pose a la última, en los ejes de cada manija que no cuelga de otra."""
+    giro = {h: ob.data.bones[h].matrix_local.to_3x3() for h in QUE_AVANZAN}
+    d = giro[M.RUMBO] @ Matrix.Translation(densas[M.RUMBO][-1][:3] - densas[M.RUMBO][0][:3]).translation
+    return {h: list(g.inverted() @ d) for h, g in giro.items()}
+
+
+ESPEJO = Matrix.Diagonal((-1, 1, 1, 1))
+
+
+def reflejar(ob, G):
+    """El mismo movimiento hacia el otro lado: cada hueso toma, en espejo, lo que hace su par."""
+    par = {h: h.replace("Left", "Right") if "Left" in h else h.replace("Right", "Left") for h in G}
+    reposo = {h: ob.data.bones[h].matrix_local for h in G}
+    return {h: [ESPEJO @ m @ reposo[par[h]].inverted() @ ESPEJO @ reposo[h] for m in G[par[h]]] for h in G}
+
+
+def al_juego(ob, accion, espejo=False):
+    """La corrección, hueso por hueso y cuadro por cuadro, con el avance otra vez en `Root`. Devuelve {hueso: lugar y giro propios}."""
+    huesos, n = ob.data.bones, K.largo(accion) + 1
+    P.mostrar(ob, accion)
+    G = P.muestrear(ob, [*M.del_juego(ob), M.RUMBO], range(n))
+    raiz = G.pop(M.RUMBO)
+    if P.es_ciclo(accion.name):                    # en un ciclo se avanza siempre a la misma velocidad
+        a, b = raiz[0].translation.copy(), raiz[-1].translation.copy()
+        for k, m in enumerate(raiz):
+            m.translation = a.lerp(b, k / (n - 1))
+    G["Root"] = raiz
+    if espejo:
+        G = reflejar(ob, G)
+    fuera = {}
+    for h in G:
+        padre, reposo = huesos[h].parent, huesos[h].matrix_local
+        relativo = padre.matrix_local.inverted() @ reposo if padre else reposo
+        fuera[h] = K.numeros([((G[padre.name][k] @ relativo) if padre else relativo).inverted() @ G[h][k] for k in range(n)])
+    return fuera
+
+
 def corregir(ob, original, marcas, cuantas):
     """Una acción nueva con manijas, a K.partir de un clip del juego. El original no cambia."""
     M.activar(ob, False)
@@ -187,11 +272,15 @@ def corregir(ob, original, marcas, cuantas):
     accion = bpy.data.actions.new(P.nombre_libre(clip))
     accion.use_fake_user = True
     accion["origen"] = original.name
+    propios = None
+    if not M.con_arma(ob):
+        propios = {0: "Empieza", n - 1: "Termina", **{int(c): t for c, t in json.loads(original.get("poses", "{}")).items()}}
+        accion["avance"] = camino(ob, densas) if P.es_ciclo(clip) else {}
     ranura = accion.slots.new("OBJECT", ob.name)
     corte, recupera = marcas.get("release"), marcas.get("recover")
-    cuadros = elegir(ob, accion, ranura, densas, n, [c for c in (corte, recupera) if c is not None], cuantas)
+    cuadros = elegir(ob, accion, ranura, densas, n, [*(propios or ()), *(c for c in (corte, recupera) if c is not None)], cuantas)
     accion.golpe_poses.clear()
-    for c, titulo in zip(cuadros, nombrar(cuadros, corte, recupera)):
+    for c, titulo in zip(cuadros, nombrar(cuadros, corte, recupera, propios)):
         p = accion.golpe_poses.add()
         p.name = titulo
         p.cuadro = c

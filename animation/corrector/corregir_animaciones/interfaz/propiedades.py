@@ -56,7 +56,8 @@ class GolpesAjustes(bpy.types.PropertyGroup):
             self.id_data.frame_set(self.id_data.frame_start)
 
     def clips(self, contexto, texto):
-        return [a.name for a in bpy.data.actions if a.get("clip") and texto.lower() in a.name]
+        busca = "" if texto == self.clip else texto.lower()          # al abrir el buscador viene escrito el clip actual
+        return [a.name for a in bpy.data.actions if a.get("clip") and busca in a.name]
 
     clip: StringProperty(name="Animación", description="Escribe parte del nombre y elige: aparece en pantalla", default="longsword-slash-right", search=clips, update=mostrar_clip)
     fase: EnumProperty(name="Acción", description="Cada una es un clip aparte en el juego", default="GOLPE", update=elegir_fase,

@@ -4,15 +4,20 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 
+from . import curvas as K
 from . import manijas as M
+from . import poses as P
+
+CADERA_HUMANA = .892         # metros: las formas están dibujadas para ese cuerpo
 
 
-def construir(ob, union_arma):
-    """Agrega las manijas a `ob`. `union_arma`: la pose de reposo de `Weapon` en los ejes de glTF, con la hoja hacia +Y."""
+def construir(ob, union_arma=None):
+    """Agrega las manijas a `ob`. `union_arma`: la pose de reposo de `Weapon` en los ejes de glTF, con la hoja hacia +Y; nada en un cuerpo sin espada."""
+    M.usar(ob)
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.mode_set(mode="EDIT")
     eb = ob.data.edit_bones
-    nombres = [*M.PRIMERAS, "mano-der", *M.OCULTAS]
+    nombres = M.armazon()
     for nombre in nombres:
         n, modelo = eb.new(nombre), eb[M.copia(nombre)]
         n.head, n.tail = modelo.head, modelo.tail
@@ -21,19 +26,23 @@ def construir(ob, union_arma):
     for nombre in nombres:
         if M.cuelga(nombre):
             eb[nombre].parent = eb[M.cuelga(nombre)]
-    hoja = M.DE_GLTF @ union_arma
-    n = eb.new(M.PUNTA)
-    n.head, n.tail = hoja @ Vector((0, M.LARGO_HOJA, 0)), hoja @ Vector((0, M.LARGO_HOJA + .03, 0))
-    n.parent, n.use_deform = eb["Weapon"], False
+    hoja = M.DE_GLTF @ union_arma if union_arma else None
+    if hoja:
+        n = eb.new(M.PUNTA)
+        n.head, n.tail = hoja @ Vector((0, M.LARGO_HOJA, 0)), hoja @ Vector((0, M.LARGO_HOJA + .03, 0))
+        n.parent, n.use_deform = eb["Weapon"], False
     bpy.ops.object.mode_set(mode="OBJECT")
     for pb in ob.pose.bones:
         pb.rotation_mode = "QUATERNION"
     atar(ob)
     vestir(ob, hoja)
     poner_dobleces(ob, M.CODOS)
-    poner_munecas(ob)
-    poner_retoques(ob)
-    poner_manos(ob)
+    if hoja:
+        poner_munecas(ob)
+        poner_retoques(ob)
+        poner_manos(ob)
+    else:
+        poner_manos_libres(ob)
     poner_cuello(ob)
     poner_hombros(ob)
     poner_dobleces(ob, M.RODILLAS)
@@ -161,6 +170,56 @@ def poner_manos(ob):
     bpy.ops.object.mode_set(mode=antes)
 
 
+def poner_manos_libres(ob):
+    """En un cuerpo sin espada: cada mano con su manija, el rumbo, y el punto que sigue la vista."""
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = ob.data.edit_bones
+    alto = Matrix.Translation((0, 0, eb["Hips"].head.z))
+    izq, der = eb["mano-izq"].matrix.copy(), eb["mano-der"].matrix.copy()
+    for nombre, padre, lugar in (("muneca-izq", "mano-izq", izq), (M.AGARRE, "muneca-izq", izq), ("palma-der", "mano-der", der), (M.AGARRE_DER, "palma-der", der),
+                                 (M.RUMBO, None, eb["Root"].matrix.copy()), (M.MIRA, None, alto)):
+        n = eb.new(nombre)
+        n.tail = (0, .05, 0)
+        n.matrix, n.length = lugar, .05
+        n.parent, n.use_deform = eb[padre] if padre else None, False
+    bpy.ops.object.mode_set(mode="OBJECT")
+    huesos, capas = ob.data.bones, ob.data.collections
+    for nombre in ("muneca-izq", M.AGARRE, "palma-der", M.AGARRE_DER, M.RUMBO, M.MIRA):
+        capas["Manijas" if nombre in M.VISIBLES else "Esqueleto del juego"].assign(huesos[nombre])
+        ob.pose.bones[nombre].rotation_mode = "QUATERNION"
+    for nombre in ("muneca-izq", "palma-der"):
+        dibujar(ob, nombre, *aro(.075, "Y"))
+    for lado, meta in (("Left", M.AGARRE), ("Right", M.AGARRE_DER)):
+        for hueso in (lado + "LowerArm", lado + "Hand"):
+            for r in ob.pose.bones[hueso].constraints:
+                if r.name.startswith(M.MARCA):
+                    r.subtarget = meta
+    for de in ("Root", M.RUMBO):                      # avanza uno u otro: `Root` en el original, el rumbo en una corrección
+        r = ob.pose.bones[M.MIRA].constraints.new("COPY_LOCATION")
+        r.name, r.target, r.subtarget, r.use_offset = "sigue a " + de, ob, de, True
+
+
+def medir_dobleces(ob, acciones):
+    """Hacia dónde doblan los codos y las rodillas de este cuerpo, medido en sus clips. Devuelve {manija: (giro, cuánto varía en grados)}."""
+    fuera = {}
+    suma = {n: [] for n in M.DOBLECES}
+    for accion in acciones:
+        K.asignar(ob, accion)
+        G = P.muestrear(ob, {h for n in suma for h in M.brazo_de(n)}, range(0, K.largo(accion) + 1, 2))
+        for n in suma:
+            for a, b, c in zip(*(G[h] for h in M.brazo_de(n))):
+                eje = (c.translation - a.translation).normalized()
+                v = b.translation - a.translation
+                v = a.to_3x3().inverted() @ (v - eje * v.dot(eje))
+                suma[n].append((v.x, v.z))
+    for n, v in suma.items():
+        total = Vector(map(sum, zip(*v)))
+        giro = math.atan2(total.y, total.x)
+        fuera[n] = giro, max((abs(math.degrees(total.angle(Vector(x)))) for x in v if Vector(x).length > .03), default=0)
+    return fuera
+
+
 def poner_cuello(ob):
     """Agrega la manija del cuello, que se lleva la cabeza. Sirve también para un archivo que se armó sin ella."""
     bpy.context.view_layer.objects.active = ob
@@ -210,7 +269,7 @@ def poner_hombros(ob):
         pb = ob.pose.bones[nombre]
         pb.rotation_mode, pb.lock_rotation, pb.lock_rotation_w = "QUATERNION", (True, True, True), True
         seguir(ob, lado + "Shoulder", "DAMPED_TRACK", nombre, track_axis="TRACK_Y")
-        for de, cuanto in (("Root", 1), (lado + "UpperArm", .5)):              # `Root` no gira: primero suelta el giro del clip, después toma la mitad del brazo
+        for de, cuanto in (("Root", 1), (lado + "UpperArm", .5)) if M.con_arma(ob) else ():              # `Root` no gira: primero suelta el giro del clip, después toma la mitad del brazo
             seguir(ob, lado + "ShoulderHalf", "COPY_ROTATION", de, influence=cuanto, target_space="LOCAL", owner_space="LOCAL")
     bpy.ops.object.mode_set(mode=antes)
 
@@ -274,16 +333,17 @@ def dibujar(ob, nombre, puntos, lados):
 def vestir(ob, hoja):
     """La forma de cada manija, dibujada donde está el cuerpo en reposo."""
     huesos = ob.data.bones
-    formas = {"cadera": aro(.30, "Z"), "pecho": aro(.27, "Z", (0, 0, .12)), "cabeza": aro(.17, "Y", (0, -.17, .24))}
+    e = 1 if hoja else huesos["Hips"].head_local.z / CADERA_HUMANA
+    formas = {"cadera": aro(.30 * e, "Z"), "pecho": aro(.27 * e, "Z", (0, 0, .12 * e)), "cabeza": aro(.17, "Y", (0, -.17, .24))}
     for lado in ("izq", "der"):
         c = huesos["pie-" + lado].head_local
-        formas["pie-" + lado] = caja((-.07, -.22, -c.z), (.07, .09, .05 - c.z))
+        formas["pie-" + lado] = caja((-.07 * e, -.22 * e, -c.z), (.07 * e, .09 * e, .05 * e - c.z))
     visibles = ob.data.collections.new("Manijas")
     cuerpo = ob.data.collections.new("Esqueleto del juego")
     for b in huesos:
         (visibles if b.name in M.VISIBLES else cuerpo).assign(b)
     cuerpo.is_visible = False
-    for nombre in M.PRIMERAS:
+    for nombre in [n for n in M.PRIMERAS if n in M.VISIBLES]:
         reposo = huesos[nombre].matrix_local
         if nombre == "espada":
             puntos, lados = caja((-.05, -.17, -.035), (.05, M.LARGO_HOJA + .04, .035))

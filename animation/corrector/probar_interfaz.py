@@ -1,4 +1,4 @@
-"""Pruebas de lo que se ve y se toca, con mouse y teclado simulados. No guarda nada. Se corre en una pantalla virtual:
+"""Pruebas de lo que se ve y se toca, con mouse y teclado simulados. No guarda nada. Se corre en una pantalla virtual, y sirve también con `generador/work/goblin_trote.blend`:
 
     xvfb-run -a -s "-screen 0 1600x1000x24" env -u WAYLAND_DISPLAY blender personajes/humano/humano_longsword.blend --enable-event-simulate --python corrector/cargar.py --python corrector/probar_interfaz.py -- [carpeta para las capturas]
 """
@@ -65,7 +65,7 @@ def pasos():
     if not mia(en_curso()[1]):
         P.mostrar(ob, next(a for a in bpy.data.actions if mia(a)))
     yield
-    for manija in cuerpo.PARTES:
+    for manija in [m for m in cuerpo.PARTES if m in M.VISIBLES]:
         raton(*lugar_de(manija))
         yield
         raton(*lugar_de(manija), clic=True)
@@ -85,7 +85,7 @@ def pasos():
     raton(x, abajo, clic=True)
     yield
     que(elegidas(ob) == ["cadera"], f"un clic en el fondo del dibujo no suelta lo elegido: {elegidas(ob)}")
-    raton(*lugar_de("espada-filo"))
+    raton(*lugar_de("espada-filo" if M.con_arma() else "codo-der"))
     yield
     captura("encima")
     antes = ob.pose.bones["cadera"].location.copy()
@@ -111,6 +111,8 @@ def pasos():
     yield
     que(elegidas(ob) == ["pie-izq"], "con otro tamaño también")
     captura("grande")
+    if not M.con_arma():
+        return
     escena.golpes.fase = "STRIKE"
     yield
     captura("strike")

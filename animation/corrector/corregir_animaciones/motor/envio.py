@@ -13,6 +13,7 @@ from . import poses as P
 CORRECTOR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 TALLER = os.path.dirname(CORRECTOR)
 PERSONAJES = os.environ.get("PERSONAJES", os.path.join(TALLER, "personajes"))
+GODOT = os.path.join(os.path.dirname(os.path.dirname(TALLER)), "godot-vfx-sfx")
 TRABAJO = os.path.join(CORRECTOR, "work")
 
 
@@ -23,7 +24,10 @@ def cuerpo():
 
 def marcas():
     de, fuente = cuerpo()
-    with open(os.path.join(PERSONAJES, de, "export", fuente + "_markers.json"), encoding="utf-8") as fh:
+    ruta = os.path.join(PERSONAJES, de, "export", fuente + "_markers.json")
+    if not os.path.exists(ruta):             # un borrador de `generador/` no trae marcas
+        return {}
+    with open(ruta, encoding="utf-8") as fh:
         return json.load(fh)["clips"]
 
 
@@ -66,6 +70,21 @@ def crudo(ob, accion, como=None, carpeta=None):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     np.savez_compressed(ruta, datos=json.dumps(datos), **fuera)
     return ruta
+
+
+def al_taller(accion):
+    """La corrección pasa a ser la que se exporta de ese clip, y el taller de Godot la recibe. Trabaja sobre una copia: el `.blend` no se guarda."""
+    escena = bpy.context.scene
+    bpy.data.actions[accion["origen"]]["elegida"] = accion.name
+    copia = os.path.join(TRABAJO, escena["fuente"] + "_copia.blend")
+    os.makedirs(TRABAJO, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=copia, copy=True, compress=True)
+    r = subprocess.run([bpy.app.binary_path, "-b", "--factory-startup", "--python-exit-code", "1", copia, "--python",
+                        os.path.join(TALLER, "generador", escena["generador"]), "--", "exportar"], capture_output=True, text=True)
+    os.remove(copia)
+    if r.returncode:
+        return "No se pudo exportar: " + (r.stderr.strip() or r.stdout.strip())[-300:]
+    return correr(os.path.join(GODOT, "factory", "characters.py"), "receive", cuerpo()[0])
 
 
 def borrador(ob, accion):

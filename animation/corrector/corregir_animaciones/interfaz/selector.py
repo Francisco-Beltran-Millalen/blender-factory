@@ -87,7 +87,7 @@ class GOLPES_GT_fondo(bpy.types.Gizmo):
         with gpu.matrix.push_pop():
             gpu.matrix.translate(marco.origen)
             gpu.matrix.scale_uniform(marco.escala)
-            for manija in cuerpo.PARTES:
+            for manija in [m for m in cuerpo.PARTES if m in M.VISIBLES]:
                 self.pintar_parte(contexto, marco, manija, manija in cuales, manija == encima)
         self.escribir(marco, encima, cuales)
 
@@ -143,7 +143,7 @@ class GOLPES_GGT_cuerpo(bpy.types.GizmoGroup):
         fondo = self.gizmos.new(GOLPES_GT_fondo.bl_idname)
         fondo.target_set_operator("golpes.nada")
         self.partes = []
-        for manija in cuerpo.PARTES:
+        for manija in [m for m in cuerpo.PARTES if m in M.VISIBLES]:
             g = self.gizmos.new(GOLPES_GT_parte.bl_idname)
             g.manija = manija
             g.use_tooltip = True
