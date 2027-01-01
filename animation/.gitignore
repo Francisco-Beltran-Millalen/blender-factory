@@ -2,9 +2,6 @@
 *.blend1
 *.blend2
 
-# caché de importación de Godot (se rehace sola al abrir el proyecto)
-godot/.godot/
-
 # referencias de terceros: pesan; su origen y licencia están en referencias/README.md
 referencias/*
 !referencias/README.md

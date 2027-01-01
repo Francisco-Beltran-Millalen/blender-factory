@@ -1,13 +1,13 @@
 # animation/
 
-Animación de personajes: generador, rig de control, retarget, bibliotecas y laboratorio en Godot. Aquí no se modelan mallas (`../models/`).
+Animación de personajes: generador, rig de control, retarget y bibliotecas. Aquí no se modelan mallas (`../models/`) ni se prueba en Godot: eso es del taller, el repo vecino `godot-vfx-sfx`.
 Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo: `retarget/RETARGET.md`.
 
 ## Mapa
 
 | Carpeta | Contiene |
 |---|---|
-| `generador/` | Marcha (`gait_model.py` sin Blender, `locomotion.py`), 8 direcciones (`ocho_direcciones.py`), acciones, exportación, biblioteca, `cuerpo.toml` (límites) |
+| `generador/` | Marcha (`gait_model.py` sin Blender, `locomotion.py`), 8 direcciones (`ocho_direcciones.py`), el set de caminar con sus transiciones (`caminar.py`, `transiciones.py`), acciones, exportación, biblioteca, `cuerpo.toml` (límites) |
 | `rig/` | Rig de control, raíz, montar una raza o una escultura sobre un esqueleto |
 | `retarget/` | Llevar clips a otro cuerpo; dedos, agarres y armas |
 | `simulacion/` | Solucionador con física: parkour, magia, golpes. `aprobados/` = puntos de partida |
@@ -16,7 +16,6 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | `corrector/` | Addon de Blender para corregir clips a mano: poses, manijas, cámara lenta, aprobar (`corrector/LEEME.md`) |
 | `combate/` | Empaquetado para el juego de combate |
 | `personajes/<cuerpo>/` | `.blend`, `personaje.json`, ajustes, `export/` (los clips oficiales), `a_mano/` (correcciones aprobadas), `biblioteca/` |
-| `godot/laboratorio/` | Banco de pruebas (`ARQUITECTURA.md`) |
 | `referencias/` | Material de terceros para medir. Fuera de git; origen y licencia en su `README.md` |
 
 ### Archivos de un personaje
@@ -28,7 +27,7 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | `gait_setup.json` | velocidades y estilo del panel |
 | `export_targets.json` | destinos: carpeta, o `{carpeta, fuera: [patrones]}` |
 | `goblin/*.png` | hojas de referencia; los `.blend` de `models/goblin` las enlazan por ruta: no mover ni renombrar |
-| `marcha.toml`, `marcha.json` | (orca) entrada y salida de `ocho_direcciones.py` |
+| `marcha.toml` | velocidad y estilo de la marcha: lo leen `ocho_direcciones.py` (orca, que escribe `marcha.json`) y `caminar.py` (`[transicion]`) |
 
 ## Clips
 
@@ -47,7 +46,7 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | Espada a dos manos | `2h-<acción>[-<dirección>][-<parte>][-loop]`; la gramática está en `generador/espada_2h_nombres.py` y ningún generador arma nombres a mano |
 | Pista | una pista NLA silenciada por acción; se exporta la pista, no la acción |
 | `ref_*` | referencias para medir: no se exportan |
-| Marcadores | glTF no los lleva: `<personaje>_markers.json` + addon `godot/addons/clip_markers` (se edita sólo aquí) |
+| Marcadores | glTF no los lleva: `<personaje>_markers.json` + addon `clip_markers` (del taller de Godot) |
 | `-loop` | Godot quita el sufijo al importar |
 | Giro | lo lleva el clip en `Root`: pie que pisa derecho → antihorario; izquierdo → horario; ese pie frena y es el eje |
 
@@ -59,6 +58,12 @@ blender -b personajes/goblin/goblin_v14.blend --python generador/locomotion.py
 blender -b personajes/goblin/goblin_v14.blend --python generador/export_godot.py
 # orca: su marcha (~30 s)
 blender -b --factory-startup personajes/orca/orca_cuerpo.blend --python generador/ocho_direcciones.py -- muestra
+# transiciones de caminar (~30 s): arranques, frenadas, pivotes y giros sobre los ciclos ya hechos -> generador/work/<cuerpo>_caminar.*
+blender -b --factory-startup personajes/orca/orca_marcha.blend --python generador/caminar.py
+# goblin: giros por ángulo y trote de costado, borrador para corregir a mano -> generador/work/goblin_trote.*
+corrector/abrir.sh generador/work/goblin_trote.blend            # corregir; el botón «Llevar al taller de Godot» exporta y entrega
+# probar en el taller: recibir los archivos y jugar (Q: hacia dónde mira)
+cd ../../godot-vfx-sfx; python3 factory/characters.py receive goblin; godot --path . res://labs/movement/lab.tscn
 # clips: buscar, qué le falta a cada árbol, revisar
 clips/clips.py buscar "slash right"; clips/clips.py arboles; clips/clips.py revisar
 # corregir a mano
@@ -101,4 +106,4 @@ La exportación completa del goblin encadena más generadores: está en `../READ
 - Arranques con pisadas planificadas (hoy, fase que acelera).
 - Velocidades del juego (5 y 10 m/s) contra las de las marchas (1,0 / 2,3 / 4,2 m/s).
 - `CONTROLS` de `gait_model.py` y la pose `idle()` de `locomotion.py` todavía suponen al goblin.
-- Orca en Godot: hornear las ayudas y conservar 8 huesos por vértice.
+- Orca en el taller: faltan arranques y frenadas de trote y carrera, y separar el salto en despegue, aire y caída.

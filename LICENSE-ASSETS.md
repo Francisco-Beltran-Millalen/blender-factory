@@ -12,7 +12,6 @@ The models, animations and images of this repository (`.blend`, `.glb`, `.fbx`, 
 | Clips ending in `-ual`, `roll`, parts of the parkour, `ref_*` actions | Quaternius, Universal Animation Library | CC0 |
 | `animation/generador/datos/marcha_reznick.json` | Reznick et al. 2021, Figshare | CC0 |
 | `models/references/anthropometry/` | ANSUR II, U.S. Army | public data |
-| `animation/godot/addons/gut/` | GUT | MIT, see its `LICENSE.md` |
 | Reference sheets of the goblin, the female orc, the tiefling and the leg | generated with ChatGPT | CC0, as far as rights exist |
 
 Commercial animation packs were only measured (timing, mean angles); none of their files or keyframes is here.

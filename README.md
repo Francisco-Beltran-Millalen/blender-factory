@@ -40,7 +40,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 | Part | What | Language | Start here |
 |---|---|---|---|
 | `models/` | A library of body pieces with game topology, for man and woman, and the characters made with it | English | `models/AGENTS.md` |
-| `animation/` | Character animation: generator, control rig, Universal Animation Library retargeting, export to Godot, and the Godot movement lab | Spanish | `animation/CLAUDE.md`, then `animation/PLAYBOOK.md` |
+| `animation/` | Character animation: generator, control rig, Universal Animation Library retargeting and export to Godot | Spanish | `animation/CLAUDE.md`, then `animation/PLAYBOOK.md` |
 | `textures/` | Stylised PBR textures by recipe: UVs, maps, smart materials, hand paint, export | English | `textures/README.md`, then `textures/docs/method.md` |
 
 `animation/` was the `animacion-personajes` repo until 2026-12-17.
@@ -48,7 +48,7 @@ We want better `.blend` files. Two ways to help, in English or Spanish:
 ## Requirements
 
 - Blender 5.x on `PATH` (`blender`).
-- Godot 4.7 on `PATH` (`godot`) for the movement lab.
+- Godot 4.8 on `PATH` (`godot`) for the texture and gear labs; animations are tried in the Godot workshop.
 - Python 3 with numpy.
 - `animation/referencias/` holds third-party references; it is not in git (see
   `animation/referencias/README.md` for where each one comes from).
@@ -77,7 +77,7 @@ The goblin's and the human's libraries are not in git: `animation/generador/bibl
    An entry `{"carpeta": <folder>, "fuera": [<patterns>]}` gets its own glb
    without the clips matching the patterns (`climb-*`, `jump-*`...).
 4. The game keeps only the copy and the clips it uses. Experiments stay in the
-   movement lab (`animation/godot/laboratorio/`), never in a game.
+   Godot workshop (the sibling repo `godot-vfx-sfx`), never in a game.
 
 Never push secrets or third-party assets whose licence does not allow it.
 

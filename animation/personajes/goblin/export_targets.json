@@ -1,5 +1,4 @@
 [
-  "godot/laboratorio/goblin",
   {
     "carpeta": "../../mount-and-blade-godot/assets/characters/goblin/workshop",
     "fuera": ["climb-*", "*-jump", "*-jump-r", "roll", "guard-loop", "shield-loop", "2h-stance-*", "2h-feet-*", "1h-*", "bow-*", "Espada1H", "Escudo", "Arco"]
