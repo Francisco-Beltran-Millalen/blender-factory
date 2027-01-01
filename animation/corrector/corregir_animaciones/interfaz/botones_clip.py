@@ -7,6 +7,7 @@ from ..motor import convertir as V
 from ..motor import curvas as K
 from ..motor import envio
 from ..motor import manijas as M
+from ..motor import pares
 from ..motor import poses as P
 from ..motor import suavizar as U
 from ..motor import suavizar_libre as L
@@ -42,6 +43,34 @@ class GOLPES_OT_ver(Boton):
         contexto.scene.golpes.clip = clip_de(accion)
         olvidar_avisos(contexto)
         return {"FINISHED"}
+
+
+class GOLPES_OT_revisada(Boton):
+    bl_idname, bl_label = "golpes.revisada", "Revisada"
+    bl_description = "Anota que ya la miraste. Es sólo para llevar la cuenta: no la aprueba ni cambia el juego"
+    clip: StringProperty()
+
+    def execute(self, contexto):
+        a = bpy.data.actions[self.clip]
+        if a.get("revisada"):
+            del a["revisada"]
+        else:
+            a["revisada"] = True
+        return {"FINISHED"}
+
+
+class GOLPES_OT_siguiente(Boton):
+    bl_idname, bl_label = "golpes.siguiente", "Siguiente sin revisar"
+    bl_description = "Muestra la próxima tentativa que no has marcado"
+
+    def execute(self, contexto):
+        lista, clip = pares.por_revisar(), clip_de(en_curso()[1])
+        aqui = lista.index(clip) + 1 if clip in lista else 0
+        faltan = [c for c in lista[aqui:] + lista[:aqui] if not bpy.data.actions[c].get("revisada")]
+        if not faltan:
+            self.report({"INFO"}, "Están todas revisadas")
+            return {"CANCELLED"}
+        return bpy.ops.golpes.ver(accion=(pares.elegida(faltan[0]) or bpy.data.actions[faltan[0]]).name)
 
 
 class GOLPES_MT_clips(bpy.types.Menu):
@@ -85,8 +114,8 @@ class GOLPES_OT_suavizar(DeCorreccion):
             return {"CANCELLED"}
         if not M.con_arma(ob):
             original = bpy.data.actions.get(accion["origen"])
-            if original is None or K.largo(original) != K.largo(accion):
-                self.report({"WARNING"}, "Para suavizar, la corrección tiene que durar lo mismo que el original")
+            if original is None or L.referencia(accion, original) is None:
+                self.report({"WARNING"}, "Para suavizar hace falta una versión anterior que dure lo mismo")
                 return {"CANCELLED"}
             nueva, _ = L.suavizar(ob, accion, original, contexto.scene.golpes.fuerza)
             self.report({"INFO"}, f"En pantalla: {nueva.name}. La anterior no cambió")
@@ -195,7 +224,8 @@ class GOLPES_OT_al_taller(DeCorreccion):
 
     @classmethod
     def poll(cls, contexto):
-        return mia(en_curso()[1]) and "generador" in contexto.scene
+        accion = en_curso()[1]
+        return mia(accion) and "generador" in contexto.scene and not accion.name.startswith(pares.PRUEBA)
 
     def execute(self, contexto):
         accion = en_curso()[1]
@@ -207,4 +237,4 @@ class GOLPES_OT_al_taller(DeCorreccion):
         return {"FINISHED"}
 
 
-CLASES = (GOLPES_OT_al_taller, GOLPES_OT_corregir, GOLPES_OT_ver, GOLPES_MT_clips, GOLPES_MT_mias, GOLPES_OT_limpiar, GOLPES_OT_suavizar, GOLPES_OT_reproducir, GOLPES_OT_recorrido, GOLPES_OT_revisar, GOLPES_OT_probar, GOLPES_OT_aprobar)
+CLASES = (GOLPES_OT_revisada, GOLPES_OT_siguiente, GOLPES_OT_al_taller, GOLPES_OT_corregir, GOLPES_OT_ver, GOLPES_MT_clips, GOLPES_MT_mias, GOLPES_OT_limpiar, GOLPES_OT_suavizar, GOLPES_OT_reproducir, GOLPES_OT_recorrido, GOLPES_OT_revisar, GOLPES_OT_probar, GOLPES_OT_aprobar)

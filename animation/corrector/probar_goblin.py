@@ -16,6 +16,7 @@ corregir_animaciones.register()
 from corregir_animaciones.motor import convertir as V  # noqa: E402
 from corregir_animaciones.motor import curvas as K  # noqa: E402
 from corregir_animaciones.motor import manijas as M  # noqa: E402
+from corregir_animaciones.motor import pares  # noqa: E402
 from corregir_animaciones.motor import poses as P  # noqa: E402
 from corregir_animaciones.motor import suavizar_libre as L  # noqa: E402
 
@@ -50,7 +51,8 @@ def mover(ob, accion, cuadro, manija, giro=None, paso=None):
 
 
 def rodillas(ob, accion):
-    """Lo más que se aparta una rodilla del lado al que apunta su manija, en grados, donde la pierna está doblada."""
+    """Lo más que se aparta una rodilla del lado al que apunta su manija, en grados, donde la pierna está doblada pero no plegada: más allá de
+    medio pliegue la línea de la cadera al pie ya no dice para qué lado sale la rodilla."""
     P.mostrar(ob, accion)
     n, peor = K.largo(accion) + 1, 0
     for manija in M.RODILLAS:
@@ -59,7 +61,8 @@ def rodillas(ob, accion):
         for a, b, c, m in zip(*(G[h] for h in (muslo, canilla, pie, manija))):
             eje = (c.translation - a.translation).normalized()
             u, v = ((x.translation - a.translation) - eje * (x.translation - a.translation).dot(eje) for x in (b, m))
-            if u.length > .02 and v.length > .02:
+            plegada = (b.translation - a.translation).normalized().dot(eje) < .5
+            if u.length > .02 and v.length > .02 and not plegada:
                 peor = max(peor, np.degrees(u.angle(v)))
     return peor
 
@@ -71,8 +74,20 @@ def quieto(v, desde, hasta):
 def main():
     ob = M.rig()
     que(not M.con_arma() and "espada" not in M.VISIBLES and len(M.VISIBLES) == 14, "catorce manijas, ninguna de la espada")
-    originales = [a for a in bpy.data.actions if a.get("clip") and a.name != "jog-loop"]
-    que(len(originales) == 10, "están los diez clips")
+    originales = [a for a in bpy.data.actions if a.get("clip") and a.name != "jog-loop" and a.name not in pares.pruebas()]
+    que(len(originales) > 10 and all(pares.par(a.name) in bpy.data.actions for a in originales), f"{len(originales)} clips, todos con su par")
+    lista = pares.por_revisar()
+    que(lista and all(c in pares.estados() for c in lista) and not any(pares.par(c) in lista for c in lista if pares.par(c) != c),
+        f"{len(lista)} tentativas por revisar, una por par")
+    P.mostrar(ob, bpy.data.actions[lista[0]])
+    for c in lista:
+        bpy.ops.golpes.revisada(clip=c)
+    bpy.ops.golpes.revisada(clip=lista[2])                 # se desmarca
+    bpy.ops.golpes.siguiente()
+    vista = ob.animation_data.action
+    que(vista.get("origen", vista.name) == lista[2] and bpy.ops.golpes.siguiente() == {"FINISHED"}, "«Siguiente» va a la que falta por revisar")
+    for c in lista:
+        bpy.data.actions[c].pop("revisada", None)
     hechas = {}
     for original in originales:
         antes = lugares(ob, original)
@@ -149,6 +164,25 @@ def suave(ob, accion):
     mover(ob, accion, 7, "pecho", giro=Quaternion((0, 0, 1), -.6))
     mover(ob, accion, 7, "cabeza", giro=Quaternion((0, 0, 1), -.6))
     mover(ob, accion, 4, "pie-izq", paso=V.Matrix.Translation((.06, 0, 0)).translation)
+    larga = V.corregir(ob, bpy.data.actions["jog-start"], {}, 10)
+    fin = K.largo(larga)
+    for fc in K.curvas(larga):
+        punta = fc.keyframe_points[-1]
+        fc.keyframe_points.insert(fin + 2, punta.co.y)
+    larga.golpe_poses[-1].cuadro = fin + 2
+    P.mostrar(ob, larga)
+    que(bpy.ops.golpes.suavizar() == {"CANCELLED"}, "sin una versión que dure lo mismo, el botón Suavizar avisa")
+    L.guardar_base(larga)
+    mover(ob, larga, larga.golpe_poses[4].cuadro, "pecho", giro=Quaternion((0, 0, 1), .3))
+    que(bpy.ops.golpes.suavizar() == {"FINISHED"} and K.largo(ob.animation_data.action) == fin + 2, "el botón Suavizar sirve aunque la corrección dure más que el original")
+    paso = V.corregir(ob, bpy.data.actions["jog-start"], {}, 10)
+    c = next(p.cuadro for p in paso.golpe_poses if p.cuadro >= 3)
+    antes = lugares(ob, paso)["LeftToes"][c]
+    mover(ob, paso, c, "pie-izq", paso=V.Matrix.Translation((0, -.07, .06)).translation)
+    sube = (lugares(ob, paso)["LeftToes"][c] - antes)[2]
+    lisa, _ = L.suavizar(ob, paso, bpy.data.actions["jog-start"])
+    queda = (lugares(ob, lisa)["LeftToes"][c] - antes)[2]
+    que(queda > .6 * sube > .02, f"suavizar no vuelve a pegar al suelo un pie que se levantó: quedan {queda * 100:.1f} de {sube * 100:.1f} cm")
     copia, tramos = L.suavizar(ob, accion, original)
     P.mostrar(ob, original)
     antes = P.muestrear(ob, ["Chest"], range(20))["Chest"]

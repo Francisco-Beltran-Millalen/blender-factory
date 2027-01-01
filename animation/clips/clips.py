@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """La puerta única a las animaciones: buscar, corregir, retirar, revisar y enviar a un juego. Reglas: `clips/LEEME.md`.
 
-    clips/clips.py buscar [texto o patrón] [--cuerpo c] [--set s] [--grupo g] [--a-mano]
+    clips/clips.py buscar [texto o patrón] [--cuerpo c] [--set s] [--grupo g] [--a-mano] [--estado e]
     clips/clips.py ver <cuerpo> <clip>
+    clips/clips.py estado <cuerpo> [<clip>] [<estado>] [--archivo x.glb]    muestra o cambia: rechazada, tentativa, aprobada
     clips/clips.py arboles [cuerpo]                    qué le falta a cada cuerpo para cada árbol
     clips/clips.py revisar [cuerpo ...]                sale con error si algo no cumple el estándar
     clips/clips.py aprobar <borrador.npz> [--nuevo]    una corrección a mano pasa a ser el clip; con --nuevo entra uno que no existía
@@ -33,6 +34,8 @@ TALLER = os.path.dirname(AQUI)
 PERSONAJES = os.environ.get("PERSONAJES", os.path.join(TALLER, "personajes"))      # otra carpeta, para las pruebas
 DIRECCIONES = ("forward", "forward-left", "left", "back-left", "back", "back-right", "right", "forward-right")
 NO_CIERRA, FUERA_DE_FASE = 1.0, .1           # grados; parte del ciclo
+ESTADOS = RECHAZADA, TENTATIVA, APROBADA = "rechazada", "tentativa", "aprobada"
+SIN_ANOTAR = "*"          # en la tabla de un archivo: el estado de lo que no se nombra. Quien la lleva está completa
 ATAQUES = {"attack", "attack-light", "attack-heavy", "attack-thrust", "attack-finisher", "attack-area", "attack-dash", "attack-counter", "attack-air"}
 
 
@@ -78,6 +81,10 @@ class Fuente:
         self.marcas = (tabla or {"clips": {}})["clips"]
         self.marcas_cambiadas = False
 
+    @property
+    def archivo(self):
+        return self.nombre + ".glb"
+
     def poner_marcas(self, clip, marcas):
         if self.marcas.get(corto(clip)) != marcas:
             self.marcas_cambiadas = True
@@ -101,9 +108,26 @@ class Cuerpo:
             sys.exit(f"{nombre}: no hay clips en {self.carpeta}/export")
         self.ruta_retirados = os.path.join(self.carpeta, "a_mano", "retirados.json")
         self.retirados = leer_json(self.ruta_retirados, {})
+        self.ruta_estados = ruta_estados(nombre)
+        self.estados = leer_json(self.ruta_estados, {})
 
-    def donde(self, clip):
-        return next((f for f in self.fuentes if clip in f.glb.clips()), None)
+    def estado(self, f, clip):
+        tabla = self.estados.get(f.archivo, {})
+        return tabla.get(clip, tabla.get(SIN_ANOTAR, TENTATIVA))
+
+    def vivo(self, f, clip):
+        return self.estado(f, clip) != RECHAZADA
+
+    def anotar(self, f, clip, estado):
+        self.estados.setdefault(f.archivo, {})[clip] = estado
+
+    def guardar_estados(self):
+        escribir_json(self.ruta_estados, self.estados, indent=1)
+
+    def donde(self, clip, archivo=None):
+        """El que tiene el clip. Si son varios: el pedido y, si no, el que está vivo."""
+        tienen = [f for f in self.fuentes if clip in f.glb.clips()]
+        return min(tienen, key=lambda f: (f.archivo != archivo, not self.vivo(f, clip)), default=None)
 
     def exigir(self, clip):
         f = self.donde(clip)
@@ -120,6 +144,10 @@ class Cuerpo:
 
     def a_mano(self):
         return sorted(os.path.basename(r)[:-4] for r in glob.glob(os.path.join(self.carpeta, "a_mano", "*.npz")))
+
+
+def ruta_estados(cuerpo):
+    return os.path.join(PERSONAJES, cuerpo, "export", cuerpo + "_states.json")
 
 
 def cuerpos():
@@ -169,7 +197,7 @@ def aplicar(c, guardar=True):
     hecho = []
     for clip in c.a_mano():
         datos, pistas = leer_npz(c.ruta_mano(clip))
-        f = c.donde(clip) or next((f for f in c.fuentes if f.nombre == datos["fuente"]), None)
+        f = c.donde(clip, datos["fuente"] + ".glb") or next((f for f in c.fuentes if f.nombre == datos["fuente"]), None)
         if f is None:
             sys.exit(f"{clip}: no existe {datos['fuente']}.glb en {c.nombre}")
         if clip in f.glb.clips():
@@ -245,7 +273,9 @@ def cmd_aprobar(a):
         raise
     for x in c.fuentes:
         x.guardar()
-    print(f"{clip} ({c.nombre}): ahora es {datos['clip']}. Volver atrás: clips/clips.py restaurar {c.nombre} {clip}")
+    c.anotar(c.donde(clip, nuevos["fuente"] + ".glb"), clip, APROBADA)
+    c.guardar_estados()
+    print(f"{clip} ({c.nombre}): ahora es {datos['clip']}, {APROBADA}. Volver atrás: clips/clips.py restaurar {c.nombre} {clip}")
     cortar_de_nuevo(c, clip)
 
 
@@ -260,6 +290,8 @@ def sacar_nuevo(c, clip):
     f.poner_marcas(clip, None)
     f.guardar()
     os.remove(c.ruta_mano(clip))
+    if c.estados.get(f.archivo, {}).pop(clip, None):
+        c.guardar_estados()
     if c.nombre == piezas.FUENTE:
         piezas.quitar(clip)
     print(f"{clip} ({c.nombre}): fuera; no había uno generado")
@@ -278,6 +310,9 @@ def cmd_restaurar(a):
     f.poner_marcas(a.clip, datos["marcas"])
     c.retirados.pop(a.clip, None)
     f.guardar()
+    if c.estado(f, a.clip) == APROBADA:
+        c.anotar(f, a.clip, TENTATIVA)
+        c.guardar_estados()
     if os.path.exists(c.ruta_retirados):
         escribir_json(c.ruta_retirados, c.retirados, indent=1)
     for ruta in (c.ruta_mano(a.clip), original):
@@ -312,6 +347,16 @@ def cmd_aplicar(a):
         cortar_de_nuevo(c)
 
 
+def anotar_publicado(c, f, cambian):
+    """Lo nuevo de un generador entra como tentativa; una aprobación era del clip anterior. Un rechazo se queda."""
+    tabla = c.estados.get(f.archivo, {})
+    nuevos = [x for x in f.glb.clips() if SIN_ANOTAR in tabla and x not in tabla]
+    nuevos += [x for x in cambian if x in f.glb.clips() and tabla.get(x) == APROBADA]
+    for clip in nuevos:
+        c.anotar(f, clip, TENTATIVA)
+    return nuevos
+
+
 def cmd_publicar(a):
     """Lo que escribe un generador entra aquí, con el prefijo de su set, y sale con las correcciones puestas."""
     destino = os.path.join(PERSONAJES, a.cuerpo, "export", a.fuente + ".glb")
@@ -328,15 +373,18 @@ def cmd_publicar(a):
         nueva.nombre, nueva.con_marcas, nueva.marcas = a.fuente, True, {prefijo + k: v for k, v in marcas.items()}
         c.fuentes.append(nueva)
         aplicar(c, guardar=False)
+        vieja = Archivo(destino) if os.path.exists(destino) else None
+        cambian = [n for n in vieja.clips() if n not in nueva.glb.clips() or not iguales(vieja.leer(n), nueva.glb.leer(n))] if vieja else []
+        anotados = anotar_publicado(c, nueva, cambian)
         exigir_sano(c)
-        if os.path.exists(destino):
-            vieja = Archivo(destino)
-            cambian = [n for n in vieja.clips() if n not in nueva.glb.clips() or not iguales(vieja.leer(n), nueva.glb.leer(n))]
+        if vieja:
             if cambian and not a.si:
                 sys.exit(f"No se guardó nada: cambiaría {len(cambian)} de los {len(vieja.clips())} clips de {a.fuente}: {', '.join(cambian[:6])}{'…' if len(cambian) > 6 else ''}\nSi es lo que quieres, repite con --si")
         nueva.glb.guardar(paso)
         os.replace(paso, destino)
         escribir_json(destino[:-4] + "_markers.json", {"fps": FPS, "clips": nueva.marcas}, separators=(",", ":"))
+        if anotados:
+            c.guardar_estados()
     finally:
         with contextlib.suppress(FileNotFoundError):
             os.remove(paso)
@@ -352,7 +400,8 @@ def ficha(c, f, clip):
     except LookupError:
         categoria, grupo, texto = "?", "?", ""
     return dict(clip=clip, cuerpo=c.nombre, categoria=categoria, grupo=grupo, texto=texto, segundos=(f.glb.cuadros(clip) - 1) / FPS,
-                estado="a mano" if f.glb.notas(clip).get("a_mano") else "generado", fuente=f.nombre, marcas=f.marcas.get(corto(clip), {}))
+                estado=c.estado(f, clip), origen="a mano" if f.glb.notas(clip).get("a_mano") else "generado", fuente=f.nombre,
+                marcas=f.marcas.get(corto(clip), {}))
 
 
 def cmd_buscar(a):
@@ -363,21 +412,53 @@ def cmd_buscar(a):
             if a.texto and not (fnmatch.fnmatchcase(corto(clip), a.texto) or fnmatch.fnmatchcase(clip, a.texto) if "*" in a.texto else all(t in clip for t in a.texto.split())):
                 continue
             x = ficha(c, f, clip)
-            if (a.set and set_de(clip, estandar) != a.set) or (a.grupo and a.grupo not in x["grupo"]) or (a.a_mano and x["estado"] != "a mano"):
+            if (a.set and set_de(clip, estandar) != a.set) or (a.grupo and a.grupo not in x["grupo"]) or (a.a_mano and x["origen"] != "a mano") or (a.estado and x["estado"] != a.estado):
                 continue
             filas.append(x)
     for x in sorted(filas, key=lambda x: (x["clip"], x["cuerpo"])):
-        print(f"{x['clip']:44} {x['cuerpo']:8} {x['categoria'] + '/' + x['grupo']:32} {x['segundos']:5.2f} s  {x['estado']}")
+        print(f"{x['clip']:44} {x['cuerpo']:8} {x['categoria'] + '/' + x['grupo']:32} {x['segundos']:5.2f} s  {x['estado']:10} {x['origen']:9} {x['fuente']}")
     print(f"{len(filas)} clips")
 
 
 def cmd_ver(a):
     c = Cuerpo(a.cuerpo)
-    f = c.exigir(a.clip)
-    x = ficha(c, f, a.clip)
+    elegido = c.exigir(a.clip)
     arboles = [t["nombre"] for t in toml("arboles.toml")["arbol"] if a.clip in pedidos(t)]
-    for k, v in (*x.items(), ("arboles", ", ".join(arboles) or "ninguno"), ("también en", ", ".join(n for n in cuerpos() if n != c.nombre and Cuerpo(n).donde(a.clip)) or "ningún otro cuerpo")):
-        print(f"{k:12} {v:.2f}" if isinstance(v, float) else f"{k:12} {v}")
+    otros = ", ".join(n for n in cuerpos() if n != c.nombre and Cuerpo(n).donde(a.clip)) or "ningún otro cuerpo"
+    for f in [elegido, *(f for f in c.fuentes if f is not elegido and a.clip in f.glb.clips())]:
+        for k, v in (*ficha(c, f, a.clip).items(), ("arboles", ", ".join(arboles) or "ninguno"), ("también en", otros)):
+            print(f"{k:12} {v:.2f}" if isinstance(v, float) else f"{k:12} {v}")
+
+
+def cmd_estado(a):
+    c = Cuerpo(a.cuerpo)
+    if a.archivo and a.archivo not in [f.archivo for f in c.fuentes]:
+        sys.exit(f"{c.nombre} no tiene export/{a.archivo}. Hay: {', '.join(f.archivo for f in c.fuentes)}")
+    if not a.clip:
+        for f in (f for f in c.fuentes if a.archivo in (None, f.archivo)):
+            por = {e: [x for x in f.glb.clips() if c.estado(f, x) == e] for e in ESTADOS}
+            print(f"{f.archivo}: " + ", ".join(f"{len(v)} {e}" for e, v in por.items()))
+            for e, v in por.items():
+                if v and (a.archivo or e != TENTATIVA):
+                    print(f"  {e}: {' '.join(v)}")
+        return
+    tienen = [f for f in c.fuentes if a.clip in f.glb.clips() and a.archivo in (None, f.archivo)]
+    if not tienen:
+        c.exigir(a.clip)
+        sys.exit(f"{a.archivo} no tiene {a.clip}")
+    if not a.estado:
+        for f in tienen:
+            print(f"{a.clip} ({f.archivo}): {c.estado(f, a.clip)}")
+        return
+    if len(tienen) > 1:
+        sys.exit(f"{a.clip} está en {', '.join(f.archivo for f in tienen)}: di cuál con --archivo")
+    f, antes = tienen[0], set(revisar(c)[0])
+    c.anotar(f, a.clip, a.estado)
+    nuevos = [x for x in revisar(c)[0] if x not in antes]
+    if nuevos:
+        sys.exit("No se guardó nada:\n  " + "\n  ".join(nuevos))
+    c.guardar_estados()
+    print(f"{a.clip} ({f.archivo}): {a.estado}")
 
 
 # --- Revisar ---
@@ -425,8 +506,9 @@ def malas_marcas(clip, m, cuadros, reglas):
 
 
 def costura(pistas):
-    """Grados que salta el hueso que peor cierra entre el último cuadro y el primero."""
-    d = [abs(float(v[0] @ v[-1])) / (np.linalg.norm(v[0]) * np.linalg.norm(v[-1])) for k, v in pistas.items() if k.endswith("|rotation")]
+    """Grados que salta el hueso que peor cierra entre el último cuadro y el primero. `Root` no: lleva el giro."""
+    d = [abs(float(v[0] @ v[-1])) / (np.linalg.norm(v[0]) * np.linalg.norm(v[-1])) for k, v in pistas.items()
+         if k.endswith("|rotation") and k != "Root|rotation"]
     return float(np.degrees(2 * np.arccos(min(1, min(d))))) if d else 0.0
 
 
@@ -439,9 +521,16 @@ def fase(glb, clip):
 
 
 def revisar_arbol(c, arbol):
-    faltan = [p for p in pedidos(arbol) if c.donde(p) is None]
-    if faltan:
-        return [f"árbol {arbol['nombre']}: falta {', '.join(faltan)}"], []
+    faltan, rechazados = [], []
+    for p in pedidos(arbol):
+        f = c.donde(p)
+        if f is None:
+            faltan.append(p)
+        elif not c.vivo(f, p):
+            rechazados.append(p)
+    errores = [f"árbol {arbol['nombre']}: {que} {', '.join(v)}" for que, v in (("falta", faltan), ("sólo hay rechazado:", rechazados)) if v]
+    if errores:
+        return errores, []
     if not arbol.get("mezcla"):
         return [], []
     errores, avisos, clips = [], [], [(p, c.donde(p).glb) for p in pedidos(arbol)]
@@ -459,14 +548,31 @@ def revisar_arbol(c, arbol):
     return errores, avisos
 
 
+def revisar_estados(c):
+    errores, archivos = [], {f.archivo: f for f in c.fuentes}
+    for archivo, tabla in c.estados.items():
+        donde = f"{c.nombre}_states.json, {archivo}"
+        errores += [f"{donde}: «{e}» no es un estado ({', '.join(ESTADOS)}): {x}" for x, e in tabla.items() if e not in ESTADOS]
+        if archivo not in archivos:
+            errores.append(f"{donde}: no existe ese archivo en export/")
+            continue
+        clips = archivos[archivo].glb.clips()
+        errores += [f"{x}: tiene estado en {archivo}, pero el clip no está" for x, e in tabla.items()
+                    if x != SIN_ANOTAR and x not in clips and x not in c.retirados and e != RECHAZADA]
+        sin = [x for x in clips if x not in tabla] if SIN_ANOTAR in tabla else []
+        if sin:
+            errores.append(f"{archivo}: sin estado {', '.join(sin[:6])}{'…' if len(sin) > 6 else ''}. Se anota con: clips/clips.py estado {c.nombre} <clip> <estado>")
+    return errores
+
+
 def revisar(c):
     """(errores, avisos). Un error no deja publicar; un aviso es algo por afinar."""
     estandar, errores, avisos, vistos = toml("estandar.toml"), [], [], {}
     clips = {clip for _, clip in c.todos()}
     for f, clip in c.todos():
-        if corto(clip) in vistos:
-            errores.append(f"{clip}: ya está en {vistos[corto(clip)]}; Godot no los distingue")
-        vistos[corto(clip)] = f.nombre
+        vivo, otros = c.vivo(f, clip), vistos.setdefault(corto(clip), [])
+        errores += [f"{clip}: ya está en {donde}; Godot no los distingue" for donde, otro in otros if donde == f.nombre or (vivo and otro)]
+        otros.append((f.nombre, vivo))
         mal = mal_nombre(clip, estandar)
         if mal:
             errores.append(f"{clip}: {mal} (clips/estandar.toml)")
@@ -493,7 +599,8 @@ def revisar(c):
         if sobran:
             errores.append(f"{f.nombre}: marcas de clips que no están: {', '.join(sobran[:5])}")
     for clip in c.a_mano():
-        f, datos = c.donde(clip), leer_npz(c.ruta_mano(clip))[0]
+        datos = leer_npz(c.ruta_mano(clip))[0]
+        f = c.donde(clip, datos["fuente"] + ".glb")
         if f is None or f.glb.notas(clip).get("a_mano") != datos["sello"]:
             errores.append(f"{clip}: su corrección no está puesta. Corre: clips/clips.py aplicar {c.nombre}")
     for arbol in toml("arboles.toml")["arbol"]:
@@ -501,7 +608,7 @@ def revisar(c):
             e, v = revisar_arbol(c, arbol)
             errores += e
             avisos += v
-    return errores, avisos
+    return errores + revisar_estados(c), avisos
 
 
 def cmd_revisar(a):
@@ -531,7 +638,7 @@ def cmd_arboles(a):
     for arbol in toml("arboles.toml")["arbol"]:
         print(f"{arbol['nombre']} ({arbol['nodo']}, {len(pedidos(arbol))} clips)")
         for n, c in cuales.items():
-            faltan = [p for p in pedidos(arbol) if c.donde(p) is None]
+            faltan = [p for p in pedidos(arbol) if (f := c.donde(p)) is None or not c.vivo(f, p)]
             estado = "completo" if not faltan else "nada" if len(faltan) == len(pedidos(arbol)) else "falta " + ", ".join(faltan)
             print(f"  {n:8} {estado}")
 
@@ -550,6 +657,10 @@ def cmd_enviar(a):
     if not os.path.isdir(carpeta):
         sys.exit("No existe " + carpeta)
     destino = os.path.join(carpeta, envio["archivo"] + ".glb")
+    c = Cuerpo(envio["cuerpo"])
+    for clip in [x for x in f.glb.clips() if not c.vivo(f, x)]:
+        f.glb.quitar(clip)
+        f.marcas.pop(corto(clip), None)
     f.glb.renombrar(lambda n: n.removeprefix(prefijo))
     marcas = {k.removeprefix(prefijo): v for k, v in f.marcas.items()}
     nuevos, viejos = f.glb.clips(), []
@@ -589,8 +700,9 @@ def main():
             q.add_argument(*x[0], **x[1])
     uno, varios = (("cuerpo",), {}), (("cuerpos",), {"nargs": "*"})
     clip = (("clip",), {})
-    orden("buscar", cmd_buscar, (("texto",), {"nargs": "?"}), (("--cuerpo",), {}), (("--set",), {}), (("--grupo",), {}), (("--a-mano",), {"action": "store_true"}))
+    orden("buscar", cmd_buscar, (("texto",), {"nargs": "?"}), (("--cuerpo",), {}), (("--set",), {}), (("--grupo",), {}), (("--a-mano",), {"action": "store_true"}), (("--estado",), {"choices": ESTADOS}))
     orden("ver", cmd_ver, uno, clip)
+    orden("estado", cmd_estado, uno, (("clip",), {"nargs": "?"}), (("estado",), {"nargs": "?", "choices": ESTADOS}), (("--archivo",), {}))
     orden("arboles", cmd_arboles, (("cuerpo",), {"nargs": "?"}))
     orden("revisar", cmd_revisar, varios, (("--corto",), {"action": "store_true"}))
     orden("aprobar", cmd_aprobar, (("borrador",), {}), (("--nuevo",), {"action": "store_true"}))

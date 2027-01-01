@@ -35,30 +35,36 @@ cuerpos = ["orca"]
 [[arbol]]
 nombre = "gait-transitions"
 nodo = "StateMachine"
-clips = ["idle-loop", "walk-start", "walk-stop", "walk-turn", "jog-start", "jog-stop", "jog-turn", "jog-pivot", "run-start", "run-stop", "run-turn", "run-pivot"]
+clips = ["idle-loop", "walk-start", "walk-stop", "walk-turn", "jog-start", "jog-stop", "run-start", "run-stop", "run-turn", "run-pivot"]
 cuerpos = ["goblin", "humano"]
+
+# La media vuelta y el pivote del trote. El goblin gira con `jog-turns`.
+[[arbol]]
+nombre = "jog-turn-pivot"
+nodo = "StateMachine"
+clips = ["jog-turn", "jog-pivot"]
+cuerpos = ["humano"]
 
 # Entran al trote pisando el pie de afuera y salen pisando el otro. El juego elige el ángulo más parecido.
 [[arbol]]
 nombre = "jog-turns"
 nodo = "StateMachine"
 clips = ["jog-turn-{lado}-{grados}", "jog-turn-{lado}-{grados}-r"]
-cuerpos = []
+cuerpos = ["goblin"]
 
 # El trote en curva, a la altura del trote derecho en el mismo espacio de mezcla: del más abierto al más cerrado.
 [[arbol]]
 nombre = "jog-arcs"
 nodo = "BlendSpace2D"
 clips = ["jog-arc-{lado}-wide-loop", "jog-arc-{lado}-tight-loop"]
-cuerpos = []
+cuerpos = ["goblin"]
 
 # Lo que busca el motion matching del trote, además de los giros y los arcos. Con el otro pie, más allá de 90 grados las piernas se cruzan.
 [[arbol]]
 nombre = "jog-matching"
 nodo = "MotionMatching"
-clips = ["jog-start", "jog-start-r", "jog-stop", "jog-stop-r", "jog-start-turn-{lado}-{grados}", "jog-start-turn-{lado}-45-r", "jog-start-turn-{lado}-90-r",
-         "jog-arc-forward-left-right", "jog-arc-forward-right-left", "jog-arc-forward-{lado}-wide", "jog-arc-forward-{lado}-tight", "jog-forward-speed"]
-cuerpos = []
+clips = ["jog-start", "jog-start-r", "jog-stop", "jog-stop-r", "jog-start-turn-{lado}-{grados}", "jog-start-turn-{lado}-45-r", "jog-start-turn-{lado}-90-r"]
+cuerpos = ["goblin"]
 
 [[arbol]]
 nombre = "climb"

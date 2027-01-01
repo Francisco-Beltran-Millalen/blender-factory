@@ -1,8 +1,11 @@
 """Tomas largas de trote para motion matching: recorridos con curvatura y velocidad que cambian, mirando hacia donde se avanza.
 
+RETIRADO: sus clips están rechazados (`personajes/goblin/export/goblin_states.json`), `trote.py` no los exporta y ningún árbol los pide. Queda como
+referencia; sólo sirve para mirarlas.
+
     blender -b <copia de goblin_trote.blend> --python generador/tomas.py -- <carpeta>
 
-Exporta `<carpeta>/tomas.glb` y no guarda el `.blend`. Para engancharlo: `hacer(ob) -> {nombre: (vista, raiz)}`, el formato de `doblar.arco`.
+Exporta `<carpeta>/tomas.glb` y no guarda el `.blend`.
 
 Es `doblar.py` con el rumbo y la velocidad como funciones cualesquiera del tiempo. Cada toma es una fila de `TOMAS`: tramos de giro y
 cambios de velocidad. De ahí salen el camino, los pies clavados y la respuesta del cuerpo. Todas empiezan y terminan en el trote recto.

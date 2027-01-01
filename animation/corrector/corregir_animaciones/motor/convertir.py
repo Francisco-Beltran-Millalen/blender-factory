@@ -3,7 +3,7 @@ import json
 
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from . import curvas as K
 from . import manijas as M
@@ -12,8 +12,10 @@ from . import poses as P
 SEPARA = 2             # cuadros, como mínimo, entre dos poses
 PRINCIPALES = ("cadera", "pecho", "espada", "pie-izq", "pie-der")
 PRINCIPALES_LIBRE = ("cadera", "pecho", "mano-izq", "mano-der", "pie-izq", "pie-der")
+RECTO = np.radians(1)              # un ciclo que dobla menos que esto va derecho
 QUE_AVANZAN = ("cadera", "pie-izq", "pie-der", M.RUMBO)       # las que no cuelgan de otra
 PARTE_DOBLADA = np.radians(30)     # con la pierna casi recta, el IK puede doblar la rodilla al revés: se le da un comienzo ya doblado
+RODILLA = .04          # metros: lo más que una rodilla se aparta entre dos poses
 PESO = {"punta": .5, "pie-izq": 1.5, "pie-der": 1.5}      # la punta barre metros: medio de ella pesa como uno del cuerpo
 
 
@@ -182,8 +184,33 @@ def desvio(ob, accion, densas, n):
     return np.max([np.linalg.norm(a[k] - b[k], axis=1) * PESO.get(k, 1.0) for k in a], axis=0)
 
 
+def rodillas(ob, accion, n):
+    """Dónde queda cada rodilla en cada cuadro, ya con la pierna resuelta."""
+    M.activar(ob, True)                      # todavía no tiene poses: `mostrar` la tomaría por un original
+    K.asignar(ob, accion)
+    return [np.array([m.translation for m in v]) for v in P.muestrear(ob, [M.copia(r) for r in M.RODILLAS], range(n)).values()]
+
+
 def elegir(ob, accion, ranura, densas, n, fijos, cuantas):
-    """Poses en los cuadros `fijos` y, de a una, donde el movimiento más se aparta del original."""
+    """Poses en los cuadros `fijos` y, de a una, donde el movimiento más se aparta del original. En un cuerpo que avanza se agregan, aunque
+    pasen de `cuantas`, las que hagan falta para que ninguna rodilla se aparte más de `RODILLA`."""
+    if not P.viaja(accion):
+        return por_desvio(ob, accion, ranura, densas, n, fijos, cuantas)
+    K.escribir(accion, ranura, densas, range(n))
+    meta = rodillas(ob, accion, n)
+    cuadros = por_desvio(ob, accion, ranura, densas, n, fijos, cuantas)
+    while len(cuadros) < n:
+        peor = np.max([np.linalg.norm(a - b, axis=1) for a, b in zip(meta, rodillas(ob, accion, n))], axis=0)
+        peor[cuadros] = 0
+        if peor.max() < RODILLA:
+            break
+        cuadros = sorted([*cuadros, int(peor.argmax())])
+        K.escribir(accion, ranura, densas, cuadros)
+        K.tangentes(accion, densas)
+    return cuadros
+
+
+def por_desvio(ob, accion, ranura, densas, n, fijos, cuantas):
     cuadros = sorted({0, n - 1, *(c for c in fijos if 0 < c < n - 1)})
     separa = 1 if P.viaja(accion) else SEPARA          # un paso cambia en dos cuadros: el pie rueda, planta y suelta
     while True:
@@ -230,6 +257,33 @@ def camino(ob, densas):
     return {h: list(g.inverted() @ d) for h, g in giro.items()}
 
 
+def vuelta(ob, densas):
+    """Lo mismo que `camino` en un ciclo que dobla: (cuánto gira en total, {manija: lo que lleva su primera pose a la última})."""
+    reposo = {h: ob.data.bones[h].matrix_local for h in (*QUE_AVANZAN, "cabeza")}
+    a, b = (Matrix(m.tolist()) for m in K.matrices(densas[M.RUMBO][[0, -1]]))
+    todo = reposo[M.RUMBO] @ b @ a.inverted() @ reposo[M.RUMBO].inverted()
+    dobla = todo.to_euler().z
+    if abs(dobla) < RECTO:
+        return 0.0, {}
+    lleva = {h: todo if h != "cabeza" else todo.to_3x3().to_4x4() for h in reposo}         # la cabeza sólo gira
+    sin_lugar = {h: reposo[h].to_3x3().to_4x4() if h == "cabeza" else reposo[h] for h in reposo}
+    return dobla, {h: np.array(sin_lugar[h].inverted() @ lleva[h] @ sin_lugar[h]).ravel().tolist() for h in reposo}
+
+
+def parejo(raiz, dobla):
+    """El mismo camino a velocidad constante: derecho o, si `dobla`, sobre un arco."""
+    a, b, n = raiz[0].copy(), raiz[-1].translation.copy(), len(raiz) - 1
+    todo = b - a.translation
+    for k, m in enumerate(raiz):
+        u = k / n
+        if not dobla:
+            m.translation = a.translation.lerp(b, u)
+            continue
+        parte = np.sin(dobla * u / 2) / np.sin(dobla / 2)
+        va = Matrix.Rotation(dobla * (u - 1) / 2, 3, "Z") @ Vector((todo.x, todo.y, 0)) * parte + Vector((0, 0, todo.z * u))
+        raiz[k] = Matrix.Translation(a.translation + va) @ Matrix.Rotation(dobla * u, 4, "Z") @ a.to_3x3().to_4x4()
+
+
 ESPEJO = Matrix.Diagonal((-1, 1, 1, 1))
 
 
@@ -240,6 +294,14 @@ def reflejar(ob, G):
     return {h: [ESPEJO @ m @ reposo[par[h]].inverted() @ ESPEJO @ reposo[h] for m in G[par[h]]] for h in G}
 
 
+def otro_pie(raiz, G):
+    """Un ciclo empezado en la otra pisada, medio ciclo después: en espejo queda en la misma fase que los demás."""
+    largo = len(raiz) - 1
+    medio, vuelta = largo // 2, raiz[-1] @ raiz[0].inverted()
+    atras = (raiz[medio] @ raiz[0].inverted()).inverted()
+    return {h: [atras @ (v[medio + k] if medio + k <= largo else vuelta @ v[medio + k - largo]) for k in range(largo + 1)] for h, v in G.items()}
+
+
 def al_juego(ob, accion, espejo=False):
     """La corrección, hueso por hueso y cuadro por cuadro, con el avance otra vez en `Root`. Devuelve {hueso: lugar y giro propios}."""
     huesos, n = ob.data.bones, K.largo(accion) + 1
@@ -247,12 +309,10 @@ def al_juego(ob, accion, espejo=False):
     G = P.muestrear(ob, [*M.del_juego(ob), M.RUMBO], range(n))
     raiz = G.pop(M.RUMBO)
     if P.es_ciclo(accion.name):                    # en un ciclo se avanza siempre a la misma velocidad
-        a, b = raiz[0].translation.copy(), raiz[-1].translation.copy()
-        for k, m in enumerate(raiz):
-            m.translation = a.lerp(b, k / (n - 1))
+        parejo(raiz, accion.get("dobla", 0.0))
     G["Root"] = raiz
     if espejo:
-        G = reflejar(ob, G)
+        G = reflejar(ob, otro_pie(raiz, G) if P.es_ciclo(accion.name) else G)
     fuera = {}
     for h in G:
         padre, reposo = huesos[h].parent, huesos[h].matrix_local
@@ -276,6 +336,9 @@ def corregir(ob, original, marcas, cuantas):
     if not M.con_arma(ob):
         propios = {0: "Empieza", n - 1: "Termina", **{int(c): t for c, t in json.loads(original.get("poses", "{}")).items()}}
         accion["avance"] = camino(ob, densas) if P.es_ciclo(clip) else {}
+        dobla, gira = vuelta(ob, densas) if P.es_ciclo(clip) else (0.0, {})
+        if dobla:
+            accion["dobla"], accion["vuelta"] = dobla, gira
     ranura = accion.slots.new("OBJECT", ob.name)
     corte, recupera = marcas.get("release"), marcas.get("recover")
     cuadros = elegir(ob, accion, ranura, densas, n, [*(propios or ()), *(c for c in (corte, recupera) if c is not None)], cuantas)

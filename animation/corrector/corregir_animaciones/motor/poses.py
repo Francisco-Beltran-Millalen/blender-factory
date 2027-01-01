@@ -42,22 +42,47 @@ def viaja(accion):
     return "avance" in accion
 
 
-def avance(accion, fc):
-    """En un ciclo que avanza, la última pose es la primera corrida todo el camino: cuánto le toca a esta curva."""
-    hueso = fc.data_path.split('"')[1]
-    return accion["avance"][hueso][fc.array_index] if viaja(accion) and fc.data_path.endswith("location") and hueso in accion["avance"] else 0
+def otra_punta(accion, desde, hasta):
+    """[(curva, valor)]: lo que le toca a cada curva en `hasta`, una punta de un ciclo, para que siga de lo que hay en `desde`, la otra.
+
+    Lo que cuelga del cuerpo se repite igual. Lo que está en el mundo va corrido todo el camino (`avance`) y, si el ciclo dobla, también girado (`vuelta`).
+    """
+    sentido, fuera, porhueso = 1 if hasta > desde else -1, [], {}
+    corre, gira = dict(accion.get("avance", {})), dict(accion.get("vuelta", {}))
+    for fc in K.curvas(accion):
+        porhueso.setdefault(fc.data_path.split('"')[1], []).append(fc)
+    for hueso, curvas in porhueso.items():
+        v = np.array([0, 0, 0, 1.0, 0, 0, 0])
+        ejes = [fc.array_index + (0 if fc.data_path.endswith("location") else 3) for fc in curvas]
+        v[ejes] = [fc.evaluate(desde) for fc in curvas]
+        if hueso in gira:
+            m = Matrix(np.array(gira[hueso]).reshape(4, 4).tolist())
+            v = K.numeros([(m if sentido > 0 else m.inverted()) @ Matrix(K.matrices(v[None])[0].tolist())])[0]
+            hay = np.array([0, 0, 0, 1.0, 0, 0, 0])
+            hay[ejes] = [fc.evaluate(hasta) for fc in curvas]
+            if v[3:] @ hay[3:] < 0:
+                v[3:] *= -1
+        elif hueso in corre:
+            v[:3] += np.array(corre[hueso]) * sentido
+        fuera += [(fc, v[e]) for fc, e in zip(curvas, ejes)]
+    return fuera
 
 
 def cerrar(accion, desde, hasta):
     """En un ciclo, la primera pose y la última son la misma: copia una en la otra."""
-    for fc in K.curvas(accion):
-        K.poner(fc, hasta, fc.evaluate(desde) + avance(accion, fc) * (1 if hasta > desde else -1), viaja(accion))
+    for fc, v in otra_punta(accion, desde, hasta):
+        K.poner(fc, hasta, v, viaja(accion))
 
 
 def abierto(accion):
     """Si es un ciclo cuyo final ya no llega al principio: daría un salto en cada vuelta."""
     fin = K.largo(accion)
-    return es_ciclo(accion.name) and any(abs(fc.evaluate(0) + avance(accion, fc) - fc.evaluate(fin)) > .002 for fc in K.curvas(accion) if fc.data_path.split('"')[1] in M.VISIBLES)
+    return es_ciclo(accion.name) and any(abs(v - fc.evaluate(fin)) > .002 for fc, v in otra_punta(accion, 0, fin) if fc.data_path.split('"')[1] in M.VISIBLES)
+
+
+def rumbos(accion, n):
+    """Cuánto lleva girado el camino de un ciclo en cada cuadro, en radianes."""
+    return np.linspace(0, accion.get("dobla", 0.0), n)
 
 
 def fases(accion):

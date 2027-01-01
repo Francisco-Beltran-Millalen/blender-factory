@@ -80,7 +80,7 @@ def al_taller(accion):
     os.makedirs(TRABAJO, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=copia, copy=True, compress=True)
     r = subprocess.run([bpy.app.binary_path, "-b", "--factory-startup", "--python-exit-code", "1", copia, "--python",
-                        os.path.join(TALLER, "generador", escena["generador"]), "--", "exportar"], capture_output=True, text=True)
+                        os.path.join(TALLER, "generador", escena["generador"]), "--", "exportar", "--si"], capture_output=True, text=True)
     os.remove(copia)
     if r.returncode:
         return "No se pudo exportar: " + (r.stderr.strip() or r.stdout.strip())[-300:]

@@ -128,6 +128,49 @@ def main():
         orden = ("publicar", "humano", FUENTE, paquete, "--prefijo", "longsword")
         que(corre(*orden)[0] == 1 and not distintos(antes, foto()), "un generador no pisa clips sin --si")
         que(corre(*orden, "--si")[0] == 0 and distintos(antes, foto()) == [CLIP], "y con --si cambia sólo el que cambió")
+        estados = os.path.join(copia, "humano", "export", "humano_states.json")
+
+        def anotado(clip):
+            return json.load(open(estados, encoding="utf-8")).get(FUENTE + ".glb", {}).get(clip) if os.path.exists(estados) else None
+
+        def anotar(tabla):
+            with open(estados, "w", encoding="utf-8") as fh:
+                json.dump(tabla, fh)
+        if os.path.exists(estados):
+            os.remove(estados)
+        escribir()
+        que(corre("aprobar", borrador)[0] == 0 and anotado(CLIP) == "aprobada", "aprobar deja el clip aprobado")
+        que(corre("restaurar", "humano", CLIP)[0] == 0 and anotado(CLIP) == "tentativa", "y restaurar, tentativo")
+        que(corre("estado", "humano", CLIP, "rechazada")[0] == 1 and anotado(CLIP) == "tentativa", "no deja rechazar un clip que usa un árbol")
+        que(corre("estado", "humano", "longsword-thrust-low", "rechazada")[0] == 0 and corre("revisar", "humano")[0] == 0, "rechazar uno que nadie pide")
+        que("rechazada" in corre("buscar", "longsword-thrust-low", "--cuerpo", "humano")[1], "y buscar lo dice")
+        anotar({FUENTE + ".glb": {"*": "rechazada"}})
+        que("sin estado" in corre("revisar", "humano")[1], "en un archivo completo, un clip sin estado es un error")
+        anotar({FUENTE + ".glb": {"longsword-nada": "tentativa", CLIP: "quizas"}})
+        sale = corre("revisar", "humano")[1]
+        que("pero el clip no está" in sale and "no es un estado" in sale, "ni un estado inventado ni un clip que no existe")
+        anotar({FUENTE + ".glb": {"longsword-nada": "rechazada"}})
+        que(corre("revisar", "humano")[0] == 0, "un rechazo se recuerda aunque el clip ya no esté")
+        doble = os.path.join(copia, "humano", "export", "humano_doble.glb")
+        g = Archivo(glb)
+        for otro in g.clips():
+            if otro != CLIP:
+                g.quitar(otro)
+        g.guardar(doble)
+        anotar({})
+        que("Godot no los distingue" in corre("revisar", "humano")[1], "dos archivos con el mismo clip vivo es un error")
+        anotar({"humano_doble.glb": {CLIP: "rechazada"}})
+        que(corre("revisar", "humano")[0] == 0, "con uno rechazado, no")
+        os.remove(doble)
+        tabla = {"*": "rechazada"} | {x: "tentativa" for x in Archivo(glb).clips()}
+        del tabla["longsword-thrust-low"]
+        tabla[CLIP] = "aprobada"
+        anotar({FUENTE + ".glb": tabla})
+        g = Archivo(glb)
+        g.renombrar(lambda n: n.removeprefix("longsword-"))
+        g.guardar(paquete)
+        que(corre(*orden, "--si")[0] == 0 and anotado("longsword-thrust-low") == "tentativa", "lo nuevo que publica un generador entra tentativo")
+        os.remove(estados)
         for malo in ("longsword-slash-derecha", "longsword-slash-right-v2", "Slash", "jog-loop-forward"):
             g = Archivo(glb)
             g.renombrar(lambda n: malo if n == "longsword-thrust-low" else n)

@@ -32,8 +32,8 @@ def atraso(meta, frecuencia, freno, tope, ciclo):
     return fuera * np.where(a > 1e-9, tope * np.tanh(a / tope) / np.maximum(a, 1e-9), 1)
 
 
-def seguir(ob, accion, original, densas, ciclo):
-    """Escribe en `densas` las orejas de `accion`, que ya tiene puesta la cabeza corregida."""
+def seguir(ob, accion, original, densas, ciclo, en_rumbo=lambda v, vuelve=1: v):
+    """Escribe en `densas` las orejas de `accion`, que ya tiene puesta la cabeza corregida. `en_rumbo`: cómo se ve desde un camino que dobla."""
     huesos = ob.data.bones
     if any(h not in huesos for par in CADENAS for h in par):
         return
@@ -47,11 +47,13 @@ def seguir(ob, accion, original, densas, ciclo):
         q = b @ a.to_quaternion().inverted()
         eje, angulo = (q if q.w >= 0 else -q).to_axis_angle()
         de_mas[k] = np.array(eje) * angulo
+    de_mas = en_rumbo(de_mas)
     base = atraso(de_mas, *RESORTE[0], TOPE[0], ciclo)
     punta = atraso(de_mas + base, *RESORTE[1], TOPE[1], ciclo)
     if not ciclo:
         x = np.minimum(1, np.arange(n)[::-1] / CALMA)[:, None]
         base, punta = base * x * x * (3 - 2 * x), punta * x * x * (3 - 2 * x)
+    base, punta = en_rumbo(base, -1), en_rumbo(punta, -1)
     for par in CADENAS:
         lleva = cabeza
         for h, suma in zip(par, (base, punta)):

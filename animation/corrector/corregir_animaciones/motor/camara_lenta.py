@@ -43,7 +43,9 @@ def parar(vuelve=False):
         return
     ob, escena = M.rig(), bpy.context.scene
     if ob:
-        ob.data.collections["Manijas"].is_visible = _marcha["manijas"]
+        accion = ob.animation_data.action if ob.animation_data else None
+        otra = accion is not None and accion.name != _marcha["accion"]       # se cambió de clip andando: manda el nuevo, no lo que había antes
+        ob.data.collections["Manijas"].is_visible = len(accion.golpe_poses) > 0 if otra else _marcha["manijas"]
     escena.frame_set(_marcha["vuelve"] if vuelve else min(round(_marcha["ahora"]), _marcha["hasta"]))
     _marcha.clear()
     redibujar()

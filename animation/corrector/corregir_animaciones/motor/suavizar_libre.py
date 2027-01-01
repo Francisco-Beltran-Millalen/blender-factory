@@ -22,6 +22,8 @@ CAMBIO = .004, np.radians(1.5)       # metros y giro desde los que una pose cuen
 APOYO = .012, .045        # metros por cuadro y alto de los dedos en el original: el pie está apoyado
 RASANTE = .035            # metros: en el aire, los dedos no bajan de aquí, salvo que el original lo haga
 SUELTA = 5                # cuadros en que un pie toma o deja el lugar donde se corrigió
+LEVANTA = .015            # metros: una pose que sube los dedos más que esto sobre el original saca ese pie del suelo
+CORRE = .04               # metros: y una que lo corre más que esto de donde el clip lo tiene sujeto (su primera o última pose), también
 LLEGA = .01               # metros que puede faltarle a una pierna antes de bajar la cadera
 PIES = {"pie-izq": ("LeftToes", "LeftFoot"), "pie-der": ("RightToes", "RightFoot")}
 
@@ -36,6 +38,12 @@ def vector(q):
 def giro(v):
     v = Vector(v)
     return Quaternion(v.normalized(), v.length) if v.length > 1e-8 else Quaternion()
+
+
+def en_rumbo(v, rumbos):
+    """Vectores del mundo, un cuadro por fila, vistos desde un camino que lleva girado `rumbos`. Con `-rumbos`, de vuelta."""
+    c, s = np.cos(rumbos), np.sin(rumbos)
+    return np.column_stack([v[:, 0] * c + v[:, 1] * s, v[:, 1] * c - v[:, 0] * s, v[:, 2]])
 
 
 def pesos(cambio, claves, n, minimo):
@@ -87,18 +95,35 @@ def apoyos(dedos):
     return tramos
 
 
-def suelo(tramos, n, ciclo):
+def sueltos(tramos, corre, claves, n, ciclo):
+    """(los mismos tramos sin las poses en que la persona sacó el pie del suelo, esas poses). De cada tramo queda el pedazo más largo, que
+    termina a medio camino de la pose levantada: lo demás es para despegar o llegar."""
+    fuera, todas = [], []
+    for a, b in tramos:
+        fijo = not ciclo and (a == 0 or b == n - 1)
+        vuela = [c for c in claves if a <= c <= b and (corre[c][2] > LEVANTA or fijo and np.linalg.norm(corre[c][:2]) > CORRE)]
+        todas += vuela
+        antes = lambda c: max([k for k in claves if k < c], default=0)
+        luego = lambda c: min([k for k in claves if k > c], default=n - 1)
+        desdes, hastas = [a, *((c + luego(c) + 1) // 2 for c in vuela)], [*((c + antes(c)) // 2 for c in vuela), b]
+        desde, hasta = max(zip(desdes, hastas), key=lambda t: t[1] - t[0])
+        if hasta > desde:
+            fuera.append((desde, hasta))
+    return fuera, todas
+
+
+def suelo(tramos, n, ciclo, corridos=None):
     """1 mientras apoya, y de a poco hasta 0 a los lados. En un ciclo, el último cuadro es otra vez el primero."""
     w = np.zeros(n)
     for a, b in tramos:
         for k in range(n):
-            lejos = min(max(a - j, j - b, 0) for j in ((k, k - n + 1, k + n - 1) if ciclo else (k,)))
+            lejos = min(max(a - j, j - b, 0) for j in ([k + d * (n - 1) for d in corridos or (0, -1, 1)] if ciclo else (k,)))
             x = np.clip(1 - lejos / SUELTA, 0, 1)
             w[k] = max(w[k], x * x * (3 - 2 * x))
     return w
 
 
-def pie(ob, nombre, base, suya, claves, suave, ciclo):
+def pie(ob, nombre, base, suya, claves, suave, ciclo, rumbos):
     """Las matrices del pie en el mundo: mientras apoya queda en un solo lugar y sólo gira sobre la punta; en el aire sigue a la corrección."""
     huesos, n = ob.data.bones, len(base)
     reposo = huesos[nombre].matrix_local
@@ -108,15 +133,20 @@ def pie(ob, nombre, base, suya, claves, suave, ciclo):
     corre = pb - pa
     gira = np.array([vector(b.to_quaternion() @ a.to_quaternion().inverted()) for a, b in zip(A, B)])
     w = np.maximum(pesos(np.linalg.norm(corre, axis=1), claves, n, CAMBIO[0]), pesos(np.linalg.norm(gira, axis=1), claves, n, CAMBIO[1]))
-    tramos = apoyos(pa)
+    tramos, vuela = sueltos(apoyos(pa), corre, claves, n, ciclo)
     firme = suelo(tramos, n, ciclo)
+    for c in vuela:                    # en una pose levantada manda la persona: el suelo la suelta antes de llegar a ella
+        cerca = min((max(a - c, c - b) for a, b in tramos if not a <= c <= b), default=1)
+        x = np.clip(np.abs(np.arange(n) - c) / cerca, 0, 1)
+        firme *= x * x * (3 - 2 * x)
     fijo = np.zeros((n, 3))
     for a, b in tramos:
-        cerca = [c for c in claves if a - 1 <= c <= b + 2 and np.linalg.norm(corre[c]) > CAMBIO[0]]
+        cerca = [c for c in claves if a - 1 <= c <= b + 2 and c not in vuela and np.linalg.norm(corre[c]) > CAMBIO[0]]
         if cerca:
             lugar = np.array([*np.mean([corre[c][:2] for c in cerca], axis=0), 0])
-            fijo += lugar * suelo([(a, b)], n, ciclo)[:, None]
-    lisa, vuelta = alisar(corre, w, suave, ciclo), alisar(gira, w, suave, ciclo)
+            for d in (0, -1, 1) if ciclo else (0,):          # el mismo apoyo, visto una vuelta antes o después
+                fijo += en_rumbo(lugar[None], np.array([d * rumbos[-1]])) * suelo([(a, b)], n, ciclo, [d])[:, None]
+    lisa, vuelta = (en_rumbo(alisar(en_rumbo(v, rumbos), w, suave, ciclo), -rumbos) for v in (corre, gira))
     vuelta[:, :2] *= 1 - firme[:, None]
     lugar = pa + fijo * firme[:, None] + lisa * (1 - firme[:, None])
     if not ciclo:                      # por si apoya justo en la unión
@@ -133,32 +163,60 @@ def pie(ob, nombre, base, suya, claves, suave, ciclo):
     return K.numeros([reposo.inverted() @ m for m in fuera]), tramos
 
 
+def referencia(accion, original):
+    """Contra qué se mira lo que corrigió la persona: la versión de la que partió, si la hay (`une`), o el original. Nada, si ninguna dura lo mismo."""
+    for otra in (bpy.data.actions.get(accion.get("une", "")), original):
+        if otra is not None and otra != accion and K.largo(otra) == K.largo(accion):
+            return otra
+    return None
+
+
+def guardar_base(accion):
+    """Una copia quieta de `accion`, para comparar con ella lo que la persona le corrija encima. No sale en las listas."""
+    nombre = "base-" + accion.name
+    if nombre in bpy.data.actions:
+        bpy.data.actions.remove(bpy.data.actions[nombre])
+    base = accion.copy()
+    base.name, base.use_fake_user = nombre, True
+    base.golpe_poses.clear()
+    for dato in ("origen", "clip", "une"):
+        if dato in base:
+            del base[dato]
+    accion["une"] = base.name
+    return base
+
+
 def suavizar(ob, accion, original, fuerza=FUERZA, cuantas=12):
     """Devuelve (la copia suavizada, los tramos en que apoya cada pie). La corrección no cambia."""
     n, ciclo, suave = K.largo(accion) + 1, P.es_ciclo(accion.name), SUAVE * fuerza / FUERZA
     P.mostrar(ob, original)
     base = {h: K.numeros(v) for h, v in V.propias(ob, P.muestrear(ob, M.del_juego(ob), range(n))).items()}
-    parte = bpy.data.actions.get(accion.get("une", ""))       # ya unida a un trote corregido: se compara con esa versión, y sus puntas valen
-    if parte and K.largo(parte) + 1 == n:
+    parte = referencia(accion, original)
+    if parte is not None and parte != original:               # sus puntas ya están unidas al trote: valen las de ella
         base, original = leer(parte, base, n), parte
     suya = leer(accion, base, n)
     claves = sorted({p.cuadro for p in accion.golpe_poses} | set(P.sueltos(accion)))
+    rumbos = P.rumbos(accion, n)
     nueva = {h: v.copy() for h, v in base.items()}
     tramos = {}
     for h in M.VISIBLES:
         if h in PIES:
-            nueva[h], tramos[h] = pie(ob, h, base[h], suya[h], claves, suave, ciclo)
+            nueva[h], tramos[h] = pie(ob, h, base[h], suya[h], claves, suave, ciclo, rumbos)
             continue
         corre = suya[h][:, :3] - base[h][:, :3]
         gira = np.array([vector(Quaternion(a).normalized().inverted() @ Quaternion(b).normalized()) for a, b in zip(base[h][:, 3:], suya[h][:, 3:])])
-        nueva[h][:, :3] += alisar(corre, pesos(np.linalg.norm(corre, axis=1), claves, n, CAMBIO[0]), suave, ciclo)
+        ejes = np.array(ob.data.bones[h].matrix_local.to_3x3())
+        suelta = M.cuelga(h) is None and rumbos[-1]           # está en el mundo: lo que se le suma dobla con el camino
+        visto = en_rumbo(corre @ ejes.T, rumbos) if suelta else corre
+        lisa = alisar(visto, pesos(np.linalg.norm(corre, axis=1), claves, n, CAMBIO[0]), suave, ciclo)
+        nueva[h][:, :3] += en_rumbo(lisa, -rumbos) @ ejes if suelta else lisa
         gira = alisar(gira, pesos(np.linalg.norm(gira, axis=1), claves, n, CAMBIO[1]), suave, ciclo)
         nueva[h][:, 3:] = [tuple(Quaternion(q) @ giro(v)) for q, v in zip(base[h][:, 3:], gira)]
     copia = accion.copy()
     copia.name, copia.use_fake_user = P.nombre_libre(accion["origen"]), True
     bajar(ob, copia, nueva, tramos, n, ciclo)
     K.escribir(copia, copia.slots[0], nueva, range(n))
-    orejas.seguir(ob, copia, original, nueva, ciclo)
+    orejas.seguir(ob, copia, original, nueva, ciclo, lambda v, vuelve=1: en_rumbo(v, rumbos * vuelve))
     fijos = [c for c in claves if 0 < c < n - 1] + [c for t in tramos.values() for par in t for c in par]
     titulos = {p.cuadro: p.name for p in accion.golpe_poses}
     fijos = sorted({c for c in fijos if c in titulos or all(abs(c - t) > 1 for t in titulos)})

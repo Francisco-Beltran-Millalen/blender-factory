@@ -73,6 +73,27 @@ Con el puntero sobre la vista 3D:
 
 Las teclas se cambian en *Preferencias > Mapa de teclas*, buscando «golpes». El tamaño del paso se cambia en el panel. Los mismos ajustes están como botones. Entre dos poses, un ajuste crea una pose nueva ahí.
 
+## Las pruebas
+
+La sección *Pruebas* muestra varios clips seguidos en una sola acción, para juzgar la unión entre ellos. Las hace `generador/unir.py`. Debajo salen los clips
+que la componen, con sus cuadros: un clic abre el clip (o su corrección, con lápiz), y es ahí donde se corrige. No van al juego.
+
+## Las tentativas
+
+En un cuerpo que trae estados (`export/<cuerpo>_states.json`), la sección *Tentativas* lista los clips que el juego usa y todavía nadie aprobó:
+
+```sh
+animation/corrector/abrir.sh personajes/goblin/goblin_trote.blend
+```
+
+- Un clic muestra el clip: su corrección si tiene (lápiz), o el original. Para tocar un original, *Nueva corrección desde el original*.
+- Sale **uno por par**. Su espejo (el otro lado o, si no tiene lado, el otro pie, `-r`) toma la misma corrección al exportar. Un ciclo en espejo se
+  corre medio ciclo, para que pise en la misma fase que los demás.
+- La casilla anota que ya lo miraste; *Siguiente sin revisar* va al que falta. No aprueba ni cambia el juego: eso es `clips/clips.py estado`.
+- Si una rodilla se apartara más de 4 cm entre dos poses, la corrección trae más poses que las pedidas.
+- En las curvas (`jog-arc-…`) el camino dobla: al tocar la primera pose, la última la sigue girada.
+- *Llevar al taller de Godot* exporta la corrección que estás viendo.
+
 ## Cámara lenta
 
 `Alt` + `V`, o el botón del panel, con un clip corregido u original. Va a 100, 50, 25 o 10 % y usa cuadros intermedios, así que se ve continua. *Sólo alrededor de esta pose* repite de la pose anterior a la siguiente. Al mover una manija o tocar un botón, para en un cuadro entero. El visor del juego sigue siendo el que muestra la física.
@@ -137,7 +158,7 @@ Lo arma `generador/trote.py`: giros al trotar y trote de costado. Cambia esto:
 - En un ciclo, la última pose es la primera corrida todo el camino: tocar una toca la otra.
 - **Llevar al taller de Godot** reemplaza a *Mirar* y *Aprobar*: esa corrección pasa a ser la de su clip y el laboratorio de movimiento la recibe. Guarda después con `Ctrl+S`. Una transición sin corrección propia sale en espejo de la del otro lado.
 - **Suavizar (copia)** alisa sólo lo que cambiaste respecto del original: conserva tus poses casi enteras, hace que entren y salgan de a poco, clava el pie que apoya y no deja que el otro se hunda. Una pose sin tocar entre dos corregidas cuenta como olvido y pasa de largo. Pide que la corrección dure lo mismo que el original. Las orejas las calcula solo: se atrasan según el giro que le hayas sumado a la cabeza (`motor/orejas.py`). Si cambias la cabeza, vuelve a suavizar para que la sigan.
-- Un giro ya unido a un trote corregido guarda en `une` el nombre de esa versión: *Suavizar* compara con ella y respeta sus puntas. No borres esa versión mientras sigas corrigiendo, o las puntas vuelven al trote original.
+- Un giro ya unido a un trote corregido guarda en `une` el nombre de esa versión: *Suavizar* compara con ella y respeta sus puntas. No borres esa versión mientras sigas corrigiendo, o las puntas vuelven al trote original. Las que empiezan con `base-` son copias quietas para eso mismo: así se puede corregir encima de una versión, y que dure distinto que el original.
 - No tiene *Recorrido de la punta*.
 
 ## Por dentro

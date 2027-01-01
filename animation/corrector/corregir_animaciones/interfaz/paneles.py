@@ -4,6 +4,7 @@ import bpy
 from ..motor import camara_lenta as C
 from ..motor import curvas as K
 from ..motor import manijas as M
+from ..motor import pares
 from ..motor import poses as P
 from . import atajos
 from .estado import clip_de, elegidas, en_curso, mia, versiones
@@ -13,6 +14,15 @@ PAREJAS = (("cabeza", "cuello"), ("pecho", "cadera"), ("hombro-izq", "hombro-der
 MENU = 40           # hasta tantos clips caben en un menú; con más, sólo el buscador
 ICONO_DE_PAPEL = {"NADA": "KEYFRAME", "CORTE": "TRIA_RIGHT", "FIN": "TRIA_LEFT"}
 FLECHA = dict(zip((f[:3] for f in atajos.FLECHAS), ("TRIA_LEFT", "TRIA_RIGHT", "TRIA_UP", "TRIA_DOWN", "ADD", "REMOVE")))
+
+
+GRUPOS = (("Curvas: girar de a poco", "arc"), ("Giros", "turn"), ("Arranques", "start"), ("Frenadas", "stop"), ("Ciclos", ""))
+
+
+def grupo(clip):
+    """La segunda palabra del nombre dice qué es: `jog-turn-right-90` es un giro. Lo demás es un ciclo."""
+    palabra = clip.split("-")[1]
+    return palabra if palabra in [p for _, p in GRUPOS] else ""
 
 
 class Seccion:
@@ -69,6 +79,59 @@ class GOLPES_PT_animacion(Seccion, bpy.types.Panel):
         for fase, (a, b) in P.fases(accion).items():
             nombre = ajustes.bl_rna.properties["fase"].enum_items[fase].name
             c.prop_enum(ajustes, "fase", fase, text=f"{nombre}   {(b - a) / M.FPS:.2f} s")
+
+
+class GOLPES_PT_pruebas(Seccion, bpy.types.Panel):
+    bl_label, bl_idname = "Pruebas: clips seguidos", "GOLPES_PT_pruebas"
+
+    @classmethod
+    def poll(cls, contexto):
+        return M.rig() is not None and bool(pares.pruebas())
+
+    def draw(self, contexto):
+        accion, c = en_curso()[1], self.layout.column(align=True)
+        for nombre in pares.pruebas():
+            c.operator("golpes.ver", text=nombre.removeprefix(pares.PRUEBA), depress=accion is not None and nombre == accion.name).accion = nombre
+        tramos = pares.tramos(accion)
+        if not tramos:
+            return
+        cuadro = contexto.scene.frame_current
+        c = self.layout.column(align=True)
+        c.label(text="Clips que la componen: clic para abrirlo")
+        for (desde, clip), (hasta, _) in zip(tramos, [*tramos[1:], (K.largo(accion) + 1, "")]):
+            abre = pares.correccion(clip)[0] or bpy.data.actions.get(clip)
+            if abre:
+                c.operator("golpes.ver", text=f"{desde}-{hasta - 1}   {clip.removesuffix('-loop')}", depress=desde <= cuadro < hasta,
+                           icon="GREASEPENCIL" if mia(abre) else "BLANK1").accion = abre.name
+
+
+class GOLPES_PT_tentativas(Seccion, bpy.types.Panel):
+    bl_label, bl_idname = "Tentativas", "GOLPES_PT_tentativas"
+
+    @classmethod
+    def poll(cls, contexto):
+        return M.rig() is not None and bool(pares.por_revisar())
+
+    def draw(self, contexto):
+        l, lista, clip = self.layout, pares.por_revisar(), clip_de(en_curso()[1])
+        hechas = sum(1 for c in lista if bpy.data.actions[c].get("revisada"))
+        l.operator("golpes.siguiente", text=f"Siguiente sin revisar   {hechas} de {len(lista)}", icon="FORWARD")
+        for titulo, palabra in GRUPOS:
+            suyas = [c for c in lista if grupo(c) == palabra]
+            if not suyas:
+                continue
+            c = l.column(align=True)
+            c.label(text=titulo)
+            for nombre in suyas:
+                mano = pares.elegida(nombre)
+                f = c.row(align=True)
+                f.operator("golpes.ver", text=nombre.removesuffix("-loop"), icon="GREASEPENCIL" if mano else "BLANK1",
+                           depress=nombre == clip).accion = (mano or bpy.data.actions[nombre]).name
+                vista = bool(bpy.data.actions[nombre].get("revisada"))
+                f.operator("golpes.revisada", text="", icon="CHECKBOX_HLT" if vista else "CHECKBOX_DEHLT", depress=vista).clip = nombre
+        c = l.column(align=True)
+        c.label(text="Lápiz: ya tiene corrección a mano", icon="GREASEPENCIL")
+        c.label(text="Su par del otro lado sale en espejo")
 
 
 class GOLPES_PT_cuerpo(DeCorreccion, bpy.types.Panel):
@@ -225,4 +288,4 @@ class GOLPES_PT_terminar(DeCorreccion, bpy.types.Panel):
         f.operator("golpes.aprobar", icon="CHECKMARK")
 
 
-CLASES = (GOLPES_UL_poses, GOLPES_PT_animacion, GOLPES_PT_cuerpo, GOLPES_PT_lista, GOLPES_PT_poses, GOLPES_PT_recortar, GOLPES_PT_camara, GOLPES_PT_terminar)
+CLASES = (GOLPES_UL_poses, GOLPES_PT_animacion, GOLPES_PT_pruebas, GOLPES_PT_tentativas, GOLPES_PT_cuerpo, GOLPES_PT_lista, GOLPES_PT_poses, GOLPES_PT_recortar, GOLPES_PT_camara, GOLPES_PT_terminar)
