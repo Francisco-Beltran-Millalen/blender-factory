@@ -20,7 +20,7 @@ orden = [["windup", "release", "recover"], ["takeoff", "land"], ["hold", "hold_o
 acciones = ["idle", "walk", "jog", "run", "strafe", "jump", "roll", "guard", "shield", "step", "hit", "stagger", "getup",
             "vault", "hurdle", "mantle", "ledge", "hang", "wall", "slide", "dive", "drop", "fall", "flip", "handspring", "cartwheel", "stand", "spin", "back"]
 partes = ["forward", "back", "left", "right", "center", "up", "front", "start", "stop", "turn", "arc", "wide", "tight", "pivot", "jump", "air", "land", "roll", "run", "climb",
-          "kong", "safety", "speed", "spin", "kick", "flip", "side", "webster", "handspring", "leap", "precision"]
+          "kong", "safety", "speed", "spin", "kick", "flip", "side", "webster", "handspring", "leap", "precision", "uphill", "downhill", "steep"]
 
 [set.climb]
 acciones = ["idle", "up", "down", "left", "right", "top"]

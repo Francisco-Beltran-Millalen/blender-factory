@@ -24,10 +24,12 @@ Los arcos (`jog-arc-<lado>-<wide|tight>-loop`) salen del trote elegido al export
 `.blend` ya tiene uno con ese nombre, manda el del `.blend`.
 
 Con la misma regla, al exportar se suman los clips de `APARTE`: giros sobre el otro pie (`giros_otro_pie.py`), arranques (`arranques.py`),
-arranques que giran (`arranques_giro.py`, del arranque recto corregido) y frenadas (`frenadas.py`). Si dos módulos dan el mismo nombre, vale el último.
+arranques que giran (`arranques_giro.py`, del arranque recto corregido), frenadas (`frenadas.py`) y el trote en pendiente (`pendientes.py`: `jog-uphill-loop`,
+`jog-downhill-loop` y sus `-steep`). Si dos módulos dan el mismo nombre, vale el último. Después van los de `DESPUES`, que salen de los clips que
+los anteriores dejaron: el arranque y las frenadas en pendiente (`pendientes_extremos.py`: `jog-start-uphill`, `jog-stop-downhill-steep-r`…).
 
 Antes de escribir el archivo, `plantar.py` deja quieta en el suelo la punta de cada pie mientras apoya, en todos los clips y también en los
-corregidos a mano. Es sólo para lo exportado: las acciones del `.blend` no cambian.
+corregidos a mano (no a los de pendiente: ver `pendientes.py`). Es sólo para lo exportado: las acciones del `.blend` no cambian.
 
 De costado (`jog-left-loop`, `jog-right-loop`) la pierna que sigue cruza por delante y la que abre camino pasa por detrás, con la cadera
 girada hacia el avance. `strafe-left-loop` y `strafe-right-loop`, los oficiales, lo hacen al revés.
@@ -68,7 +70,8 @@ HUESOS = {"Root", "Hips", "Spine", "Chest", "Neck", "Head", *(lado + h for lado 
     "Shoulder", "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot", "Toes"))}      # los que se animan, además de las orejas
 ARCOS = {"wide": 15, "tight": 35}                      # grados por paso, siempre menos que el giro más chico (45): el juego mezcla entre los dos
 ARCO = "jog-arc-%s-%s-loop"
-APARTE = ["giros_otro_pie", "arranques", "arranques_giro", "frenadas"]    # módulos con `hacer(ob)`: clips que empiezan o terminan en el trote elegido
+APARTE = ["giros_otro_pie", "arranques", "arranques_giro", "frenadas", "pendientes"]    # módulos con `hacer(ob)`: clips que salen del trote elegido
+DESPUES = ["pendientes_extremos"]                      # como los de `APARTE`, pero leen clips que aquéllos hacen
 LATERALES = ["jog-left-loop", "jog-right-loop"]
 K = dict(levanta=0.0, alto=0.07, inclina=0.30, baja=0.03, punta=16.0, adelanta=32.0)
 
@@ -211,11 +214,14 @@ def completar(ob):
 
 def aparte(ob):
     """Los clips de los otros módulos, con la misma regla: el que ya está en el archivo no se toca."""
-    hechos = {}
-    for modulo in APARTE:
-        hechos.update(importlib.import_module(modulo).hacer(ob))
-    escribir(ob, {n: v for n, v in hechos.items() if n not in bpy.data.actions})
-    return list(hechos)
+    nombres_ = []
+    for tanda in (APARTE, DESPUES):
+        hechos = {}
+        for modulo in tanda:
+            hechos.update(importlib.import_module(modulo).hacer(ob))
+        escribir(ob, {n: v for n, v in hechos.items() if n not in bpy.data.actions})
+        nombres_ += list(hechos)
+    return nombres_
 
 
 def escribir(ob, clips):
@@ -262,6 +268,15 @@ def publicar(si):
         raise SystemExit("no se publicó: ver arriba")
 
 
+def poner(ob, accion, elegida, espejo=False):
+    """Escribe en `accion` la corrección `elegida`, cuadro por cuadro, en los huesos del juego."""
+    hecha = convertir.al_juego(ob, elegida, espejo)
+    for fc in [fc for fc in curvas.curvas(accion) if fc.data_path.split('"')[1] in hecha]:
+        curvas.curvas(accion).remove(fc)
+    curvas.densa(accion, hecha)
+    accion.frame_end = len(hecha["Root"]) - 1         # el generador le fija el largo, y la corrección puede durar más
+
+
 def exportar(ruta):
     ob = bpy.data.objects["GoblinRig"]
     if not hasattr(bpy.types.Action, "golpe_poses"):
@@ -273,18 +288,14 @@ def exportar(ruta):
     for nombre in clips:
         elegida, espejo = correccion(nombre)
         if elegida:
-            hecha = convertir.al_juego(ob, elegida, espejo)
-            a = bpy.data.actions[nombre]
-            for fc in [fc for fc in curvas.curvas(a) if fc.data_path.split('"')[1] in hecha]:
-                curvas.curvas(a).remove(fc)
-            curvas.densa(a, hecha)
-            a.frame_end = len(hecha["Root"]) - 1         # el generador le fija el largo, y la corrección puede durar más
+            poner(ob, bpy.data.actions[nombre], elegida, espejo)
             print("CORREGIDO %s con %s%s" % (nombre, elegida.name, " en espejo" if espejo else ""))
     M.activar(ob, False)
     for pb in ob.pose.bones:
         pb.matrix_basis.identity()
     datos.action = None
-    plantar.plantar(ob, clips)          # al final: vale también para lo corregido a mano
+    aplanado = importlib.import_module("pendientes").aplanado      # ya vienen clavados: lo que no debe patinar es el pie que el juego repone
+    plantar.plantar(ob, [c for c in clips if not aplanado(c)])          # al final: vale también para lo corregido a mano
     for nombre in clips:
         a = bpy.data.actions[nombre]
         pista = datos.nla_tracks.new()

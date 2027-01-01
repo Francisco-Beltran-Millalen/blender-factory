@@ -59,6 +59,27 @@ nodo = "BlendSpace2D"
 clips = ["jog-arc-{lado}-wide-loop", "jog-arc-{lado}-tight-loop"]
 cuerpos = ["goblin"]
 
+# El trote según la pendiente (-30, -15, 0, 15 y 30 grados). Los pies van aplanados: el juego les suma el alto y la inclinación del suelo.
+[[arbol]]
+nombre = "jog-slopes"
+nodo = "BlendSpace1D"
+mezcla = true
+clips = ["jog-downhill-steep-loop", "jog-downhill-loop", "jog-loop", "jog-uphill-loop", "jog-uphill-steep-loop"]
+cuerpos = ["goblin"]
+
+# Arrancar y frenar en pendiente: el juego mezcla por ángulo cada clip plano con sus vecinos, que duran lo mismo y pisan a la vez. Aplanados, como
+# `jog-slopes`. Ningún cuerpo lo cumple hasta publicarlos.
+[[arbol]]
+nombre = "jog-slopes-transitions"
+nodo = "BlendSpace1D"
+clips = [
+    "jog-start-downhill-steep", "jog-start-downhill", "jog-start", "jog-start-uphill", "jog-start-uphill-steep",
+    "jog-start-downhill-steep-r", "jog-start-downhill-r", "jog-start-r", "jog-start-uphill-r", "jog-start-uphill-steep-r",
+    "jog-stop-downhill-steep", "jog-stop-downhill", "jog-stop", "jog-stop-uphill", "jog-stop-uphill-steep",
+    "jog-stop-downhill-steep-r", "jog-stop-downhill-r", "jog-stop-r", "jog-stop-uphill-r", "jog-stop-uphill-steep-r",
+]
+cuerpos = []
+
 # Lo que busca el motion matching del trote, además de los giros y los arcos. Con el otro pie, más allá de 90 grados las piernas se cruzan.
 [[arbol]]
 nombre = "jog-matching"
