@@ -2,12 +2,12 @@
 corregir a mano.
 
     blender -b --factory-startup --python-exit-code 1 personajes/goblin/goblin_v14.blend --python generador/trote.py
-    blender -b --factory-startup --python-exit-code 1 generador/work/goblin_trote.blend --python generador/trote.py -- exportar
+    blender -b --factory-startup --python-exit-code 1 personajes/goblin/goblin_trote.blend --python generador/trote.py -- exportar
 
-El primero genera `generador/work/goblin_trote.{blend,glb}`; si el `.blend` ya existe se niega, para no pisar lo corregido (`-- pisar`
+El primero genera `personajes/goblin/goblin_trote.blend` y `generador/work/goblin_trote.glb`; si el `.blend` ya existe se niega, para no pisar lo corregido (`-- pisar`
 lo rehace). El segundo exporta lo que el `.blend` tenga.
 
-Se corrige con el corrector: `corrector/abrir.sh generador/work/goblin_trote.blend`. Su botón «Llevar al taller de Godot» elige la
+Se corrige con el corrector: `corrector/abrir.sh personajes/goblin/goblin_trote.blend`. Su botón «Llevar al taller de Godot» elige la
 corrección de un clip (`elegida`) y exporta; los clips sin corrección salen tal como se generaron.
 Una transición sin corrección propia sale en espejo de la del otro lado.
 
@@ -42,7 +42,8 @@ import transiciones as T  # noqa: E402
 from corregir_animaciones.motor import armar, convertir, curvas, poses  # noqa: E402
 from corregir_animaciones.motor import manijas as M  # noqa: E402
 
-SALIDA = os.path.join(AQUI, "work", "goblin_trote")
+ARCHIVO = os.path.join(AQUI, "..", "personajes", "goblin", "goblin_trote.blend")      # lo corregido a mano: está en git
+SALIDA = os.path.join(AQUI, "work", "goblin_trote.glb")
 CLIP = "jog-turn-%s-%d"
 LADOS = {"right": (-1, "L"), "left": (1, "R")}      # signo del giro y pie de afuera
 # grados: (cuadros que apoya el pie de afuera, cuadros en total)
@@ -128,7 +129,7 @@ def generar():
         a.use_fake_user = True
     con_manijas(ob, n)
     bpy.context.scene.render.fps = fps
-    bpy.ops.wm.save_as_mainfile(filepath=SALIDA + ".blend", compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=ARCHIVO, compress=True)
 
 
 def con_manijas(ob, n):
@@ -273,7 +274,7 @@ def exportar():
         o.select_set(o is ob or o.name == "Goblin")
     bpy.data.objects["Goblin"].hide_select = False
     bpy.data.objects["Goblin"].select_set(True)
-    bpy.ops.export_scene.gltf(filepath=SALIDA + ".glb", export_format="GLB", use_selection=True, export_animations=True,
+    bpy.ops.export_scene.gltf(filepath=SALIDA, export_format="GLB", use_selection=True, export_animations=True,
                               export_animation_mode="NLA_TRACKS", export_force_sampling=True, export_optimize_animation_size=False,
                               export_skins=True, export_yup=True, export_def_bones=True)
 
@@ -281,7 +282,7 @@ def exportar():
 if __name__ == "__main__":
     pedido = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "exportar" not in pedido:
-        if os.path.exists(SALIDA + ".blend") and "pisar" not in pedido:
-            raise SystemExit("ya existe %s.blend y puede tener correcciones a mano: usar `-- exportar` o `-- pisar`" % SALIDA)
+        if os.path.exists(ARCHIVO) and "pisar" not in pedido:
+            raise SystemExit("ya existe %s y puede tener correcciones a mano: usar `-- exportar` o `-- pisar`" % ARCHIVO)
         generar()
     exportar()

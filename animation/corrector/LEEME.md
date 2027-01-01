@@ -126,7 +126,7 @@ Sirve para los 117 clips, no sólo para los golpes.
 ## El goblin
 
 ```sh
-corrector/abrir.sh generador/work/goblin_trote.blend
+corrector/abrir.sh personajes/goblin/goblin_trote.blend
 ```
 
 Lo arma `generador/trote.py`: giros al trotar y trote de costado. Cambia esto:

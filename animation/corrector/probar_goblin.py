@@ -1,6 +1,6 @@
 """Pruebas del corrector con un cuerpo sin espada que avanza. No guarda nada.
 
-    blender -b --factory-startup generador/work/goblin_trote.blend --python-exit-code 1 --python corrector/probar_goblin.py
+    blender -b --factory-startup personajes/goblin/goblin_trote.blend --python-exit-code 1 --python corrector/probar_goblin.py
 """
 import os
 import sys

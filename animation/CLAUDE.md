@@ -60,8 +60,8 @@ blender -b personajes/goblin/goblin_v14.blend --python generador/export_godot.py
 blender -b --factory-startup personajes/orca/orca_cuerpo.blend --python generador/ocho_direcciones.py -- muestra
 # transiciones de caminar (~30 s): arranques, frenadas, pivotes y giros sobre los ciclos ya hechos -> generador/work/<cuerpo>_caminar.*
 blender -b --factory-startup personajes/orca/orca_marcha.blend --python generador/caminar.py
-# goblin: giros por ángulo y trote de costado, borrador para corregir a mano -> generador/work/goblin_trote.*
-corrector/abrir.sh generador/work/goblin_trote.blend            # corregir; el botón «Llevar al taller de Godot» exporta y entrega
+# goblin: giros por ángulo y trote de costado, borrador para corregir a mano -> personajes/goblin/goblin_trote.blend
+corrector/abrir.sh personajes/goblin/goblin_trote.blend            # corregir; el botón «Llevar al taller de Godot» exporta y entrega
 # probar en el taller: recibir los archivos y jugar (Q: hacia dónde mira)
 cd ../../godot-vfx-sfx; python3 factory/characters.py receive goblin; godot --path . res://labs/movement/lab.tscn
 # clips: buscar, qué le falta a cada árbol, revisar
