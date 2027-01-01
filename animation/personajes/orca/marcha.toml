@@ -214,3 +214,19 @@ recoge = 0.20
 avance = 1.5
 atras = 1.0
 costado = 1.15
+
+# Todo lo que no es un ciclo (`generador/transiciones.py`): un pie clavado y el otro da un paso. Tiempos en segundos.
+[transicion]
+levanta = 0.03     # desde quieto, cuándo se despega el pie que da el paso
+alto = 0.07        # lo que sube como mínimo el pie que da el paso
+inclina = 0.55     # cuánto se inclina el cuerpo hacia donde acelera: 1 = lo que pide la física
+baja = 0.025       # cuánto baja la cadera a mitad de camino
+punta = 16.0       # grados del talón mientras se gira sobre la punta
+adelanta = 32.0    # grados que la cabeza va adelantada en un giro
+arranque = [0.36, 0.56]      # duración mínima y máxima; entre las dos manda la velocidad
+frenada = [0.34, 0.60]
+asienta = 0.30     # lo que tarda en acomodarse después de frenar
+sentido = 0.62     # cambiar de sentido sin girar el cuerpo
+arranque_girando = { 90 = 0.46, 180 = 0.56 }
+girando = { 45 = 0.44, 90 = 0.52, 135 = 0.60, 180 = 0.68 }
+en_el_lugar = { 90 = 0.55, 180 = 0.72 }

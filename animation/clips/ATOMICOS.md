@@ -47,7 +47,7 @@ Más `guard-right-loop`, `guard-left-loop`, `guard-high-loop` y los seis `guard-
 1. `espada/atomicas.toml`: de qué guardia sale, a cuál llega, de dónde toma las poses y cuánto dura cada fase.
 2. `blender -b personajes/humano/humano_longsword.blend --python-exit-code 1 --python espada/atomicas.py -- <salida.blend>` lo arma con las manijas del corrector.
 3. `python3 espada/atomicas_empaquetar.py` corta, mide y deja los clips en `espada/work/atomicas/`.
-4. `godot --path godot res://laboratorio/longsword_lab.tscn` los prueba en un árbol con root motion: 1 a 9 pegan, Q W E cambian de guardia.
+4. `godot --path ../../godot-vfx-sfx res://labs/sword/lab.tscn` los prueba en un árbol con root motion: 1 a 9 pegan, Q W E cambian de guardia.
 
 ### Cambiar una guardia
 
@@ -75,7 +75,7 @@ La guardia alta tiene piernas propias: va más erguida que las otras dos, con el
 Sus poses van en `espada/poses/<golpe>.npz` y su ficha queda en `de`, `a` y `entero`, sin `fuerza` ni `dura`: el generador sólo pone las guardias
 en los extremos y lo corta. Cada golpe tiene su archivo; otro golpe no toma poses de ahí (T11).
 
-## El árbol (`godot/laboratorio/longsword_tree.gd`)
+## El árbol (`labs/sword/longsword_tree.gd`, en el taller de Godot)
 
 Se arma desde `longsword_moves.json`, así que un golpe nuevo entra sin tocar código.
 

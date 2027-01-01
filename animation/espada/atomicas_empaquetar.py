@@ -3,7 +3,7 @@
     python3 espada/atomicas_empaquetar.py
 
 Sale `longsword.glb`, sobre el esqueleto neutro, y `humano_longsword.glb`, los mismos clips con los huesos de ayuda del humano, para verlos.
-`longsword_moves.json` dice de qué guardia sale y a cuál llega cada golpe: con eso se arma el árbol (`godot/laboratorio/longsword_tree.gd`).
+`longsword_moves.json` dice de qué guardia sale y a cuál llega cada golpe: con eso se arma el árbol (`labs/sword/longsword_tree.gd` del taller de Godot).
 Falla si un clip no cumple `REGLAS`.
 """
 import glob

@@ -3,7 +3,7 @@
     blender -b personajes/goblin/goblin_v14.blend --python simulacion/montar_parkour.py -- [nombres]
 
 No toca el `.blend` del goblin ni su glb: escribe `personajes/goblin/export/goblin_parkour.{glb,json}` y
-`goblin_parkour_markers.json`, los copia a los laboratorios de este repo, y deja `simulacion/work/parkour.blend` para mirar.
+`goblin_parkour_markers.json` en `export/`, y deja `simulacion/work/parkour.blend` para mirar.
 
 - `Root` es la cápsula del juego: va parejo por el suelo, gira sólo si el clip cambia de rumbo, y sube con el cuerpo: en el
   aire hace la misma parábola que el centro de masa, así que sirve de root motion o para comparar con la gravedad del juego.
@@ -14,7 +14,6 @@ import glob
 import json
 import math
 import os
-import shutil
 import sys
 import tomllib
 
@@ -26,7 +25,6 @@ RAIZ = os.path.dirname(AQUI)
 REPERTORIO = os.environ.get("REPERTORIO", "parkour")
 TRABAJO = os.path.join(AQUI, "work", REPERTORIO)
 EXPORTA = os.path.join(RAIZ, "personajes", "goblin", "export")
-LABORATORIO = os.path.join(RAIZ, "godot", "laboratorio", "goblin")
 ruta = os.path.join(RAIZ, "generador", "locomotion.py")
 L = {"LOCOMOTION_AUTORUN": False}
 with open(ruta, encoding="utf-8") as fh:
@@ -366,8 +364,6 @@ def main():
         with open(ficheros[-1], "w", encoding="utf-8") as fh:
             json.dump(contenido, fh, indent=1)
             fh.write("\n")
-    for x in ficheros:
-        shutil.copy2(x, LABORATORIO)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(AQUI, "work", REPERTORIO + ".blend"), copy=True)
     print("EXPORTADO", len(tabla), "clips", os.path.getsize(glb) // 1024, "KB")
 

@@ -23,8 +23,8 @@ Escribe, en la carpeta `export/` del personaje:
 
 Después copia los archivos a cada carpeta listada en el
 `export_targets.json` del personaje (los proyectos de Godot que lo usan),
-para no tener que copiarlos a mano tras cada ajuste, y el addon
-`godot/addons/clip_markers` a la carpeta `addons/` de su proyecto. Una ruta
+para no tener que copiarlos a mano tras cada ajuste. El taller de Godot
+(`../godot-vfx-sfx`) los recibe por su cuenta desde `export/`. Una ruta
 relativa se toma desde la raíz de `animation/`. Un destino con `fuera` recibe
 su propio glb sin esos clips ni los objetos con esos nombres (ver
 `read_targets`). Un arma con `filo_clips` se sigue sólo en los clips que calzan.
@@ -41,7 +41,6 @@ import bpy
 from mathutils import Vector
 
 FPS = 60
-ADDON = "clip_markers"
 CONTACT_M = 0.012   # la base de los dedos a menos de esto de su altura de reposo: el juego da el pie por apoyado
 
 
@@ -116,21 +115,6 @@ def write_clip_table(folder, name, kind, table, leave_out):
     with open(os.path.join(folder, "%s_%s.json" % (name, kind)), "w", encoding="utf-8") as fh:
         json.dump(dict(table, clips=kept), fh, separators=(",", ":"))
         fh.write("\n")
-
-
-def copy_addon(target):
-    """El addon que pone los marcadores al importar, en el proyecto de Godot que contiene `target`."""
-    source = os.path.normpath(os.path.join(os.path.dirname(bpy.data.filepath), "..", "..", "godot", "addons", ADDON))
-    project = target
-    while not os.path.exists(os.path.join(project, "project.godot")):
-        parent = os.path.dirname(project)
-        if parent == project:
-            return None
-        project = parent
-    destination = os.path.join(project, "addons", ADDON)
-    if os.path.normpath(destination) != source:
-        shutil.copytree(source, destination, dirs_exist_ok=True)
-    return destination
 
 
 def write_glb(path, rig, leave_out, guides):
@@ -275,7 +259,6 @@ def export_godot():
                 shutil.copy2(f, target)
             for kind, table in tables.items():
                 write_clip_table(target, name, kind, table, leave_out)
-            copy_addon(target)
             copied.append(target)
         else:
             missing.append(target)
@@ -284,7 +267,7 @@ def export_godot():
 
 def read_targets(path):
     """Cada destino es una carpeta (recibe todo) o {"carpeta": ..., "fuera": ["climb-*", ...]}: un juego que deja
-    fuera los clips de prueba del laboratorio. Una ruta relativa se toma desde la raíz de `animation/`."""
+    fuera los clips que no usa. Una ruta relativa se toma desde la raíz de `animation/`."""
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as fh:

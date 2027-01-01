@@ -226,6 +226,8 @@ grupos = [
     ["*-stop", "stop", "From the cycle to idle."],
     ["*-turn", "turn", "Turns around and goes back the other way."],
     ["*-pivot", "turn", "Brakes, turns around and speeds up again."],
+    ["*-arc-*", "turn", "Keeps the cycle while it curves to the named side."],
+    ["*-turn-*", "turn", "Turns the named degrees to the named side and goes on in the cycle."],
     ["strafe-*", "strafe", "Side step at jog pace."],
     ["jog-*", "cycle", "Jog in another direction, facing forward."],
     ["walk", "cycle", "Walk cycle."],

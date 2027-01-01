@@ -9,8 +9,8 @@ from mathutils import Vector
 REPO = Path(__file__).resolve().parents[1]
 REFERENCIAS = REPO / "referencias"
 KEVIN = REPO.parents[1] / "mount-and-blade-godot" / "reference" / "third_party" / "Human Melee Animations FREE" / "Animations" / "Male"
-GOBLIN = REPO / "godot" / "laboratorio" / "goblin" / "goblin.glb"
-OUTPUT = REPO / "godot" / "laboratorio" / "goblin" / "reference_timing.json"
+GOBLIN = REPO / "personajes" / "goblin" / "export" / "goblin.glb"
+OUTPUT = REPO / "personajes" / "goblin" / "reference_timing.json"
 CONTACT_SHARE = 0.03
 SOLE_BAND = 0.04
 SOLE_CONTACT = 0.015

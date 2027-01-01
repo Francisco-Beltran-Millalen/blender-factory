@@ -1,0 +1,82 @@
+# Cómo camina el humano. Lo lee `generador/caminar.py`; lo que no está acá lo deduce `gait_model.py` de la velocidad.
+# El estilo es el del goblin (`gait_setup.json`): es la marcha de la que salieron los clips anteriores del humano, ahora con sus medidas.
+
+[velocidad]        # metros por segundo
+walk = 1.6
+
+[estilo]           # ver CONTROLS en gait_model.py
+stride = 1.25
+walk_stride = 0.83
+reach = 1.15
+bounce = 1.75
+lean = 1.4156
+arms = 1.3387
+twist = 1.1442
+width = 1.30
+crouch = 0.0
+
+[pies]
+afuera = 9.0       # grados que mira cada punta hacia afuera
+rodilla = 9.0      # y cada rodilla
+
+[marcha.walk]
+elbow = 20.0
+dedos = "reposo"
+
+# hacia atrás: el mismo ciclo al revés, con el peso detrás de los pies y pasos más cortos en el mismo tiempo
+[atras.walk]
+zancada = 0.75
+lean = -5.0
+cadera = -0.045
+
+# de costado: paso lateral con el cuerpo al frente (claves de STRAFE en locomotion.py, en metros del humano)
+[costado.walk]
+stride_share = 0.6
+duty = 0.56
+lead_duty = 0.54
+trail_duty = 0.54
+lead_centre = 0.21
+trail_centre = -0.2
+lead_fwd = 0.12
+trail_fwd = -0.12
+lead_swing_fwd = 0.06
+trail_swing_back = 0.06
+lift = 0.06
+ball = 4.0
+reach = 0.985
+heel_up = 32.0
+heel_from = 0.6
+hip_yaw = -14.0
+hip_yaw_swing = 4.0
+hips_sway = 0.035
+torso_sway = 3.0
+roll_swing = -2.0
+lean_navel = 4.0
+arm_swing = 14.0
+arm_out = 6.0
+rebote = -0.6
+dedos = "reposo"
+
+# las diagonales son el ciclo de adelante o el de atrás girado 45°: cuánto acompaña cada parte
+[giro]
+Hips = 0.80
+Spine = 0.60
+Chest = 0.35
+Neck = 0.18
+Head = 0.0
+
+# Todo lo que no es un ciclo (`generador/transiciones.py`): un pie clavado y el otro da un paso. Tiempos en segundos.
+[transicion]
+levanta = 0.03     # desde quieto, cuándo se despega el pie que da el paso
+alto = 0.07        # lo que sube como mínimo el pie que da el paso
+inclina = 0.55     # cuánto se inclina el cuerpo hacia donde acelera: 1 = lo que pide la física
+baja = 0.025       # cuánto baja la cadera a mitad de camino
+punta = 16.0       # grados del talón mientras se gira sobre la punta
+adelanta = 32.0    # grados que la cabeza va adelantada en un giro
+arranque = [0.36, 0.56]      # duración mínima y máxima; entre las dos manda la velocidad
+frenada = [0.34, 0.60]
+asienta = 0.30     # lo que tarda en acomodarse después de frenar
+sentido = 0.62     # cambiar de sentido sin girar el cuerpo
+arranque_girando = { 90 = 0.46, 180 = 0.56 }
+girando = { 45 = 0.44, 90 = 0.52, 135 = 0.60, 180 = 0.68 }
+en_el_lugar = { 90 = 0.55, 180 = 0.72 }

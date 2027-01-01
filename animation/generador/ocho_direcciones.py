@@ -34,8 +34,10 @@ with open(os.path.join(AQUI, "locomotion.py"), encoding="utf-8") as _fh:
 RAZA = L["CHARACTER"]["name"]
 with open(os.path.join(CARPETA, "marcha.toml"), "rb") as _fh:
     FICHA = tomllib.load(_fh)
-with open(os.path.join(CARPETA, "dedos.json"), encoding="utf-8") as _fh:
-    DEDOS = json.load(_fh)
+DEDOS = {"reposo": {}}      # un cuerpo sin `dedos.json` lleva los dedos de su propia pose de reposo
+if os.path.exists(os.path.join(CARPETA, "dedos.json")):
+    with open(os.path.join(CARPETA, "dedos.json"), encoding="utf-8") as _fh:
+        DEDOS = json.load(_fh)
 FPS, sstep, cos2, rot = L["FPS"], L["sstep"], L["cos2"], L["rot"]
 AYUDAS = ("ShoulderHalf", "ArmpitFix", "ArmUpRef", "HipFix", "HipProbe", "Tabard")
 DIRECCIONES = {"forward": 0, "forward-left": 45, "left": 90, "back-left": 135, "back": 180, "back-right": -135, "right": -90, "forward-right": -45}
@@ -802,4 +804,5 @@ def main():
         muestra(rig, clips, base + "_marcha_muestra.blend")
 
 
-main()
+if globals().get("OCHO_AUTORUN", True):      # `caminar.py` lo carga para usar sólo las funciones
+    main()

@@ -5,6 +5,7 @@
 # Agregar una palabra es agregarla aquí, y sólo si ninguna de las que hay dice lo mismo.
 
 final = ["lead-right", "hold", "r", "loop"]        # las colas van en este orden
+grados = [45, 90, 135, 180]                        # lo que gira un clip `turn`: `jog-turn-left-90`, y con `-r` sobre el otro pie. En arboles.toml, {grados}
 
 [marcas]      # las marcas van en cuadros, salvo `foot-*`: tramos [desde, hasta] en segundos en que el pie apoya
 cuadros = ["windup", "release", "recover", "swing2", "swing3", "swing4", "swing5", "swing6", "swing7", "takeoff", "land", "cast", "exit",
@@ -18,7 +19,7 @@ orden = [["windup", "release", "recover"], ["takeoff", "land"], ["hold", "hold_o
 [set.cuerpo]
 acciones = ["idle", "walk", "jog", "run", "strafe", "jump", "roll", "guard", "shield", "step", "hit", "stagger", "getup",
             "vault", "hurdle", "mantle", "ledge", "hang", "wall", "slide", "dive", "drop", "fall", "flip", "handspring", "cartwheel", "stand", "spin", "back"]
-partes = ["forward", "back", "left", "right", "center", "up", "front", "start", "stop", "turn", "pivot", "jump", "air", "land", "roll", "run", "climb",
+partes = ["forward", "back", "left", "right", "center", "up", "front", "start", "stop", "turn", "arc", "wide", "tight", "pivot", "jump", "air", "land", "roll", "run", "climb",
           "kong", "safety", "speed", "spin", "kick", "flip", "side", "webster", "handspring", "leap", "precision"]
 
 [set.climb]
@@ -65,7 +66,7 @@ acciones = ["guard", "draw", "loose"]
 partes = []
 
 # --- Nombres anteriores al estándar. La lista sólo puede achicarse: `revisar` avisa si uno ya no existe ---
-# Cambiarlos toca el generador, el laboratorio y mount-and-blade-godot a la vez.
+# Cambiarlos toca el generador, el taller de Godot y mount-and-blade-godot a la vez.
 
 [heredados]
 "walk-loop" = "walk-forward-loop"

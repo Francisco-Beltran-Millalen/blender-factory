@@ -33,6 +33,7 @@ Especificación. La hace cumplir `clips.py revisar`, que corre antes de cada com
 | C11 | Un clip por acción: un golpe aprobado son `-telegraph`, `-strike` y `-recovery`. Cada uno empieza en el último cuadro del anterior, y el árbol del juego decide cuál sigue |
 
 Cómo se hacen los clips de una sola acción y el árbol que los une: `clips/ATOMICOS.md`.
+| C12 | Sólo los ciclos de una mezcla comparten duración (C8). Una transición dura lo que pida el movimiento: importa en qué pie empieza y termina, y que su primera y última pose sean las del ciclo con que se une |
 
 C7, la fase de C8 y la marca de corte de C6 salen como «afinar» y no detienen nada. Lo demás es error.
 
@@ -59,6 +60,6 @@ Pruebas: `python3 clips/probar.py`. En una copia nueva del repositorio: `git con
 ## Pendiente
 
 - **Espada larga: elegir la oficial.** `combat-godot` tiene 63 clips del 25-dic, 18:50, posteriores a los de aquí, que son los del duelo. `espada/empaquetar.py` produce los de `combat-godot`.
-- `[heredados]` en `estandar.toml`: nueve nombres viejos, como `jog-loop` por `jog-forward-loop`. Cambiarlos toca el generador, el laboratorio y mount-and-blade-godot a la vez.
+- `[heredados]` en `estandar.toml`: nueve nombres viejos, como `jog-loop` por `jog-forward-loop`. Cambiarlos toca el generador, el taller de Godot y mount-and-blade-godot a la vez.
 - `combate/generar.py` todavía escribe en `combat-godot` antes de publicar, y `combate/hacha_generar.py` es anterior a `espada/hacha_una_mano.py`.
 - Los huesos correctivos del humano usan las fórmulas de `combat-godot/tools`.

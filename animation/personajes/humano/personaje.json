@@ -1,0 +1,8 @@
+{
+  "name": "humano",
+  "rig": "HumanRig",
+  "foot": {
+    "heel_back": 0.059,
+    "ball_fwd": 0.117
+  }
+}

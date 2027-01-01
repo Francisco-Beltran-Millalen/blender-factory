@@ -383,9 +383,10 @@ def cmd_ver(a):
 # --- Revisar ---
 
 def pedidos(arbol):
-    fuera = []
-    for p in arbol["clips"]:
-        fuera += [p.replace("{dir}", d) for d in DIRECCIONES] if "{dir}" in p else [p.replace("{lado}", s) for s in ("left", "right")] if "{lado}" in p else [p]
+    huecos = {"{dir}": DIRECCIONES, "{lado}": ("left", "right"), "{grados}": toml("estandar.toml")["grados"]}
+    fuera = arbol["clips"]
+    for hueco, valores in huecos.items():
+        fuera = [p.replace(hueco, str(v)) for p in fuera for v in (valores if hueco in p else [""])]
     return fuera
 
 
@@ -402,7 +403,8 @@ def mal_nombre(clip, estandar):
     s = estandar["set"][cual]
     if not partes or partes[0] not in s["acciones"]:
         return f"«{partes[0] if partes else ''}» no es una acción del set {cual}"
-    ajenas = [p for p in partes[1:] if p not in s["partes"]]
+    grados = [str(g) for g in estandar["grados"]] if "turn" in partes[1:] else []
+    ajenas = [p for p in partes[1:] if p not in s["partes"] and not (p in grados and p == partes[-1])]
     return f"«{ajenas[0]}» no es una palabra del set {cual}, o va en otro orden" if ajenas else None
 
 

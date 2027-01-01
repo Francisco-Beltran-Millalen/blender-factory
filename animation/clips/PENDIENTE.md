@@ -39,8 +39,8 @@ cumplir con código. Importa más el método que cada resultado.
 5. Ajustar a su postura los primeros cuadros del telegraph de `slash-right`, en una copia, y mostrarla antes de cambiar la oficial.
 6. Pasar al esqueleto neutro también guardias, pasos y locomoción, sin cortarlos en tres. Después, las otras armas y la magia.
 7. Hacer que `publicar`, `aprobar`, `enviar` y el corrector trabajen con piezas, y que los glb de cada cuerpo salgan del retarget.
-8. Probar en el laboratorio de Godot una mezcla de verdad: guardia → telegraph → strike → dos recoveries distintas.
-9. Cambiar los 9 nombres de `[heredados]` en `estandar.toml` (generador, `.blend` del goblin y del humano, laboratorio).
+8. Probar en el taller de Godot una mezcla de verdad: guardia → telegraph → strike → dos recoveries distintas.
+9. Cambiar los 9 nombres de `[heredados]` en `estandar.toml` (generador, `.blend` del goblin y del humano, taller de Godot).
 
 **Sin resolver**
 - `humano_longsword.blend` todavía trae el `slash-right` anterior (99 cuadros) y las marcas ya son las del aprobado (81). Corregir de nuevo
