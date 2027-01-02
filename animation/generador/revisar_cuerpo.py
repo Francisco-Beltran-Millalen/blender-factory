@@ -3,6 +3,7 @@ cuadro y por cuánto, qué hueso salta de lado y en qué orden llegan los eslabo
 mismo archivo que reproduce el juego.
 
     python3 generador/revisar_cuerpo.py personajes/goblin/export/goblin.glb [patrones] [--ual] [--json salida] [--todo]
+    python3 generador/revisar_cuerpo.py <glb> [patrones] --suavidad [--peores 25]     # golpes y tirones (`suavidad.py`)
 
 `patrones`: nombres de clip con comodines (`1h-*`). `--ual`: huesos de la Universal Animation Library, para calibrar:
 lo que hizo un animador tiene que pasar. `--todo` escribe también los rangos usados de cada clip.
@@ -336,6 +337,19 @@ def orden_del_golpe(pose, marcas, lado="Right"):
     return dict(picos=picos, problemas=problemas)
 
 
+def revisar_suavidad(glb, cuerpo, a):
+    import suavidad
+    informe = {}
+    for clip in glb.clips:
+        if any(fnmatch.fnmatchcase(clip, patron) for patron in a.patrones or ["*"]):
+            pose = glb.pose(clip)
+            informe[clip] = suavidad.faltas_de_suavidad(cuerpo, pose, cuerpo.medir(pose), clip)
+    suavidad.ranking(informe, a.peores)
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as fh:
+            json.dump(informe, fh, indent=1, ensure_ascii=False)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("glb")
@@ -343,9 +357,14 @@ def main():
     p.add_argument("--ual", action="store_true")
     p.add_argument("--json")
     p.add_argument("--todo", action="store_true")
+    p.add_argument("--suavidad", action="store_true")
+    p.add_argument("--peores", type=int, default=25)
     a = p.parse_args()
     glb = Glb(a.glb, UAL if a.ual else None)
     cuerpo = Cuerpo(glb)
+    if a.suavidad:
+        revisar_suavidad(glb, cuerpo, a)
+        return
     ruta_marcas = a.glb[:-len(".glb")] + "_markers.json"
     marcas = {}
     if os.path.exists(ruta_marcas):

@@ -161,6 +161,47 @@ brazo     = [2800, 222]
 antebrazo = [2700, 222]
 
 
+# ───────────── QUÉ TAN SUAVE ─────────────
+#   Rapidez, aceleración, tirón y golpes de cada articulación (`suavidad.py` los mide y explica). Lo normal es lo más que hacen
+#   los clips de locomoción de un animador y los que la persona dueña aprobó; no se sube a mano para que algo pase.
+
+[suavidad]
+tolerancia = 1.10       # veces lo normal que se perdona
+margen     = 10         # grados antes de un límite duro en que ya se está llegando
+cierre     = 1.0        # grados que un ciclo puede no cerrar
+# Por debajo de esto no se ve y no se acusa, aunque un animador haga todavía menos: en el goblin son unos 200°/s, 300°/s de
+# frenazo, 2° de golpe en un cuadro y 1,5° de ida y vuelta cuadro por medio.
+piso       = { rapidez = 50, aceleracion = 360, tiron = 6000, frenazo = 75, tope = 37, pico = 430, temblor = 22 }
+piso_mundo = 0.017      # los canales del mundo van en piernas: lo que mueve un grado
+animador   = ["Walk_Loop", "Walk_Formal_Loop", "Walk_Carry_Loop", "Jog_Fwd_Loop", "Sprint_Loop", "Crouch_Fwd_Loop", "Sword_Dash", "Shield_Dash"]
+fuente     = "suavidad"
+
+[suavidad.tope]         # límites duros que los rangos no dicen: la rodilla y el codo que quedan rectos de golpe
+"rodilla flexion" = [0, 140]
+"codo flexion"    = [0, 147]
+
+[suavidad.normal]     # escrito por `suavidad.py calibrar`; tiempo en péndulos de la pierna
+"antebrazo giro" = { rapidez = 79.57, aceleracion = 1412, tiron = 3.661e+04, frenazo = 81.72, tope = 0.7419, pico = 853.1, temblor = 24.44 }
+"brazo" = { rapidez = 561.4, aceleracion = 8053, tiron = 1.704e+05, frenazo = 423.7, pico = 2621, temblor = 4.305 }
+"cabeza" = { rapidez = 10.59, aceleracion = 178.1, tiron = 3142, frenazo = 5.473, pico = 3.024 }
+"cadera apertura" = { rapidez = 306.5, aceleracion = 6209, tiron = 1.119e+05, frenazo = 410.2, tope = 275.4, pico = 99.78, temblor = 0.886 }
+"cadera flexion" = { rapidez = 717, aceleracion = 9428, tiron = 2.745e+05, frenazo = 563.5, tope = 104.8, pico = 643.3 }
+"cadera rotacion" = { rapidez = 286, aceleracion = 5774, tiron = 1.015e+05, frenazo = 368.8, tope = 286, pico = 161.6, temblor = 1.649 }
+"codo flexion" = { rapidez = 237, aceleracion = 2228, tiron = 3.902e+04, frenazo = 127.7, tope = 127.6, pico = 30.57 }
+"columna flexion" = { rapidez = 128, aceleracion = 1199, tiron = 2.093e+04, frenazo = 69.18, pico = 29.82 }
+"columna giro" = { rapidez = 159.6, aceleracion = 1230, tiron = 2.147e+04, frenazo = 148.3, tope = 90.29, pico = 21.84 }
+"columna lado" = { rapidez = 69.65, aceleracion = 739.7, tiron = 1.229e+04, frenazo = 78.1, tope = 34.66, pico = 13.83 }
+"cuello flexion" = { rapidez = 106.2, aceleracion = 1369, tiron = 2.345e+04, frenazo = 80.08, pico = 199.4 }
+"cuello giro" = { rapidez = 325.5, aceleracion = 2872, tiron = 5.009e+04, frenazo = 167.5, pico = 23.63, temblor = 1.681 }
+"cuello lado" = { rapidez = 93.59, aceleracion = 1320, tiron = 2.305e+04, frenazo = 96.58, pico = 216.9 }
+"hombro rotacion" = { rapidez = 580, aceleracion = 6821, tiron = 1.194e+05, frenazo = 401.3, tope = 158.4, pico = 93.06 }
+"mano" = { rapidez = 14.02, aceleracion = 189, tiron = 3359, frenazo = 13.69, pico = 1.763 }
+"muneca doblez" = { rapidez = 127.6, aceleracion = 2153, tiron = 4.252e+04, frenazo = 116.9, pico = 113.8, temblor = 0.795 }
+"pie" = { rapidez = 8.819, aceleracion = 152.7, tiron = 2665, frenazo = 7.283, pico = 30.17, temblor = 0.7703 }
+"rodilla flexion" = { rapidez = 592.2, aceleracion = 1.12e+04, tiron = 1.954e+05, frenazo = 641.7, tope = 592.2, pico = 289.7, temblor = 4.465 }
+"tobillo flexion" = { rapidez = 397.8, aceleracion = 9671, tiron = 1.688e+05, frenazo = 554.2, tope = 136.2, pico = 127.8 }
+
+
 # ───────────── CUÁNTA FUERZA ─────────────
 #   Lo que aguanta cada articulación, en partes de (peso del cuerpo x altura). Una persona entrenada: tobillo 0,24,
 #   rodilla 0,26, cadera 0,30. El goblin corre a 6 m/s con 1,38 m de alto y su propia carrera ya pide el triple.
@@ -279,6 +320,7 @@ rotacion_hasta = 100  # con el brazo más alto que esto, la rotación del hombro
 
 
 [fuentes]
+suavidad = "Locomoción de la Universal Animation Library (Quaternius, CC0) y los `jog-start*` y `jog-stop*` aprobados del goblin"
 CDC      = "Rangos medidos en adultos de 20 a 44 años: https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
 WikEM    = "Tabla médica: https://wikem.org/wiki/Joint_ROM_(Table)"
 carga    = "Tobillo con el peso encima, hasta 52° en la población: https://pubmed.ncbi.nlm.nih.gov/30321953/"

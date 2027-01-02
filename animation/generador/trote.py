@@ -30,6 +30,8 @@ los anteriores dejaron: el arranque y las frenadas en pendiente (`pendientes_ext
 
 Antes de escribir el archivo, `plantar.py` deja quieta en el suelo la punta de cada pie mientras apoya, en todos los clips y también en los
 corregidos a mano (no a los de pendiente: ver `pendientes.py`). Es sólo para lo exportado: las acciones del `.blend` no cambian.
+Con `-- exportar ajustar [prueba.glb]`, `ajustar.py` mete después tobillo, rodilla y cadera en su rango y lima los golpes que acusa `suavidad.py`, sin tocar lo aprobado y
+con 3° como mucho en lo corregido a mano. Va apagado: en el juego deja más golpes en las piernas que los clips sin ajustar (`joint_trial.gd` del taller).
 
 De costado (`jog-left-loop`, `jog-right-loop`) la pierna que sigue cruza por delante y la que abre camino pasa por detrás, con la cadera
 girada hacia el avance. `strafe-left-loop` y `strafe-right-loop`, los oficiales, lo hacen al revés.
@@ -277,7 +279,7 @@ def poner(ob, accion, elegida, espejo=False):
     accion.frame_end = len(hecha["Root"]) - 1         # el generador le fija el largo, y la corrección puede durar más
 
 
-def exportar(ruta):
+def exportar(ruta, ajustado=False):
     ob = bpy.data.objects["GoblinRig"]
     if not hasattr(bpy.types.Action, "golpe_poses"):
         corregir_animaciones.register()
@@ -285,6 +287,7 @@ def exportar(ruta):
     datos = ob.animation_data
     completar(ob)
     clips = list(dict.fromkeys(nombres() + ["jog-loop"] + list(del_trote()) + aparte(ob)))
+    a_mano = {nombre for nombre in clips if correccion(nombre)[0]}
     for nombre in clips:
         elegida, espejo = correccion(nombre)
         if elegida:
@@ -296,6 +299,8 @@ def exportar(ruta):
     datos.action = None
     aplanado = importlib.import_module("pendientes").aplanado      # ya vienen clavados: lo que no debe patinar es el pie que el juego repone
     plantar.plantar(ob, [c for c in clips if not aplanado(c)])          # al final: vale también para lo corregido a mano
+    if ajustado:
+        importlib.import_module("ajustar").ajustar(ob, clips, a_mano, aplanado)      # rangos y golpes: con los pies ya clavados
     for nombre in clips:
         a = bpy.data.actions[nombre]
         pista = datos.nla_tracks.new()
@@ -325,6 +330,6 @@ if __name__ == "__main__":
         generar()
     ruta = prueba or PASO
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    exportar(ruta)
+    exportar(ruta, "ajustar" in pedido)
     if not prueba:
         publicar("--si" in pedido)

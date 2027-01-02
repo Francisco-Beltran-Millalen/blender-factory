@@ -78,7 +78,7 @@ clips = [
     "jog-stop-downhill-steep", "jog-stop-downhill", "jog-stop", "jog-stop-uphill", "jog-stop-uphill-steep",
     "jog-stop-downhill-steep-r", "jog-stop-downhill-r", "jog-stop-r", "jog-stop-uphill-r", "jog-stop-uphill-steep-r",
 ]
-cuerpos = []
+cuerpos = ["goblin"]
 
 # Lo que busca el motion matching del trote, además de los giros y los arcos. Con el otro pie, más allá de 90 grados las piernas se cruzan.
 [[arbol]]
