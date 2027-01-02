@@ -15,7 +15,7 @@ Rutas relativas a `animation/`. Reglas de movimiento: `PLAYBOOK.md`. Otro cuerpo
 | `clips/` | **La puerta única a las animaciones**: estándar de nombres, árboles, envíos a juegos y `clips.py` (`clips/LEEME.md`) |
 | `corrector/` | Addon de Blender para corregir clips a mano: poses, manijas, cámara lenta, aprobar (`corrector/LEEME.md`) |
 | `combate/` | Empaquetado para el juego de combate |
-| `personajes/<cuerpo>/` | `.blend`, `personaje.json`, ajustes, `export/` (los clips oficiales), `a_mano/` (correcciones aprobadas), `biblioteca/` |
+| `personajes/<cuerpo>/` | `.blend`, `personaje.json`, ajustes, `export/` (los clips oficiales), `aprobados/` (cada clip aprobado en su `.glb`, por categoría), `a_mano/` (correcciones aprobadas), `biblioteca/` |
 | `referencias/` | Material de terceros para medir. Fuera de git; origen y licencia en su `README.md` |
 
 ### Archivos de un personaje
@@ -73,6 +73,8 @@ generador/biblioteca.sh goblin|humano|orca          # SIN_VISTAS=1 retoma una co
 # mirar y medir
 blender -b --python generador/render_costado.py -- <glb> <clip> 28,30,32,1,2 <carpeta>
 python3 generador/revisar_cuerpo.py <glb> [patrones]
+python3 generador/revisar_cuerpo.py <glb> [patrones] --suavidad       # golpes de un cuadro
+simulacion/.venv/bin/python -W ignore simulacion/juez_clip.py <glb> [patrones]   # ragdoll con músculos: qué articulación pide más de lo normal
 blender -b <blend> --python generador/medir_transiciones.py -- generador/locomotion.py
 ```
 

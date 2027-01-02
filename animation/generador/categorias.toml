@@ -223,6 +223,7 @@ patrones = ["idle", "walk*", "jog*", "run*", "strafe-*"]
 grupos = [
     ["idle", "idle", "Standing, breathing."],
     ["*-start", "start", "From idle into the cycle."],
+    ["*-start-turn-*", "start", "From idle, turns the named degrees to the named side and goes into the cycle."],
     ["*-stop", "stop", "From the cycle to idle."],
     ["*-turn", "turn", "Turns around and goes back the other way."],
     ["*-pivot", "turn", "Brakes, turns around and speeds up again."],

@@ -11,6 +11,7 @@
     clips/clips.py retirar <cuerpo> <clip> <motivo>    lo saca, y no vuelve aunque el generador lo escriba
     clips/clips.py aplicar [cuerpo ...]                repone lo corregido y lo retirado después de generar
     clips/clips.py publicar <cuerpo> <fuente> <glb> [--si]    entrada de un generador; sin --si no pisa clips que ya están
+    clips/clips.py separar <cuerpo>                    cada clip aprobado en su propio .glb, por categoría, en `aprobados/`
     clips/clips.py enviar <envío> [--si]               a un juego (`envios.toml`); sin --si sólo cuenta qué cambiaría
 """
 import argparse
@@ -240,6 +241,25 @@ def cortar_de_nuevo(c, nuevo=None):
         print("Piezas:", ", ".join(hechas))
 
 
+def separar_de_nuevo(c):
+    """`aprobados/`, si ese cuerpo la tiene, sigue a los clips y a sus estados."""
+    import sueltos
+    if os.path.isdir(sueltos.carpeta(c)):
+        decir_separados(*sueltos.separar(c))
+
+
+def decir_separados(escritos, sacados):
+    if escritos or sacados:
+        print(f"aprobados/: {len(escritos)} escritos, {len(sacados)} sacados")
+
+
+def cmd_separar(a):
+    import sueltos
+    c = Cuerpo(a.cuerpo)
+    decir_separados(*sueltos.separar(c))
+    print(f"{c.nombre}: {len(sueltos.hay(c))} clips en {os.path.relpath(sueltos.carpeta(c), TALLER)}")
+
+
 def fuente_para(c, clip):
     """El `.glb` donde va un clip nuevo: el que ya tiene los de su set."""
     estandar = toml("estandar.toml")
@@ -277,6 +297,7 @@ def cmd_aprobar(a):
     c.guardar_estados()
     print(f"{clip} ({c.nombre}): ahora es {datos['clip']}, {APROBADA}. Volver atrás: clips/clips.py restaurar {c.nombre} {clip}")
     cortar_de_nuevo(c, clip)
+    separar_de_nuevo(c)
 
 
 def sacar_nuevo(c, clip):
@@ -295,6 +316,7 @@ def sacar_nuevo(c, clip):
     if c.nombre == piezas.FUENTE:
         piezas.quitar(clip)
     print(f"{clip} ({c.nombre}): fuera; no había uno generado")
+    separar_de_nuevo(c)
 
 
 def cmd_restaurar(a):
@@ -320,6 +342,7 @@ def cmd_restaurar(a):
             os.remove(ruta)
     print(f"{a.clip} ({c.nombre}): otra vez el generado")
     cortar_de_nuevo(c)
+    separar_de_nuevo(c)
 
 
 def cmd_retirar(a):
@@ -337,6 +360,7 @@ def cmd_retirar(a):
     escribir_json(c.ruta_retirados, c.retirados, indent=1)
     for f in c.fuentes:
         f.guardar()
+    separar_de_nuevo(c)
     print(f"{a.clip} ({c.nombre}): retirado. Volver atrás: clips/clips.py restaurar {c.nombre} {a.clip}")
 
 
@@ -345,6 +369,7 @@ def cmd_aplicar(a):
         c = Cuerpo(nombre)
         print(nombre + ":", ", ".join(aplicar(c)) or "al día")
         cortar_de_nuevo(c)
+        separar_de_nuevo(c)
 
 
 def anotar_publicado(c, f, cambian):
@@ -389,7 +414,9 @@ def cmd_publicar(a):
         with contextlib.suppress(FileNotFoundError):
             os.remove(paso)
     print(f"{a.fuente}: {len(nueva.glb.clips())} clips en {os.path.relpath(destino, TALLER)}")
-    cortar_de_nuevo(Cuerpo(a.cuerpo))
+    c = Cuerpo(a.cuerpo)
+    cortar_de_nuevo(c)
+    separar_de_nuevo(c)
 
 
 # --- Buscar ---
@@ -459,6 +486,7 @@ def cmd_estado(a):
         sys.exit("No se guardó nada:\n  " + "\n  ".join(nuevos))
     c.guardar_estados()
     print(f"{a.clip} ({f.archivo}): {a.estado}")
+    separar_de_nuevo(c)
 
 
 # --- Revisar ---
@@ -613,11 +641,12 @@ def revisar(c):
 
 def cmd_revisar(a):
     import piezas
+    import sueltos
     mal, usados, estandar = 0, set(), toml("estandar.toml")
     for nombre in a.cuerpos or cuerpos():
         c = Cuerpo(nombre)
         errores, avisos = revisar(c)
-        errores += piezas.revisar(c)
+        errores += piezas.revisar(c) + sueltos.revisar(c)
         usados |= {clip for _, clip in c.todos()}
         mal += len(errores)
         print(f"{nombre}: {len(c.todos())} clips, {len(errores)} errores, {len(avisos)} por afinar")
@@ -710,6 +739,7 @@ def main():
     orden("retirar", cmd_retirar, uno, clip, (("motivo",), {}))
     orden("aplicar", cmd_aplicar, varios)
     orden("publicar", cmd_publicar, uno, (("fuente",), {}), (("glb",), {}), (("--prefijo",), {"default": ""}), (("--si",), {"action": "store_true"}))
+    orden("separar", cmd_separar, uno)
     orden("enviar", cmd_enviar, (("envio",), {}), (("--si",), {"action": "store_true"}))
     a = p.parse_args()
     a.hace(a)

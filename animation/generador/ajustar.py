@@ -1,6 +1,6 @@
 """Mete las articulaciones en su rango y lima los golpes: dos reglas generales sobre clips ya hechos, sin nada por clip.
 
-`trote.py -- exportar ajustar` lo aplica al exportar, después de `plantar.py`: el `.blend` no cambia. Mide con la misma cuenta que `revisar_cuerpo.py`
+`trote.py -- exportar` lo aplica después de `plantar.py`, sólo a los clips derivados: el `.blend` no cambia. Mide con la misma cuenta que `revisar_cuerpo.py`
 y los topes de `cuerpo.toml`.
 
 Rango. Un tobillo que pasa su flexión con el pie apoyado levanta el talón girando sobre la base de los dedos, que quedan en el
@@ -10,15 +10,11 @@ pie en el aire; al abrir la rodilla la pierna se va atrás desde la cadera y el 
 Golpes. Donde `suavidad.py` acusa un canal, el hueso que lo mueve se acerca a sus vecinos, un poco cada vuelta, hasta que deja de
 acusarlo o llega a su tope. Después la punta de cada pie que apoyaba vuelve a donde estaba.
 
-Lo aprobado no se toca. Lo corregido a mano cambia como mucho `MAXIMO_A_MANO` grados y `CORRE_A_MANO` metros. Los extremos de un clip que no es ciclo quedan:
-empalman con otros.
+Qué clips pasan por aquí lo decide `trote.py`. Los extremos de un clip que no es ciclo quedan: empalman con otros.
 """
-import json
-import os
-
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Quaternion
 
 import cuerpo as C
 import plantar
@@ -26,13 +22,13 @@ import revisar_cuerpo as R
 import suavidad
 from corregir_animaciones.motor import curvas, poses
 
-ESTADOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "personajes", "goblin", "export", "goblin_states.json")
-TOPE_A_MANO = 2.5        # grados de cada corrección; si no alcanza para entrar en rango, no se toca y se informa
-MAXIMO_A_MANO = 3.0      # grados que cualquier hueso de un clip corregido a mano puede cambiar en total
-CORRE_A_MANO = 0.010     # metros que se puede correr cualquiera de sus articulaciones
 TOPE_RANGO = 20.0        # grados que se corrige, como mucho, una articulación de un clip derivado
 TOPE_LIMA = 10.0         # grados que un hueso de un clip derivado se aparta de lo que traía al limarlo
-VUELTAS = 12
+VUELTAS = 12             # de limado, como mucho
+PASADAS = 5              # de la corrección de rango, como mucho: cada una pide lo que todavía sobra
+SOBRA = 0.3              # grados fuera de rango que ya no vale la pena corregir
+ATRAS = 30.0             # grados que la pierna puede irse atrás desde la cadera
+CAMBIA, CORRE = 0.05, 1e-4    # grados y metros desde los que un hueso cuenta como cambiado al escribir
 CORRE_PIE = 0.030        # metros que una rodilla abierta puede correr el pie
 APOYA = 0.020            # metros de la punta sobre su altura de reposo
 VENTANA = {-2: 0.25, -1: 0.6, 0: 1.0, 1: 0.6, 2: 0.25}
@@ -42,11 +38,6 @@ HUESOS_DE = {"cadera": ["UpperLeg"], "rodilla": ["LowerLeg"], "tobillo": ["Foot"
              "hombro": ["UpperArm"], "brazo": ["UpperArm"]}
 SIN_LADO = ("Spine", "Chest", "Neck", "Head")
 BASE = np.array([[1.0, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])     # de Blender (Z arriba) a glTF
-
-
-def aprobados():
-    with open(ESTADOS, encoding="utf-8") as fh:
-        return {c for c, e in json.load(fh).get("goblin_trote.glb", {}).items() if e == "aprobada"}
 
 
 def giro_x(radianes):
@@ -140,7 +131,7 @@ def sostener(clip, lado, k, alto):
     x = eje(clip, lado + "UpperLeg", k)
     brazo = clip.G[lado + "Foot"][k][:3, 3] - cadera
     falta = lambda a: alto - (cadera + sobre(x, a) @ brazo)[2]
-    tope = np.radians(30.0)
+    tope = np.radians(ATRAS)
     if falta(0.0) <= 1e-4:
         return
     menos, mas = 0.0, tope
@@ -186,7 +177,7 @@ def tobillo(clip, lado, theta, peso):
         clip.G[dedos][k] = suyos
 
 
-def meter_en_rango(clip, tope, aplanado, solo_si_alcanza):
+def meter_en_rango(clip, aplanado):
     hecho = {}
     for articulacion in ("cadera", "rodilla", "tobillo"):
         if articulacion == "tobillo" and aplanado:      # el clip guarda el pie sin la pendiente: el juego se la pone
@@ -196,16 +187,14 @@ def meter_en_rango(clip, tope, aplanado, solo_si_alcanza):
             pide = np.zeros(clip.n)
             base = {h: clip.G[h].copy() for h in clip.e.nombres}
             peso = np.clip(clip.repartir(clip.apoyado[lado][:clip.n].astype(float), 1), 0, 1)
-            if solo_si_alcanza and np.max(clip.medir()[1][articulacion, "flexion", lado][:clip.n]) > maximo + tope + C.TOLERANCIA:
-                continue
-            for _ in range(5):
+            for _ in range(PASADAS):
                 medida = clip.medir()[1][articulacion, "flexion", lado][:clip.n]
                 sobra = np.maximum(medida - maximo, 0.0)
                 if articulacion != "tobillo":
                     sobra[clip.apoyado[lado][:clip.n]] = 0.0
-                if sobra.max() < 0.3:
+                if sobra.max() < SOBRA:
                     break
-                pide = np.minimum(pide + clip.repartir(sobra), tope)
+                pide = np.minimum(pide + clip.repartir(sobra), TOPE_RANGO)
                 theta = pide if articulacion == "tobillo" else pide * (1 - peso)
                 for h in clip.e.nombres:
                     clip.G[h] = base[h].copy()
@@ -236,8 +225,8 @@ def angulo_entre(a, b):
     return np.degrees(2 * np.arccos(np.clip(abs(float(a @ b)), 0.0, 1.0)))
 
 
-def relajar(clip, hueso, pesos, originales, tope):
-    """Acerca el giro local de `hueso` en cada cuadro de `pesos` al medio de sus vecinos, sin pasar `tope` del original."""
+def relajar(clip, hueso, pesos, originales):
+    """Acerca el giro local de `hueso` en cada cuadro de `pesos` al medio de sus vecinos, sin pasar `TOPE_LIMA` del original."""
     padre, n = clip.e.padre[hueso], clip.n
     q = [cuaternion(m) for m in local(clip, clip.G, hueso)]
     nuevos = {}
@@ -249,19 +238,18 @@ def relajar(clip, hueso, pesos, originales, tope):
         while t > 0.02:
             r = q[k] * (1 - t) + medio * t
             r /= np.linalg.norm(r)
-            if angulo_entre(r, originales[k]) <= tope:
+            if angulo_entre(r, originales[k]) <= TOPE_LIMA:
                 nuevos[k] = r
                 break
             t *= 0.5
-    from mathutils import Quaternion
     for k, r in nuevos.items():
         Gp = unidad_de(clip.G[padre])[k]
         giro = Gp @ np.array(Quaternion(r).to_matrix()) @ np.array(Quaternion(q[k]).to_matrix()).T @ Gp.T
         clip.girar(hueso, k, giro, clip.G[hueso][k][:3, 3].copy())
 
 
-def limar(clip, tope, desde):
-    """`tope`: grados que un hueso se aparta, como mucho, de como está en `desde`."""
+def limar(clip, desde):
+    """Relaja los huesos que `suavidad.py` acusa, sin apartarlos demasiado de como están en `desde`. Devuelve cuáles tocó."""
     n, originales, tocados = clip.n, {}, set()
     for _ in range(VUELTAS):
         pose, medidas = clip.medir()
@@ -283,7 +271,7 @@ def limar(clip, tope, desde):
         for hueso, pesos in pedidos.items():
             if hueso not in originales:
                 originales[hueso] = [cuaternion(m) for m in local(clip, desde, hueso)]
-            relajar(clip, hueso, pesos, originales[hueso], tope)
+            relajar(clip, hueso, pesos, originales[hueso])
             tocados.add(hueso)
     return tocados
 
@@ -321,7 +309,7 @@ def escribir(ob, clip):
                    for G in (clip.antes, clip.G)]
         cambio = max(angulo_entre(np.array(a.to_quaternion()), np.array(b.to_quaternion())) for a, b in zip(*locales))
         corre = max((a.translation - b.translation).length for a, b in zip(*locales))
-        if cambio > 0.05 or corre > 1e-4:
+        if cambio > CAMBIA or corre > CORRE:
             valores[h] = curvas.numeros(locales[1])
             mayor = max(mayor, cambio)
     if not valores:
@@ -334,14 +322,14 @@ def escribir(ob, clip):
     return mayor
 
 
-def corregir(clip, tope_rango, tope_lima, aplanado, solo_si_alcanza):
-    rango = meter_en_rango(clip, tope_rango, aplanado, solo_si_alcanza)
+def corregir(clip, aplanado):
+    rango = meter_en_rango(clip, aplanado)
     if rango:
         clip.cerrar()
     en_rango = {h: v.copy() for h, v in clip.G.items()}
     grave, tocados = gravedad(clip), set()
     for _ in range(2):
-        hechos = limar(clip, tope_lima, clip.antes if solo_si_alcanza else en_rango)
+        hechos = limar(clip, en_rango)
         if hechos:
             reponer_puntas(clip, en_rango)
             tocados |= hechos
@@ -352,46 +340,21 @@ def corregir(clip, tope_rango, tope_lima, aplanado, solo_si_alcanza):
     return rango, tocados
 
 
-def se_nota(clip):
-    """El cambio de un clip corregido a mano, en partes de lo que se permite: más de 1 es demasiado."""
-    angulo = lugar = 0.0
-    for h in clip.e.nombres:
-        if clip.e.padre[h]:
-            a, b = local(clip, clip.antes, h), local(clip, clip.G, h)
-            traza = np.einsum("nij,nij->n", a, b)
-            angulo = max(angulo, float(np.degrees(np.arccos(np.clip((traza - 1) / 2, -1.0, 1.0))).max()))
-        lugar = max(lugar, float(np.linalg.norm(clip.G[h][:, :3, 3] - clip.antes[h][:, :3, 3], axis=1).max()))
-    return max(angulo / MAXIMO_A_MANO, lugar / CORRE_A_MANO)
-
-
-def ajustar(ob, nombres, a_mano, aplanado):
-    """`a_mano`: los clips con una corrección elegida. `aplanado(nombre)`: los que guardan el pie sin la pendiente."""
+def ajustar(ob, nombres, aplanado):
+    """`aplanado(nombre)`: los que guardan el pie sin la pendiente."""
     datos = ob.animation_data
     silencio = [pista.mute for pista in datos.nla_tracks]
     for pista in datos.nla_tracks:
         pista.mute = True
-    for pb in ob.pose.bones:
-        pb.matrix_basis.identity()
-    esqueleto, fijos = Esqueleto(ob), aprobados()
+    esqueleto = Esqueleto(ob)
     for nombre in nombres:
-        if nombre in fijos:
-            continue
         for pb in ob.pose.bones:
             pb.matrix_basis.identity()
         clip = Clip(ob, esqueleto, nombre)
-        mano = nombre in a_mano
-        if not mano:
-            rango, tocados = corregir(clip, TOPE_RANGO, TOPE_LIMA, aplanado(nombre), False)
-        else:                                 # cada vez más chico hasta que quede dentro de lo que se puede cambiar
-            for grados in (TOPE_A_MANO, 1.5, 0.8, 0.0):
-                clip.G = {h: v.copy() for h, v in clip.antes.items()}
-                rango, tocados = corregir(clip, grados, grados, aplanado(nombre), True)
-                if se_nota(clip) <= 1.0:
-                    break
+        rango, tocados = corregir(clip, aplanado(nombre))
         mayor = escribir(ob, clip)
         if mayor:
-            print("AJUSTADO %-28s %s %4.1f°  rango %s  limados %d huesos" % (
-                nombre, "a mano" if mano else "derivado", mayor, rango or "-", len(tocados)))
+            print("AJUSTADO %-28s %4.1f°  rango %s  limados %d huesos" % (nombre, mayor, rango or "-", len(tocados)))
     datos.action = None
     for pb in ob.pose.bones:
         pb.matrix_basis.identity()

@@ -4,34 +4,35 @@ corregir a mano.
     blender -b --factory-startup --python-exit-code 1 personajes/goblin/goblin_v14.blend --python generador/trote.py
     blender -b --factory-startup --python-exit-code 1 personajes/goblin/goblin_trote.blend --python generador/trote.py -- exportar
 
-El primero genera `personajes/goblin/goblin_trote.blend` y publica `personajes/goblin/export/goblin_trote.glb`; si el `.blend` ya existe se niega, para no pisar lo corregido
-(`-- pisar` lo rehace). El segundo exporta lo que el `.blend` tenga.
+El primero genera `personajes/goblin/goblin_trote.blend` y publica `personajes/goblin/export/goblin_trote.glb`; si el `.blend` ya existe se
+niega, para no pisar lo corregido (`-- pisar` lo rehace). El segundo exporta desde ese `.blend`, sin guardarlo.
 
 Publica con `clips/clips.py publicar`, que revisa el estándar y no cambia clips que ya están sin `--si` (`-- exportar --si`). Para probar sin publicar,
 `-- exportar <salida.glb>` escribe sólo ese archivo.
 
 `-- agregar` guarda en el `.blend` los clips que el exportador suma (arcos, giros del otro pie, arranques y frenadas), para corregirlos como los
-demás; lo que el archivo ya tiene no cambia. Desde ahí manda el del `.blend`: para que uno vuelva a salir del generador, se borra su acción.
+demás; lo que el archivo ya tiene no cambia.
 
 Se corrige con el corrector: `corrector/abrir.sh personajes/goblin/goblin_trote.blend`. Su botón «Llevar al taller de Godot» elige la
-corrección de un clip (`elegida`) y exporta; los clips sin corrección salen tal como se generaron.
+corrección de un clip (`elegida`) y exporta.
 Un clip sin corrección propia sale en espejo de la de su par (`motor/pares.py`): el del otro lado o, si no tiene lado, el del otro pie.
 
 Cada giro empieza en el trote cuando pisa el pie de afuera y termina en el trote cuando pisa el otro, así que entra y sale sin salto.
 Nombre: `jog-turn-<lado>-<grados>`, y con `-r` sobre el otro pie. El juego mide el ángulo entre la marcha y la dirección pedida y elige el más parecido.
 
 Los arcos (`jog-arc-<lado>-<wide|tight>-loop`) salen del trote elegido al exportar, con `doblar.py`: cambia el trote y cambian ellos. Si el
-`.blend` ya tiene uno con ese nombre, manda el del `.blend`.
+`.blend` ya tiene uno con ese nombre, manda el del `.blend`: para que vuelva a salir del trote, se borra su acción.
 
-Con la misma regla, al exportar se suman los clips de `APARTE`: giros sobre el otro pie (`giros_otro_pie.py`), arranques (`arranques.py`),
+Al exportar se suman también los clips de `APARTE`: giros sobre el otro pie (`giros_otro_pie.py`), arranques (`arranques.py`),
 arranques que giran (`arranques_giro.py`, del arranque recto corregido), frenadas (`frenadas.py`) y el trote en pendiente (`pendientes.py`: `jog-uphill-loop`,
 `jog-downhill-loop` y sus `-steep`). Si dos módulos dan el mismo nombre, vale el último. Después van los de `DESPUES`, que salen de los clips que
 los anteriores dejaron: el arranque y las frenadas en pendiente (`pendientes_extremos.py`: `jog-start-uphill`, `jog-stop-downhill-steep-r`…).
+De los de `APARTE` y `DESPUES`, el del `.blend` manda sólo si tiene corrección: los demás se vuelven a sacar de su módulo al exportar.
 
 Antes de escribir el archivo, `plantar.py` deja quieta en el suelo la punta de cada pie mientras apoya, en todos los clips y también en los
 corregidos a mano (no a los de pendiente: ver `pendientes.py`). Es sólo para lo exportado: las acciones del `.blend` no cambian.
-Con `-- exportar ajustar [prueba.glb]`, `ajustar.py` mete después tobillo, rodilla y cadera en su rango y lima los golpes que acusa `suavidad.py`, sin tocar lo aprobado y
-con 3° como mucho en lo corregido a mano. Va apagado: en el juego deja más golpes en las piernas que los clips sin ajustar (`joint_trial.gd` del taller).
+Después `ajustar.py` mete tobillo, rodilla y cadera en su rango y lima los golpes que acusa `suavidad.py`. Sólo en los clips derivados: lo
+corregido a mano y lo de `SIN_AJUSTAR` salen tal como están. No depende del estado: aprobar un clip no cambia cómo sale. `-- exportar sin_ajustar` lo salta, para comparar.
 
 De costado (`jog-left-loop`, `jog-right-loop`) la pierna que sigue cruza por delante y la que abre camino pasa por detrás, con la cadera
 girada hacia el avance. `strafe-left-loop` y `strafe-right-loop`, los oficiales, lo hacen al revés.
@@ -73,6 +74,7 @@ HUESOS = {"Root", "Hips", "Spine", "Chest", "Neck", "Head", *(lado + h for lado 
 ARCOS = {"wide": 15, "tight": 35}                      # grados por paso, siempre menos que el giro más chico (45): el juego mezcla entre los dos
 ARCO = "jog-arc-%s-%s-loop"
 APARTE = ["giros_otro_pie", "arranques", "arranques_giro", "frenadas", "pendientes"]    # módulos con `hacer(ob)`: clips que salen del trote elegido
+SIN_AJUSTAR = {"arranques", "arranques_giro", "frenadas"}      # se aprobaron tal como salen del módulo: `ajustar.py` no los toca
 DESPUES = ["pendientes_extremos"]                      # como los de `APARTE`, pero leen clips que aquéllos hacen
 LATERALES = ["jog-left-loop", "jog-right-loop"]
 K = dict(levanta=0.0, alto=0.07, inclina=0.30, baja=0.03, punta=16.0, adelanta=32.0)
@@ -80,7 +82,6 @@ K = dict(levanta=0.0, alto=0.07, inclina=0.30, baja=0.03, punta=16.0, adelanta=3
 
 def nombres():
     return [CLIP % (lado, g) for lado in LADOS for g in TIEMPOS] + LATERALES
-
 
 
 def del_trote():
@@ -169,7 +170,7 @@ def con_manijas(ob, n):
             bpy.data.actions[CLIP % (lado, g)]["poses"] = json.dumps({0: "Pisa el pie de afuera", 2: "Lo planta", apoya - 1: "Lo suelta", total: "Pisa el otro pie"})
     pisa = round(0.09 * n)
     abre, sigue = (round(COSTADO[k] * n) for k in ("lead_duty", "trail_duty"))
-    for clip, pie, izq, der in ((LATERALES[0], "izquierdo", abre, sigue), (LATERALES[1], "derecho", sigue, abre)):
+    for clip, izq, der in ((LATERALES[0], abre, sigue), (LATERALES[1], sigue, abre)):
         bpy.data.actions[clip]["poses"] = json.dumps({pisa: "Pisa el izquierdo", pisa + izq: "Se levanta el izquierdo",
                                                       pisa + n // 2: "Pisa el derecho", pisa + n // 2 + der: "Se levanta el derecho"})
     corregir_animaciones.register()
@@ -214,16 +215,31 @@ def completar(ob):
     escribir(ob, {nombre: hace(trote) for nombre, hace in faltan.items()})
 
 
-def aparte(ob):
-    """Los clips de los otros módulos, con la misma regla: el que ya está en el archivo no se toca."""
-    nombres_ = []
+def aparte(ob, rehace=False):
+    """Los clips de los otros módulos, con la misma regla: el que ya está en el archivo no se toca. `rehace`: los que no tienen corrección se
+    vuelven a sacar de su módulo, para que lo exportado no quede con una versión vieja. Devuelve {clip: módulo del que sale}."""
+    salen = {}
     for tanda in (APARTE, DESPUES):
         hechos = {}
         for modulo in tanda:
-            hechos.update(importlib.import_module(modulo).hacer(ob))
+            suyos = importlib.import_module(modulo).hacer(ob)
+            hechos.update(suyos)
+            salen.update(dict.fromkeys(suyos, modulo))
+        if rehace:
+            viejos = [n for n in hechos if n in bpy.data.actions and not correccion(n)[0]]
+            guardados = {n: claves(bpy.data.actions[n]) for n in viejos}
+            for n in viejos:
+                bpy.data.actions.remove(bpy.data.actions[n])
         escribir(ob, {n: v for n, v in hechos.items() if n not in bpy.data.actions})
-        nombres_ += list(hechos)
-    return nombres_
+        for n in viejos if rehace else ():
+            if claves(bpy.data.actions[n]) != guardados[n]:
+                print("OJO %s: el `.blend` guarda otra versión y se exporta la del generador; si es una edición a mano, guardarla con el corrector" % n)
+    return salen
+
+
+def claves(accion):
+    """Los valores de una acción, redondeados, para saber si dos son la misma."""
+    return {(fc.data_path, fc.array_index): [round(k.co.y, 4) for k in fc.keyframe_points] for fc in curvas.curvas(accion)}
 
 
 def escribir(ob, clips):
@@ -279,14 +295,15 @@ def poner(ob, accion, elegida, espejo=False):
     accion.frame_end = len(hecha["Root"]) - 1         # el generador le fija el largo, y la corrección puede durar más
 
 
-def exportar(ruta, ajustado=False):
+def exportar(ruta, ajustado=True):
     ob = bpy.data.objects["GoblinRig"]
     if not hasattr(bpy.types.Action, "golpe_poses"):
         corregir_animaciones.register()
     M.usar(ob)
     datos = ob.animation_data
     completar(ob)
-    clips = list(dict.fromkeys(nombres() + ["jog-loop"] + list(del_trote()) + aparte(ob)))
+    salen = aparte(ob, rehace=True)
+    clips = list(dict.fromkeys([*nombres(), "jog-loop", *del_trote(), *salen]))
     a_mano = {nombre for nombre in clips if correccion(nombre)[0]}
     for nombre in clips:
         elegida, espejo = correccion(nombre)
@@ -300,7 +317,7 @@ def exportar(ruta, ajustado=False):
     aplanado = importlib.import_module("pendientes").aplanado      # ya vienen clavados: lo que no debe patinar es el pie que el juego repone
     plantar.plantar(ob, [c for c in clips if not aplanado(c)])          # al final: vale también para lo corregido a mano
     if ajustado:
-        importlib.import_module("ajustar").ajustar(ob, clips, a_mano, aplanado)      # rangos y golpes: con los pies ya clavados
+        importlib.import_module("ajustar").ajustar(ob, [c for c in clips if c not in a_mano and salen.get(c) not in SIN_AJUSTAR], aplanado)      # rangos y golpes: con los pies ya clavados
     for nombre in clips:
         a = bpy.data.actions[nombre]
         pista = datos.nla_tracks.new()
@@ -330,6 +347,6 @@ if __name__ == "__main__":
         generar()
     ruta = prueba or PASO
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    exportar(ruta, "ajustar" in pedido)
+    exportar(ruta, "sin_ajustar" not in pedido)
     if not prueba:
         publicar("--si" in pedido)

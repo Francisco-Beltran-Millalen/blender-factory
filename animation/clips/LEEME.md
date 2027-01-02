@@ -8,6 +8,7 @@ Especificación. La hace cumplir `clips.py revisar`, que corre antes de cada com
 |---|---|---|
 | **El clip oficial y sus marcas** | `personajes/<cuerpo>/export/` | sólo los generadores y `clips.py` |
 | Una acción por clip, sin cuerpo: golpes en tres piezas y guardias enteras | `clips/oficial/<set>.glb` | `clips.py`, desde el clip oficial del humano |
+| Cada clip aprobado en su propio `.glb`, por categoría, y su `indice.json` | `personajes/<cuerpo>/aprobados/<categoría>/<grupo>/` | `clips.py`; son copias de `export/`, no se editan |
 | Correcciones a mano aprobadas | `personajes/<cuerpo>/a_mano/` | `clips.py aprobar`; `original/` guarda a qué volver |
 | Clips retirados y su motivo | `personajes/<cuerpo>/a_mano/retirados.json` | `clips.py retirar` |
 | **El estado de cada clip** | `personajes/<cuerpo>/export/<cuerpo>_states.json` | `clips.py estado`, `aprobar` y `publicar` |
@@ -42,6 +43,7 @@ Cómo se hacen los clips de una sola acción y el árbol que los une: `clips/ATO
 | C17 | Un árbol no pide un clip que sólo existe rechazado |
 | C18 | Sólo la persona dueña aprueba. Lo que entra de un generador es `tentativa`; si un generador cambia un clip `aprobada`, vuelve a `tentativa`, y un rechazo se queda |
 | C19 | Un juego recibe sólo lo que está en `export/`, nunca un `.glb` de una carpeta de trabajo. En el taller, `receive` lo exige a los cuerpos que llevan estados |
+| C20 | `aprobados/` dice lo mismo que `export/`. Se crea con `separar` y después sigue sola a los clips y a sus estados. Va sin malla: el esqueleto y una animación |
 
 C7 no cuenta `Root`, que lleva el giro. La tabla de estados es `{"<archivo>.glb": {"<clip>": "<estado>"}}`, con el clip tal como está en el `.glb` (con `-loop`).
 
@@ -60,6 +62,7 @@ clips/clips.py arboles                                   # qué le falta a cada 
 clips/clips.py revisar
 clips/clips.py retirar humano <clip> "<motivo>"          # se deshace con restaurar
 clips/clips.py restaurar humano <clip>                   # quita la corrección o el retiro
+clips/clips.py separar goblin                            # crea o rehace aprobados/
 clips/clips.py enviar duelo-longsword                    # muestra qué cambiaría; con --si lo escribe
 ```
 

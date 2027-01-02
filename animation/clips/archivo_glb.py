@@ -99,6 +99,28 @@ class Archivo:
             self.cambiado |= nuevo != a["name"]
             a["name"] = nuevo
 
+    def solo_esqueleto(self):
+        """Saca las mallas, su textura y todos los clips. Queda la piel: sin ella Godot no arma el `Skeleton3D`."""
+        fuera = {i for i, n in enumerate(self.nodos) if "mesh" in n}
+        assert not any(self.nodos[i].get("children") for i in fuera), "de una malla cuelga algo"
+        nuevo = {v: i for i, v in enumerate(i for i in range(len(self.nodos)) if i not in fuera)}
+        for n in self.nodos:
+            if "children" in n:
+                n["children"] = [nuevo[h] for h in n["children"] if h not in fuera]
+        for s in self.j["scenes"]:
+            s["nodes"] = [nuevo[i] for i in s["nodes"] if i not in fuera]
+        for piel in self.j.get("skins", []):
+            piel["joints"] = [nuevo[i] for i in piel["joints"]]
+            if "skeleton" in piel:
+                piel["skeleton"] = nuevo[piel["skeleton"]]
+        self.j["nodes"] = self.nodos = [n for i, n in enumerate(self.nodos) if i not in fuera]
+        self.j["animations"] = []
+        for clave in ("meshes", "materials", "textures", "images", "samplers"):
+            self.j.pop(clave, None)
+        self.nodo = {x.get("name"): i for i, x in enumerate(self.nodos)}
+        self.padre = {h: i for i, x in enumerate(self.nodos) for h in x.get("children", [])}
+        self.cambiado = True
+
     def guardar(self, ruta=None):
         """Escribe sólo los datos que algo usa. Sin cambios y en su misma ruta, no escribe nada."""
         if ruta is None and not self.cambiado:

@@ -2,6 +2,7 @@
 
     python3 clips/probar.py
 """
+import glob
 import json
 import os
 import shutil
@@ -170,6 +171,21 @@ def main():
         g.renombrar(lambda n: n.removeprefix("longsword-"))
         g.guardar(paquete)
         que(corre(*orden, "--si")[0] == 0 and anotado("longsword-thrust-low") == "tentativa", "lo nuevo que publica un generador entra tentativo")
+        sueltos = os.path.join(copia, "humano", "aprobados")
+
+        def separados():
+            return sorted(os.path.basename(r)[:-4] for r in glob.glob(os.path.join(sueltos, "*", "*", "*.glb")))
+        que(corre("separar", "humano")[0] == 0 and CLIP in separados() and len(separados()) == len(json.load(open(os.path.join(sueltos, "indice.json"), encoding="utf-8"))),
+            "separar deja cada clip aprobado en su archivo y los lista")
+        suelto = Archivo(glob.glob(os.path.join(sueltos, "*", "*", CLIP + ".glb"))[0])
+        igual = suelto.leer(CLIP)
+        que(suelto.clips() == [CLIP] and "meshes" not in suelto.j and all(np.array_equal(v, igual[k]) for k, v in Archivo(glb).leer(CLIP).items()), "con el mismo movimiento y sin la malla")
+        corre("estado", "humano", CLIP, "tentativa", "--archivo", FUENTE + ".glb")
+        que(CLIP not in separados(), "y si deja de estar aprobado, sale")
+        corre("estado", "humano", CLIP, "aprobada", "--archivo", FUENTE + ".glb")
+        os.remove(suelto.ruta)
+        que("quedó atrás" in corre("revisar", "humano")[1], "revisar avisa si falta uno")
+        shutil.rmtree(sueltos)
         os.remove(estados)
         for malo in ("longsword-slash-derecha", "longsword-slash-right-v2", "Slash", "jog-loop-forward"):
             g = Archivo(glb)

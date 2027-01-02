@@ -1,8 +1,9 @@
 """Los giros del trote que empiezan cuando pisa el pie de adentro (`-r`). Frena y gira siempre el de afuera: si está en el aire, primero se pone.
 Salen del giro corregido a mano.
 
-Los de un paso (45 y 90) son un pasito a doble tempo, en que el de adentro se suelta antes y el de afuera zapatea, y desde ahí la corrección entera.
-Ese pie pisa más abierto y más adelante que en el trote, la cadera se hunde al recibirlo y el tronco se inclina hacia el giro: así se ve que frena.
+Los de un paso (45 y 90) son un pasito apurado, en que el de adentro se suelta antes y el de afuera zapatea, y desde ahí la corrección entera.
+Ese pie pisa más abierto y más adelante que en el trote, la cadera baja de una sola vez hasta lo más hondo de la corrección, sin rebotar con el
+trote apurado, y el tronco se inclina hacia el giro: así se ve que frena.
 
 Los grandes (135 y 180) son la propia corrección desde que se puede. Ésa empieza pisando el de afuera, frena con un paso del de adentro y otro del de
 afuera, pivota sobre el de afuera y sale con el de adentro. Medio paso más tarde el de adentro ya viene por donde va en el trote cuando pisa: se
@@ -44,16 +45,14 @@ ASIENTA = 2                            # cuadros que tarda en quedar quieto un p
 # giros grandes
 ESTIRA = 0.5                           # parte que alarga la pisada el pie de adentro; el resto lo absorbe el camino frenando antes
 # giros de un paso
-PASITO = 8                             # cuadros del paso que pone el pie de afuera: en el trote son 16, así que va a doble tempo
-SALTITO = 0.015                        # metros que sube el cuerpo en el pasito: al caer, el pie de afuera zapatea
-ZAPATEA = (0.13, -0.07)                # metros que el pie de afuera pisa más abierto y más adelante que en el trote: así frena
-FRENA = 5                              # cuadros que el cuerpo se queda cargado sobre ese pie, y lo que tarda en soltarlo es el doble
-CEDE = 0.015                           # metros que puede bajar la cadera para que la pierna alcance a ese pie
-CARGA = 0.03                           # metros que se hunde la cadera al recibir el zapateo
-INCLINA = (("Hips", 5, 4), ("Chest", 7, 8), ("Head", -5, 16))       # grados que se ladea y que gira cada parte hacia adentro, antes que el camino
+PASITO = 12                            # cuadros del paso que pone el pie de afuera: en el trote son 16. Más corto pide a la cadera más de lo que puede (`juez_clip.py`)
+ZAPATEA = (0.05, -0.07)                # metros que el pie de afuera pisa más abierto y más adelante que en el trote: así frena
+FRENA = 5                              # cuadros que el cuerpo se queda cargado sobre ese pie
+SUELTA = 16                            # cuadros que tarda en volver de esa carga: más rápido, el tronco da un tirón de lado
+CEDE = 0.005                           # metros que puede bajar la cadera para que la pierna alcance a ese pie
+INCLINA = (("Hips", 2.5, 2), ("Chest", 3.5, 4), ("Head", -2.5, 8))  # grados que se ladea y que gira cada parte hacia adentro, antes que el camino
 VUELVE = 0.7                           # parte de la corrección en que el pie de adentro alcanza el lugar que ella le da
 AFIRMA = 0.975                         # parte de la pierna que se usa en el paso
-PASA = 0.0                             # metros que se agregan a la separación de pie para pasar uno junto al otro
 ARCO = 0.025                           # metros que se levanta de más el pie que está por clavarse
 HUNDE = 0.008                          # metros que la planta puede entrar en el suelo
 
@@ -169,7 +168,7 @@ def pierna(X, D, lado, q):
     nuevo = (frente - n * frente.dot(n)).normalized()
     x = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
     rodilla = p + n * x + nuevo * math.sqrt(max(l1 * l1 - x * x, 0.0))
-    for h, de, hasta, antes, desde in ((muslo, p, rodilla, k - p, p), (canilla, rodilla, p + n * d, a - k, k)):
+    for h, de, hasta, antes in ((muslo, p, rodilla, k - p), (canilla, rodilla, p + n * d, a - k)):
         R = Matrix(X[h][:3, :3])
         R = (gira @ antes).rotation_difference(hasta - de).to_matrix() @ gira @ R
         X[h] = X[h].copy()
@@ -332,7 +331,7 @@ def plantar(clips, cuadros, metas, alcance):
 
 def rodear(clips, C, libre, fijo, r=1):
     """Corre el pie libre hacia su lado lo que haga falta para que, al pasar, no quede más cerca del otro que los pies entre sí estando de pie."""
-    cerca = abs(clips.reposo[ADENTRO + "Foot"][0, 3] - clips.reposo[AFUERA + "Foot"][0, 3]) + PASA
+    cerca = abs(clips.reposo[ADENTRO + "Foot"][0, 3] - clips.reposo[AFUERA + "Foot"][0, 3])
     falta = []
     for k, (a, b) in enumerate(zip(libre, fijo)):
         v = C[k][:3, :3].T @ (a[:3, 3] - b[:3, 3])          # visto desde `Root`: +X es el lado del pie libre
@@ -341,11 +340,26 @@ def rodear(clips, C, libre, fijo, r=1):
         libre[k][:3, 3] += C[k][:3, :3] @ (corre, 0.0, 0.0)
 
 
+def bajada(alturas):
+    """Cuánto subir o bajar la cadera en cada cuadro para que, en vez de rebotar con el pasito, vaya en una sola curva desde el primero hasta el
+    más hondo de la corrección: sale con la velocidad que traía y llega quieta. `alturas`: las de la cadera, en metros."""
+    hondo = PASITO + int(np.argmin(alturas[PASITO:]))
+    sale = (alturas[1] - alturas[0]) * hondo
+    fuera = np.zeros(len(alturas))
+    for j in range(hondo):
+        s = j / hondo
+        curva = alturas[0] * (2 * s ** 3 - 3 * s * s + 1) + sale * (s ** 3 - 2 * s * s + s) + alturas[hondo] * (3 * s * s - 2 * s ** 3)
+        fuera[j] = curva - alturas[j]
+    return fuera
+
+
 def paso_doble(clips, grados):
     """El giro corregido, con el pasito que pone el pie de afuera: {hueso: [matriz por cuadro]} en el mundo, con `Root`.
 
     Medio ciclo del trote en `PASITO` cuadros, con el cuerpo avanzando como siempre: el de adentro se suelta antes y el de afuera zapatea. Ahí
-    empieza la corrección, entera. El pie de adentro quedó más cerca de lo que ella supone: esa diferencia se va mientras vuela."""
+    empieza la corrección, entera. El pie de adentro quedó más cerca de lo que ella supone: esa diferencia se va mientras vuela.
+    Encima van la bajada de la cadera (`bajada`), la inclinación del tronco (`INCLINA`) y el zapateo: el pie de afuera pisa `ZAPATEA` más allá,
+    o lo que la pierna alcance sin bajar la cadera más de `CEDE`."""
     G = clips.corregido(ORIGEN % grados)
     padres, raiz = clips.padres, clips.reposo["Root"]
     base = np.linalg.inv(raiz)
@@ -365,10 +379,7 @@ def paso_doble(clips, grados):
     cuadros = []
     for j in range(total):
         if j < PASITO:
-            salta = SALTITO * math.sin(math.pi * j / PASITO) ** 2
             X = {h: corrido(del_trote(h, fase(j)), clips.paso * j) for h in clips.orden}
-            for h in clips.orden:
-                X[h][2, 3] += salta
             X["Root"] = corrido(np.eye(4), clips.paso * j) @ raiz
         else:
             X = {h: corrido(G[h][j - PASITO], corre) for h in ("Root", *clips.orden)}
@@ -381,22 +392,20 @@ def paso_doble(clips, grados):
     clavo = pisado[clava]
     metas = {lado: [X[lado + "Foot"].copy() for X, _ in cuadros] for lado in (ADENTRO, AFUERA)}
     dedos_afuera = [X[AFUERA + "Toes"][2, 3] for X, _ in cuadros]
+    baja = bajada(np.array([X["Hips"][2, 3] for X, _ in cuadros]))
     sale = next(j for j in range(PASITO + FRENA, total) if dedos_afuera[j] > clips.piso + SUELO)
     for j, (X, local) in enumerate(cuadros):
-        firme = doblar.suave5((j - 1) / PASITO) * (1 - doblar.suave5((j - PASITO - FRENA) / (2 * FRENA)))
-        hunde = doblar.suave5((j - PASITO + 2) / FRENA) * (1 - doblar.suave5((j - PASITO - FRENA) / (2 * FRENA)))
+        firme = doblar.suave5((j - 1) / PASITO) * (1 - doblar.suave5((j - PASITO - FRENA) / SUELTA))
         adelante = doblar.giro(doblar.ARRIBA, plano(X["Root"] @ base)[1]) @ doblar.FRENTE
         for h, ladea, gira in INCLINA:
             doblar.mover(X, padres, h, doblar.giro(doblar.ARRIBA, -math.radians(gira) * firme) @ doblar.giro(adelante, -math.radians(ladea) * firme),
-                         (0.0, 0.0, -CARGA * hunde if h == "Hips" else 0.0))
+                         (0.0, 0.0, baja[j] if h == "Hips" else 0.0))
         local.update({h: np.linalg.inv(X[padres[h]]) @ X[h] for h in clips.orden})
     for j in range(clava, total):
         queda = 1 - doblar.suave5((j - suelta) / (vuelve - suelta))            # apoyado no se mueve; en el aire se acerca a su lugar
         metas[ADENTRO][j][:2, 3] += (clavo - pisado[min(j, suelta)]) * queda
     for j in range(PASITO):
         for lado, meta in metas.items():
-            if lado == ADENTRO and j < suelta:
-                meta[j][2, 3] -= SALTITO * math.sin(math.pi * j / PASITO) ** 2
             meta[j] = sobre_el_suelo(clips, lado, meta[j], cuadros[j][1][lado + "Toes"])
     # se abre lo que se pidió o, si al alejarse el cuerpo la pierna no alcanza, lo que alcance sin hundir la cadera
     abre = [doblar.suave5(j / PASITO) * (1 - doblar.suave5((j - sale) / (total - 1 - sale))) for j in range(total)]
@@ -413,7 +422,7 @@ def paso_doble(clips, grados):
 
 
 def hacer(ob):
-    """{nombre: (vista, raiz)}, como `doblar.arco` y `doblar.paso`, para `trote.completar`."""
+    """{nombre: (vista, raiz)}, como `doblar.arco` y `doblar.paso`, para `trote.aparte`."""
     if not hasattr(bpy.types.Action, "golpe_poses"):
         corregir_animaciones.register()
     M.usar(ob)
